@@ -108,7 +108,7 @@
      top_delta="32"
      width="200"
      word_wrap="true">
-      Measured in meters, the LOW value is the MAXIMUM height of Texture #1, and the HIGH value is the MINIMUM height of Texture #4.
+      Measured in metres, the LOW value is the MAXIMUM height of Texture #1, and the HIGH value is the MINIMUM height of Texture #4.
   </text>
   <text
      visible="false"
@@ -120,7 +120,7 @@
      top_delta="0"
      width="200"
      word_wrap="true">
-      Measured in meters, the LOW value is the MAXIMUM height of Material #1, and the HIGH value is the MINIMUM height of Material #4.
+      Measured in metres, the LOW value is the MAXIMUM height of Material #1, and the HIGH value is the MINIMUM height of Material #4.
   </text>
   <text
    follows="left|top"

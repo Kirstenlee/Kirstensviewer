@@ -976,6 +976,8 @@ bool LLToolGrabBase::handleMouseUp(S32 x, S32 y, MASK mask)
     if(mClickedInMouselook && !gAgentCamera.cameraMouselook())
     {
         mClickedInMouselook = false;
+        // S24 : end the transient grab
+        gGrabTransientTool = NULL;
     }
     else
     {
@@ -1002,6 +1004,16 @@ void LLToolGrabBase::stopEditing()
 
 void LLToolGrabBase::onMouseCaptureLost()
 {
+    // S24 : a grab can end with no mouse up, e.g. focus loss
+    if (gGrabTransientTool)
+    {
+        if (!mClickedInMouselook || gAgentCamera.cameraMouselook())
+        {
+            gBasicToolset->selectTool(gGrabTransientTool);
+        }
+        gGrabTransientTool = NULL;
+    }
+
     LLViewerObject* objectp = mGrabPick.getObject();
     if (!objectp)
     {

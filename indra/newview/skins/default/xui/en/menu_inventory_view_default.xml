@@ -125,7 +125,7 @@
          parameter="multi_folder_view" />
     </menu_item_check>
     <menu_item_check
-     label="Favorites tab"
+     label="Favourites tab"
      layout="topleft"
      name="favorites_tab">
         <on_click

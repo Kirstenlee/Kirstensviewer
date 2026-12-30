@@ -4415,6 +4415,11 @@ void LLWindowWin32::allowLanguageTextInput(LLPreeditor* preeditor, bool b)
 			interruptLanguageTextInput();
 		}
 		mPreeditor = (b ? preeditor : NULL);
+		{
+			LLMutexLock lock(&mImeCaretMutex);
+			mImeCaretValid = false;
+		}
+		rememberImeCaret();
 	}
 
 	sLanguageTextInputAllowed = b;
@@ -4608,6 +4613,33 @@ U32 LLWindowWin32::fillReconvertString(const LLWString& text,
 	return required_size;
 }
 
+// [S24] Main thread only.
+bool LLWindowWin32::rememberImeCaret()
+{
+	LLCoordYUp caret;
+	LLRect bounds, control;
+	if (!mPreeditor || !mPreeditor->getPreeditLocation(-1, &caret, &bounds, &control))
+	{
+		return false;
+	}
+
+	LLMutexLock lock(&mImeCaretMutex);
+	mLanguageTextInputPoint = caret;
+	mLanguageTextInputArea = bounds;
+	mLanguageTextInputControl = control;
+	mImeCaretValid = true;
+	return true;
+}
+
+bool LLWindowWin32::getImeCaret(LLCoordYUp& caret, LLRect& bounds, LLRect& control)
+{
+	LLMutexLock lock(&mImeCaretMutex);
+	caret = mLanguageTextInputPoint;
+	bounds = mLanguageTextInputArea;
+	control = mLanguageTextInputControl;
+	return mImeCaretValid;
+}
+
 void LLWindowWin32::updateLanguageTextInputArea()
 {
 	if (!mPreeditor || !LLWinImm::isAvailable())
@@ -4616,12 +4648,9 @@ void LLWindowWin32::updateLanguageTextInputArea()
 	}
 
 	LLCoordYUp caret_coord;
-	LLRect preedit_bounds;
-	if (mPreeditor->getPreeditLocation(-1, &caret_coord, &preedit_bounds, NULL))
+	LLRect preedit_bounds, text_control;
+	if (rememberImeCaret() && getImeCaret(caret_coord, preedit_bounds, text_control))
 	{
-		mLanguageTextInputPoint = caret_coord;
-		mLanguageTextInputArea = preedit_bounds;
-
 		CANDIDATEFORM candidate_form;
 		fillCandidateForm(caret_coord, preedit_bounds, &candidate_form);
 
@@ -4657,6 +4686,7 @@ void LLWindowWin32::handleStartCompositionMessage()
 	HIMC himc = LLWinImm::getContext(mWindowHandle);
 	LLWinImm::setCompositionFont(himc, &logfont);
 	LLWinImm::releaseContext(mWindowHandle, himc);
+	rememberImeCaret();
 }
 
 // Handle WM_IME_COMPOSITION message.
@@ -4849,8 +4879,11 @@ bool LLWindowWin32::handleImeRequests(WPARAM request, LPARAM param, LRESULT* res
 		case IMR_CANDIDATEWINDOW:       // http://msdn2.microsoft.com/en-us/library/ms776080.aspx
 		{
 			LLCoordYUp caret_coord;
-			LLRect preedit_bounds;
-			mPreeditor->getPreeditLocation(-1, &caret_coord, &preedit_bounds, NULL);
+			LLRect preedit_bounds, text_control;
+			if (!getImeCaret(caret_coord, preedit_bounds, text_control))
+			{
+				return false;
+			}
 
 			CANDIDATEFORM* const form = (CANDIDATEFORM*)param;
 			DWORD const dwIndex = form->dwIndex;
@@ -4864,20 +4897,11 @@ bool LLWindowWin32::handleImeRequests(WPARAM request, LPARAM param, LRESULT* res
 		{
 			IMECHARPOSITION* const char_position = (IMECHARPOSITION*)param;
 
-			// char_position->dwCharPos counts in number of
-			// WCHARs, i.e., UTF-16 encoding units, so we can't simply pass the
-			// number to getPreeditLocation.
-
-			const LLWString& wtext = mPreeditor->getPreeditString();
-			S32 preedit, preedit_length;
-			mPreeditor->getPreeditRange(&preedit, &preedit_length);
+			// [S24] answered with the cursor position whichever character is asked about
 			LLCoordYUp caret_coord;
 			LLRect preedit_bounds, text_control;
-			const S32 position = wstring_wstring_length_from_utf16_length(wtext, preedit, char_position->dwCharPos);
-
-			if (!mPreeditor->getPreeditLocation(position, &caret_coord, &preedit_bounds, &text_control))
+			if (!getImeCaret(caret_coord, preedit_bounds, text_control))
 			{
-				LL_WARNS("Window") << "*** IMR_QUERYCHARPOSITON called but getPreeditLocation failed." << LL_ENDL;
 				return false;
 			}
 

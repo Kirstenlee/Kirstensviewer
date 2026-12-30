@@ -335,13 +335,19 @@ public:
             return true; // don't block, will fail later
         }
 
+        const std::string verb = params[1].asString();
+        // S24 : these change the block list without asking, so never from an untrusted link
+        if (verb == "mute" || verb == "unmute" || verb == "block" || verb == "unblock")
+        {
+            return false;
+        }
+
         if (nav_type == NAV_TYPE_CLICKED
             || nav_type == NAV_TYPE_EXTERNAL)
         {
             return true;
         }
 
-        const std::string verb = params[1].asString();
         if (verb == "about" || verb == "inspect" || verb == "reportAbuse")
         {
             return true;
@@ -1401,6 +1407,7 @@ void LLProfileImagePicker::notify(const std::vector<std::string>& filenames)
     {
         LLSD notif_args;
         notif_args["REASON"] = LLImage::getLastThreadError().c_str();
+        notif_args["NAME"] = gDirUtilp->getBaseFileName(file_path);
         LLNotificationsUtil::add("CannotUploadTexture", notif_args);
         LL_WARNS("AvatarProperties") << "Failed to upload profile image of type " << (S32)mType << ", " << notif_args["REASON"].asString() << LL_ENDL;
         return;

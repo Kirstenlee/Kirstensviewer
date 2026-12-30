@@ -558,7 +558,7 @@ static LLDefaultChildRegistry::Register<KVPlacesView> r("kv_places_view");
 // the two system folders are shown translated; the others are the user's own names
 std::string KVPlacesView::folderLabel(size_t i) const
 {
-    if (mFolderIds[i] == favoritesRoot()) { return kvtr("Favorites"); }
+    if (mFolderIds[i] == favoritesRoot()) { return kvtr("Favourites"); }
     if (mFolderIds[i] == landmarkRoot()) { return kvtr("Landmarks"); }
     return mFolderNames[i];
 }
@@ -566,7 +566,7 @@ std::string KVPlacesView::folderLabel(size_t i) const
 std::string KVPlacesView::shownFolder(const Place& p) const
 {
     if (p.histIndex >= 0) { return kvtr(p.folder.c_str()); }
-    if (p.fav) { return kvtr("Favorites"); }
+    if (p.fav) { return kvtr("Favourites"); }
     if (p.folderId == landmarkRoot()) { return kvtr("Landmarks"); }
     return p.folder;
 }

@@ -1160,7 +1160,8 @@ void LLWebRTCVoiceClient::OnConnectionFailure(const std::string                 
                                               LLVoiceClientStatusObserver::EStatusType status_type)
 {
     LL_DEBUGS("Voice") << "A connection failed.  channel:" << channelID << LL_ENDL;
-    if (gAgent.getRegion()->getRegionID() == regionID)
+    LLViewerRegion* agent_region = gAgent.getRegion();
+    if (agent_region && agent_region->getRegionID() == regionID)
     {
         if (mNextSession && mNextSession->mChannelID == channelID)
         {
@@ -2560,7 +2561,9 @@ LLVoiceWebRTCConnection::LLVoiceWebRTCConnection(const LLUUID &regionID, const s
     mChannelID(channelID),
     mRegionID(regionID),
     mPrimary(true),
-    mRetryWaitPeriod(0)
+    mRetryWaitPeriod(0),
+    mProvisioningAttempt(0),
+    mQuietProvisioningFailures(0)
 {
 
     // retries wait a short period...randomize it so
@@ -2738,7 +2741,7 @@ void LLVoiceWebRTCConnection::processIceUpdatesCoro(connectionPtr_t connection)
         if (!status)
         {
             // couldn't trickle the candidates, so restart the session.
-            connection->setVoiceConnectionState(VOICE_STATE_SESSION_RETRY);
+            connection->retryUnlessStopping();
         }
     }
     connection->mOutstandingRequests--;
@@ -2817,8 +2820,11 @@ void LLVoiceWebRTCConnection::OnRenegotiationNeeded()
     LL::WorkQueue::postMaybe(mVoiceMainQueue,
         [=, this] {
             LL_DEBUGS("Voice") << "Voice channel requires renegotiation." << LL_ENDL;
+            if (!mShutDown && !(mVoiceConnectionState & VOICE_STATE_SESSION_STOPPING))
+            {
+                mCurrentStatus = LLVoiceClientStatusObserver::ERROR_UNKNOWN;
                 setVoiceConnectionState(VOICE_STATE_SESSION_RETRY);
-            mCurrentStatus = LLVoiceClientStatusObserver::ERROR_UNKNOWN;
+            }
         });
 }
 
@@ -2907,20 +2913,45 @@ void LLVoiceWebRTCConnection::breakVoiceConnectionCoro(connectionPtr_t connectio
         connection->mWebRTCDataInterface = nullptr;
     }
     connection->mWebRTCAudioInterface   = nullptr;
+
+    // The logout is a courtesy: shutdownConnection() drops the WebRTC
+    // connection, which also shuts things down.  So go on to SESSION_EXIT
+    // whether or not the logout could be sent.  (Retrying instead looped
+    // forever on a closing connection whose region had gone or lost its
+    // capability: SESSION_RETRY goes straight back to DISCONNECT, which comes
+    // back here.)
+    postLogout(connection, connection->mViewerSession);
+
+    connection->mOutstandingRequests--;
+
+    if (connection->getVoiceConnectionState() == VOICE_STATE_WAIT_FOR_EXIT)
+    {
+        connection->setVoiceConnectionState(VOICE_STATE_SESSION_EXIT);
+    }
+}
+
+void LLVoiceWebRTCConnection::logoutStaleSessionCoro(connectionPtr_t connection, LLUUID viewer_session)
+{
+
+    LL_DEBUGS("Voice") << "Logging out a voice session given after the connection started closing." << LL_ENDL;
+    postLogout(connection, viewer_session);
+    connection->mOutstandingRequests--;
+}
+
+void LLVoiceWebRTCConnection::postLogout(connectionPtr_t connection, const LLUUID& viewer_session)
+{
+
     LLViewerRegion *regionp = LLWorld::instance().getRegionFromID(connection->mRegionID);
     if (!regionp || !regionp->capabilitiesReceived())
     {
-        LL_DEBUGS("Voice") << "no capabilities for voice provisioning; waiting " << LL_ENDL;
-        connection->setVoiceConnectionState(VOICE_STATE_SESSION_RETRY);
-        connection->mOutstandingRequests--;
+        LL_DEBUGS("Voice") << "no capabilities for voice logout; skipping it" << LL_ENDL;
         return;
     }
 
     std::string url = regionp->getCapability("ProvisionVoiceAccountRequest");
     if (url.empty())
     {
-        connection->setVoiceConnectionState(VOICE_STATE_SESSION_RETRY);
-        connection->mOutstandingRequests--;
+        LL_DEBUGS("Voice") << "no voice provisioning capability for logout; skipping it" << LL_ENDL;
         return;
     }
 
@@ -2929,7 +2960,7 @@ void LLVoiceWebRTCConnection::breakVoiceConnectionCoro(connectionPtr_t connectio
     LLVoiceWebRTCStats::getInstance()->provisionAttemptStart();
     LLSD body;
     body["logout"]         = true;
-    body["viewer_session"] = connection->mViewerSession;
+    body["viewer_session"] = viewer_session;
     body["voice_server_type"] = WEBRTC_VOICE_SERVER_TYPE;
 
     LLCoreHttpUtil::HttpCoroutineAdapter::ptr_t httpAdapter =
@@ -2940,17 +2971,18 @@ void LLVoiceWebRTCConnection::breakVoiceConnectionCoro(connectionPtr_t connectio
 
     httpOpts->setWantHeaders(true);
 
-    // tell the server to shut down the connection as a courtesy.
-    // shutdownConnection will drop the WebRTC connection which will
-    // also shut things down.
-    LLSD result = httpAdapter->postAndSuspend(httpRequest, url, body, httpOpts);
+    httpAdapter->postAndSuspend(httpRequest, url, body, httpOpts);
+}
 
-    connection->mOutstandingRequests--;
-
-    if (connection->getVoiceConnectionState() == VOICE_STATE_WAIT_FOR_EXIT)
+void LLVoiceWebRTCConnection::retryUnlessStopping()
+{
+    if (mShutDown || (mVoiceConnectionState & VOICE_STATE_SESSION_STOPPING))
     {
-        connection->setVoiceConnectionState(VOICE_STATE_SESSION_EXIT);
+        LL_DEBUGS("Voice") << "Not retrying: the connection is already closing or restarting (state "
+                           << mVoiceConnectionState << ")" << LL_ENDL;
+        return;
     }
+    setVoiceConnectionState(VOICE_STATE_SESSION_RETRY);
 }
 
 // Tell the simulator to tell the Secondlife WebRTC server that we want a voice
@@ -2981,7 +3013,7 @@ void LLVoiceWebRTCSpatialConnection::requestVoiceConnection()
     std::string url = regionp->getCapability("ProvisionVoiceAccountRequest");
     if (url.empty())
     {
-        setVoiceConnectionState(VOICE_STATE_SESSION_RETRY);
+        retryUnlessStopping();
         mOutstandingRequests--;
         return;
     }
@@ -3007,6 +3039,7 @@ void LLVoiceWebRTCSpatialConnection::requestVoiceConnection()
     LLCore::HttpOptions::ptr_t httpOpts = std::make_shared<LLCore::HttpOptions>();
 
     httpOpts->setWantHeaders(true);
+    const U32 attempt = mProvisioningAttempt;
     LLSD result = httpAdapter->postAndSuspend(httpRequest, url, body, httpOpts);
 
     LLSD httpResults = result[LLCoreHttpUtil::HttpCoroutineAdapter::HTTP_RESULTS];
@@ -3015,51 +3048,103 @@ void LLVoiceWebRTCSpatialConnection::requestVoiceConnection()
     LL_INFOS("Voice") << "Voice connection request: " << (status ? "Success" : status.toString()) << LL_ENDL;
     if (status)
     {
-        OnVoiceConnectionRequestSuccess(result);
+        OnVoiceConnectionRequestSuccess(result, attempt);
     }
     else
     {
-        switch (status.getType())
-        {
-            case HTTP_CONFLICT:
-                mCurrentStatus = LLVoiceClientStatusObserver::ERROR_CHANNEL_FULL;
-                break;
-            case HTTP_UNAUTHORIZED:
-                mCurrentStatus = LLVoiceClientStatusObserver::ERROR_CHANNEL_LOCKED;
-                break;
-            default:
-                mCurrentStatus = LLVoiceClientStatusObserver::ERROR_UNKNOWN;
-                break;
-        }
-        setVoiceConnectionState(VOICE_STATE_SESSION_EXIT);
+        OnVoiceConnectionRequestFailure(status, attempt);
     }
     mOutstandingRequests--;
 }
 
-void LLVoiceWebRTCConnection::OnVoiceConnectionRequestSuccess(const LLSD &result)
+bool LLVoiceWebRTCConnection::isStaleProvisioning(U32 attempt) const
+{
+    return mShutDown || (mVoiceConnectionState & VOICE_STATE_SESSION_STOPPING) || attempt != mProvisioningAttempt;
+}
+
+void LLVoiceWebRTCConnection::retryAfterProvisioningFailure(LLVoiceClientStatusObserver::EStatusType status, bool transient)
+{
+    // Enough to ride out a brief outage: retries back off from 0.5-1.5s,
+    // growing by as much each time.
+    constexpr S32 MAX_QUIET_PROVISIONING_FAILURES = 5;
+
+    if (transient && ++mQuietProvisioningFailures <= MAX_QUIET_PROVISIONING_FAILURES)
+    {
+        // Not an error status, so observers don't hang up the call.
+        mCurrentStatus = LLVoiceClientStatusObserver::STATUS_VOICE_ENABLED;
+    }
+    else
+    {
+        mCurrentStatus = status;
+    }
+    // Retry rather than exit: SESSION_RETRY reports the failure to the
+    // status observers and backs off before trying again, where
+    // SESSION_EXIT would silently restart the connection at once.
+    setVoiceConnectionState(VOICE_STATE_SESSION_RETRY);
+}
+
+void LLVoiceWebRTCConnection::OnVoiceConnectionRequestFailure(const LLCore::HttpStatus &status, U32 attempt)
+{
+    if (isStaleProvisioning(attempt))
+    {
+        // The connection has moved on; this failure is no longer its own.
+        return;
+    }
+    switch (status.getType())
+    {
+        case HTTP_CONFLICT:
+            retryAfterProvisioningFailure(LLVoiceClientStatusObserver::ERROR_CHANNEL_FULL, false);
+            break;
+        case HTTP_UNAUTHORIZED:
+            retryAfterProvisioningFailure(LLVoiceClientStatusObserver::ERROR_CHANNEL_LOCKED, false);
+            break;
+        default:
+            // A 5xx, a timeout or a dropped connection may clear up; a
+            // 400, 403 or 404 won't.
+            retryAfterProvisioningFailure(LLVoiceClientStatusObserver::ERROR_UNKNOWN, status.isRetryable());
+            break;
+    }
+}
+
+void LLVoiceWebRTCConnection::OnVoiceConnectionRequestSuccess(const LLSD &result, U32 attempt)
 {
 
     if (LLWebRTCVoiceClient::isShuttingDown())
     {
         return;
     }
-    LLVoiceWebRTCStats::getInstance()->provisionAttemptEnd(true);
-
-    if (result.has("viewer_session") &&
-        result.has("jsep") &&
-        result["jsep"].has("type") &&
-        result["jsep"]["type"] == "answer" &&
-        result["jsep"].has("sdp"))
-    {
-        mRemoteChannelSDP = result["jsep"]["sdp"].asString();
-        mViewerSession    = result["viewer_session"];
-    }
-    else
+    if (!(result.has("viewer_session") &&
+          result.has("jsep") &&
+          result["jsep"].has("type") &&
+          result["jsep"]["type"] == "answer" &&
+          result["jsep"].has("sdp")))
     {
         LL_WARNS("Voice") << "Invalid voice provision request result:" << result << LL_ENDL;
-        setVoiceConnectionState(VOICE_STATE_SESSION_EXIT);
+        if (!isStaleProvisioning(attempt))
+        {
+            // Retried like a 5xx.
+            retryAfterProvisioningFailure(LLVoiceClientStatusObserver::ERROR_UNKNOWN, true);
+        }
         return;
     }
+    LLVoiceWebRTCStats::getInstance()->provisionAttemptEnd(true);
+
+    if (isStaleProvisioning(attempt))
+    {
+        // The connection started closing or restarting while this request was
+        // in flight, or has already restarted and asked again.  Either way
+        // this session isn't the connection's: it may be past DISCONNECT,
+        // which logs out the connection's session, or have a newer one.  Log
+        // this one out here, or nothing might.
+        mOutstandingRequests++;
+        LLCoros::instance().launch("LLVoiceWebRTCConnection::logoutStaleSessionCoro",
+                                   boost::bind(&LLVoiceWebRTCConnection::logoutStaleSessionCoro, shared_from_this(),
+                                               result["viewer_session"].asUUID()));
+        return;
+    }
+
+    mRemoteChannelSDP = result["jsep"]["sdp"].asString();
+    mViewerSession    = result["viewer_session"];
 
     LL_DEBUGS("Voice") << "ProvisionVoiceAccountRequest response"
                        << " channel sdp " << mRemoteChannelSDP << LL_ENDL;
@@ -3107,7 +3192,14 @@ bool LLVoiceWebRTCConnection::connectionStateMachine()
                 setVoiceConnectionState(VOICE_STATE_SESSION_EXIT);
                 break;
             }
+            // Each attempt gets its own session from the provisioning answer;
+            // until that arrives there is nothing to log out of.
+            mViewerSession.setNull();
             mIceCompleted = false;
+            ++mProvisioningAttempt;
+            // A failure from an earlier attempt has already been reported;
+            // don't report it again for a different failure of this one.
+            mCurrentStatus = LLVoiceClientStatusObserver::STATUS_VOICE_ENABLED;
             setVoiceConnectionState(VOICE_STATE_WAIT_FOR_SESSION_START);
 
             // tell the webrtc library that we want a connection.  The library will
@@ -3202,6 +3294,7 @@ bool LLVoiceWebRTCConnection::connectionStateMachine()
         {
             mRetryWaitPeriod = 0;
             mRetryWaitSecs   = (F32)((F32) rand() / (RAND_MAX)) + 0.5f;
+            mQuietProvisioningFailures = 0;
 
             // we'll stay here as long as the session remains up.
             if (mShutDown)
@@ -3235,6 +3328,15 @@ bool LLVoiceWebRTCConnection::connectionStateMachine()
         }
 
         case VOICE_STATE_SESSION_RETRY:
+            if (mShutDown)
+            {
+                // Nothing will be retried, so don't wait out the backoff or
+                // report the failure: the observers may be going away, and
+                // while quitting the agent may no longer have a region.
+                setVoiceConnectionState(VOICE_STATE_DISCONNECT);
+                mRetryWaitPeriod = 0;
+                break;
+            }
             // only retry ever 'n' seconds
             if (mRetryWaitPeriod++ * UPDATE_THROTTLE_SECONDS > mRetryWaitSecs)
             {
@@ -3253,7 +3355,7 @@ bool LLVoiceWebRTCConnection::connectionStateMachine()
             break;
 
         case VOICE_STATE_DISCONNECT:
-            if (!LLWebRTCVoiceClient::isShuttingDown())
+            if (!LLWebRTCVoiceClient::isShuttingDown() && mViewerSession.notNull())
             {
                 mOutstandingRequests++;
                 setVoiceConnectionState(VOICE_STATE_WAIT_FOR_EXIT);
@@ -3264,12 +3366,23 @@ bool LLVoiceWebRTCConnection::connectionStateMachine()
             {
                 // Shutting down: skip the courtesy logout to the sim (the HTTP
                 // round trip would just delay quitting) and go straight to
-                // dropping the webrtc connection.
+                // dropping the webrtc connection.  Likewise when the sim never
+                // gave us a session (the provisioning request was rejected or
+                // its answer was malformed): there's nothing to log out of.
                 setVoiceConnectionState(VOICE_STATE_SESSION_EXIT);
             }
             break;
 
         case VOICE_STATE_WAIT_FOR_EXIT:
+            if (LLWebRTCVoiceClient::isShuttingDown())
+            {
+                // The viewer is quitting with a logout still in flight.  Drop
+                // the webrtc connection now rather than waiting on the sim;
+                // breakVoiceConnectionCoro() leaves the state alone once it's
+                // no longer WAIT_FOR_EXIT, and still releases its outstanding
+                // request.
+                setVoiceConnectionState(VOICE_STATE_SESSION_EXIT);
+            }
             break;
 
         case VOICE_STATE_SESSION_EXIT:
@@ -3792,7 +3905,7 @@ void LLVoiceWebRTCAdHocConnection::requestVoiceConnection()
     std::string url = regionp->getCapability("ProvisionVoiceAccountRequest");
     if (url.empty())
     {
-        setVoiceConnectionState(VOICE_STATE_SESSION_RETRY);
+        retryUnlessStopping();
         mOutstandingRequests--;
         return;
     }
@@ -3818,6 +3931,7 @@ void LLVoiceWebRTCAdHocConnection::requestVoiceConnection()
 
     httpOpts->setWantHeaders(true);
 
+    const U32 attempt = mProvisioningAttempt;
     LLSD result = httpAdapter->postAndSuspend(httpRequest, url, body, httpOpts);
 
     LLSD               httpResults = result[LLCoreHttpUtil::HttpCoroutineAdapter::HTTP_RESULTS];
@@ -3825,23 +3939,11 @@ void LLVoiceWebRTCAdHocConnection::requestVoiceConnection()
 
     if (!status)
     {
-        switch (status.getType())
-        {
-            case HTTP_CONFLICT:
-                mCurrentStatus = LLVoiceClientStatusObserver::ERROR_CHANNEL_FULL;
-                break;
-            case HTTP_UNAUTHORIZED:
-                mCurrentStatus = LLVoiceClientStatusObserver::ERROR_CHANNEL_LOCKED;
-                break;
-            default:
-                mCurrentStatus = LLVoiceClientStatusObserver::ERROR_UNKNOWN;
-                break;
-        }
-        setVoiceConnectionState(VOICE_STATE_SESSION_EXIT);
+        OnVoiceConnectionRequestFailure(status, attempt);
     }
     else
     {
-        OnVoiceConnectionRequestSuccess(result);
+        OnVoiceConnectionRequestSuccess(result, attempt);
     }
     mOutstandingRequests--;
 }

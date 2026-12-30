@@ -1,7 +1,7 @@
 <llsd>
 <map>
   <!--
-    S24 theme: Aero Navy
+    S24 theme: Marine
     Cool cyan and violet on deep navy.
 
     Colours are red, green, blue, alpha, each 0.0 to 1.0 (divide an 0-255 value by 255).
@@ -9,7 +9,7 @@
     To make your own, copy this file into the themes folder of your user settings and give it a new name below.
     See README.txt beside the built-in themes.
   -->
-  <key>name</key><string>Aero Navy</string>
+  <key>name</key><string>Marine</string>
   <key>version</key><integer>1</integer>
   <!-- true for a light theme: dark text on a pale ground -->
   <key>light</key><boolean>0</boolean>

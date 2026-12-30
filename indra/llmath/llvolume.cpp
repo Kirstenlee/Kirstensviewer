@@ -2477,12 +2477,6 @@ bool LLVolume::unpackVolumeFacesInternal(const LLSD& mdl)
 				continue;
 			}
 
-			U16* indices = (U16*)&(idx[0]);
-			for (U32 j = 0; j < num_indices; ++j)
-			{
-				face.mIndices[j] = indices[j];
-			}
-
 			//copy out vertices
 			U32 num_verts = static_cast<U32>(pos.size()) / (3 * 2);
             if (num_verts == 0)
@@ -2502,6 +2496,35 @@ bool LLVolume::unpackVolumeFacesInternal(const LLSD& mdl)
                 LL_WARNS() << "Invalid vertex count " << num_verts << " exceeds maximum for face index: " << i << LL_ENDL;
                 mVolumeFaces.clear();
                 return false;
+            }
+
+            // S24 : reject out of range indices before anything reads through them
+            const U16* indices = (const U16*)&(idx[0]);
+            bool indices_valid = true;
+            for (U32 j = 0; j < (U32)num_indices; ++j)
+            {
+                if (indices[j] >= num_verts)
+                {
+                    indices_valid = false;
+                    break;
+                }
+            }
+
+            if (!indices_valid)
+            {
+                LL_WARNS() << "Out of range index, face: " << i << LL_ENDL;
+                face.resizeIndices(3);
+                face.resizeVertices(1);
+                face.mPositions->clear();
+                face.mNormals->clear();
+                face.mTexCoords->setZero();
+                memset(face.mIndices, 0, sizeof(U16) * 3);
+                continue;
+            }
+
+            for (U32 j = 0; j < (U32)num_indices; ++j)
+            {
+                face.mIndices[j] = indices[j];
             }
 
 			face.resizeVertices(num_verts);
@@ -2564,7 +2587,7 @@ bool LLVolume::unpackVolumeFacesInternal(const LLSD& mdl)
 			}
 
 			{
-				if (!norm.empty())
+				if (norm.size() >= (size_t)num_verts * 3 * sizeof(U16)) // S24 : short data is ignored
 				{
 					U16* n = (U16*)&(norm[0]);
 					for (U32 j = 0; j < num_verts; ++j)
@@ -2616,7 +2639,7 @@ bool LLVolume::unpackVolumeFacesInternal(const LLSD& mdl)
 #endif
 
 			{
-				if (!tc.empty())
+				if (tc.size() >= (size_t)num_verts * 2 * sizeof(U16)) // S24 : short data is ignored
 				{
 					U16* t = (U16*)&(tc[0]);
 					for (U32 j = 0; j < num_verts; j += 2)
@@ -2665,6 +2688,7 @@ bool LLVolume::unpackVolumeFacesInternal(const LLSD& mdl)
 				U32 idx = 0;
 
 				U32 cur_vertex = 0;
+				bool truncated_weights = false;
 				while (idx < weights.size() && cur_vertex < num_verts)
 				{
 					const U8 END_INFLUENCES = 0xFF;
@@ -2677,6 +2701,11 @@ bool LLVolume::unpackVolumeFacesInternal(const LLSD& mdl)
 
 					while (joint != END_INFLUENCES && idx < weights.size())
 					{
+						if (idx + 1 >= weights.size()) // S24 : an influence is 2 bytes
+						{
+							break;
+						}
+
 						U16 influence = weights[idx++];
 						influence |= ((U16)weights[idx++] << 8);
 
@@ -2689,10 +2718,15 @@ bool LLVolume::unpackVolumeFacesInternal(const LLSD& mdl)
 						{
 							joint = END_INFLUENCES;
 						}
-						else
+						else if (idx < weights.size())
 						{
 							joint = weights[idx++];
 						}
+					}
+					if (joint != END_INFLUENCES) // S24 : data ran out mid vertex
+					{
+						truncated_weights = true;
+						break;
 					}
 					F32 wsum = wght.mV[VX] + wght.mV[VY] + wght.mV[VZ] + wght.mV[VW];
 					if (wsum <= 0.f)
@@ -2712,9 +2746,11 @@ bool LLVolume::unpackVolumeFacesInternal(const LLSD& mdl)
 					cur_vertex++;
 				}
 
-				if (cur_vertex != num_verts || idx != weights.size())
+				if (truncated_weights || cur_vertex != num_verts || idx != weights.size())
 				{
 					LL_WARNS() << "Vertex weight count does not match vertex count!" << LL_ENDL;
+					ll_aligned_free_16(face.mWeights); // S24 : partly filled, do not skin with it
+					face.mWeights = nullptr;
 				}
 			}
 

@@ -78,7 +78,7 @@ namespace
     const LLColor4& kBad = kvpalette::tone(kvpalette::T_BAD);
     const LLColor4& kGood = kvpalette::tone(kvpalette::T_GOOD);
 
-    enum HitKind { H_DISP = 1, H_GUIDE, H_TOOL, H_TAB, H_PRESET, H_LOCK, H_SWITCH, H_STEREO, H_FILTER, H_SLIDER, H_FMT, H_STEP,
+    enum HitKind { H_DISP = 1, H_GUIDE, H_TOOL, H_TAB, H_PRESET, H_LOCK, H_RAW, H_SWITCH, H_STEREO, H_FILTER, H_SLIDER, H_FMT, H_STEP,
                    H_BRACKET, H_ACTION, H_EASE, H_DEST, H_CAPTURE, H_SAVEAS, H_LOCATION, H_LINK360 };
     enum Tool { T_REFRESH = 0, T_CLIP, T_LOUPE };
     enum Slider { S_EXPOSURE = 0, S_GUIDEOPACITY, S_QUALITY };
@@ -839,11 +839,13 @@ void KVSnapshotView::Impl::drawLeft(LLSnapshotLivePreview* pv, S32 left, S32 top
         S32 ow = 0, oh = 0;
         if (pv && pv->getSnapshotUpToDate()) { ow = pv->getEncodedImageWidth(); oh = pv->getEncodedImageHeight(); }
         const bool up = ow > ww || oh > wh;
+        // [S24] 1:1 when one side is the window's own, or with raw pixels (which EXR cannot use)
+        const bool exact = ow == ww || oh == wh || (pv && pv->useRawPixels() && pv->getSnapshotFormat() != LLSnapshotModel::SNAPSHOT_FORMAT_EXR);
         const bool ui = gSavedSettings.getBOOL("RenderUIInSnapshot") || gSavedSettings.getBOOL("RenderHUDInSnapshot");
         struct Row { std::string k; std::string v; LLColor4 c; };
         const Row rows[4] = {
             { kvtr("Window"), llformat("%d x %d", ww, wh), kText },
-            { kvtr("Rendered"), ow > 0 ? (up ? kvtr("window size, scaled") : kvtr("real pixels")) : std::string("-"), up ? kWarn : kGood },
+            { kvtr("Rendered"), ow > 0 ? (up ? kvtr("window size, scaled") : exact ? kvtr("real pixels") : kvtr("resized")) : std::string("-"), up || !exact ? kWarn : kGood },
             { kvtr("Look"), gSavedSettings.getBOOL("RenderSnapshotNoPost") ? kvtr("raw (no post)") : kvtr("with post"), kText },
             { kvtr("Limit"), ui ? kvtr("window size (UI/HUD)") : kvtr("none", "limit"), ui ? kWarn : kText } };
         S32 ry = c3.mTop - 10 - lh - 6;
@@ -962,7 +964,10 @@ void KVSnapshotView::Impl::drawPane(const LLRect& pane)
             // [S24] textures never use it, so inventory has no switch
             if (currentDest() != 1)
             {
-                switchRow(LLRect(left, y, right, y - rowH), kvtr("Keep proportions"), "", lock && lock->getValue().asBoolean(), lock && lock->getEnabled(), H_LOCK, 0);
+                // [S24] side by side: the column has no height to spare for a second row
+                const S32 mid = (left + right) / 2;
+                chip(LLRect(left, y, mid - 2, y - rowH), kvtr("Keep proportions"), lock && lock->getValue().asBoolean(), lock && lock->getEnabled(), H_LOCK, 0);
+                chip(LLRect(mid + 2, y, right, y - rowH), kvtr("Raw pixels"), gSavedSettings.getBOOL("SnapshotRawPixels"), true, H_RAW, 0);
                 y -= rowH + u(10);
             }
         }
@@ -1310,6 +1315,10 @@ void KVSnapshotView::Impl::press(const Hit& h)
                 c->onCommit();
             }
         }
+        break;
+    case H_RAW:
+        gSavedSettings.setBOOL("SnapshotRawPixels", !gSavedSettings.getBOOL("SnapshotRawPixels"));
+        if (fl) { fl->notify(LLSD().with("raw-pixels-change", true)); }
         break;
     case H_SWITCH:
     {

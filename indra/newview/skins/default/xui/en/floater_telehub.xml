@@ -119,7 +119,7 @@
      width="317">
         Select object and click "Add Spawn" to specify position.
 You can then move or delete the object.
-Positions are relative to the telehub center.
+Positions are relative to the telehub centre.
 Select an item in list to highlight it inworld.
     </text>
 </floater>

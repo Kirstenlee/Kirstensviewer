@@ -330,7 +330,6 @@ LLViewerObject::LLViewerObject(const LLUUID &id, const LLPCode pcode, LLViewerRe
     mStatic(false),
     mSeatCount(0),
     mNumFaces(0),
-    mRotTime(0.f),
     mAngularVelocityRot(),
     mPreviousRotation(),
     mAttachmentState(0),
@@ -2215,10 +2214,6 @@ U32 LLViewerObject::processUpdateMessage(LLMessageSystem *mesgsys,
             if (flagUsePhysics())
             {
                 resetRot();
-            }
-            else
-            {
-                resetRotTime();
             }
         }
 
@@ -7257,7 +7252,6 @@ U8 LLViewerObject::getPhysicsShapeType() const
 void LLViewerObject::applyAngularVelocity(F32 dt)
 {
     //do target omega here
-    mRotTime += dt;
     LLVector3 ang_vel = getAngularVelocity();
     F32 omega = ang_vel.magVecSquared();
     F32 angle = 0.0f;
@@ -7281,15 +7275,8 @@ void LLViewerObject::applyAngularVelocity(F32 dt)
     }
 }
 
-void LLViewerObject::resetRotTime()
-{
-    mRotTime = 0.0f;
-}
-
 void LLViewerObject::resetRot()
 {
-    resetRotTime();
-
     // Reset the accumulated angular velocity rotation
     mAngularVelocityRot.loadIdentity();
 }

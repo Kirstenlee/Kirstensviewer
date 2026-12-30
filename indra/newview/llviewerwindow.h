@@ -391,10 +391,10 @@ public:
     // perhaps some of this should move to llfloatershapshot?  -MG
 
     bool saveSnapshot(const std::string&  filename, S32 image_width, S32 image_height, bool show_ui = true, bool show_hud = true, bool do_rebuild = false, bool show_balance = true,
-                     LLSnapshotModel::ESnapshotFormat format = LLSnapshotModel::SNAPSHOT_FORMAT_BMP);
+                     LLSnapshotModel::ESnapshotFormat format = LLSnapshotModel::SNAPSHOT_FORMAT_BMP, bool raw_pixels = false);
     bool            rawSnapshot(LLImageRaw *raw, S32 image_width, S32 image_height, bool keep_window_aspect = true,
                      bool show_ui = true, bool show_hud = true, bool do_rebuild = false, bool no_post = false, bool show_balance = true,
-                     KVSnapshotCapture::HDRImage* hdr = nullptr, const KVSnapshotCapture::Stereo* stereo = nullptr);
+                     KVSnapshotCapture::HDRImage* hdr = nullptr, const KVSnapshotCapture::Stereo* stereo = nullptr, bool raw_pixels = false);
 
 
 

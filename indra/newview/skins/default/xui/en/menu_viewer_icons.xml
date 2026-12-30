@@ -931,7 +931,7 @@
         </menu_item_check>
         <menu_item_separator/>
     <menu create_jump_keys="true" label="🧭 Top Bar" name="TopBarMenu" tear_off="true">
-        <menu_item_check label="Show Navigation &amp; Favorites Bar" name="TopBarShow">
+        <menu_item_check label="Show Navigation &amp; Favourites Bar" name="TopBarShow">
             <on_click function="ToggleControl" parameter="ShowNavbarNavigationPanel" />
             <on_check function="CheckControl" parameter="ShowNavbarNavigationPanel" />
         </menu_item_check>
@@ -949,7 +949,7 @@
             <on_check function="KVTopBar.Is" parameter="style:2" />
         </menu_item_check>
         <menu_item_separator />
-        <menu_item_check label="Show favorites on the bar" name="TopBarFavorites">
+        <menu_item_check label="Show favourites on the bar" name="TopBarFavorites">
             <on_click function="ToggleControl" parameter="ShowNavbarFavoritesPanel" />
             <on_check function="CheckControl" parameter="ShowNavbarFavoritesPanel" />
         </menu_item_check>
@@ -3940,8 +3940,7 @@
             </menu_item_call>
             <menu_item_call
              label="Selected Material Info"
-             name="Selected Material Info"
-             shortcut="control|alt|shift|M">
+             name="Selected Material Info">
                 <menu_item_call.on_click
                  function="Advanced.SelectedMaterialInfo" />
             </menu_item_call>

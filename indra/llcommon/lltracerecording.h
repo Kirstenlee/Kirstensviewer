@@ -573,6 +573,10 @@ namespace LLTrace
 					buf.push_back(recording.getPerSec(stat));
 				}
 			}
+			if (buf.empty())
+			{	// [LL] nothing recorded yet: there is no middle to read
+				return typename RelatedTypes<typename T::value_t>::fractional_t(0);
+			}
 			std::sort(buf.begin(), buf.end());
 
 			return typename RelatedTypes<T>::fractional_t((buf.size() % 2 == 0) ? (buf[buf.size() / 2 - 1] + buf[buf.size() / 2]) / 2 : buf[buf.size() / 2]);

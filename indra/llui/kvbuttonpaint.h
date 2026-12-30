@@ -65,6 +65,11 @@ namespace kvbutton
     typedef void (*ThemeFunc)(LLColor4& accent, LLColor4& ground);
     void setThemeFunc(ThemeFunc func);
 
+    // the theme's 2nd accent, handed over the same way
+    typedef LLColor4 (*SecondFunc)();
+    void setSecondFunc(SecondFunc func);
+    LLColor4 second();
+
     // the accent and ground the S24 theme gives, for other drawn controls
     void theme(LLColor4& accent, LLColor4& ground);
 

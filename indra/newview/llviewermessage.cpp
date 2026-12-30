@@ -3739,6 +3739,26 @@ void process_kill_object(LLMessageSystem *mesgsys, void **user_data)
         LLViewerObject *objectp = gObjectList.findObject(id);
         if (objectp)
         {
+            // S24 : the region being left may kill the vehicle we are sitting on, keep it
+            if ( regionp && (regionp != gAgent.getRegion()) &&
+                 isAgentAvatarValid() && gAgentAvatarp->isSitting() )
+            {
+                LLViewerObject* rootp = objectp->getRootEdit();
+                if (rootp && (gAgentAvatarp->getRoot() == rootp))
+                {
+                    if (objectp == rootp)
+                    {
+                        LL_DEBUGS("Avatar") << "Ignoring vehicle kill from outgoing region " << regionp->getName()
+                            << " for seated root object " << rootp->getID() << LL_ENDL;
+                    }
+                    if (delete_object)
+                    {
+                        regionp->killCacheEntry(local_id);
+                    }
+                    continue;
+                }
+            }
+
             // Display green bubble on kill
             if ( gShowObjectUpdates )
             {

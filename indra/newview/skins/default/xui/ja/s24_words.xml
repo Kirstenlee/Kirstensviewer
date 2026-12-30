@@ -990,12 +990,12 @@
   <word en="Wear" to="装着" />
   <word en="Replaces what is on that point" to="その装着先の物と入れ替えます" />
   <word en="INVENTORY SETTINGS" to="持ち物の設定" />
-  <word en="FAVORITES" to="お気に入り" />
-  <word en="Star on favorite items" to="お気に入りのアイテムに星を表示" />
-  <word en="Star on folders containing a favorite" to="お気に入りを含むフォルダに星" />
+  <word en="FAVOURITES" to="お気に入り" />
+  <word en="Star on favourite items" to="お気に入りのアイテムに星を表示" />
+  <word en="Star on folders containing a favourite" to="お気に入りを含むフォルダに星" />
   <word en="Colored text" to="文字に色を付ける" />
-  <word en="My Favorite Outfit" to="お気に入りのアウトフィット" />
-  <word en="Folder with a favorite inside" to="お気に入りを含むフォルダ" />
+  <word en="My Favourite Outfit" to="お気に入りのアウトフィット" />
+  <word en="Folder with a favourite inside" to="お気に入りを含むフォルダ" />
   <word en="OK" to="OK" />
   <word en="Every choice applies as you click" to="選択はクリックするとすぐ反映されます" />
   <word en="CONTENTS" to="中身" />
@@ -1250,7 +1250,7 @@
   <word en="Last 7 days" to="過去7日間" />
   <word en="Older" to="それ以前" />
   <word en="here" to="ここ" />
-  <word en="Favorites" to="お気に入り" />
+  <word en="Favourites" to="お気に入り" />
   <word en="finding where it is..." to="場所を確認中..." />
   <word en="New folder" to="新規フォルダ" />
   <word en="Landmark the place you are in" to="今いる場所のランドマークを作成" />
@@ -1458,7 +1458,7 @@
   <word en="Language (restart)" to="言語（要再起動）" />
   <word en="Time format" to="時刻の形式" />
   <word en="Content I want to access" to="アクセスするコンテンツ" />
-  <word en="Show favorite locations on the login screen" to="お気に入りの場所をログイン画面に表示" />
+  <word en="Show favourite locations on the login screen" to="お気に入りの場所をログイン画面に表示" />
   <word en="Name tags" to="ネームタグ" />
   <word en="My name" to="自分の名前" />
   <word en="Show username, like bobsmith123" to="bobsmith123のようなユーザー名を表示" />
@@ -1653,7 +1653,7 @@
   <word en="Sensitivity" to="感度" />
   <word en="Invert" to="反転" />
   <word en="Mouse warp" to="マウスワープ" />
-  <word en="Controls warping of the mouse to the center of the screen during alt-zoom and mouse look." to="Altズーム中やマウスルック中に、マウスを画面中央に移動させるかを制御します。" />
+  <word en="Controls warping of the mouse to the centre of the screen during alt-zoom and mouse look." to="Altズーム中やマウスルック中に、マウスを画面中央に移動させるかを制御します。" />
   <word en="Show me in mouselook" to="マウスルックで自分を表示" />
   <word en="Show crosshairs" to="照準を表示" />
   <word en="Vertical" to="縦" />
@@ -1704,7 +1704,7 @@
   <word en="f-number" to="F値" />
   <word en="Camera f-number value for DoF effect" to="被写界深度効果のカメラのF値" />
   <word en="Focal length (mm)" to="焦点距離 (mm)" />
-  <word en="Camera focal length for DoF effect (in millimeters)" to="被写界深度効果のカメラの焦点距離（ミリメートル）" />
+  <word en="Camera focal length for DoF effect (in millimetres)" to="被写界深度効果のカメラの焦点距離（ミリメートル）" />
   <word en="Aspect ratio" to="アスペクト比" />
   <word en="Camera aspect ratio for DoF effect" to="被写界深度効果のカメラのアスペクト比" />
   <word en="Focus transition (s)" to="ピント移動時間（秒）" />
@@ -1714,7 +1714,7 @@
   <word en="Auto-adjust (recommended)" to="自動調整（推奨）" />
   <word en="Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!" to="カメラの動きに合わせ、注目点に焦点距離を自動で調整します。手動の調整は不要です。" />
   <word en="Eye separation" to="眼の間隔" />
-  <word en="Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)" to="瞳孔間距離（メートル。0.065m = 65mmが成人の標準、範囲50-80mm）" />
+  <word en="Inter-pupillary distance in metres (0.065m = 65mm typical adult, range 50-80mm)" to="瞳孔間距離（メートル。0.065m = 65mmが成人の標準、範囲50-80mm）" />
   <word en="3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)" to="3D効果の強さの倍率（1.0 = 標準、0.5 = 大型モニター向けに半分、1.5 = 強調）" />
   <word en="Manual focal distance" to="手動の焦点距離" />
   <word en="Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, &gt;6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!" to="輻輳距離: 負の値 = 強烈な飛び出し（ウィンドウ違反 - すべての物体が画面の手前）、0m = 画面上、1-6m = 奥行き感が強い最適範囲、&gt;6m = 奥行き感が弱まる。負の値は疲れやすいので、劇的な効果を狙うときに控えめに使ってください。" />
@@ -1723,7 +1723,7 @@
   <word en="Focal smoothing" to="焦点の平滑化" />
   <word en="Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)" to="自動焦点の移行の滑らかさ（0.01=即時／ぶれる、0.15=バランス、0.95=非常に滑らか／遅れる）" />
   <word en="Near clip offset" to="ニアクリップ補正" />
-  <word en="Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)" to="ニアクリップ面のオフセット（メートル。上級者向け、既定0.01、通常は0付近）" />
+  <word en="Near clipping plane offset in metres (advanced, default 0.01, usually kept close to 0)" to="ニアクリップ面のオフセット（メートル。上級者向け、既定0.01、通常は0付近）" />
   <word en="FOV multiplier" to="FOV倍率" />
   <word en="Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)" to="ステレオ視錐台の幅の視野角倍率（輻輳には影響しません。輻輳は眼の間隔と焦点距離で決まります）" />
   <word en="Black and white" to="白黒" />
@@ -2051,7 +2051,10 @@
   <word en="Left trigger" to="左トリガー" />
   <word en="Right trigger" to="右トリガー" />
   <word en="Both triggers" to="両トリガー" />
-  <word en="Device tuning: dead zone, offset and invert for each axis" to="デバイス調整: 軸ごとのデッドゾーン、オフセット、反転" />
+  <word en="Device tuning: dead zone, offset, curve and invert for each axis" to="デバイス調整：軸ごとのデッドゾーン、オフセット、カーブ、反転" />
+  <word en="Curve" to="カーブ" />
+  <word en="Scene refresh: [COUNT] avatars are incomplete, asking the region to send them again" to="シーンを更新中：[COUNT]人のアバターが不完全なため、リージョンに再送を要求しています" />
+  <word en="Scene refresh done: [RECOVERED] of [COUNT] avatars recovered" to="シーンの更新が完了：[COUNT]人中[RECOVERED]人のアバターが回復しました" />
   <word en="Device mapping: for controllers the viewer does not know" to="デバイス割り当て: ビューワが認識しないコントローラー用" />
   <word en="Data for scripts" to="スクリプト向けデータ" />
   <word en="Send the controller state to the region so scripts can read it" to="コントローラーの状態をリージョンに送り、スクリプトで読めるようにする" />
@@ -2316,6 +2319,8 @@
   <word en="Width" to="幅" />
   <word en="Height" to="高さ" />
   <word en="Keep proportions" to="縦横比を固定" />
+  <word en="Raw pixels" to="生ピクセル" />
+  <word en="resized" to="リサイズ済み" />
   <word en="Layer" to="レイヤー" />
   <word en="COLOUR" to="カラー" />
   <word en="DEPTH" to="深度" />
@@ -2558,7 +2563,7 @@
   <word en="Showing a reduced detail level, the rest is still arriving" to="低い詳細度を表示中。残りは受信中です" />
   <word en="Full image loaded" to="完全な画像を読み込みました" />
   <word en="Match Skin" to="スキンに合わせる" />
-  <word en="Aero Navy" to="Aero Navy" />
+  <word en="Marine" to="Marine" />
   <word en="Graphite" to="グラファイト" />
   <word en="Amber" to="アンバー" />
   <word en="Malachite" to="マラカイト" />
@@ -2744,7 +2749,7 @@
   <word en="Terrain LOD Factor" to="地形LOD係数" />
   <word en="Tree LOD Factor" to="木のLOD係数" />
   <word en="Flexi Prim Time Factor" to="フレキシプリム時間係数" />
-  <word en="Draw Distance (meters)" to="描画距離（メートル）" />
+  <word en="Draw Distance (metres)" to="描画距離（メートル）" />
   <word en="Auto-Mute Surface Area Limit (m²)" to="自動ミュートの表面積上限 (m²)" />
   <word en="Automatically mute avatars exceeding this surface area" to="この表面積を超えるアバターを自動的にミュートします" />
   <word en="Avatar Extent Refresh Period (frames)" to="アバター範囲の更新間隔（フレーム）" />
@@ -2801,15 +2806,15 @@
   <word en="Enable Attached Lights" to="装着物の光源を有効化" />
   <word en="Spotlights in Non-Deferred Mode" to="非ディファード時のスポットライト" />
   <word en="⚡ HardLight Mode" to="⚡ HardLightモード" />
-  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - 画面外のローカル光源を描画優先度の競争から除外し、見えている光源（および自分のアバター付近の光源。カメラの向きに関係なく常に維持）を、遠くの画面外の光源より優先します。複雑なシーンの光源の安定性が大幅に向上します。オフ = 従来のLLの動作（選択された光源は距離を無視し、遠くの光源が優先度を奪うことがあります）。" />
+  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behaviour (selected lights bypass distance, distant lights can steal priority)." to="S24 - 画面外のローカル光源を描画優先度の競争から除外し、見えている光源（および自分のアバター付近の光源。カメラの向きに関係なく常に維持）を、遠くの画面外の光源より優先します。複雑なシーンの光源の安定性が大幅に向上します。オフ = 従来のLLの動作（選択された光源は距離を無視し、遠くの光源が優先度を奪うことがあります）。" />
   <word en="Light Hold Time (s)" to="光源の保持時間（秒）" />
-  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="ローカル光源が直前の表示状態を切り替えられるまで保持する最短時間です。視錐台の端のきわどい場合に残るちらつきを抑えます。実際に働くのは、HardLightモード（上）がオンのときだけです。低性能のシステムで便利です: 積極的にカリングして性能の余裕を確保し、短時間保持することで、目に見えるちらつきなしにその代償を払えます。0 = 即時／従来の即時切り替え。" />
+  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behaviour." to="ローカル光源が直前の表示状態を切り替えられるまで保持する最短時間です。視錐台の端のきわどい場合に残るちらつきを抑えます。実際に働くのは、HardLightモード（上）がオンのときだけです。低性能のシステムで便利です: 積極的にカリングして性能の余裕を確保し、短時間保持することで、目に見えるちらつきなしにその代償を払えます。0 = 即時／従来の即時切り替え。" />
   <word en="Frustum Cull Margin (m)" to="視錐台カリングの余白 (m)" />
   <word en="Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff." to="HardLightモードの可視判定で、光源のボックス半径に加えるワールド空間の余裕です。値が大きいほど、画面端のきわどい光源が除外されにくくなります。0 = 厳密な即時切り捨て。" />
   <word en="Min Light Radius (m)" to="光源の最小半径 (m)" />
-  <word en="Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach." to="小さなローカル光源の光が届く範囲を、少なくともこのメートル数まで広げます。近くでの実際の明るさは変わりません。小さな装飾用の光源（通路のランタンなど）が、カメラがほぼ内側に入らないと光を出さない問題を解消します。拡張した範囲は柔らかい光で、強さは下の「拡張光の強さ」で設定します。0 = 従来の動作、拡張なし。" />
+  <word en="Extends how far a small local light's glow reaches, out to at least this many metres, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behaviour, no extended reach." to="小さなローカル光源の光が届く範囲を、少なくともこのメートル数まで広げます。近くでの実際の明るさは変わりません。小さな装飾用の光源（通路のランタンなど）が、カメラがほぼ内側に入らないと光を出さない問題を解消します。拡張した範囲は柔らかい光で、強さは下の「拡張光の強さ」で設定します。0 = 従来の動作、拡張なし。" />
   <word en="Reach Glow Strength" to="拡張光の強さ" />
-  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="上の拡張範囲の光の強さを、光源の中心の明るさに対する割合で指定します。0では拡張範囲が見えなくなり、「光源の最小半径」= 0と同じ見た目になります。" />
+  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own centre brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="上の拡張範囲の光の強さを、光源の中心の明るさに対する割合で指定します。0では拡張範囲が見えなくなり、「光源の最小半径」= 0と同じ見た目になります。" />
   <word en="Pointlight Shadows for Non-Projected Lights" to="非投影ライトの点光源シャドウ" />
   <word en="S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default." to="S24 - 通常の（プロジェクターでない）ローカル点光源／全方向光源に、6面のキューブマップ撮影でリアルタイムの影を付けます。非常に実験的です: 有効中はGPU負荷が大きく、手動キューブマップの面の境目が出ることは、完全には解決していない既知の制限です。既定はオフ。" />
   <word en="Sort mode (0 or 1)" to="ソートモード（0か1）" />
@@ -2921,11 +2926,11 @@
   <word en="Shadows in Captures" to="撮影内の影" />
   <word en="Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected." to="反射／ミラープローブの撮影と360度撮影の中で、本物の太陽の影を計算します。プローブの負荷が高いとき（ログイン直後など）はオフにすると、その面ごとの負荷を省けます。反射と360度撮影の影の細部は失われますが、通常画面の影には影響しません。" />
   <word en="Reject below" to="これ以下を除外" />
-  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="光沢がこの値以下の面には反射が付きません。0で下限は無効。既定の0.65は、LL元来の固定動作に近い値です。" />
+  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="光沢がこの値以下の面には反射が付きません。0で下限は無効。既定の0.65は、LL元来の固定動作に近い値です。" />
   <word en="Accept above" to="これ以上を適用" />
-  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="光沢がこの値以上の面には完全な反射が付きます。既定の0.65は「これ以下を除外」と同じで、LL元来の固定動作に近い即時の切り替えになります。滑らかに変化させるには両者を離してください。" />
-  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="メタリックがこの値以下の面には反射が付きません（PBRのみ）。0で下限は無効。既定の0.65は、LL元来の固定動作に近い値です。" />
-  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="メタリックがこの値以上の面には完全な反射が付きます（PBRのみ）。既定の0.65は「これ以下を除外」と同じで、LL元来の固定動作に近い即時の切り替えになります。滑らかに変化させるには両者を離してください。" />
+  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="光沢がこの値以上の面には完全な反射が付きます。既定の0.65は「これ以下を除外」と同じで、LL元来の固定動作に近い即時の切り替えになります。滑らかに変化させるには両者を離してください。" />
+  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="メタリックがこの値以下の面には反射が付きません（PBRのみ）。0で下限は無効。既定の0.65は、LL元来の固定動作に近い値です。" />
+  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="メタリックがこの値以上の面には完全な反射が付きます（PBRのみ）。既定の0.65は「これ以下を除外」と同じで、LL元来の固定動作に近い即時の切り替えになります。滑らかに変化させるには両者を離してください。" />
   <word en="Normal Map Scale" to="法線マップの倍率" />
   <word en="Height-map scale used when generating normal maps from bump textures." to="バンプテクスチャから法線マップを生成するときのハイトマップ倍率。" />
   <word en="Legacy Specular Exponent" to="従来のスペキュラ指数" />
@@ -2950,9 +2955,9 @@
   <word en="Reflection Color Temperature" to="反射の色温度" />
   <word en="&lt;1.0=cool/cold moonlight, 1.0=neutral, &gt;1.0=warm golden hour. Artistic color grading." to="&lt;1.0=冷たい月光、1.0=中間、&gt;1.0=暖かい夕暮れの光。演出用のカラーグレーディングです。" />
   <word en="Gloss Gate Reject below (0=off)" to="光沢ゲート 以下を除外 (0=オフ)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="水専用の光沢反射ゲートで、「マテリアル」タブの共通ゲートとは独立しています。0（既定）で無効になり、これがLL本来の元の動作です（本家では水が光沢で制限されたことはありません）。水の光沢は、1.0付近の固定値ではなく、使用中の水プリセットのブラー乗数に追従するため、他の物向けに調整したゲートでは水が切り捨てられることがあります。" />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="水専用の光沢反射ゲートで、「マテリアル」タブの共通ゲートとは独立しています。0（既定）で無効になり、これがLL本来の元の動作です（本家では水が光沢で制限されたことはありません）。水の光沢は、1.0付近の固定値ではなく、使用中の水プリセットのブラー乗数に追従するため、他の物向けに調整したゲートでは水が切り捨てられることがあります。" />
   <word en="Gloss Gate Accept above (0=off)" to="光沢ゲート 以上を適用 (0=オフ)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff." to="水専用の光沢反射ゲートで、「マテリアル」タブの共通ゲートとは独立しています。0（既定）で無効になり、これがLL本来の元の動作です。即時の切り替えではなく滑らかに変化させるため、除外側とは別になっています。" />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour. Separate from Reject for a smooth ramp instead of a hard cutoff." to="水専用の光沢反射ゲートで、「マテリアル」タブの共通ゲートとは独立しています。0（既定）で無効になり、これがLL本来の元の動作です。即時の切り替えではなく滑らかに変化させるため、除外側とは別になっています。" />
   <word en="Red Channel" to="赤チャンネル" />
   <word en="Red tint (1.0=neutral, &lt;1.0=less red, &gt;1.0=more red)" to="赤の色味（1.0=中間、&lt;1.0=赤が減る、&gt;1.0=赤が増える）" />
   <word en="Green Channel" to="緑チャンネル" />
@@ -3555,4 +3560,12 @@
   <word en="Start recording" to="録画開始" />
   <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="OBSの「ツール」→「WebSocketサーバー設定」。S24ガイドの OBS Recording も参照。" />
   <word en="Password" to="パスワード" />
+  <word en="Window buttons" to="ウィンドウボタン" />
+  <word en="Themed" to="テーマ" />
+  <word en="Standard" to="標準" />
+  <word en="Greyscale" to="グレースケール" />
+  <word en="Round" to="丸型" />
+  <word en="Minimal" to="ミニマル" />
+  <word en="[COUNT] year" to="[COUNT]年" />
+  <word en="[COUNT] years" to="[COUNT]年" />
 </words>

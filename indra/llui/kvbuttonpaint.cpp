@@ -226,6 +226,15 @@ namespace
 
 void kvbutton::setThemeFunc(ThemeFunc func) { sThemeFunc = func; }
 
+static kvbutton::SecondFunc sSecondFunc = nullptr;
+
+void kvbutton::setSecondFunc(SecondFunc func) { sSecondFunc = func; }
+
+LLColor4 kvbutton::second()
+{
+    return sSecondFunc ? sSecondFunc() : LLUIColorTable::instance().getColor("EmphasisColor").get();
+}
+
 void kvbutton::theme(LLColor4& accent, LLColor4& ground)
 {
     accent = LLColor4(0.38f, 0.68f, 0.89f, 1.f);

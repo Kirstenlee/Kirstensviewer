@@ -156,10 +156,14 @@ void LLMirrorProbes::update()
         // Find our nearest hero candidate.
         float last_distance = 99999.f;
         mNearestHero = nullptr;
-        for (auto vo : mHeroVOList)
+        // [S24] entries are dropped while walking, so the iterator moves here or by erase()
+        for (auto it = mHeroVOList.begin(); it != mHeroVOList.end();)
         {
+            const LLPointer<LLVOVolume> vo = *it;
             if (vo && !vo->isDead() && vo->mDrawable.notNull() && vo->isReflectionProbe() && vo->getReflectionProbeIsBox())
             {
+                ++it;
+
                 float distance = (LLViewerCamera::instance().getOrigin() - vo->getPositionAgent()).magVec();
 
                 if (distance > LLViewerCamera::instance().getFar())
@@ -187,7 +191,7 @@ void LLMirrorProbes::update()
             }
             else
             {
-                unregisterViewerObject(vo);
+                it = mHeroVOList.erase(it);
             }
         }
 

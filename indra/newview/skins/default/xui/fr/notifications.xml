@@ -353,7 +353,7 @@ Veuillez inviter des membres d'ici 48 heures.
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
 	<notification name="JoinGroupErrorReason">
-		Impossible de se joindre au groupe : [motif]
+		Impossible de se joindre au groupe : [reason]
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
 	<notification name="JoinGroupTrialUser">
@@ -1711,7 +1711,7 @@ Veuillez ne sélectionner qu'un seul objet.</notification>
 	<notification label="Impossible d'acheter des contenus" name="BuyContentsOneOwner">Impossible d'acheter simultanément des objets de propriétaires différents.
 Veuillez ne sélectionner qu'un seul objet.</notification>
 	<notification name="BuyOriginal">
-		Acheter l'objet original pour [PRICE] L$ à [PRICE] ?
+		Acheter l'objet original pour [OWNER] L$ à [OWNER] ?
 Vous deviendrez le propriétaire de cet objet.
 Vous pourrez :
  Modifier : [MODIFYPERM]
@@ -3090,7 +3090,7 @@ Veuillez sélectionner un terrain plus petit.</notification>
 		[REASON]
 		<usetemplate name="okbutton" yestext="OK" />
 	</notification>
-	<notification name="FailedToFindSettings">Impossible de charger les paramètres de [NOM] à partir de la base de données.</notification>
+	<notification name="FailedToFindSettings">Impossible de charger les paramètres de [NAME] à partir de la base de données.</notification>
 	<notification name="FailedToLoadSettingsApply">Impossible d'appliquer ces paramètres à l'environnement.</notification>
 	<notification name="FailedToBuildSettingsDay">Impossible d'appliquer ces paramètres à l'environnement.</notification>
 	<notification name="NoEnvironmentSettings">Cette région ne prend pas en charge les paramètres environnementaux.</notification>

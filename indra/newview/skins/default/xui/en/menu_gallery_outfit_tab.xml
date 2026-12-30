@@ -50,7 +50,7 @@
         function="Outfit.Thumbnail" />
     </menu_item_call>
     <menu_item_call
-     label="Add to favorites"
+     label="Add to favourites"
      layout="topleft"
      name="favorites_add">
       <on_visible
@@ -60,7 +60,7 @@
        function="Outfit.Favorite" />
     </menu_item_call>
     <menu_item_call
-     label="Remove from favorites"
+     label="Remove from favourites"
      layout="topleft"
      name="favorites_remove">
       <on_visible

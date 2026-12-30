@@ -93,6 +93,7 @@ public:
     // [S24] a session colour a theme chose: the hue shift and theme tint leave it alone until it is ended
     void setThemeColor(std::string_view name, const LLColor4& color);
     bool isTransient(std::string_view name) const { return mTransientColors.find(name) != mTransientColors.end(); }
+    bool isThemed(std::string_view name) const { return mThemed.find(name) != mThemed.end(); }
 
     // returns true if color_name exists in the table
     bool colorExists(std::string_view color_name) const;

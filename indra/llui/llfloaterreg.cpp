@@ -228,6 +228,16 @@ LLFloater* LLFloaterReg::getInstance(std::string_view name, const LLSD& key)
 }
 
 //static
+void LLFloaterReg::removeInstance(LLFloater* instance)
+{
+    if (!instance) { return; }
+    auto group = sGroupMap.find(instance->getInstanceName());
+    if (group == sGroupMap.end() || group->second.empty()) { return; }
+    auto list = sInstanceMap.find(group->second);
+    if (list != sInstanceMap.end()) { list->second.remove(instance); }
+}
+
+//static
 LLFloater* LLFloaterReg::removeInstance(std::string_view name, const LLSD& key)
 {
     LLFloater* res = NULL;

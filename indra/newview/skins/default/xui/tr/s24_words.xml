@@ -990,12 +990,12 @@
   <word en="Wear" to="Giy" />
   <word en="Replaces what is on that point" to="O noktadakinin yerine geçer" />
   <word en="INVENTORY SETTINGS" to="ENVANTER AYARLARI" />
-  <word en="FAVORITES" to="FAVORİLER" />
-  <word en="Star on favorite items" to="Favori öğelerde yıldız" />
-  <word en="Star on folders containing a favorite" to="Favori içeren klasörde yıldız" />
+  <word en="FAVOURITES" to="FAVORİLER" />
+  <word en="Star on favourite items" to="Favori öğelerde yıldız" />
+  <word en="Star on folders containing a favourite" to="Favori içeren klasörde yıldız" />
   <word en="Colored text" to="Renkli metin" />
-  <word en="My Favorite Outfit" to="Favori Dış Görünümüm" />
-  <word en="Folder with a favorite inside" to="İçinde favori olan klasör" />
+  <word en="My Favourite Outfit" to="Favori Dış Görünümüm" />
+  <word en="Folder with a favourite inside" to="İçinde favori olan klasör" />
   <word en="OK" to="Tamam" />
   <word en="Every choice applies as you click" to="Her seçim tıkladığınız anda uygulanır" />
   <word en="CONTENTS" to="İÇERİK" />
@@ -1250,7 +1250,7 @@
   <word en="Last 7 days" to="Son 7 gün" />
   <word en="Older" to="Daha eski" />
   <word en="here" to="burada" />
-  <word en="Favorites" to="Favoriler" />
+  <word en="Favourites" to="Favoriler" />
   <word en="finding where it is..." to="yeri bulunuyor..." />
   <word en="New folder" to="Yeni klasör" />
   <word en="Landmark the place you are in" to="Bulunduğunuz yeri yer imlerine ekleyin" />
@@ -1458,7 +1458,7 @@
   <word en="Language (restart)" to="Dil (yeniden başlatın)" />
   <word en="Time format" to="Saat biçimi" />
   <word en="Content I want to access" to="Erişmek istediğim içerik" />
-  <word en="Show favorite locations on the login screen" to="Giriş ekranında favori konumları göster" />
+  <word en="Show favourite locations on the login screen" to="Giriş ekranında favori konumları göster" />
   <word en="Name tags" to="Ad etiketleri" />
   <word en="My name" to="Kendi adım" />
   <word en="Show username, like bobsmith123" to="Kullanıcı adını göster, ör. bobsmith123" />
@@ -1653,7 +1653,7 @@
   <word en="Sensitivity" to="Hassasiyet" />
   <word en="Invert" to="Ters çevir" />
   <word en="Mouse warp" to="Fareyi ortala" />
-  <word en="Controls warping of the mouse to the center of the screen during alt-zoom and mouse look." to="Alt ile yakınlaştırma ve fare görünümü sırasında farenin ekran ortasına atlamasını denetler." />
+  <word en="Controls warping of the mouse to the centre of the screen during alt-zoom and mouse look." to="Alt ile yakınlaştırma ve fare görünümü sırasında farenin ekran ortasına atlamasını denetler." />
   <word en="Show me in mouselook" to="Fare görünümünde beni göster" />
   <word en="Show crosshairs" to="Nişangâhı göster" />
   <word en="Vertical" to="Dikey" />
@@ -1704,7 +1704,7 @@
   <word en="f-number" to="f sayısı" />
   <word en="Camera f-number value for DoF effect" to="Alan derinliği efekti için kamera f sayısı" />
   <word en="Focal length (mm)" to="Odak uzaklığı (mm)" />
-  <word en="Camera focal length for DoF effect (in millimeters)" to="Alan derinliği efekti için kamera odak uzaklığı (milimetre)" />
+  <word en="Camera focal length for DoF effect (in millimetres)" to="Alan derinliği efekti için kamera odak uzaklığı (milimetre)" />
   <word en="Aspect ratio" to="En boy oranı" />
   <word en="Camera aspect ratio for DoF effect" to="Alan derinliği efekti için kamera en boy oranı" />
   <word en="Focus transition (s)" to="Odak geçişi (sn)" />
@@ -1714,7 +1714,7 @@
   <word en="Auto-adjust (recommended)" to="Otomatik ayar (önerilen)" />
   <word en="Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!" to="Kamerayı hareket ettirdikçe odak mesafesini ilgi noktanıza göre otomatik ayarlar - elle ince ayar gerekmez!" />
   <word en="Eye separation" to="Göz aralığı" />
-  <word en="Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)" to="Metre cinsinden göz bebekleri arası mesafe (0.065m = 65mm tipik yetişkin, aralık 50-80mm)" />
+  <word en="Inter-pupillary distance in metres (0.065m = 65mm typical adult, range 50-80mm)" to="Metre cinsinden göz bebekleri arası mesafe (0.065m = 65mm tipik yetişkin, aralık 50-80mm)" />
   <word en="3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)" to="3B efekt gücü çarpanı (1.0 = normal, 0.5 = büyük monitörler için yarım, 1.5 = güçlendirilmiş)" />
   <word en="Manual focal distance" to="Elle odak mesafesi" />
   <word en="Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, &gt;6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!" to="Yakınsama mesafesi: NEGATİF = çarpıcı dışarı fırlama (pencere ihlali - tüm nesneler ekranın önünde), 0m = ekranda, 1-6m = güçlü derinlikli ideal aralık, &gt;6m = azalan derinlik. Negatif değerler yorucu olabilir - çarpıcı etki için ölçülü kullanın!" />
@@ -1723,7 +1723,7 @@
   <word en="Focal smoothing" to="Odak yumuşatma" />
   <word en="Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)" to="Otomatik odak geçişi yumuşaklığı (0.01=anlık/titrek, 0.15=dengeli, 0.95=çok yumuşak/gecikmeli)" />
   <word en="Near clip offset" to="Yakın kırpma ofseti" />
-  <word en="Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)" to="Metre cinsinden yakın kırpma düzlemi ofseti (gelişmiş, varsayılan 0.01, genellikle 0'a yakın tutulur)" />
+  <word en="Near clipping plane offset in metres (advanced, default 0.01, usually kept close to 0)" to="Metre cinsinden yakın kırpma düzlemi ofseti (gelişmiş, varsayılan 0.01, genellikle 0'a yakın tutulur)" />
   <word en="FOV multiplier" to="FOV çarpanı" />
   <word en="Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)" to="Stereo görüş piramidi genişliği için görüş alanı ölçek çarpanı (yakınsamayı etkilemez - bunu göz aralığı/odak mesafesi belirler)" />
   <word en="Black and white" to="Siyah beyaz" />
@@ -2051,7 +2051,10 @@
   <word en="Left trigger" to="Sol tetik" />
   <word en="Right trigger" to="Sağ tetik" />
   <word en="Both triggers" to="İki tetik" />
-  <word en="Device tuning: dead zone, offset and invert for each axis" to="Aygıt ince ayarı: her eksen için ölü bölge, ofset ve ters çevirme" />
+  <word en="Device tuning: dead zone, offset, curve and invert for each axis" to="Aygıt ayarı: her eksen için ölü bölge, kayma, eğri ve ters çevirme" />
+  <word en="Curve" to="Eğri" />
+  <word en="Scene refresh: [COUNT] avatars are incomplete, asking the region to send them again" to="Sahne yenileniyor: [COUNT] avatar eksik, bölgeden yeniden göndermesi isteniyor" />
+  <word en="Scene refresh done: [RECOVERED] of [COUNT] avatars recovered" to="Sahne yenilendi: [COUNT] avatardan [RECOVERED] tanesi düzeldi" />
   <word en="Device mapping: for controllers the viewer does not know" to="Aygıt eşleme: görüntüleyicinin tanımadığı kumandalar için" />
   <word en="Data for scripts" to="Komut dosyası verisi" />
   <word en="Send the controller state to the region so scripts can read it" to="Komut dosyaları okuyabilsin diye kumanda durumunu bölgeye gönder" />
@@ -2316,6 +2319,8 @@
   <word en="Width" to="Genişlik" />
   <word en="Height" to="Yükseklik" />
   <word en="Keep proportions" to="Oranları koru" />
+  <word en="Raw pixels" to="Ham pikseller" />
+  <word en="resized" to="yeniden boyutlandırıldı" />
   <word en="Layer" to="Katman" />
   <word en="COLOUR" to="RENK" />
   <word en="DEPTH" to="DERİNLİK" />
@@ -2558,7 +2563,7 @@
   <word en="Showing a reduced detail level, the rest is still arriving" to="Düşük ayrıntı gösteriliyor, kalanı hâlâ geliyor" />
   <word en="Full image loaded" to="Tam görsel yüklendi" />
   <word en="Match Skin" to="Görünüme uy" />
-  <word en="Aero Navy" to="Aero Navy" />
+  <word en="Marine" to="Marine" />
   <word en="Graphite" to="Grafit" />
   <word en="Amber" to="Kehribar" />
   <word en="Malachite" to="Malakit" />
@@ -2744,7 +2749,7 @@
   <word en="Terrain LOD Factor" to="Arazi LOD çarpanı" />
   <word en="Tree LOD Factor" to="Ağaç LOD çarpanı" />
   <word en="Flexi Prim Time Factor" to="Esnek prim süre çarpanı" />
-  <word en="Draw Distance (meters)" to="Çizim mesafesi (metre)" />
+  <word en="Draw Distance (metres)" to="Çizim mesafesi (metre)" />
   <word en="Auto-Mute Surface Area Limit (m²)" to="Otomatik susturma yüzey alanı sınırı (m²)" />
   <word en="Automatically mute avatars exceeding this surface area" to="Bu yüzey alanını aşan avatarları otomatik susturur" />
   <word en="Avatar Extent Refresh Period (frames)" to="Avatar kapsamı yenileme aralığı (kare)" />
@@ -2801,15 +2806,15 @@
   <word en="Enable Attached Lights" to="Takılı ışıkları etkinleştir" />
   <word en="Spotlights in Non-Deferred Mode" to="Ertelemesiz modda spot ışıklar" />
   <word en="⚡ HardLight Mode" to="⚡ HardLight modu" />
-  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - Ekran dışındaki yerel ışıkları işleme önceliği yarışından çıkarır; böylece görünen ışıklar (ve kamera kadrajından bağımsız olarak her zaman tutulan, kendi avatarınıza yakın ışıklar) uzaktaki ekran dışı ışıklara göre öncelik alır. Karmaşık sahnelerde aydınlatma kararlılığını büyük ölçüde artırır. KAPALI = geleneksel LL davranışı (seçili ışıklar mesafeyi atlar, uzak ışıklar önceliği kapabilir)." />
+  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behaviour (selected lights bypass distance, distant lights can steal priority)." to="S24 - Ekran dışındaki yerel ışıkları işleme önceliği yarışından çıkarır; böylece görünen ışıklar (ve kamera kadrajından bağımsız olarak her zaman tutulan, kendi avatarınıza yakın ışıklar) uzaktaki ekran dışı ışıklara göre öncelik alır. Karmaşık sahnelerde aydınlatma kararlılığını büyük ölçüde artırır. KAPALI = geleneksel LL davranışı (seçili ışıklar mesafeyi atlar, uzak ışıklar önceliği kapabilir)." />
   <word en="Light Hold Time (s)" to="Işık tutma süresi (sn)" />
-  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="Bir yerel ışığın, değişmesine izin verilmeden önce son görünürlük durumunu koruduğu en kısa süre. Görüş piramidi kenarındaki durumlardan kalan belirip kaybolmayı yumuşatır - yalnızca HardLight modu (yukarıda) açıkken gerçekten çalışır. Düşük donanımlı sistemlerde yararlıdır: gerçek performans payı için agresif ayıklayın, görünür titreme olmadan bedelini ödemek için kısa süre tutun. 0 = anlık/özgün sert kesme davranışı." />
+  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behaviour." to="Bir yerel ışığın, değişmesine izin verilmeden önce son görünürlük durumunu koruduğu en kısa süre. Görüş piramidi kenarındaki durumlardan kalan belirip kaybolmayı yumuşatır - yalnızca HardLight modu (yukarıda) açıkken gerçekten çalışır. Düşük donanımlı sistemlerde yararlıdır: gerçek performans payı için agresif ayıklayın, görünür titreme olmadan bedelini ödemek için kısa süre tutun. 0 = anlık/özgün sert kesme davranışı." />
   <word en="Frustum Cull Margin (m)" to="Frustum ayıklama payı (m)" />
   <word en="Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff." to="HardLight modu görünürlük testi için ışığın kutu yarıçapına eklenen ek dünya uzayı payı. Büyük değerler, kenardaki/görüş sınırındaki ışıkların dışlanma olasılığını azaltır. 0 = tam sert kesme." />
   <word en="Min Light Radius (m)" to="En küçük ışık yarıçapı (m)" />
-  <word en="Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach." to="Küçük bir yerel ışığın parıltısını, yakındaki gerçek parlaklığını değiştirmeden en az bu kadar metreye uzatır. Küçük süs ışıklarının (yürüyüş yolu fenerleri vb.) ışık vermesi için kameranın neredeyse içlerinde durması gerekmesini giderir. Ek erişim yumuşak bir parıltıdır - gücü aşağıdaki Erişim ışıması gücü ile ayarlanır. 0 = özgün davranış, uzatılmış erişim yok." />
+  <word en="Extends how far a small local light's glow reaches, out to at least this many metres, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behaviour, no extended reach." to="Küçük bir yerel ışığın parıltısını, yakındaki gerçek parlaklığını değiştirmeden en az bu kadar metreye uzatır. Küçük süs ışıklarının (yürüyüş yolu fenerleri vb.) ışık vermesi için kameranın neredeyse içlerinde durması gerekmesini giderir. Ek erişim yumuşak bir parıltıdır - gücü aşağıdaki Erişim ışıması gücü ile ayarlanır. 0 = özgün davranış, uzatılmış erişim yok." />
   <word en="Reach Glow Strength" to="Erişim ışıması gücü" />
-  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="Bir ışığın uzatılmış erişiminin (yukarıda), ışığın merkez parlaklığına oranla ne kadar güçlü parlayacağı. 0, uzatılmış erişimi görünmez yapar - En küçük ışık yarıçapı = 0 ile aynı görünüm." />
+  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own centre brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="Bir ışığın uzatılmış erişiminin (yukarıda), ışığın merkez parlaklığına oranla ne kadar güçlü parlayacağı. 0, uzatılmış erişimi görünmez yapar - En küçük ışık yarıçapı = 0 ile aynı görünüm." />
   <word en="Pointlight Shadows for Non-Projected Lights" to="İzdüşümsüz ışıklar için nokta ışık gölgesi" />
   <word en="S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default." to="S24 - Sıradan yerel nokta/her yöne ışıklar (projektör olmayan) için 6 yüzlü küp harita yakalamayla gerçek zamanlı gölge. ÇOK DENEYSEL: etkinken ciddi GPU maliyeti vardır ve elle küp haritadaki yüz sınırı dikişleri bilinen, tam çözülmemiş bir kısıtlamadır. Varsayılan olarak kapalı." />
   <word en="Sort mode (0 or 1)" to="Sıralama modu (0 veya 1)" />
@@ -2921,11 +2926,11 @@
   <word en="Shadows in Captures" to="Yakalamalarda gölgeler" />
   <word en="Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected." to="Yansıma/ayna sondası yakalamalarında ve 360 yakalamalarda gerçek güneş gölgelerini hesaplar. Sondaların yoğun olduğu anlarda (ör. girişten hemen sonra) bu yüz başına maliyeti atlamak için kapatın - yansımalar ve 360 yakalamalar gölge ayrıntısını yitirir, ana görünümün kendi gölgeleri etkilenmez." />
   <word en="Reject below" to="Altını reddet" />
-  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="Bu değerde veya altında cilaya sahip yüzeyler yansıma almaz. 0 alt sınırı kapatır. Varsayılan 0.65, özgün LL sabit davranışına yaklaşır." />
+  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="Bu değerde veya altında cilaya sahip yüzeyler yansıma almaz. 0 alt sınırı kapatır. Varsayılan 0.65, özgün LL sabit davranışına yaklaşır." />
   <word en="Accept above" to="Üstünü kabul et" />
-  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="Bu değerde veya üstünde cilaya sahip yüzeyler tam yansıma alır. Varsayılan 0.65, Reddet ile eşit - özgün LL sabit davranışına yaklaşan sert kesme; yumuşak geçiş için ikisini ayırın." />
-  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="Bu değerde veya altında metalikliğe sahip yüzeyler yansıma almaz (yalnızca PBR). 0 alt sınırı kapatır. Varsayılan 0.65, özgün LL sabit davranışına yaklaşır." />
-  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="Bu değerde veya üstünde metalikliğe sahip yüzeyler tam yansıma alır (yalnızca PBR). Varsayılan 0.65, Reddet ile eşit - özgün LL sabit davranışına yaklaşan sert kesme; yumuşak geçiş için ikisini ayırın." />
+  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="Bu değerde veya üstünde cilaya sahip yüzeyler tam yansıma alır. Varsayılan 0.65, Reddet ile eşit - özgün LL sabit davranışına yaklaşan sert kesme; yumuşak geçiş için ikisini ayırın." />
+  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="Bu değerde veya altında metalikliğe sahip yüzeyler yansıma almaz (yalnızca PBR). 0 alt sınırı kapatır. Varsayılan 0.65, özgün LL sabit davranışına yaklaşır." />
+  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="Bu değerde veya üstünde metalikliğe sahip yüzeyler tam yansıma alır (yalnızca PBR). Varsayılan 0.65, Reddet ile eşit - özgün LL sabit davranışına yaklaşan sert kesme; yumuşak geçiş için ikisini ayırın." />
   <word en="Normal Map Scale" to="Normal haritası ölçeği" />
   <word en="Height-map scale used when generating normal maps from bump textures." to="Tümsek dokularından normal haritası üretirken kullanılan yükseklik haritası ölçeği." />
   <word en="Legacy Specular Exponent" to="Eski speküler üssü" />
@@ -2950,9 +2955,9 @@
   <word en="Reflection Color Temperature" to="Yansıma renk sıcaklığı" />
   <word en="&lt;1.0=cool/cold moonlight, 1.0=neutral, &gt;1.0=warm golden hour. Artistic color grading." to="&lt;1.0=serin/soğuk ay ışığı, 1.0=nötr, &gt;1.0=sıcak altın saat. Sanatsal renk derecelendirme." />
   <word en="Gloss Gate Reject below (0=off)" to="Cila eşiği altı reddet (0=kapalı)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="Suyun KENDİ cila yansıma eşiği - Materyaller sekmesindeki ortak eşikten bağımsızdır. 0 (varsayılan) kapatır; bu özgün LL davranışıdır - üst projede su hiçbir zaman cila eşiğine tabi olmadı. Suyun cilası 1.0'a yakın sabit bir değeri değil, etkin su ön ayarının Bulanıklık Çarpanını izler; bu yüzden başka her şey için ayarlanmış bir eşik onu haklı olarak kırpabilir." />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="Suyun KENDİ cila yansıma eşiği - Materyaller sekmesindeki ortak eşikten bağımsızdır. 0 (varsayılan) kapatır; bu özgün LL davranışıdır - üst projede su hiçbir zaman cila eşiğine tabi olmadı. Suyun cilası 1.0'a yakın sabit bir değeri değil, etkin su ön ayarının Bulanıklık Çarpanını izler; bu yüzden başka her şey için ayarlanmış bir eşik onu haklı olarak kırpabilir." />
   <word en="Gloss Gate Accept above (0=off)" to="Cila eşiği üstü kabul (0=kapalı)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff." to="Suyun KENDİ cila yansıma eşiği - Materyaller sekmesindeki ortak eşikten bağımsızdır. 0 (varsayılan) kapatır; bu özgün LL davranışıdır. Sert kesme yerine yumuşak geçiş için Reddet'ten ayrıdır." />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour. Separate from Reject for a smooth ramp instead of a hard cutoff." to="Suyun KENDİ cila yansıma eşiği - Materyaller sekmesindeki ortak eşikten bağımsızdır. 0 (varsayılan) kapatır; bu özgün LL davranışıdır. Sert kesme yerine yumuşak geçiş için Reddet'ten ayrıdır." />
   <word en="Red Channel" to="Kırmızı kanal" />
   <word en="Red tint (1.0=neutral, &lt;1.0=less red, &gt;1.0=more red)" to="Kırmızı renk tonu (1.0=nötr, &lt;1.0=daha az kırmızı, &gt;1.0=daha çok kırmızı)" />
   <word en="Green Channel" to="Yeşil kanal" />
@@ -3555,4 +3560,12 @@
   <word en="Start recording" to="Kaydı başlat" />
   <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="OBS'de: Araçlar, WebSocket Sunucu Ayarları. S24 kılavuzunda OBS Recording'e bakın." />
   <word en="Password" to="Parola" />
+  <word en="Window buttons" to="Pencere düğmeleri" />
+  <word en="Themed" to="Temalı" />
+  <word en="Standard" to="Standart" />
+  <word en="Greyscale" to="Gri tonlama" />
+  <word en="Round" to="Yuvarlak" />
+  <word en="Minimal" to="Sade" />
+  <word en="[COUNT] year" to="[COUNT] yıl" />
+  <word en="[COUNT] years" to="[COUNT] yıl" />
 </words>

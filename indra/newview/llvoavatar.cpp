@@ -28,6 +28,7 @@
 #include "dxdrawpoolalpha.h"
 
 #include "llvoavatar.h"
+#include "kvlang.h"
 #include "kvlipsync.h"
 
 #include <stdio.h>
@@ -100,6 +101,7 @@
 #include "llviewerwearable.h"
 #include "llvoavatarself.h"
 #include "llvovolume.h"
+#include "llfetchedgltfmaterial.h"
 #include "llworld.h"
 #include "dxpipeline.h"
 #include "llviewershadermgr.h"
@@ -1285,6 +1287,7 @@ void LLVOAvatar::updateSpatialExtents(LLVector4a& newMin, LLVector4a &newMax)
         mLastAnimExtents[1].set(newMax.getF32ptr());
         mLastAnimBasePos = mPelvisp->getWorldPosition();
         mNeedsExtentUpdate = false;
+        ++mAnimExtentsGeneration;
     }
     else
     {
@@ -2158,27 +2161,242 @@ void LLVOAvatar::applyDefaultParams()
     }
 }
 
-// [S24] A baked texture that failed to download stays flagged missing until the simulator sends this avatar's
-// appearance again. Clear the flag so those bakes are fetched again, and ask the simulator for the appearance.
-void LLVOAvatar::requestAppearanceAgain()
+// [S24] Reload Avatar helpers: gather first, so that a texture used on many faces is fetched once
+namespace
 {
-    if (isSelf())
+    typedef std::set<LLViewerFetchedTexture*> reload_set_t;
+
+    void add_for_reload(reload_set_t& textures, LLViewerTexture* texturep)
+    {
+        LLViewerFetchedTexture* fetched = texturep ? LLViewerTextureManager::staticCastToFetchedTexture(texturep) : nullptr;
+        if (!fetched)
+        {
+            return;
+        }
+        const LLUUID& id = fetched->getID();
+        if (id.notNull() && id != IMG_DEFAULT && id != IMG_DEFAULT_AVATAR && id != IMG_INVISIBLE)
+        {
+            textures.insert(fetched);
+        }
+    }
+
+    // an attached object and its child prims
+    void gather_for_reload(LLViewerObject* objectp, reload_set_t& textures, std::vector<LLVOVolume*>& volumes)
+    {
+        if (!objectp || objectp->isDead())
+        {
+            return;
+        }
+
+        for (U8 te = 0; te < objectp->getNumTEs(); ++te)
+        {
+            add_for_reload(textures, objectp->getTEImage(te));
+            add_for_reload(textures, objectp->getTENormalMap(te));
+            add_for_reload(textures, objectp->getTESpecularMap(te));
+
+            LLTextureEntry* entry = objectp->getTE(te);
+            LLFetchedGLTFMaterial* material = entry ? dynamic_cast<LLFetchedGLTFMaterial*>(entry->getGLTFRenderMaterial()) : nullptr;
+            if (material)
+            {
+                add_for_reload(textures, material->mBaseColorTexture.get());
+                add_for_reload(textures, material->mNormalTexture.get());
+                add_for_reload(textures, material->mMetallicRoughnessTexture.get());
+                add_for_reload(textures, material->mEmissiveTexture.get());
+            }
+        }
+
+        if (LLVOVolume* volumep = dynamic_cast<LLVOVolume*>(objectp))
+        {
+            volumes.push_back(volumep);
+        }
+
+        for (const auto& child : objectp->getChildren())
+        {
+            gather_for_reload(child.get(), textures, volumes);
+        }
+    }
+}
+
+// [S24] For an avatar stuck as a cloud or with parts missing, on this viewer only. An attachment the
+// simulator never sent cannot be brought back from here.
+void LLVOAvatar::reloadAvatar()
+{
+    if (isSelf() || isControlAvatar() || isDead())
     {
         return;
     }
+
+    reload_set_t textures;
+    std::vector<LLVOVolume*> volumes;
     for (U32 te = 0; te < getNumTEs(); te++)
     {
-        if (!isIndexBakedTexture((ETextureIndex)te))
+        if (isIndexBakedTexture((ETextureIndex)te))
+        {
+            add_for_reload(textures, getImage(te, 0));
+        }
+    }
+    for (const auto& point : mAttachmentPoints)
+    {
+        if (!point.second)
         {
             continue;
         }
-        LLViewerFetchedTexture* imagep = LLViewerTextureManager::staticCastToFetchedTexture(getImage(te, 0), true);
-        if (imagep && imagep->isMissingAsset())
+        for (const auto& attached : point.second->mAttachedObjects)
         {
-            imagep->setIsMissingAsset(false);
+            gather_for_reload(attached.get(), textures, volumes);
         }
     }
+
+    for (LLViewerFetchedTexture* texturep : textures)
+    {
+        texturep->reloadFromServer();
+    }
+    for (LLVOVolume* volumep : volumes)
+    {
+        volumep->reloadMesh();
+        if (volumep->mDrawable.notNull())
+        {
+            DXPipeline::markRebuild(gPipeline, volumep->mDrawable, LLDrawable::REBUILD_ALL);
+        }
+    }
+
+    if (mLastProcessedAppearance)
+    {
+        resetSkeleton(false);
+    }
+    updateMeshTextures();
+    dirtyMesh();
+
+    // and ask the simulator to send the appearance again, in case it was lost
     LLAvatarPropertiesProcessor::getInstance()->sendAvatarTexturesRequest(getID());
+    mRuthTimer.reset();
+    startSceneRefresh();
+}
+
+// +-------------------------------------------------------------------------+
+// | SCENE REFRESH                                                           |
+// +-------------------------------------------------------------------------+
+// [S24] a crowded region can leave attachments unsent; 360 interest list mode has it send everything
+
+namespace
+{
+    const F64 SCENE_REFRESH_SECONDS = 45.0;
+    const F64 SCENE_REFRESH_SETTLE_SECONDS = 120.0; // after arriving, and after an avatar first appears
+    const F64 SCENE_REFRESH_COOLDOWN_SECONDS = 300.0;
+    const size_t SCENE_REFRESH_MIN_SHORT = 3;       // one short avatar is not the region choking
+
+    F64 sRefreshEnd = 0.0;              // 0 = not running
+    F64 sRefreshNotBefore = 0.0;        // cooldown, automatic only
+    F64 sArrivedAt = 0.0;
+    std::vector<LLUUID> sRefreshShort;  // who was short when an automatic refresh began
+}
+
+// static
+bool LLVOAvatar::startSceneRefresh()
+{
+    // left alone if already in 360 mode: that is the user's choice
+    if (sRefreshEnd > 0.0 || gAgent.getInterestListMode() != IL_MODE_DEFAULT)
+    {
+        return false;
+    }
+    gAgent.changeInterestListMode(IL_MODE_360);
+    const F64 now = LLTimer::getElapsedSeconds();
+    sRefreshEnd = now + SCENE_REFRESH_SECONDS;
+    sRefreshNotBefore = now + SCENE_REFRESH_COOLDOWN_SECONDS;
+    return true;
+}
+
+// static
+void LLVOAvatar::updateSceneRefresh()
+{
+    static F64 next_check = 0.0;
+    const F64 now = LLTimer::getElapsedSeconds();
+    if (now < next_check)
+    {
+        return;
+    }
+    next_check = now + 1.0;
+
+    if (sRefreshEnd > 0.0 && now >= sRefreshEnd)
+    {
+        sRefreshEnd = 0.0;
+        gAgent.changeInterestListMode(IL_MODE_DEFAULT);
+        if (!sRefreshShort.empty())
+        {
+            S32 recovered = 0;
+            for (const LLUUID& id : sRefreshShort)
+            {
+                LLViewerObject* object = gObjectList.findObject(id);
+                LLVOAvatar* avatar = object ? object->asAvatar() : nullptr;
+                if (avatar && avatar->getAttachmentCount() >= (S32)avatar->mSimAttachments.size()) { ++recovered; }
+            }
+            LLNotificationsUtil::add("SystemMessageTip", LLSD().with("MESSAGE",
+                kvtrf("Scene refresh done: [RECOVERED] of [COUNT] avatars recovered",
+                    { { "[RECOVERED]", llformat("%d", recovered) }, { "[COUNT]", llformat("%d", (S32)sRefreshShort.size()) } })));
+            sRefreshShort.clear();
+        }
+    }
+
+    // arriving somewhere restarts the settle time
+    static U64 region = 0;
+    LLViewerRegion* regionp = gAgent.getRegion();
+    if (!regionp || gAgent.getTeleportState() != LLAgent::TELEPORT_NONE || regionp->getHandle() != region)
+    {
+        region = regionp ? regionp->getHandle() : 0;
+        sArrivedAt = now;
+        return;
+    }
+
+    // cheapest first: most places leave at the first few tests
+    static LLCachedControl<bool> automatic(gSavedSettings, "S24AutoSceneRefresh", true);
+    if (!automatic || sRefreshEnd > 0.0 || now < sRefreshNotBefore || now - sArrivedAt < SCENE_REFRESH_SETTLE_SECONDS)
+    {
+        return;
+    }
+
+    // a crowd: more avatars in view distance than are drawn in full
+    const size_t crowd = sLimitNonImpostors ? sMaxNonImpostors : NON_IMPOSTORS_MAX_SLIDER;
+    if (LLCharacter::sInstances.size() <= crowd)
+    {
+        return;
+    }
+    // still downloading is only slow
+    if (LLMeshRepoThread::sActiveHeaderRequests > 0 || LLMeshRepoThread::sActiveLODRequests > 0 || LLMeshRepoThread::sActiveSkinRequests > 0)
+    {
+        return;
+    }
+
+    static LLCachedControl<F32> far_clip(gSavedSettings, "RenderFarClip", 128.f);
+    const LLVector3 eye = gAgentCamera.getCameraPositionAgent();
+    size_t in_range = 0;
+    std::vector<LLVOAvatar*> lacking;
+    for (LLCharacter* character : LLCharacter::sInstances)
+    {
+        LLVOAvatar* avatar = (LLVOAvatar*)character;
+        if (avatar->isDead() || avatar->isSelf() || avatar->isControlAvatar() || avatar->isUIAvatar()
+            || (avatar->getPositionAgent() - eye).lengthSquared() > far_clip() * far_clip())
+        {
+            continue;
+        }
+        ++in_range;
+        if (!avatar->mSceneRefreshTried && avatar->getAttachmentCount() < (S32)avatar->mSimAttachments.size()
+            && avatar->mFirstAppearanceMessageTimer.getElapsedTimeF32() > SCENE_REFRESH_SETTLE_SECONDS)
+        {
+            lacking.push_back(avatar);
+        }
+    }
+    if (in_range <= crowd || lacking.size() < SCENE_REFRESH_MIN_SHORT || !startSceneRefresh())
+    {
+        return;
+    }
+    for (LLVOAvatar* avatar : lacking)
+    {
+        avatar->mSceneRefreshTried = true;
+        sRefreshShort.push_back(avatar->getID());
+    }
+    LLNotificationsUtil::add("SystemMessageTip", LLSD().with("MESSAGE",
+        kvtrf("Scene refresh: [COUNT] avatars are incomplete, asking the region to send them again",
+            { { "[COUNT]", llformat("%d", (S32)lacking.size()) } })));
 }
 
 //-----------------------------------------------------------------------------
@@ -5296,7 +5514,9 @@ U32 LLVOAvatar::renderSkinned()
 
         if (!LLDrawPoolAvatar::sSkipTransparent || DXPipeline::sImpostorRender)
         {
-            DXState blend(DX_BLEND, !mIsDummy);
+            // [LL] the impostor G-buffer pass writes alpha 0: blended, legacy hair turns black
+            const bool gbuffer_pass = DXPipeline::sImpostorRender && LLDrawPoolAvatar::sSkipTransparent;
+            DXState blend(DX_BLEND, !mIsDummy && !gbuffer_pass);
             num_indices += renderTransparent(first_pass);
         }
 

@@ -65,6 +65,6 @@
 		[WIDTH]px (largura) x [HEIGHT]px (altura)
 	</text>
 	<text name="file_size_label">
-		[TAMANHO] KB
+		[SIZE] KB
 	</text>
 <panel name="succeeded_panel" /><panel name="failed_panel" /><text name="360_label">Tirar uma foto 360</text></floater>

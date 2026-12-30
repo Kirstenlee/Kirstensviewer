@@ -990,12 +990,12 @@
   <word en="Wear" to="穿上" />
   <word en="Replaces what is on that point" to="取代該附著點上的物項" />
   <word en="INVENTORY SETTINGS" to="收納區設定" />
-  <word en="FAVORITES" to="最愛" />
-  <word en="Star on favorite items" to="最愛物項顯示星號" />
-  <word en="Star on folders containing a favorite" to="含最愛的資料夾顯示星號" />
+  <word en="FAVOURITES" to="最愛" />
+  <word en="Star on favourite items" to="最愛物項顯示星號" />
+  <word en="Star on folders containing a favourite" to="含最愛的資料夾顯示星號" />
   <word en="Colored text" to="彩色文字" />
-  <word en="My Favorite Outfit" to="我最愛的裝扮" />
-  <word en="Folder with a favorite inside" to="內含最愛的資料夾" />
+  <word en="My Favourite Outfit" to="我最愛的裝扮" />
+  <word en="Folder with a favourite inside" to="內含最愛的資料夾" />
   <word en="OK" to="確定" />
   <word en="Every choice applies as you click" to="每個選項點按後立即套用" />
   <word en="CONTENTS" to="內容" />
@@ -1250,7 +1250,7 @@
   <word en="Last 7 days" to="最近 7 天" />
   <word en="Older" to="更早" />
   <word en="here" to="此地" />
-  <word en="Favorites" to="最愛" />
+  <word en="Favourites" to="最愛" />
   <word en="finding where it is..." to="正在查詢位置..." />
   <word en="New folder" to="新資料夾" />
   <word en="Landmark the place you are in" to="為所在地點建立地標" />
@@ -1458,7 +1458,7 @@
   <word en="Language (restart)" to="語言（需重啟）" />
   <word en="Time format" to="時間格式" />
   <word en="Content I want to access" to="我要瀏覽的內容分級" />
-  <word en="Show favorite locations on the login screen" to="在登入畫面顯示最愛地點" />
+  <word en="Show favourite locations on the login screen" to="在登入畫面顯示最愛地點" />
   <word en="Name tags" to="名稱標籤" />
   <word en="My name" to="我的名稱" />
   <word en="Show username, like bobsmith123" to="顯示使用者名稱，例如 bobsmith123" />
@@ -1653,7 +1653,7 @@
   <word en="Sensitivity" to="靈敏度" />
   <word en="Invert" to="反轉" />
   <word en="Mouse warp" to="滑鼠歸中" />
-  <word en="Controls warping of the mouse to the center of the screen during alt-zoom and mouse look." to="控制在 Alt 縮放與第一人稱視角時是否將滑鼠移回螢幕中央。" />
+  <word en="Controls warping of the mouse to the centre of the screen during alt-zoom and mouse look." to="控制在 Alt 縮放與第一人稱視角時是否將滑鼠移回螢幕中央。" />
   <word en="Show me in mouselook" to="第一人稱時顯示自己" />
   <word en="Show crosshairs" to="顯示準星" />
   <word en="Vertical" to="垂直" />
@@ -1704,7 +1704,7 @@
   <word en="f-number" to="光圈值" />
   <word en="Camera f-number value for DoF effect" to="景深效果的攝影機光圈值" />
   <word en="Focal length (mm)" to="焦距（mm）" />
-  <word en="Camera focal length for DoF effect (in millimeters)" to="景深效果的攝影機焦距（毫米）" />
+  <word en="Camera focal length for DoF effect (in millimetres)" to="景深效果的攝影機焦距（毫米）" />
   <word en="Aspect ratio" to="長寬比" />
   <word en="Camera aspect ratio for DoF effect" to="景深效果的攝影機長寬比" />
   <word en="Focus transition (s)" to="對焦轉換時間（秒）" />
@@ -1714,7 +1714,7 @@
   <word en="Auto-adjust (recommended)" to="自動調整（建議）" />
   <word en="Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!" to="移動攝影機時自動調整對焦距離以對準你的關注點 - 無需手動微調！" />
   <word en="Eye separation" to="雙眼間距" />
-  <word en="Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)" to="瞳孔間距，單位公尺（0.065m = 65mm 為一般成人，範圍 50-80mm）" />
+  <word en="Inter-pupillary distance in metres (0.065m = 65mm typical adult, range 50-80mm)" to="瞳孔間距，單位公尺（0.065m = 65mm 為一般成人，範圍 50-80mm）" />
   <word en="3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)" to="3D 效果強度倍數（1.0 = 正常，0.5 = 減半適合大螢幕，1.5 = 增強）" />
   <word en="Manual focal distance" to="手動對焦距離" />
   <word en="Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, &gt;6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!" to="會聚距離：負值 = 強烈出屏（窗口違例 - 所有物件都在螢幕前方），0m = 位於螢幕，1-6m = 深度感強的最佳範圍，&gt;6m = 深度感遞減。負值可能造成疲勞 - 僅偶爾用於戲劇效果！" />
@@ -1723,7 +1723,7 @@
   <word en="Focal smoothing" to="對焦平滑化" />
   <word en="Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)" to="自動對焦轉換平滑度（0.01=瞬間/抖動，0.15=平衡，0.95=非常平滑/遲緩）" />
   <word en="Near clip offset" to="近裁切面位移" />
-  <word en="Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)" to="近裁切平面位移，單位公尺（進階，預設 0.01，通常保持接近 0）" />
+  <word en="Near clipping plane offset in metres (advanced, default 0.01, usually kept close to 0)" to="近裁切平面位移，單位公尺（進階，預設 0.01，通常保持接近 0）" />
   <word en="FOV multiplier" to="FOV 倍數" />
   <word en="Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)" to="立體視錐寬度的視野角縮放係數（不影響會聚 - 那由雙眼間距/對焦距離處理）" />
   <word en="Black and white" to="黑白" />
@@ -2051,7 +2051,10 @@
   <word en="Left trigger" to="左扳機" />
   <word en="Right trigger" to="右扳機" />
   <word en="Both triggers" to="雙扳機" />
-  <word en="Device tuning: dead zone, offset and invert for each axis" to="裝置微調：各軸的盲區、位移與反轉" />
+  <word en="Device tuning: dead zone, offset, curve and invert for each axis" to="设备微调：每个轴的死区、偏移、曲线和反向" />
+  <word en="Curve" to="曲线" />
+  <word en="Scene refresh: [COUNT] avatars are incomplete, asking the region to send them again" to="正在刷新场景：[COUNT] 个化身不完整，正在请求地区重新发送" />
+  <word en="Scene refresh done: [RECOVERED] of [COUNT] avatars recovered" to="场景刷新完成：[COUNT] 个化身中已恢复 [RECOVERED] 个" />
   <word en="Device mapping: for controllers the viewer does not know" to="裝置對應：供瀏覽器不認得的控制器使用" />
   <word en="Data for scripts" to="提供腳本的資料" />
   <word en="Send the controller state to the region so scripts can read it" to="將控制器狀態傳送給地區，讓腳本可讀取" />
@@ -2316,6 +2319,8 @@
   <word en="Width" to="寬度" />
   <word en="Height" to="高度" />
   <word en="Keep proportions" to="保持比例" />
+  <word en="Raw pixels" to="原始像素" />
+  <word en="resized" to="已缩放" />
   <word en="Layer" to="圖層" />
   <word en="COLOUR" to="色彩" />
   <word en="DEPTH" to="深度" />
@@ -2558,7 +2563,7 @@
   <word en="Showing a reduced detail level, the rest is still arriving" to="目前顯示較低細節，其餘仍在傳入" />
   <word en="Full image loaded" to="完整圖像已載入" />
   <word en="Match Skin" to="跟隨面板" />
-  <word en="Aero Navy" to="Aero Navy" />
+  <word en="Marine" to="Marine" />
   <word en="Graphite" to="石墨" />
   <word en="Amber" to="琥珀" />
   <word en="Malachite" to="孔雀石" />
@@ -2744,7 +2749,7 @@
   <word en="Terrain LOD Factor" to="地形 LOD 係數" />
   <word en="Tree LOD Factor" to="樹木 LOD 係數" />
   <word en="Flexi Prim Time Factor" to="彈性元件時間係數" />
-  <word en="Draw Distance (meters)" to="描繪距離（公尺）" />
+  <word en="Draw Distance (metres)" to="描繪距離（公尺）" />
   <word en="Auto-Mute Surface Area Limit (m²)" to="自動消音表面積上限（m²）" />
   <word en="Automatically mute avatars exceeding this surface area" to="自動消音超過此表面積的化身" />
   <word en="Avatar Extent Refresh Period (frames)" to="化身範圍更新週期（畫格）" />
@@ -2801,15 +2806,15 @@
   <word en="Enable Attached Lights" to="啟用附著燈光" />
   <word en="Spotlights in Non-Deferred Mode" to="非遞延模式的聚光燈" />
   <word en="⚡ HardLight Mode" to="⚡ HardLight 模式" />
-  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - 讓畫面外的本地光源不再爭奪呈像優先順序，使可見光源（以及你化身附近的光源，不論攝影機取景一律保留）優先於遠處畫面外光源。大幅改善複雜場景的光照穩定度。關閉 = 傳統 LL 行為（選取的光源略過距離判斷，遠處光源可能搶走優先順序）。" />
+  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behaviour (selected lights bypass distance, distant lights can steal priority)." to="S24 - 讓畫面外的本地光源不再爭奪呈像優先順序，使可見光源（以及你化身附近的光源，不論攝影機取景一律保留）優先於遠處畫面外光源。大幅改善複雜場景的光照穩定度。關閉 = 傳統 LL 行為（選取的光源略過距離判斷，遠處光源可能搶走優先順序）。" />
   <word en="Light Hold Time (s)" to="光源保持時間（秒）" />
-  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="本地光源在允許切換可見狀態前，維持上次狀態的最短時間。平滑視錐邊緣臨界情況殘留的閃現 - 僅在啟用（上方的）HardLight 模式時才有實際作用。適合低階系統：積極剔除以換取實際效能餘裕，短暫保持以免出現可見閃爍。0 = 即時/原本的硬性切換行為。" />
+  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behaviour." to="本地光源在允許切換可見狀態前，維持上次狀態的最短時間。平滑視錐邊緣臨界情況殘留的閃現 - 僅在啟用（上方的）HardLight 模式時才有實際作用。適合低階系統：積極剔除以換取實際效能餘裕，短暫保持以免出現可見閃爍。0 = 即時/原本的硬性切換行為。" />
   <word en="Frustum Cull Margin (m)" to="視錐剔除邊界（m）" />
   <word en="Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff." to="在 HardLight 模式可見性測試中，為光源的方框半徑增加的額外世界空間餘量。數值越大，臨界/視野邊緣的光源越不易被排除。0 = 精確硬性切換。" />
   <word en="Min Light Radius (m)" to="光源最小半徑（m）" />
-  <word en="Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach." to="將小型本地光源的光暈延伸到至少這麼多公尺，而不改變近距離的實際亮度。修正小型裝飾燈（步道燈籠等）須讓攝影機幾乎站進去才有光的問題。延伸部分是柔和光暈 - 強度由下方的「延伸光暈強度」設定。0 = 原始行為，不延伸。" />
+  <word en="Extends how far a small local light's glow reaches, out to at least this many metres, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behaviour, no extended reach." to="將小型本地光源的光暈延伸到至少這麼多公尺，而不改變近距離的實際亮度。修正小型裝飾燈（步道燈籠等）須讓攝影機幾乎站進去才有光的問題。延伸部分是柔和光暈 - 強度由下方的「延伸光暈強度」設定。0 = 原始行為，不延伸。" />
   <word en="Reach Glow Strength" to="延伸光暈強度" />
-  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="（上述）光源延伸範圍的發光強度，以光源自身中心亮度的比例表示。0 使延伸範圍不可見 - 外觀等同「光源最小半徑」= 0。" />
+  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own centre brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="（上述）光源延伸範圍的發光強度，以光源自身中心亮度的比例表示。0 使延伸範圍不可見 - 外觀等同「光源最小半徑」= 0。" />
   <word en="Pointlight Shadows for Non-Projected Lights" to="非投影光源的點光陰影" />
   <word en="S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default." to="S24 - 透過 6 面立方體貼圖擷取，為一般本地點光/全向光（非投影物）即時投射陰影。非常實驗性：啟用時 GPU 成本很高，且手動立方體貼圖的面邊界接縫是已知、尚未完全解決的限制。預設關閉。" />
   <word en="Sort mode (0 or 1)" to="排序模式（0 或 1）" />
@@ -2921,11 +2926,11 @@
   <word en="Shadows in Captures" to="擷取中的陰影" />
   <word en="Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected." to="在反射/鏡面探針擷取與 360 擷取中計算真正的太陽陰影。關閉可在探針繁忙時（例如剛登入後）省去每面的成本 - 反射與 360 擷取會失去陰影細節，主畫面自身的陰影不受影響。" />
   <word en="Reject below" to="低於即剔除" />
-  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="光澤度等於或低於此值者沒有反射。0 停用下限。預設 0.65 近似原始 LL 寫死的行為。" />
+  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="光澤度等於或低於此值者沒有反射。0 停用下限。預設 0.65 近似原始 LL 寫死的行為。" />
   <word en="Accept above" to="高於即接受" />
-  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="光澤度等於或高於此值者獲得完整反射。預設 0.65，與剔除值相同 - 近似原始 LL 寫死行為的硬性切換；將兩者分開可得平滑漸變。" />
-  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="金屬度等於或低於此值者沒有反射（僅 PBR）。0 停用下限。預設 0.65 近似原始 LL 寫死的行為。" />
-  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="金屬度等於或高於此值者獲得完整反射（僅 PBR）。預設 0.65，與剔除值相同 - 近似原始 LL 寫死行為的硬性切換；將兩者分開可得平滑漸變。" />
+  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="光澤度等於或高於此值者獲得完整反射。預設 0.65，與剔除值相同 - 近似原始 LL 寫死行為的硬性切換；將兩者分開可得平滑漸變。" />
+  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="金屬度等於或低於此值者沒有反射（僅 PBR）。0 停用下限。預設 0.65 近似原始 LL 寫死的行為。" />
+  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="金屬度等於或高於此值者獲得完整反射（僅 PBR）。預設 0.65，與剔除值相同 - 近似原始 LL 寫死行為的硬性切換；將兩者分開可得平滑漸變。" />
   <word en="Normal Map Scale" to="法線貼圖比例" />
   <word en="Height-map scale used when generating normal maps from bump textures." to="從凹凸材質產生法線貼圖時使用的高度圖比例。" />
   <word en="Legacy Specular Exponent" to="傳統高光指數" />
@@ -2950,9 +2955,9 @@
   <word en="Reflection Color Temperature" to="反射色溫" />
   <word en="&lt;1.0=cool/cold moonlight, 1.0=neutral, &gt;1.0=warm golden hour. Artistic color grading." to="&lt;1.0=清冷月光，1.0=中性，&gt;1.0=溫暖黃金時刻。藝術性調色。" />
   <word en="Gloss Gate Reject below (0=off)" to="光澤門檻剔除下限（0=關閉）" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="水面自有的光澤反射門檻 - 與「材料」分頁的共用門檻無關。0（預設）停用，即原始 LL 的標準行為 - 上游從未對水面做光澤門檻。水面光澤跟隨目前水面預設集的模糊倍數，而非接近 1.0 的固定值，因此為其他東西調好的門檻可能理所當然地把它裁掉。" />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="水面自有的光澤反射門檻 - 與「材料」分頁的共用門檻無關。0（預設）停用，即原始 LL 的標準行為 - 上游從未對水面做光澤門檻。水面光澤跟隨目前水面預設集的模糊倍數，而非接近 1.0 的固定值，因此為其他東西調好的門檻可能理所當然地把它裁掉。" />
   <word en="Gloss Gate Accept above (0=off)" to="光澤門檻接受下限（0=關閉）" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff." to="水面自有的光澤反射門檻 - 與「材料」分頁的共用門檻無關。0（預設）停用，即原始 LL 的標準行為。與剔除值分開，可得平滑漸變而非硬性切換。" />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour. Separate from Reject for a smooth ramp instead of a hard cutoff." to="水面自有的光澤反射門檻 - 與「材料」分頁的共用門檻無關。0（預設）停用，即原始 LL 的標準行為。與剔除值分開，可得平滑漸變而非硬性切換。" />
   <word en="Red Channel" to="紅色色版" />
   <word en="Red tint (1.0=neutral, &lt;1.0=less red, &gt;1.0=more red)" to="紅色色偏（1.0=中性，&lt;1.0=紅色較少，&gt;1.0=紅色較多）" />
   <word en="Green Channel" to="綠色色版" />
@@ -3555,4 +3560,12 @@
   <word en="Start recording" to="開始錄影" />
   <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="在 OBS：工具，WebSocket 伺服器設定。請見 S24 指南 OBS Recording。" />
   <word en="Password" to="密碼" />
+  <word en="Window buttons" to="窗口按钮" />
+  <word en="Themed" to="跟随主题" />
+  <word en="Standard" to="标准" />
+  <word en="Greyscale" to="灰度" />
+  <word en="Round" to="圆形" />
+  <word en="Minimal" to="极简" />
+  <word en="[COUNT] year" to="[COUNT] 年" />
+  <word en="[COUNT] years" to="[COUNT] 年" />
 </words>

@@ -261,6 +261,11 @@ void kvstudio::drawShapePage(Canvas& c, const LLRect& r)
     col.heading(kvtr("Buttons, menus and bars"));
     col.choices(label_w, KVTR_NOOP("Button style"), "KVButtonStyle",
                 { { KVTR_NOOP("Pill"), 1 }, { KVTR_NOOP("Key"), 2 }, { KVTR_NOOP("Soft"), 3 }, { KVTR_NOOP("Classic"), 0 } });
+    // the Classic button style uses the skin's own pictures for these
+    col.choices(label_w, KVTR_NOOP("Window buttons"), "KVWindowButtonStyle",
+                { { KVTR_NOOP("Themed"), 0 }, { KVTR_NOOP("Standard"), 1 }, { KVTR_NOOP("Greyscale"), 2 },
+                  { KVTR_NOOP("Round"), 3 }, { KVTR_NOOP("Minimal"), 4 } },
+                nullptr, gSavedSettings.getS32("KVButtonStyle") != 0);
     col.choices(label_w, KVTR_NOOP("Right-click menu"), "KVMenuStyle",
                 { { KVTR_NOOP("S24 Glass"), 1 }, { KVTR_NOOP("Starship"), 2 }, { KVTR_NOOP("Cyber"), 3 }, { KVTR_NOOP("Classic"), 0 } });
     col.choices(label_w, KVTR_NOOP("Top of screen"), "KVTopStyle",

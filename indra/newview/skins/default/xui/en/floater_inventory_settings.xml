@@ -192,7 +192,7 @@
    name="favorites_txt"
    text_color="UiTextBright"
    width="300">
-   Favorites
+   Favourites
   </text>
   <check_box
    control_name="InventoryFavoritesUseStar"
@@ -202,7 +202,7 @@
    left="60"
    width="300"
    height="18"
-   label="Star on favorite items"
+   label="Star on favourite items"
    name="favorite_star"
    label_text.text_color="UiTextBright"
    initial_value="false"/>
@@ -214,7 +214,7 @@
    left="60"
    width="150"
    height="18"
-   label="Star on folders containing a favorite"
+   label="Star on folders containing a favourite"
    name="favorite_hollow_star"
    label_text.text_color="UiTextBright"
    initial_value="false"/>

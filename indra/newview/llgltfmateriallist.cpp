@@ -3,7 +3,7 @@
  *
  * $LicenseInfo:firstyear=2022&license=viewerlgpl$
  * Second Life Viewer Source Code
- * Copyright (C) 2022, Linden Research, Inc.
+ * Copyright (C) 2026, Linden Research, Inc.
  *
  * This library is free software; you can redistribute it and/or
  * modify it under the terms of the GNU Lesser General Public
@@ -200,23 +200,33 @@ void LLGLTFMaterialList::applyOverrideMessage(LLMessageSystem* msg, const std::s
         const LLSD& tes = data["te"];
         const LLSD& od = data["od"];
 
-        constexpr U32 MAX_TES = 45;
+        constexpr size_t MAX_TES = 45;
         bool has_te[MAX_TES] = { false };
 
-        if (tes.isArray()) // NOTE: if no "te" array exists, this is a malformed message (null out all overrides will come in as an empty te array)
+        if (tes.isArray() && od.isArray()) // NOTE: if no "te" array exists, this is a malformed message (null out all overrides will come in as an empty te array)
         {
             LLGLTFOverrideCacheEntry cache;
             cache.mLocalId = local_id;
             cache.mObjectId = id;
             cache.mRegionHandle = region->getHandle();
 
-            auto count = llmin(tes.size(), MAX_TES);
+            size_t count = llmin(tes.size(), od.size(), MAX_TES);
             for (size_t i = 0; i < count; ++i)
             {
+                // S24 : the index comes off the network
+                S32 te = tes[i].asInteger();
+                if (te < 0 || te >= (S32)MAX_TES)
+                {
+                    LL_DEBUGS("GLTF") << "Out-of-range texture entry index "
+                        << te << " in GLTF material override "
+                        << cache.mObjectId << " "
+                        << cache.mLocalId << " "
+                        << cache.mRegionHandle << LL_ENDL;
+                    continue;
+                }
+
                 LLGLTFMaterial* mat = new LLGLTFMaterial(); // setTEGLTFMaterialOverride and cache will take ownership
                 mat->applyOverrideLLSD(od[i]);
-
-                S32 te = tes[i].asInteger();
 
                 has_te[te] = true;
                 cache.mSides[te] = od[i];
@@ -234,7 +244,7 @@ void LLGLTFMaterialList::applyOverrideMessage(LLMessageSystem* msg, const std::s
 
             if (obj)
             { // null out overrides on TEs that shouldn't have them
-                U32 count = llmin(obj->getNumTEs(), MAX_TES);
+                size_t count = llmin((size_t)obj->getNumTEs(), MAX_TES);
                 for (U32 i = 0; i < count; ++i)
                 {
                     LLTextureEntry* te = obj->getTE(i);
@@ -530,9 +540,7 @@ void LLGLTFMaterialList::onAssetLoadComplete(const LLUUID& id, LLAssetType::ETyp
 
                                 std::string warn_msg, error_msg;
 
-                                tinygltf::TinyGLTF gltf;
-
-                                if (!gltf.LoadASCIIFromString(&asset_data->mModelIn, &error_msg, &warn_msg, data.c_str(), static_cast<U32>(data.length()), ""))
+                                if (!LLTinyGLTFHelper::loadModelFromUntrustedString(data, asset_data->mModelIn, warn_msg, error_msg))
                                 {
                                     LL_WARNS("GLTF") << "Failed to decode material asset: "
                                         << LL_NEWLINE

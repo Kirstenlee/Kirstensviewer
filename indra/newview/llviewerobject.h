@@ -228,9 +228,7 @@ public:
     virtual void        updateFaceSize(S32 idx);
     virtual bool        updateLOD();
     virtual bool        setDrawableParent(LLDrawable* parentp);
-    F32                 getRotTime() { return mRotTime; }
 private:
-    void                resetRotTime();
     void                setRenderMaterialIDs(const LLRenderMaterialParams* material_params, bool local_origin);
     void                rebuildMaterial();
 public:
@@ -974,7 +972,6 @@ protected:
     S32             mSeatCount;
     S32             mNumFaces;
 
-    F32             mRotTime;                   // Amount (in seconds) that object has rotated according to angular velocity (llSetTargetOmega)
     LLQuaternion    mAngularVelocityRot;        // accumulated rotation from the angular velocity computations
     LLQuaternion    mPreviousRotation;
 

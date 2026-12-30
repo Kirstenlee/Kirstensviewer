@@ -218,7 +218,8 @@ struct Runtime
     // Login-scoped capability, storage, and identity inputs.
     CapabilityContext context;
     // LLDir supplies a trailing separator for captured account filenames.
-    std::string account_dir;
+    std::string state_dir;   // [S24] settings folder: the delete cutoff stays put if the log folder moves
+    std::string archive_dir; // [LL] the account's chat log folder: CSV archives and their index
     LLUUID agent_id;
 
     // One active resident plus a coalesced priority/background queue.
@@ -257,7 +258,7 @@ void requireRuntime(U32 epoch)
     }
 }
 
-// S24 : waitForResult() blocks unconditionally on future.get(), so a wait that spans
+// [S24] Not a blocking wait on the queue: a wait that spans
 // logout could hang behind the queue's backlog, or crash on a dangling promise once the
 // caller unwound. Post the job with a shared promise, and poll the future so a logout
 // (epoch change) or viewer stop is noticed within 50 ms. The job keeps running to
@@ -675,6 +676,39 @@ bool ownedArtifactName(const std::string& name)
     }
     const std::string suffix = name.substr(prefix.size() + 36);
     return suffix == ".csv" || suffix == ".csv.tmp" || suffix == ".csv.corrupt";
+}
+
+// [S24] archives written to the settings folder by earlier versions follow to the chat log folder
+void moveArchives(const std::string& from, const std::string& to)
+{
+    if (from.empty() || from == to)
+    {
+        return;
+    }
+
+    LLMutexLock lock(&sStorageMutex);
+    std::vector<std::string> names;
+    {
+        LLDirIterator iterator(from, "chat_service_*");
+        std::string name;
+        while (iterator.next(name))
+        {
+            LLUUID id;
+            if (name == INDEX_NAME || canonicalArchiveName(name, id))
+            {
+                names.push_back(name);
+            }
+        }
+    }
+
+    for (const std::string& name : names)
+    {
+        // never over a newer copy; rename() also moves across drives
+        if (!LLFile::isfile(to + name))
+        {
+            LLFile::rename(from + name, to + name);
+        }
+    }
 }
 
 ArchivePreparation prepareArchive(const std::string& path, const LLUUID& resident_id,
@@ -1263,7 +1297,7 @@ void requestList(const CapabilityContext& context, U32 epoch)
 
 bool prepareResidentArchive(const LLUUID& id, U32 epoch)
 {
-    const std::string path = archivePath(sRuntime.account_dir, id);
+    const std::string path = archivePath(sRuntime.archive_dir, id);
     const LLUUID agent_id = sRuntime.agent_id;
     const U64 boundary = sRuntime.deleted_before_ticks;
     const ArchivePreparation preparation = runStorage(epoch,
@@ -1493,7 +1527,7 @@ void syncResident(const LLUUID& id, const CapabilityContext& context, U32 epoch)
     if (!staged.empty())
     {
         const bool append = resident.summary.state == ARCHIVE_VALID && resident.summary.has_oldest;
-        const std::string path = archivePath(sRuntime.account_dir, id);
+        const std::string path = archivePath(sRuntime.archive_dir, id);
         const ArchivePublication publication = runStorage(epoch,
             [path, staged, append, summary = resident.summary]()
         {
@@ -1633,7 +1667,7 @@ void finishDelete(bool success)
 
 void runDelete(U32 epoch)
 {
-    const std::string state_path = sRuntime.account_dir + STATE_NAME;
+    const std::string state_path = sRuntime.state_dir + STATE_NAME;
     U64 boundary = sRuntime.delete_click_ticks;
 
     // Publish the inclusive cutoff as pending before invalidating views or removing
@@ -1715,10 +1749,11 @@ void runDelete(U32 epoch)
     const std::string chat_logs_dir =
         gDirUtilp ? gDirUtilp->getPerAccountChatLogsDir() : std::string();
     const bool swept = runStorage(epoch,
-        [chat_logs_dir, directory = sRuntime.account_dir, state_path]()
+        [chat_logs_dir, archives = sRuntime.archive_dir, settings = sRuntime.state_dir, state_path]()
         {
             return !chat_logs_dir.empty() && LLLogChat::deleteTranscriptContent(chat_logs_dir) &&
-                   sweepServiceArtifacts(directory, state_path);
+                   sweepServiceArtifacts(archives, state_path) &&
+                   sweepServiceArtifacts(settings, state_path); // [S24] anything not moved
         });
     if (!swept)
     {
@@ -1748,7 +1783,7 @@ void initializeArchives(U32 epoch)
 {
     // Discover account-local artifacts off the main thread; individual archives are
     // prepared incrementally by the manager so startup remains bounded.
-    const auto artifacts = runStorage(epoch, [directory = sRuntime.account_dir]()
+    const auto artifacts = runStorage(epoch, [directory = sRuntime.archive_dir]()
     {
         return enumerateArchives(directory);
     });
@@ -1804,7 +1839,7 @@ bool updateIndex(U32 epoch)
         }
     }
     const bool updated = runStorage(epoch,
-        [archives, directory = sRuntime.account_dir]()
+        [archives, directory = sRuntime.archive_dir]()
         {
             return regenerateIndex(archives, directory);
         });
@@ -1915,9 +1950,11 @@ void manager(U32 epoch)
         if (sRuntime.state_safety == STATE_UNKNOWN)
         {
             // Load privacy state before archives, views, or network work become eligible.
-            const std::string state_path = sRuntime.account_dir + STATE_NAME;
-            const StateResult state = runStorage(epoch, [state_path]()
+            const std::string state_path = sRuntime.state_dir + STATE_NAME;
+            const StateResult state = runStorage(epoch,
+                [state_path, from = sRuntime.state_dir, to = sRuntime.archive_dir]()
             {
+                moveArchives(from, to);
                 LLMutexLock lock(&sStorageMutex);
                 return loadState(state_path);
             });
@@ -2226,8 +2263,14 @@ void LLChatServiceHistory::start()
     ++sRuntime.epoch;
     sRuntime.running = true;
     sRuntime.rollout = gSavedSettings.getBOOL(ENABLED_SETTING);
-    sRuntime.account_dir = gDirUtilp
+    sRuntime.state_dir = gDirUtilp
         ? gDirUtilp->getExpandedFilename(LL_PATH_PER_SL_ACCOUNT, "") : std::string();
+    sRuntime.archive_dir = gDirUtilp
+        ? gDirUtilp->getExpandedFilename(LL_PATH_PER_ACCOUNT_CHAT_LOGS, "") : std::string();
+    if (sRuntime.archive_dir.empty())
+    {
+        sRuntime.archive_dir = sRuntime.state_dir;
+    }
     sRuntime.agent_id = gAgentID;
     sRuntime.state_safety = STATE_UNKNOWN;
     sRuntime.next_list = 0.0;
@@ -2570,7 +2613,7 @@ bool LLChatServiceHistory::loadStitchedHistory(
     const std::vector<Row> preview = include_service
         ? resident.snapshot.head_preview : std::vector<Row>();
     const LLUUID agent_id = sRuntime.agent_id;
-    const std::string archive_path = archivePath(sRuntime.account_dir, id);
+    const std::string archive_path = archivePath(sRuntime.archive_dir, id);
     std::vector<std::string> legacy_paths;
     LLLogChat::getTranscriptFamily(legacy_stem, legacy_paths);
 
@@ -2581,17 +2624,18 @@ bool LLChatServiceHistory::loadStitchedHistory(
         return false;
     }
 
-    // Read and stitch off the main thread; maintenance requests are applied only if
-    // the captured archive serial is still current.
+    // S24 : shared so the LLSD rows are never copied between threads
     return main->postTo(general,
         [id, agent_id, archive_path, legacy_paths, limit, epoch, serial, boundary,
          include_service, preview]()
         {
-            return readStitched(id, agent_id, archive_path, legacy_paths, limit, epoch,
-                                serial, boundary, include_service, preview);
+            return std::make_shared<HistoryResult>(
+                readStitched(id, agent_id, archive_path, legacy_paths, limit, epoch,
+                             serial, boundary, include_service, preview));
         },
-        [id, epoch, serial, callback](HistoryResult result)
+        [id, epoch, serial, callback](const std::shared_ptr<HistoryResult>& shared)
         {
+            HistoryResult& result = *shared;
             if (result.maintenance_needed && sRuntime.epoch == epoch)
             {
                 auto found = sRuntime.residents.find(id);
@@ -2709,7 +2753,7 @@ void LLChatServiceHistory::History::reload()
     const U64 token = ++mToken;
     const std::string legacy_stem = mLegacyStem;
     mLoading = loadStitchedHistory(mResidentID, legacy_stem, mLimit,
-        [handle = getHandle(), token, legacy_stem](const HistoryResult& result)
+        [handle = getHandle(), token, legacy_stem](HistoryResult& result)
         {
             History* self = handle.get();
             if (!self || token != self->mToken)
@@ -2734,7 +2778,7 @@ void LLChatServiceHistory::History::reload()
             }
 
             self->mArchiveSerial = result.archive_serial;
-            self->mHistory.setLoaded(result.messages);
+            self->mHistory.setLoaded(std::move(result.messages));
             self->publish(snapshot);
         });
     // Open IMs fall back to plaintext when the queues are unavailable; Preview

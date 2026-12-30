@@ -990,12 +990,12 @@
   <word en="Wear" to="Dragen" />
   <word en="Replaces what is on that point" to="Vervangt wat op dat punt zit" />
   <word en="INVENTORY SETTINGS" to="INVENTARISINSTELLINGEN" />
-  <word en="FAVORITES" to="FAVORIETEN" />
-  <word en="Star on favorite items" to="Ster op favoriete items" />
-  <word en="Star on folders containing a favorite" to="Ster op mappen met een favoriet" />
+  <word en="FAVOURITES" to="FAVORIETEN" />
+  <word en="Star on favourite items" to="Ster op favoriete items" />
+  <word en="Star on folders containing a favourite" to="Ster op mappen met een favoriet" />
   <word en="Colored text" to="Gekleurde tekst" />
-  <word en="My Favorite Outfit" to="Mijn favoriete outfit" />
-  <word en="Folder with a favorite inside" to="Map met een favoriet erin" />
+  <word en="My Favourite Outfit" to="Mijn favoriete outfit" />
+  <word en="Folder with a favourite inside" to="Map met een favoriet erin" />
   <word en="OK" to="OK" />
   <word en="Every choice applies as you click" to="Elke keuze geldt zodra je klikt" />
   <word en="CONTENTS" to="INHOUD" />
@@ -1250,7 +1250,7 @@
   <word en="Last 7 days" to="Afgelopen 7 dagen" />
   <word en="Older" to="Ouder" />
   <word en="here" to="hier" />
-  <word en="Favorites" to="Favorieten" />
+  <word en="Favourites" to="Favorieten" />
   <word en="finding where it is..." to="opzoeken waar het is..." />
   <word en="New folder" to="Nieuwe map" />
   <word en="Landmark the place you are in" to="Landmark maken van je huidige plek" />
@@ -1458,7 +1458,7 @@
   <word en="Language (restart)" to="Taal (herstart)" />
   <word en="Time format" to="Tijdnotatie" />
   <word en="Content I want to access" to="Inhoud die ik wil zien" />
-  <word en="Show favorite locations on the login screen" to="Favoriete locaties op het inlogscherm tonen" />
+  <word en="Show favourite locations on the login screen" to="Favoriete locaties op het inlogscherm tonen" />
   <word en="Name tags" to="Naamlabels" />
   <word en="My name" to="Mijn naam" />
   <word en="Show username, like bobsmith123" to="Gebruikersnaam tonen, zoals bobsmith123" />
@@ -1653,7 +1653,7 @@
   <word en="Sensitivity" to="Gevoeligheid" />
   <word en="Invert" to="Omkeren" />
   <word en="Mouse warp" to="Muis terugzetten" />
-  <word en="Controls warping of the mouse to the center of the screen during alt-zoom and mouse look." to="Regelt het terugzetten van de muis naar het schermmidden tijdens alt-zoom en mouselook." />
+  <word en="Controls warping of the mouse to the centre of the screen during alt-zoom and mouse look." to="Regelt het terugzetten van de muis naar het schermmidden tijdens alt-zoom en mouselook." />
   <word en="Show me in mouselook" to="Mij tonen in mouselook" />
   <word en="Show crosshairs" to="Richtkruis tonen" />
   <word en="Vertical" to="Verticaal" />
@@ -1704,7 +1704,7 @@
   <word en="f-number" to="f-getal" />
   <word en="Camera f-number value for DoF effect" to="f-getal van de camera voor het DoF-effect" />
   <word en="Focal length (mm)" to="Brandpunt (mm)" />
-  <word en="Camera focal length for DoF effect (in millimeters)" to="Brandpuntsafstand van de camera voor het DoF-effect (in millimeter)" />
+  <word en="Camera focal length for DoF effect (in millimetres)" to="Brandpuntsafstand van de camera voor het DoF-effect (in millimeter)" />
   <word en="Aspect ratio" to="Beeldverhouding" />
   <word en="Camera aspect ratio for DoF effect" to="Beeldverhouding van de camera voor het DoF-effect" />
   <word en="Focus transition (s)" to="Focusovergang (s)" />
@@ -1714,7 +1714,7 @@
   <word en="Auto-adjust (recommended)" to="Auto-aanpassen (aanbevolen)" />
   <word en="Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!" to="Past de focusafstand automatisch aan je aandachtspunt aan terwijl je de camera beweegt - geen handmatig bijstellen nodig!" />
   <word en="Eye separation" to="Oogafstand" />
-  <word en="Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)" to="Pupilafstand in meters (0.065m = 65mm typisch volwassene, bereik 50-80mm)" />
+  <word en="Inter-pupillary distance in metres (0.065m = 65mm typical adult, range 50-80mm)" to="Pupilafstand in meters (0.065m = 65mm typisch volwassene, bereik 50-80mm)" />
   <word en="3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)" to="Vermenigvuldiger voor de sterkte van het 3D-effect (1.0 = normaal, 0.5 = half voor grote monitors, 1.5 = versterkt)" />
   <word en="Manual focal distance" to="Handmatige focusafstand" />
   <word en="Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, &gt;6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!" to="Convergentieafstand: NEGATIEF = sterke pop-out (vensterschending - alle objecten voor het scherm), 0m = op het scherm, 1-6m = ideaal met sterke diepte, &gt;6m = afnemende diepte. Negatieve waarden kunnen vermoeiend zijn - gebruik ze spaarzaam voor een dramatisch effect!" />
@@ -1723,7 +1723,7 @@
   <word en="Focal smoothing" to="Focusdemping" />
   <word en="Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)" to="Vloeiendheid van de autofocusovergang (0.01=direct/schokkerig, 0.15=gebalanceerd, 0.95=zeer vloeiend/traag)" />
   <word en="Near clip offset" to="Near-clip-offset" />
-  <word en="Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)" to="Offset van het nabije clipvlak in meters (geavanceerd, standaard 0.01, meestal dicht bij 0 gehouden)" />
+  <word en="Near clipping plane offset in metres (advanced, default 0.01, usually kept close to 0)" to="Offset van het nabije clipvlak in meters (geavanceerd, standaard 0.01, meestal dicht bij 0 gehouden)" />
   <word en="FOV multiplier" to="FOV-factor" />
   <word en="Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)" to="Schaalfactor van de beeldhoek voor de breedte van het stereofrustum (geen effect op convergentie - dat regelen oogafstand/focusafstand)" />
   <word en="Black and white" to="Zwart-wit" />
@@ -2051,7 +2051,10 @@
   <word en="Left trigger" to="Linkertrigger" />
   <word en="Right trigger" to="Rechtertrigger" />
   <word en="Both triggers" to="Beide triggers" />
-  <word en="Device tuning: dead zone, offset and invert for each axis" to="Apparaat afstellen: dode zone, offset en omkeren per as" />
+  <word en="Device tuning: dead zone, offset, curve and invert for each axis" to="Apparaatafstelling: dode zone, verschuiving, curve en omkeren per as" />
+  <word en="Curve" to="Curve" />
+  <word en="Scene refresh: [COUNT] avatars are incomplete, asking the region to send them again" to="Scène vernieuwen: [COUNT] avatars zijn onvolledig, de regio wordt gevraagd ze opnieuw te sturen" />
+  <word en="Scene refresh done: [RECOVERED] of [COUNT] avatars recovered" to="Vernieuwen klaar: [RECOVERED] van [COUNT] avatars hersteld" />
   <word en="Device mapping: for controllers the viewer does not know" to="Apparaattoewijzing: voor controllers die de viewer niet kent" />
   <word en="Data for scripts" to="Gegevens voor scripts" />
   <word en="Send the controller state to the region so scripts can read it" to="De controllerstatus naar de regio sturen zodat scripts die kunnen lezen" />
@@ -2316,6 +2319,8 @@
   <word en="Width" to="Breedte" />
   <word en="Height" to="Hoogte" />
   <word en="Keep proportions" to="Verhouding behouden" />
+  <word en="Raw pixels" to="Ruwe pixels" />
+  <word en="resized" to="herschaald" />
   <word en="Layer" to="Laag" />
   <word en="COLOUR" to="KLEUR" />
   <word en="DEPTH" to="DIEPTE" />
@@ -2558,7 +2563,7 @@
   <word en="Showing a reduced detail level, the rest is still arriving" to="Lager detailniveau getoond, de rest komt nog binnen" />
   <word en="Full image loaded" to="Volledige afbeelding geladen" />
   <word en="Match Skin" to="Skin volgen" />
-  <word en="Aero Navy" to="Aero-marine" />
+  <word en="Marine" to="Marine" />
   <word en="Graphite" to="Grafiet" />
   <word en="Amber" to="Amber" />
   <word en="Malachite" to="Malachiet" />
@@ -2744,7 +2749,7 @@
   <word en="Terrain LOD Factor" to="LOD-factor terrein" />
   <word en="Tree LOD Factor" to="LOD-factor bomen" />
   <word en="Flexi Prim Time Factor" to="Tijdfactor flexi-prims" />
-  <word en="Draw Distance (meters)" to="Zichtafstand (meter)" />
+  <word en="Draw Distance (metres)" to="Zichtafstand (meter)" />
   <word en="Auto-Mute Surface Area Limit (m²)" to="Limiet oppervlak automatisch dempen (m²)" />
   <word en="Automatically mute avatars exceeding this surface area" to="Avatars die dit oppervlak overschrijden automatisch dempen" />
   <word en="Avatar Extent Refresh Period (frames)" to="Verversperiode avatarafmetingen (frames)" />
@@ -2801,15 +2806,15 @@
   <word en="Enable Attached Lights" to="Bevestigde lichten inschakelen" />
   <word en="Spotlights in Non-Deferred Mode" to="Spotlichten in niet-deferred modus" />
   <word en="⚡ HardLight Mode" to="⚡ HardLight-modus" />
-  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - Lokale lichten buiten beeld doen niet meer mee in de strijd om renderprioriteit, zodat zichtbare lichten (en lichten bij je eigen avatar, die altijd behouden blijven, hoe de camera ook staat) voorrang krijgen op verre lichten buiten beeld. Maakt de belichting in complexe scènes veel stabieler. UIT = traditioneel LL-gedrag (geselecteerde lichten negeren afstand, verre lichten kunnen prioriteit afpakken)." />
+  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behaviour (selected lights bypass distance, distant lights can steal priority)." to="S24 - Lokale lichten buiten beeld doen niet meer mee in de strijd om renderprioriteit, zodat zichtbare lichten (en lichten bij je eigen avatar, die altijd behouden blijven, hoe de camera ook staat) voorrang krijgen op verre lichten buiten beeld. Maakt de belichting in complexe scènes veel stabieler. UIT = traditioneel LL-gedrag (geselecteerde lichten negeren afstand, verre lichten kunnen prioriteit afpakken)." />
   <word en="Light Hold Time (s)" to="Vasthoudtijd licht (s)" />
-  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="Minimale tijd dat een lokaal licht zijn laatste zichtbaarheidsstatus houdt voordat die mag omslaan. Dempt het resterende opflitsen bij grensgevallen aan de rand van het frustum - doet alleen echt iets als de HardLight-modus (hierboven) aanstaat. Handig op zwakkere systemen: cull agressief voor echte prestatiewinst en houd kort vast om dat zonder zichtbare flikkering te doen. 0 = direct/oorspronkelijk hard afkappen." />
+  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behaviour." to="Minimale tijd dat een lokaal licht zijn laatste zichtbaarheidsstatus houdt voordat die mag omslaan. Dempt het resterende opflitsen bij grensgevallen aan de rand van het frustum - doet alleen echt iets als de HardLight-modus (hierboven) aanstaat. Handig op zwakkere systemen: cull agressief voor echte prestatiewinst en houd kort vast om dat zonder zichtbare flikkering te doen. 0 = direct/oorspronkelijk hard afkappen." />
   <word en="Frustum Cull Margin (m)" to="Marge frustum-culling (m)" />
   <word en="Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff." to="Extra speling in de wereld bovenop de boxradius van een licht voor de zichtbaarheidstest van de HardLight-modus. Grotere waarden maken dat lichten aan de rand van het beeld minder snel worden uitgesloten. 0 = precies hard afkappen." />
   <word en="Min Light Radius (m)" to="Min. lichtradius (m)" />
-  <word en="Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach." to="Vergroot hoe ver de gloed van een klein lokaal licht reikt, tot minstens zoveel meter, zonder de echte helderheid van dichtbij te veranderen. Lost op dat kleine sierlichten (padlantaarns enz.) pas licht gaven als de camera er bijna in stond. Het extra bereik is een zachte gloed - de sterkte stel je hieronder in met Sterkte bereikgloed. 0 = oorspronkelijk gedrag, geen extra bereik." />
+  <word en="Extends how far a small local light's glow reaches, out to at least this many metres, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behaviour, no extended reach." to="Vergroot hoe ver de gloed van een klein lokaal licht reikt, tot minstens zoveel meter, zonder de echte helderheid van dichtbij te veranderen. Lost op dat kleine sierlichten (padlantaarns enz.) pas licht gaven als de camera er bijna in stond. Het extra bereik is een zachte gloed - de sterkte stel je hieronder in met Sterkte bereikgloed. 0 = oorspronkelijk gedrag, geen extra bereik." />
   <word en="Reach Glow Strength" to="Sterkte bereikgloed" />
-  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="Hoe sterk het extra bereik van een licht (hierboven) gloeit, als fractie van de helderheid in het midden van het licht. 0 maakt het extra bereik onzichtbaar - hetzelfde beeld als Min. lichtradius = 0." />
+  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own centre brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="Hoe sterk het extra bereik van een licht (hierboven) gloeit, als fractie van de helderheid in het midden van het licht. 0 maakt het extra bereik onzichtbaar - hetzelfde beeld als Min. lichtradius = 0." />
   <word en="Pointlight Shadows for Non-Projected Lights" to="Puntlichtschaduwen voor niet-geprojecteerde lichten" />
   <word en="S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default." to="S24 - Realtime schaduwen voor gewone lokale punt-/omnilichten (geen projector), via een cubemap-opname met 6 vlakken. ZEER EXPERIMENTEEL: aanzienlijke GPU-kosten zolang het actief is, en naden op de vlakgrenzen van de handmatige cubemap zijn een bekende, niet volledig opgeloste beperking. Standaard uit." />
   <word en="Sort mode (0 or 1)" to="Sorteermodus (0 of 1)" />
@@ -2921,11 +2926,11 @@
   <word en="Shadows in Captures" to="Schaduwen in opnamen" />
   <word en="Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected." to="Berekent echte zonneschaduwen in opnamen van reflectie-/spiegelsondes en in 360-opnamen. Zet uit om die kosten per vlak over te slaan op momenten met veel sondes (bijv. vlak na het inloggen) - reflecties en 360-opnamen verliezen schaduwdetail, de schaduwen in het beeld zelf blijven." />
   <word en="Reject below" to="Afwijzen onder" />
-  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="Glans op of onder deze waarde krijgt geen reflectie. 0 schakelt de ondergrens uit. Standaard 0.65 benadert het oorspronkelijke vaste gedrag van LL." />
+  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="Glans op of onder deze waarde krijgt geen reflectie. 0 schakelt de ondergrens uit. Standaard 0.65 benadert het oorspronkelijke vaste gedrag van LL." />
   <word en="Accept above" to="Accepteren boven" />
-  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="Glans op of boven deze waarde krijgt volle reflectie. Standaard 0.65, gelijk aan Afwijzen - een harde grens die het oorspronkelijke vaste gedrag van LL benadert; zet ze uit elkaar voor een vloeiende overgang." />
-  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="Metallic op of onder deze waarde krijgt geen reflectie (alleen PBR). 0 schakelt de ondergrens uit. Standaard 0.65 benadert het oorspronkelijke vaste gedrag van LL." />
-  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="Metallic op of boven deze waarde krijgt volle reflectie (alleen PBR). Standaard 0.65, gelijk aan Afwijzen - een harde grens die het oorspronkelijke vaste gedrag van LL benadert; zet ze uit elkaar voor een vloeiende overgang." />
+  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="Glans op of boven deze waarde krijgt volle reflectie. Standaard 0.65, gelijk aan Afwijzen - een harde grens die het oorspronkelijke vaste gedrag van LL benadert; zet ze uit elkaar voor een vloeiende overgang." />
+  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="Metallic op of onder deze waarde krijgt geen reflectie (alleen PBR). 0 schakelt de ondergrens uit. Standaard 0.65 benadert het oorspronkelijke vaste gedrag van LL." />
+  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="Metallic op of boven deze waarde krijgt volle reflectie (alleen PBR). Standaard 0.65, gelijk aan Afwijzen - een harde grens die het oorspronkelijke vaste gedrag van LL benadert; zet ze uit elkaar voor een vloeiende overgang." />
   <word en="Normal Map Scale" to="Schaal normaalmap" />
   <word en="Height-map scale used when generating normal maps from bump textures." to="Schaal van de hoogtemap bij het maken van normaalmaps uit bumptexturen." />
   <word en="Legacy Specular Exponent" to="Legacy spiegelexponent" />
@@ -2950,9 +2955,9 @@
   <word en="Reflection Color Temperature" to="Kleurtemperatuur reflectie" />
   <word en="&lt;1.0=cool/cold moonlight, 1.0=neutral, &gt;1.0=warm golden hour. Artistic color grading." to="&lt;1.0=koel/koud maanlicht, 1.0=neutraal, &gt;1.0=warm gouden uur. Artistieke kleurcorrectie." />
   <word en="Gloss Gate Reject below (0=off)" to="Glanspoort afwijzen onder (0=uit)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="De EIGEN glansdrempel voor reflecties van water - los van de gedeelde op het tabblad Materialen. 0 (standaard) schakelt hem uit, het oorspronkelijke gedrag van LL - water is upstream nooit op glans afgekapt. De glans van water volgt de vervagingsvermenigvuldiger van de actieve waterpreset, geen vaste constante bij 1.0, dus een drempel die voor al het andere is afgesteld kan water terecht afkappen." />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="De EIGEN glansdrempel voor reflecties van water - los van de gedeelde op het tabblad Materialen. 0 (standaard) schakelt hem uit, het oorspronkelijke gedrag van LL - water is upstream nooit op glans afgekapt. De glans van water volgt de vervagingsvermenigvuldiger van de actieve waterpreset, geen vaste constante bij 1.0, dus een drempel die voor al het andere is afgesteld kan water terecht afkappen." />
   <word en="Gloss Gate Accept above (0=off)" to="Glanspoort accepteren boven (0=uit)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff." to="De EIGEN glansdrempel voor reflecties van water - los van de gedeelde op het tabblad Materialen. 0 (standaard) schakelt hem uit, het oorspronkelijke gedrag van LL. Los van Afwijzen voor een vloeiende overgang in plaats van een harde grens." />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour. Separate from Reject for a smooth ramp instead of a hard cutoff." to="De EIGEN glansdrempel voor reflecties van water - los van de gedeelde op het tabblad Materialen. 0 (standaard) schakelt hem uit, het oorspronkelijke gedrag van LL. Los van Afwijzen voor een vloeiende overgang in plaats van een harde grens." />
   <word en="Red Channel" to="Roodkanaal" />
   <word en="Red tint (1.0=neutral, &lt;1.0=less red, &gt;1.0=more red)" to="Rode tint (1.0=neutraal, &lt;1.0=minder rood, &gt;1.0=meer rood)" />
   <word en="Green Channel" to="Groenkanaal" />
@@ -3555,4 +3560,12 @@
   <word en="Start recording" to="Opname starten" />
   <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="In OBS: Hulpmiddelen, WebSocket-serverinstellingen. Zie de S24-gids, OBS Recording." />
   <word en="Password" to="Wachtwoord" />
+  <word en="Window buttons" to="Vensterknoppen" />
+  <word en="Themed" to="Thema" />
+  <word en="Standard" to="Standaard" />
+  <word en="Greyscale" to="Grijstinten" />
+  <word en="Round" to="Rond" />
+  <word en="Minimal" to="Minimaal" />
+  <word en="[COUNT] year" to="[COUNT] jaar" />
+  <word en="[COUNT] years" to="[COUNT] jaar" />
 </words>

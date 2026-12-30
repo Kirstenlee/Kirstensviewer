@@ -281,7 +281,7 @@
 		 name="guide_diagonals_check"
 		 tool_tip="Corner-to-corner diagonal lines" />
 		<check_box
-		 label="Center"
+		 label="Centre"
 		 layout="topleft"
 		 height="16"
 		 left_pad="0"
@@ -289,7 +289,7 @@
 		 width="95"
 		 control_name="SnapshotGuideCenter"
 		 name="guide_center_check"
-		 tool_tip="Center crosshair" />
+		 tool_tip="Centre crosshair" />
 		<check_box
 		 label="Safe 16:9"
 		 layout="topleft"

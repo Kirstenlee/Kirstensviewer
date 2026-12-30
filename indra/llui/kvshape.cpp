@@ -30,6 +30,8 @@
 #include "kvbuttonpaint.h"
 #include "kvpalette.h"
 #include "llmath.h"
+#include "llcontrol.h"
+#include "llui.h"
 #include "DXDraw2D.h"
 #include "DXShaderProgram.h"
 
@@ -37,6 +39,58 @@
 // | Legend                                                                   |
 // |   drawing    state to colours, sizes to screen pixels                    |
 // +--------------------------------------------------------------------------+
+
+// +--------------------------------------------------------------------------+
+// | Window buttons                                                           |
+// +--------------------------------------------------------------------------+
+
+namespace
+{
+    S32 titleSet()
+    {
+        static LLCachedControl<S32> setting(*LLUI::getInstance()->mSettingGroups["config"], "KVWindowButtonStyle", kvshape::TITLE_THEMED);
+        return llclamp((S32)setting, (S32)kvshape::TITLE_THEMED, (S32)kvshape::TITLE_MINIMAL);
+    }
+
+    // [S24] close takes the 2nd accent, the others the 1st; Standard keeps the colours already chosen
+    void titleColours(S32 set, bool close, bool pale, const LLColor4& accent, const LLColor4& ground,
+                      LLColor4& fill, LLColor4& hover, LLColor4& edge, LLColor4& ink)
+    {
+        const LLColor4 white(1.f, 1.f, 1.f, 1.f);
+        if (set == kvshape::TITLE_STANDARD)
+        {
+            return;
+        }
+        if (set == kvshape::TITLE_GREY)
+        {
+            fill = pale ? LLColor4(0.87f, 0.87f, 0.87f, 0.95f) : LLColor4(0.21f, 0.21f, 0.21f, 0.95f);
+            hover = pale ? LLColor4(0.74f, 0.74f, 0.74f, 1.f) : LLColor4(0.38f, 0.38f, 0.38f, 1.f);
+            edge = pale ? LLColor4(0.55f, 0.55f, 0.55f, 0.85f) : LLColor4(0.52f, 0.52f, 0.52f, 0.85f);
+            if (close)
+            {
+                hover = pale ? LLColor4(0.93f, 0.55f, 0.51f, 1.f) : LLColor4(0.86f, 0.27f, 0.22f, 1.f);
+            }
+            return;
+        }
+
+        LLColor4 tone = close ? kvbutton::second() : accent;
+        tone.mV[3] = 1.f;
+        const LLColor4 base = lerp(ground, white, pale ? 0.6f : 0.09f);
+        fill = lerp(base, tone, 0.3f);
+        hover = lerp(base, tone, close ? 0.95f : 0.6f);
+        edge = LLColor4(tone.mV[0], tone.mV[1], tone.mV[2], 0.85f);
+        if (set == kvshape::TITLE_MINIMAL)
+        {
+            // the mark alone; its plate arrives with the pointer
+            fill = LLColor4(hover.mV[0], hover.mV[1], hover.mV[2], 0.f);
+            edge.mV[3] = 0.f;
+            if (close)
+            {
+                ink = tone;
+            }
+        }
+    }
+}
 
 // +--------------------------------------------------------------------------+
 // | Drawing                                                                  |
@@ -74,6 +128,8 @@ bool kvshape::draw(const LLRect& rect, const Shape& shape)
         hover = pale ? LLColor4(0.93f, 0.55f, 0.51f, 1.f) : LLColor4(0.86f, 0.27f, 0.22f, 1.f);
         edge = LLColor4(0.72f, 0.42f, 0.42f, 0.85f);
     }
+    const S32 set = shape.title ? titleSet() : TITLE_STANDARD;
+    titleColours(set, shape.glyph == GLYPH_CLOSE, pale, accent, ground, fill, hover, edge, ink);
     if (shape.on)
     {
         fill = solid;
@@ -82,7 +138,20 @@ bool kvshape::draw(const LLRect& rect, const Shape& shape)
         ink = pale ? kvpalette::tone(kvpalette::T_INK) : LLColor4(0.03f, 0.06f, 0.11f, 1.f);
     }
     fill = lerp(fill, hover, lit);
-    edge = lerp(edge, lerp(solid, white, 0.2f), shape.focus ? 1.f : lit);
+    if (shape.title && set != TITLE_STANDARD)
+    {
+        // the edge brightens in its own colour, and the mark stays readable on a strong plate
+        edge = lerp(edge, LLColor4(hover.mV[0], hover.mV[1], hover.mV[2], 1.f), lit);
+        if (lit > 0.5f)
+        {
+            const F32 level = 0.2126f * hover.mV[0] + 0.7152f * hover.mV[1] + 0.0722f * hover.mV[2];
+            ink = level > 0.55f ? LLColor4(0.03f, 0.06f, 0.11f, 1.f) : white;
+        }
+    }
+    else
+    {
+        edge = lerp(edge, lerp(solid, white, 0.2f), shape.focus ? 1.f : lit);
+    }
     if (shape.pressed)
     {
         fill = lerp(fill, LLColor4(0.f, 0.f, 0.f, 1.f), pale ? 0.18f : 0.4f);
@@ -136,7 +205,7 @@ bool kvshape::draw(const LLRect& rect, const Shape& shape)
 
         const F32 half = llmin(half_width, half_height);
         const bool round = shape.plate == PLATE_ROUND || shape.plate == PLATE_THUMB || shape.plate == PLATE_TRACK
-            || shape.plate == PLATE_KNOB;
+            || shape.plate == PLATE_KNOB || set == TITLE_ROUND;
         const F32 radius = round ? half - 0.5f : half * (shape.plate == PLATE_BOX ? 0.42f : 0.36f);
         gKVShapeProgram.uniform4f(sBox, half_width - 0.5f, half_height - 0.5f, radius, (F32)shape.glyph);
         gKVShapeProgram.uniform4f(sFill, fill.mV[0], fill.mV[1], fill.mV[2], fill.mV[3]);
@@ -145,7 +214,7 @@ bool kvshape::draw(const LLRect& rect, const Shape& shape)
         // a 16 px button gets a stroke about 1.6 px wide and a mark 7 px across; box marks and bare arrows are bolder
         const F32 mark = shape.plate == PLATE_NONE ? 0.62f : box ? 0.48f : 0.44f;
         gKVShapeProgram.uniform4f(sParam, llmax(0.7f, half * (box || shape.plate == PLATE_NONE ? 0.13f : 0.1f)), half * mark,
-                                  shape.plate == PLATE_BUTTON && shape.enabled ? 0.24f : 0.f, shape.angle * DEG_TO_RAD);
+                                  shape.plate == PLATE_BUTTON && shape.enabled && set != TITLE_MINIMAL ? 0.24f : 0.f, shape.angle * DEG_TO_RAD);
     });
     return true;
 }

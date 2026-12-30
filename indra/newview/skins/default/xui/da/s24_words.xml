@@ -990,12 +990,12 @@
   <word en="Wear" to="Tag på" />
   <word en="Replaces what is on that point" to="Erstatter det på punktet" />
   <word en="INVENTORY SETTINGS" to="BEHOLDNINGSINDSTILLINGER" />
-  <word en="FAVORITES" to="FAVORITTER" />
-  <word en="Star on favorite items" to="Stjerne på favoritgenstande" />
-  <word en="Star on folders containing a favorite" to="Stjerne på mapper med favoritter" />
+  <word en="FAVOURITES" to="FAVORITTER" />
+  <word en="Star on favourite items" to="Stjerne på favoritgenstande" />
+  <word en="Star on folders containing a favourite" to="Stjerne på mapper med favoritter" />
   <word en="Colored text" to="Farvet tekst" />
-  <word en="My Favorite Outfit" to="Mit favoritsæt" />
-  <word en="Folder with a favorite inside" to="Mappe med en favorit i" />
+  <word en="My Favourite Outfit" to="Mit favoritsæt" />
+  <word en="Folder with a favourite inside" to="Mappe med en favorit i" />
   <word en="OK" to="OK" />
   <word en="Every choice applies as you click" to="Alle valg gælder, når du klikker" />
   <word en="CONTENTS" to="INDHOLD" />
@@ -1250,7 +1250,7 @@
   <word en="Last 7 days" to="Seneste 7 dage" />
   <word en="Older" to="Ældre" />
   <word en="here" to="her" />
-  <word en="Favorites" to="Favoritter" />
+  <word en="Favourites" to="Favoritter" />
   <word en="finding where it is..." to="finder placeringen..." />
   <word en="New folder" to="Ny mappe" />
   <word en="Landmark the place you are in" to="Lav landemærke for stedet, du er på" />
@@ -1458,7 +1458,7 @@
   <word en="Language (restart)" to="Sprog (genstart)" />
   <word en="Time format" to="Tidsformat" />
   <word en="Content I want to access" to="Indhold, jeg vil have adgang til" />
-  <word en="Show favorite locations on the login screen" to="Vis favoritsteder på loginskærmen" />
+  <word en="Show favourite locations on the login screen" to="Vis favoritsteder på loginskærmen" />
   <word en="Name tags" to="Navneskilte" />
   <word en="My name" to="Mit navn" />
   <word en="Show username, like bobsmith123" to="Vis brugernavn, f.eks. bobsmith123" />
@@ -1653,7 +1653,7 @@
   <word en="Sensitivity" to="Følsomhed" />
   <word en="Invert" to="Invertér" />
   <word en="Mouse warp" to="Musecentrering" />
-  <word en="Controls warping of the mouse to the center of the screen during alt-zoom and mouse look." to="Styrer, om musen flyttes til skærmens midte under alt-zoom og første person." />
+  <word en="Controls warping of the mouse to the centre of the screen during alt-zoom and mouse look." to="Styrer, om musen flyttes til skærmens midte under alt-zoom og første person." />
   <word en="Show me in mouselook" to="Vis mig i første person" />
   <word en="Show crosshairs" to="Vis sigtekorn" />
   <word en="Vertical" to="Lodret" />
@@ -1704,7 +1704,7 @@
   <word en="f-number" to="f-tal" />
   <word en="Camera f-number value for DoF effect" to="Kameraets f-tal for DoF-effekten" />
   <word en="Focal length (mm)" to="Brændvidde (mm)" />
-  <word en="Camera focal length for DoF effect (in millimeters)" to="Kameraets brændvidde for DoF-effekten (i millimeter)" />
+  <word en="Camera focal length for DoF effect (in millimetres)" to="Kameraets brændvidde for DoF-effekten (i millimeter)" />
   <word en="Aspect ratio" to="Billedformat" />
   <word en="Camera aspect ratio for DoF effect" to="Kameraets billedformat for DoF-effekten" />
   <word en="Focus transition (s)" to="Fokusovergang (s)" />
@@ -1714,7 +1714,7 @@
   <word en="Auto-adjust (recommended)" to="Autojustering (anbefalet)" />
   <word en="Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!" to="Justerer automatisk fokusafstanden efter dit interessepunkt, når du flytter kameraet - ingen manuel finjustering!" />
   <word en="Eye separation" to="Øjenafstand" />
-  <word en="Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)" to="Pupilafstand i meter (0.065m = 65mm typisk voksen, interval 50-80mm)" />
+  <word en="Inter-pupillary distance in metres (0.065m = 65mm typical adult, range 50-80mm)" to="Pupilafstand i meter (0.065m = 65mm typisk voksen, interval 50-80mm)" />
   <word en="3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)" to="Multiplikator for 3D-effektens styrke (1.0 = normal, 0.5 = halv til store skærme, 1.5 = forstærket)" />
   <word en="Manual focal distance" to="Manuel fokusafstand" />
   <word en="Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, &gt;6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!" to="Konvergensafstand: NEGATIV = dramatisk pop-ud (vinduesbrud - alle objekter foran skærmen), 0m = ved skærmen, 1-6m = ideelt med stærk dybde, &gt;6m = aftagende dybde. Negative værdier kan trætte øjnene - brug dem sparsomt til dramatisk effekt!" />
@@ -1723,7 +1723,7 @@
   <word en="Focal smoothing" to="Udjævning af fokus" />
   <word en="Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)" to="Blødhed i autofokusovergange (0.01=øjeblikkelig/rystende, 0.15=afbalanceret, 0.95=meget blød/træg)" />
   <word en="Near clip offset" to="Near clip-offset" />
-  <word en="Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)" to="Forskydning af det nære klipplan i meter (avanceret, standard 0.01, holdes normalt tæt på 0)" />
+  <word en="Near clipping plane offset in metres (advanced, default 0.01, usually kept close to 0)" to="Forskydning af det nære klipplan i meter (avanceret, standard 0.01, holdes normalt tæt på 0)" />
   <word en="FOV multiplier" to="FOV-multiplikator" />
   <word en="Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)" to="Skaleringsfaktor for stereo-frustummets bredde (påvirker ikke konvergens - det klares af øjenafstand/fokusafstand)" />
   <word en="Black and white" to="Sort og hvid" />
@@ -2051,7 +2051,10 @@
   <word en="Left trigger" to="Venstre aftrækker" />
   <word en="Right trigger" to="Højre aftrækker" />
   <word en="Both triggers" to="Begge aftrækkere" />
-  <word en="Device tuning: dead zone, offset and invert for each axis" to="Finjustering: dødzone, forskydning og invertering for hver akse" />
+  <word en="Device tuning: dead zone, offset, curve and invert for each axis" to="Enhedsjustering: dødzone, forskydning, kurve og invertering for hver akse" />
+  <word en="Curve" to="Kurve" />
+  <word en="Scene refresh: [COUNT] avatars are incomplete, asking the region to send them again" to="Opdaterer scenen: [COUNT] avatarer er ufuldstændige, beder regionen sende dem igen" />
+  <word en="Scene refresh done: [RECOVERED] of [COUNT] avatars recovered" to="Scenen er opdateret: [RECOVERED] af [COUNT] avatarer er gendannet" />
   <word en="Device mapping: for controllers the viewer does not know" to="Tildeling: til controllere, som vieweren ikke kender" />
   <word en="Data for scripts" to="Data til scripts" />
   <word en="Send the controller state to the region so scripts can read it" to="Send controllerens tilstand til regionen, så scripts kan læse den" />
@@ -2316,6 +2319,8 @@
   <word en="Width" to="Bredde" />
   <word en="Height" to="Højde" />
   <word en="Keep proportions" to="Bevar proportioner" />
+  <word en="Raw pixels" to="Rå pixels" />
+  <word en="resized" to="skaleret" />
   <word en="Layer" to="Lag" />
   <word en="COLOUR" to="FARVE" />
   <word en="DEPTH" to="DYBDE" />
@@ -2558,7 +2563,7 @@
   <word en="Showing a reduced detail level, the rest is still arriving" to="Viser lavere detaljeniveau, resten er stadig på vej" />
   <word en="Full image loaded" to="Det fulde billede er indlæst" />
   <word en="Match Skin" to="Følg skinnet" />
-  <word en="Aero Navy" to="Aero Navy" />
+  <word en="Marine" to="Marine" />
   <word en="Graphite" to="Grafit" />
   <word en="Amber" to="Rav" />
   <word en="Malachite" to="Malakit" />
@@ -2744,7 +2749,7 @@
   <word en="Terrain LOD Factor" to="LOD-faktor for terræn" />
   <word en="Tree LOD Factor" to="LOD-faktor for træer" />
   <word en="Flexi Prim Time Factor" to="Tidsfaktor for flexiprims" />
-  <word en="Draw Distance (meters)" to="Tegneafstand (meter)" />
+  <word en="Draw Distance (metres)" to="Tegneafstand (meter)" />
   <word en="Auto-Mute Surface Area Limit (m²)" to="Auto-mute: overfladegrænse (m²)" />
   <word en="Automatically mute avatars exceeding this surface area" to="Sluk automatisk for avatarer, der overstiger dette overfladeareal" />
   <word en="Avatar Extent Refresh Period (frames)" to="Opdatering af avatarudstrækning (frames)" />
@@ -2801,15 +2806,15 @@
   <word en="Enable Attached Lights" to="Aktivér vedhæftede lys" />
   <word en="Spotlights in Non-Deferred Mode" to="Spotlys i ikke-udskudt tilstand" />
   <word en="⚡ HardLight Mode" to="⚡ HardLight-tilstand" />
-  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - Udelukker lokale lys uden for skærmen fra at konkurrere om gengivelsesprioritet, så synlige lys (og lys nær din egen avatar, som altid beholdes uanset kameraets udsnit) får forrang for fjerne lys uden for skærmen. Giver markant mere stabil belysning i komplekse scener. FRA = traditionel LL-adfærd (valgte lys omgår afstand, fjerne lys kan stjæle prioritet)." />
+  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behaviour (selected lights bypass distance, distant lights can steal priority)." to="S24 - Udelukker lokale lys uden for skærmen fra at konkurrere om gengivelsesprioritet, så synlige lys (og lys nær din egen avatar, som altid beholdes uanset kameraets udsnit) får forrang for fjerne lys uden for skærmen. Giver markant mere stabil belysning i komplekse scener. FRA = traditionel LL-adfærd (valgte lys omgår afstand, fjerne lys kan stjæle prioritet)." />
   <word en="Light Hold Time (s)" to="Holdetid for lys (s)" />
-  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="Mindste tid, et lokalt lys holder sin seneste synlighed, før den må skifte. Udjævner resterende popping ved grænsetilfælde i frustummets kant - gør kun reelt noget, når HardLight-tilstand (ovenfor) er slået til. Nyttigt på svagere systemer: cull aggressivt for reelt ydelsesoverskud, og hold kortvarigt, så det ikke koster synligt flimmer. 0 = øjeblikkelig/oprindelig hård afskæring." />
+  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behaviour." to="Mindste tid, et lokalt lys holder sin seneste synlighed, før den må skifte. Udjævner resterende popping ved grænsetilfælde i frustummets kant - gør kun reelt noget, når HardLight-tilstand (ovenfor) er slået til. Nyttigt på svagere systemer: cull aggressivt for reelt ydelsesoverskud, og hold kortvarigt, så det ikke koster synligt flimmer. 0 = øjeblikkelig/oprindelig hård afskæring." />
   <word en="Frustum Cull Margin (m)" to="Margen for frustum culling (m)" />
   <word en="Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff." to="Ekstra plads i verdensrummet lagt til et lys' boksradius i synlighedstesten for HardLight-tilstand. Større værdier gør, at lys på kanten af udsynet sjældnere udelukkes. 0 = nøjagtig hård afskæring." />
   <word en="Min Light Radius (m)" to="Min. lysradius (m)" />
-  <word en="Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach." to="Udvider rækkevidden af et lille lokalt lys' glød til mindst så mange meter uden at ændre dets reelle lysstyrke tæt på. Retter, at små dekorationslys (lanterner langs stier osv.) kræver, at kameraet næsten står inde i dem, før de giver lys. Den ekstra rækkevidde er en blød glød - styrken sættes med Styrke af rækkeviddeglød nedenfor. 0 = oprindelig adfærd uden udvidet rækkevidde." />
+  <word en="Extends how far a small local light's glow reaches, out to at least this many metres, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behaviour, no extended reach." to="Udvider rækkevidden af et lille lokalt lys' glød til mindst så mange meter uden at ændre dets reelle lysstyrke tæt på. Retter, at små dekorationslys (lanterner langs stier osv.) kræver, at kameraet næsten står inde i dem, før de giver lys. Den ekstra rækkevidde er en blød glød - styrken sættes med Styrke af rækkeviddeglød nedenfor. 0 = oprindelig adfærd uden udvidet rækkevidde." />
   <word en="Reach Glow Strength" to="Styrke af rækkeviddeglød" />
-  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="Hvor kraftigt et lys' udvidede rækkevidde (ovenfor) gløder, som en brøkdel af lysets egen lysstyrke i midten. 0 gør den udvidede rækkevidde usynlig - samme udseende som Min. lysradius = 0." />
+  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own centre brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="Hvor kraftigt et lys' udvidede rækkevidde (ovenfor) gløder, som en brøkdel af lysets egen lysstyrke i midten. 0 gør den udvidede rækkevidde usynlig - samme udseende som Min. lysradius = 0." />
   <word en="Pointlight Shadows for Non-Projected Lights" to="Punktlysskygger uden projektion" />
   <word en="S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default." to="S24 - Skygger i realtid fra almindelige lokale punkt-/omnilys (ikke projektører) via optagelse i et cubemap med 6 flader. MEGET EKSPERIMENTEL: betydelig GPU-omkostning, mens den er aktiv, og samlinger mellem fladerne i det manuelle cubemap er en kendt, ikke fuldt løst begrænsning. Slået fra som standard." />
   <word en="Sort mode (0 or 1)" to="Sortering (0 eller 1)" />
@@ -2921,11 +2926,11 @@
   <word en="Shadows in Captures" to="Skygger i optagelser" />
   <word en="Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected." to="Beregner ægte solskygger i optagelser til refleksions-/spejlsonder og 360-optagelser. Slå fra for at spare den omkostning pr. flade i sondetunge øjeblikke (f.eks. lige efter login) - refleksioner og 360-optagelser mister skyggedetaljer, hovedvisningens egne skygger påvirkes ikke." />
   <word en="Reject below" to="Afvis under" />
-  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="Glans på eller under denne værdi giver ingen refleksion. 0 slår bunden fra. Standard 0.65 svarer omtrent til den oprindelige hårdkodede LL-adfærd." />
+  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="Glans på eller under denne værdi giver ingen refleksion. 0 slår bunden fra. Standard 0.65 svarer omtrent til den oprindelige hårdkodede LL-adfærd." />
   <word en="Accept above" to="Accepter over" />
-  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="Glans på eller over denne værdi giver fuld refleksion. Standard 0.65, det samme som Afvis - en hård afskæring, der svarer omtrent til den oprindelige hårdkodede LL-adfærd; adskil de to for en jævn overgang." />
-  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="Metallisk på eller under denne værdi giver ingen refleksion (kun PBR). 0 slår bunden fra. Standard 0.65 svarer omtrent til den oprindelige hårdkodede LL-adfærd." />
-  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="Metallisk på eller over denne værdi giver fuld refleksion (kun PBR). Standard 0.65, det samme som Afvis - en hård afskæring, der svarer omtrent til den oprindelige hårdkodede LL-adfærd; adskil de to for en jævn overgang." />
+  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="Glans på eller over denne værdi giver fuld refleksion. Standard 0.65, det samme som Afvis - en hård afskæring, der svarer omtrent til den oprindelige hårdkodede LL-adfærd; adskil de to for en jævn overgang." />
+  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="Metallisk på eller under denne værdi giver ingen refleksion (kun PBR). 0 slår bunden fra. Standard 0.65 svarer omtrent til den oprindelige hårdkodede LL-adfærd." />
+  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="Metallisk på eller over denne værdi giver fuld refleksion (kun PBR). Standard 0.65, det samme som Afvis - en hård afskæring, der svarer omtrent til den oprindelige hårdkodede LL-adfærd; adskil de to for en jævn overgang." />
   <word en="Normal Map Scale" to="Skala for normal map" />
   <word en="Height-map scale used when generating normal maps from bump textures." to="Højdekortskala, der bruges, når normal maps genereres ud fra bump-teksturer." />
   <word en="Legacy Specular Exponent" to="Ældre spejlingseksponent" />
@@ -2950,9 +2955,9 @@
   <word en="Reflection Color Temperature" to="Refleksionens farvetemperatur" />
   <word en="&lt;1.0=cool/cold moonlight, 1.0=neutral, &gt;1.0=warm golden hour. Artistic color grading." to="&lt;1.0=køligt/koldt måneskin, 1.0=neutral, &gt;1.0=varm gylden time. Kunstnerisk farvegradering." />
   <word en="Gloss Gate Reject below (0=off)" to="Glansport: afvis under (0=fra)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="Vandets EGEN glansport for refleksion - uafhængig af den fælles på fanen Materialer. 0 (standard) slår den fra, den kanoniske oprindelige LL-adfærd - vand har aldrig haft glansport upstream. Vandets glans følger den aktive vandpresets sløringsmultiplikator, ikke en fast konstant nær 1.0, så en port indstillet til alt andet kan med rette klippe det." />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="Vandets EGEN glansport for refleksion - uafhængig af den fælles på fanen Materialer. 0 (standard) slår den fra, den kanoniske oprindelige LL-adfærd - vand har aldrig haft glansport upstream. Vandets glans følger den aktive vandpresets sløringsmultiplikator, ikke en fast konstant nær 1.0, så en port indstillet til alt andet kan med rette klippe det." />
   <word en="Gloss Gate Accept above (0=off)" to="Glansport: accepter over (0=fra)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff." to="Vandets EGEN glansport for refleksion - uafhængig af den fælles på fanen Materialer. 0 (standard) slår den fra, den kanoniske oprindelige LL-adfærd. Adskilt fra Afvis for en jævn overgang i stedet for en hård afskæring." />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour. Separate from Reject for a smooth ramp instead of a hard cutoff." to="Vandets EGEN glansport for refleksion - uafhængig af den fælles på fanen Materialer. 0 (standard) slår den fra, den kanoniske oprindelige LL-adfærd. Adskilt fra Afvis for en jævn overgang i stedet for en hård afskæring." />
   <word en="Red Channel" to="Rød kanal" />
   <word en="Red tint (1.0=neutral, &lt;1.0=less red, &gt;1.0=more red)" to="Rød farvetoning (1.0=neutral, &lt;1.0=mindre rød, &gt;1.0=mere rød)" />
   <word en="Green Channel" to="Grøn kanal" />
@@ -3555,4 +3560,12 @@
   <word en="Start recording" to="Start optagelse" />
   <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="I OBS: Tools, WebSocket Server Settings. Se S24-guiden, OBS Recording." />
   <word en="Password" to="Adgangskode" />
+  <word en="Window buttons" to="Vinduesknapper" />
+  <word en="Themed" to="Tema" />
+  <word en="Standard" to="Standard" />
+  <word en="Greyscale" to="Gråtoner" />
+  <word en="Round" to="Runde" />
+  <word en="Minimal" to="Minimal" />
+  <word en="[COUNT] year" to="[COUNT] år" />
+  <word en="[COUNT] years" to="[COUNT] år" />
 </words>

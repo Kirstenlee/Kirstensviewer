@@ -303,7 +303,7 @@
          border="false"
          bevel_style="none"
          follows="all"
-         label="FAVORITES"
+         label="FAVOURITES"
          help_topic="recent_inventory_tab"
          layout="topleft"
          name="Favorites"

@@ -185,7 +185,7 @@
              top="4"
              name="favorite"
              image_drag_indication="Accordion_ArrowOpened_Off"
-             tool_tip="Drag Landmarks here for quick access to your favorite places in Second Life!"
+             tool_tip="Drag Landmarks here for quick access to your favourite places in Second Life!"
              width="310">
             <label
              follows="left|top"
@@ -194,18 +194,18 @@
              left="10"
 			 name="favorites_bar_label"
 			 text_color="UiText"
-			 tool_tip="Drag Landmarks here for quick access to your favorite places in Second Life!"
+			 tool_tip="Drag Landmarks here for quick access to your favourite places in Second Life!"
 			 top="13"
 			 valign="bottom"
 			 width="310">
-              Places you save to your favorites bar will appear here.
+              Places you save to your favourites bar will appear here.
             </label>
               <!-- More button actually is a text box. -->
               <more_button
                 follows="left|bottom"
                 name=">>"
                 tab_stop="false"
-                tool_tip="Show more of My Favorites"
+                tool_tip="Show more of My Favourites"
                 top="13"
                 width="50"
                 bottom="0"

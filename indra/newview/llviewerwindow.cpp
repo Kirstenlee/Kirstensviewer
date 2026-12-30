@@ -5131,12 +5131,12 @@ void LLViewerWindow::movieSize(S32 new_width, S32 new_height)
 	}
 }
 
-bool LLViewerWindow::saveSnapshot(const std::string& filepath, S32 image_width, S32 image_height, bool show_ui, bool show_hud, bool do_rebuild, bool show_balance, LLSnapshotModel::ESnapshotFormat format)
+bool LLViewerWindow::saveSnapshot(const std::string& filepath, S32 image_width, S32 image_height, bool show_ui, bool show_hud, bool do_rebuild, bool show_balance, LLSnapshotModel::ESnapshotFormat format, bool raw_pixels)
 {
 	LL_INFOS() << "Saving snapshot to: " << filepath << LL_ENDL;
 
 	LLPointer<LLImageRaw> raw = new LLImageRaw;
-	bool success = rawSnapshot(raw, image_width, image_height, true, show_ui, show_hud, do_rebuild, false /*no_post*/, show_balance);
+	bool success = rawSnapshot(raw, image_width, image_height, false /*crop, never stretch [LL]*/, show_ui, show_hud, do_rebuild, false /*no_post*/, show_balance, nullptr, nullptr, raw_pixels);
 
 	if (success)
 	{
@@ -5240,11 +5240,16 @@ private:
 // the results over to the final raw image.
 // [S24] One frame at window size: cropped to the requested shape, then scaled to the requested size.
 static bool snapshot_window_frame(LLImageRaw* raw, S32 image_width, S32 image_height, S32 window_width, S32 window_height,
-	bool keep_window_aspect, bool show_ui, bool do_rebuild)
+	bool keep_window_aspect, bool show_ui, bool do_rebuild, bool raw_pixels)
 {
 	S32 crop_width = window_width;
 	S32 crop_height = window_height;
-	if (!keep_window_aspect || image_width > window_width || image_height > window_height)
+	if (raw_pixels) // exactly the pixels asked for, from the middle
+	{
+	crop_width = image_width;
+		crop_height = image_height;
+	}
+	else if (!keep_window_aspect || image_width > window_width || image_height > window_height)
 	{
 		const F32 ratio = llmin((F32)window_width / image_width, (F32)window_height / image_height);
 		crop_width = llmin((S32)(ratio * image_width), window_width);
@@ -5308,11 +5313,11 @@ static bool snapshot_window_frame(LLImageRaw* raw, S32 image_width, S32 image_he
 		}
 	}
 
-	return (crop_width == image_width && crop_height == image_height) || raw->scale(image_width, image_height);
+	return (crop_width == image_width && crop_height == image_height) || KVSnapshotCapture::resize(raw, image_width, image_height);
 }
 
 bool LLViewerWindow::rawSnapshot(LLImageRaw* raw, S32 image_width, S32 image_height,
-	bool keep_window_aspect, bool show_ui, bool show_hud, bool do_rebuild, bool no_post, bool show_balance, KVSnapshotCapture::HDRImage* hdr, const KVSnapshotCapture::Stereo* stereo)
+	bool keep_window_aspect, bool show_ui, bool show_hud, bool do_rebuild, bool no_post, bool show_balance, KVSnapshotCapture::HDRImage* hdr, const KVSnapshotCapture::Stereo* stereo, bool raw_pixels)
 {
 	if (!raw || image_width <= 0 || image_height <= 0)
 	{
@@ -5376,12 +5381,15 @@ bool LLViewerWindow::rawSnapshot(LLImageRaw* raw, S32 image_width, S32 image_hei
 
 	// [S24] A picture larger than the render buffers, or one wanting HDR, is woven from several frames
 	// at the normal size. The renderer is never resized for it: that teardown is a driver TDR risk.
+	// Raw pixels only for a picture that fits the window; EXR still needs its woven frames
+	const bool raw_fits = raw_pixels && !hdr && image_width <= window_rect.getWidth() && image_height <= window_rect.getHeight();
+
 	bool ok = false;
 	if (!show_ui && stereo)
 	{
 		ok = KVSnapshotCapture::capture_stereo(raw, image_width, image_height, do_rebuild, *stereo);
 	}
-	else if (!show_ui &&
+	else if (!show_ui && !raw_fits &&
 		(hdr || image_width > (S32)gPipeline.mRT->screen.getWidth() || image_height > (S32)gPipeline.mRT->screen.getHeight()))
 	{
 		ok = KVSnapshotCapture::capture(raw, image_width, image_height, do_rebuild, rebuilt, hdr);
@@ -5394,7 +5402,7 @@ bool LLViewerWindow::rawSnapshot(LLImageRaw* raw, S32 image_width, S32 image_hei
 			KVSnapshotCapture::settle(do_rebuild, true);
 		}
 		ok = snapshot_window_frame(raw, image_width, image_height, window_rect.getWidth(), window_rect.getHeight(),
-			keep_window_aspect, show_ui, do_rebuild);
+			keep_window_aspect, show_ui, do_rebuild, raw_fits);
 	}
 
 	gDisplaySwapBuffers = false;

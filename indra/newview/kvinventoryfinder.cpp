@@ -129,7 +129,7 @@ struct KVFinderView::Impl
     S32 foot() const { return lh + 10; }
     S32 typesCard() const { return 10 + lh + 8 + ((kTypeCount + 2) / 3) * (tile() + 6) - 6 + 10; }
     S32 showCard() const { return 10 + lh + 8 + rowH() * 3 + 10; }
-    S32 timeCard() const { return 10 + lh + 8 + rowH() + 22 + (lh + 12) + 10 + (lh + 14) + 10; }
+    S32 timeCard() const { return 10 + lh + 8 + rowH() + 22 + (lh + 12) + 10 + (lh + 14) * 2 + 6 + 10; }
     S32 summaryHeight() const { return lh * 2 + 18; }
     S32 contentHeight() const
     {
@@ -362,9 +362,11 @@ void KVFinderView::draw()
     // ---- time ----
     LLSpinCtrl* days = m.find<LLSpinCtrl>("spin_days_ago");
     LLSpinCtrl* hours = m.find<LLSpinCtrl>("spin_hours_ago");
+    LLSpinCtrl* years = m.find<LLSpinCtrl>("spin_years_ago");
     LLRadioGroup* direction = m.find<LLRadioGroup>("date_search_direction");
     const bool since_logoff = m.box(kSwitchBox[SW_LOGOFF]);
     const S32 day_count = days ? (S32)days->get() : 0;
+    const S32 year_count = years ? (S32)years->get() : 0;
     const S32 hour_count = hours ? (S32)hours->get() : 0;
     const S32 dir_index = direction ? direction->getSelectedIndex() : 0;
     {
@@ -421,6 +423,8 @@ void KVFinderView::draw()
             };
             const S32 after_days = stepper(card.mLeft + 10, 0, day_count, kvtr("DAYS"));
             stepper(after_days + 18, 1, hour_count, kvtr("HOURS"));
+            ry -= h + 6;
+            stepper(card.mLeft + 10, 2, year_count, kvtr("YEARS"));
             ry -= h;
         }
         y -= ch + 10;
@@ -441,15 +445,21 @@ void KVFinderView::draw()
         line += ", ";
         line += me && others ? kvtr("made by anyone") : (me ? kvtr("made by you") : (others ? kvtr("made by others") : kvtr("made by nobody")));
         if (since_logoff) { line += ", " + kvtr("since logoff"); }
-        else if (day_count > 0 || hour_count > 0)
+        else if (year_count > 0 || day_count > 0 || hour_count > 0)
         {
             std::string age;
+            if (year_count > 0)
+            {
+                const std::string n = llformat("%d", year_count);
+                age = year_count == 1 ? kvtrf("[COUNT] year", { { "[COUNT]", n } }) : kvtrf("[COUNT] years", { { "[COUNT]", n } });
+            }
             if (day_count > 0)
             {
+                if (!age.empty()) { age += " "; }
                 const std::string n = llformat("%d", day_count);
-                age = day_count == 1 ? kvtrf("[COUNT] day", { { "[COUNT]", n } }) : kvtrf("[COUNT] days", { { "[COUNT]", n } });
+                age += day_count == 1 ? kvtrf("[COUNT] day", { { "[COUNT]", n } }) : kvtrf("[COUNT] days", { { "[COUNT]", n } });
             }
-            if (day_count > 0 && hour_count > 0) { age += " "; }
+            if (!age.empty() && hour_count > 0) { age += " "; }
             if (hour_count > 0)
             {
                 const std::string n = llformat("%d", hour_count);
@@ -489,7 +499,7 @@ void KVFinderView::draw()
         const bool me = m.box(kSwitchBox[SW_ME]);
         const bool others = m.box(kSwitchBox[SW_OTHERS]);
         const bool none = types_on == 0 || (!me && !others);
-        const bool filtered = !(types_on == kTypeCount && me && others && !since_logoff && day_count == 0 && hour_count == 0 && !m.box(kSwitchBox[SW_EMPTY]));
+        const bool filtered = !(types_on == kTypeCount && me && others && !since_logoff && year_count == 0 && day_count == 0 && hour_count == 0 && !m.box(kSwitchBox[SW_EMPTY]));
         const std::string line = none ? kvtr("Nothing matches this filter") : (filtered ? kvtr("The list is filtered") : kvtr("Showing everything"));
         fillCircle(pad + 4.f, (F32)(h / 2), 3.5f, none ? kWarn : kvpalette::tone(kvpalette::T_GOOD));
         addText(m.text, line, sm, pad + 14, h / 2, kDim, DXFont::LEFT, DXFont::VCENTER);
@@ -536,10 +546,10 @@ void KVFinderView::Impl::press(const Hit& h)
         break;
     case H_STEP:
     {
-        LLSpinCtrl* spin = find<LLSpinCtrl>(h.a == 0 ? "spin_days_ago" : "spin_hours_ago");
+        LLSpinCtrl* spin = find<LLSpinCtrl>(h.a == 0 ? "spin_days_ago" : (h.a == 1 ? "spin_hours_ago" : "spin_years_ago"));
         if (spin)
         {
-            spin->set(std::max(0.f, spin->get() + (F32)h.b));
+            spin->set(std::clamp(spin->get() + (F32)h.b, 0.f, h.a == 2 ? 100.f : F32_MAX));
             // the spinner's own commit rolls 24 hours into a day and clears Since logoff
             spin->onCommit();
         }

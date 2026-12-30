@@ -1330,6 +1330,16 @@ S32 LLFloaterSnapshot::notify(const LLSD& info)
 		return 1;
 	}
 
+	if (info.has("raw-pixels-change"))
+	{
+	    if (LLSnapshotLivePreview* previewp = getPreviewView())
+	    {
+	        previewp->updateSnapshot(true, true);
+	        ((Impl*)impl)->checkAutoSnapshot(previewp, true);
+	    }
+	    return 1;
+	}
+
 	if (info.has("image-quality-change"))
 	{
 		((Impl*)impl)->onImageQualityChange(this, info["image-quality-change"].asInteger());
@@ -1693,7 +1703,7 @@ void LLFloaterSnapshot::onInterpTick()
 				filepath,
 				img_w, img_h,
 				/*show_ui*/ false, /*show_hud*/ false,
-				/*do_rebuild*/ false, /*show_balance*/ false, fmt);
+				/*do_rebuild*/ false, /*show_balance*/ false, fmt, gSavedSettings.getBOOL("SnapshotRawPixels"));
 
 			self->mInterpCurStep++;
 			if (self->mInterpCurStep >= self->mInterpTotalSteps)

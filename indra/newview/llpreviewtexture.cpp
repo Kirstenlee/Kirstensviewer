@@ -109,6 +109,12 @@ void LLPreviewTexture::populateRatioList()
     // Fill in ratios list with common aspect ratio values
     mRatiosList.clear();
     mRatiosList.push_back(LLTrans::getString("Unconstrained"));
+    mRatiosList.push_back("1:2"); // [LL] portrait shapes
+    mRatiosList.push_back("9:16");
+    mRatiosList.push_back("10:16");
+    mRatiosList.push_back("2:3");
+    mRatiosList.push_back("7:10");
+    mRatiosList.push_back("3:4");
     mRatiosList.push_back("1:1");
     mRatiosList.push_back("4:3");
     mRatiosList.push_back("10:7");

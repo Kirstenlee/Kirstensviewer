@@ -169,6 +169,17 @@ void LLControlAvatar::matchVolumeTransform()
         else
         {
             getNewConstraintFixups(new_pos_fixup, new_scale_fixup);
+
+            // [LL] one scale fix per extents recalculation: reapplied to stale extents it shrinks and grows
+            const U32 generation = getAnimExtentsGeneration();
+            if (generation == mScaleFixupExtentsGeneration)
+            {
+                new_scale_fixup = mScaleConstraintFixup;
+            }
+            else if (box_valid_and_non_zero(getLastAnimExtents()))
+            {
+                mScaleFixupExtentsGeneration = generation;
+            }
         }
         mPositionConstraintFixup = new_pos_fixup;
         mScaleConstraintFixup = new_scale_fixup;

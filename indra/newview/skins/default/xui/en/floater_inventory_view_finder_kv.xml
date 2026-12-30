@@ -73,5 +73,13 @@
    max_val="240000"
    name="spin_days_ago"
    width="64" />
+  <spinner
+   height="16"
+   increment="1"
+   initial_value="0"
+   layout="topleft"
+   max_val="100"
+   name="spin_years_ago"
+   width="64" />
  </panel>
 </floater>

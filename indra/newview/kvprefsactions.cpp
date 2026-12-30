@@ -738,6 +738,12 @@ void deleteTranscripts()
 // [LL] search filters stay within what the account may see
 void onChangeMaturity()
 {
+    // [LL] before the login response the access is still the PG default, not the account's
+    if (LLStartUp::getStartupState() < STATE_LOGIN_PROCESS_RESPONSE)
+    {
+        return;
+    }
+
     // Update Legacy Search maturity settings
     bool can_access_mature = gAgent.canAccessMature();
     bool can_access_adult  = gAgent.canAccessAdult();

@@ -84,7 +84,7 @@
       <check_box label="Thirds" layout="topleft" height="16" left="10" top_pad="2" width="95" control_name="SnapshotGuideThirds" name="guide_thirds_check" tool_tip="Rule-of-thirds grid" />
       <check_box label="Golden" layout="topleft" height="16" left_pad="0" top_delta="0" width="95" control_name="SnapshotGuideGolden" name="guide_golden_check" tool_tip="Golden ratio (phi) grid" />
       <check_box label="Diagonals" layout="topleft" height="16" left="10" top_pad="1" width="95" control_name="SnapshotGuideDiagonals" name="guide_diagonals_check" tool_tip="Corner-to-corner diagonal lines" />
-      <check_box label="Center" layout="topleft" height="16" left_pad="0" top_delta="0" width="95" control_name="SnapshotGuideCenter" name="guide_center_check" tool_tip="Center crosshair" />
+      <check_box label="Centre" layout="topleft" height="16" left_pad="0" top_delta="0" width="95" control_name="SnapshotGuideCenter" name="guide_center_check" tool_tip="Centre crosshair" />
       <check_box label="Safe 16:9" layout="topleft" height="16" left="10" top_pad="1" width="95" control_name="SnapshotGuideSafe169" name="guide_safe_169_check" tool_tip="16:9 safe-area frame" />
       <check_box label="Safe 4:3" layout="topleft" height="16" left_pad="0" top_delta="0" width="95" control_name="SnapshotGuideSafe43" name="guide_safe_43_check" tool_tip="4:3 safe-area frame" />
       <check_box label="Safe 1:1" layout="topleft" height="16" left="10" top_pad="1" width="95" control_name="SnapshotGuideSafe11" name="guide_safe_11_check" tool_tip="1:1 (square) safe-area frame" />

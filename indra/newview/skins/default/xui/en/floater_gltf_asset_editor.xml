@@ -73,7 +73,7 @@
              height="10"
              layout="topleft"
              name="label position"
-             tool_tip="Position (meters)"
+             tool_tip="Position (metres)"
              left_pad="8"
              top_delta="0"
              width="121">
@@ -146,7 +146,7 @@
              left_pad="8"
              top_delta="0"
              name="label size"
-             tool_tip="Size (meters)"
+             tool_tip="Size (metres)"
              width="121">
                 Size (m)
             </text>

@@ -628,7 +628,7 @@
      control_name="CreateToolCopyCenters"
      height="19"
      initial_value="true"
-     label="Center Copy"
+     label="Centre Copy"
      layout="topleft"
      left_delta="18"
      name="checkbox copy centers"
@@ -1340,7 +1340,7 @@ even though the user gets a free copy.
              type="string"
              length="1"
              name="label position"
-             tool_tip="Position (meters)"
+             tool_tip="Position (metres)"
              font="DejaVu"
              font.size="LSmall" >
                 Position (m)
@@ -1387,7 +1387,7 @@ even though the user gets a free copy.
              type="string"
              length="1"
              name="label size"
-             tool_tip="Size (meters)"
+             tool_tip="Size (metres)"
              font="DejaVu"
              font.size="LSmall" >
                 Size (m)

@@ -41,6 +41,7 @@ class LLWebRTCProtocolParser;
 #include "llparcel.h"
 #include "llmutelist.h"
 #include <queue>
+#include "httpcommon.h"
 #include "workqueue.h"
 #include "boost/json.hpp"
 
@@ -674,7 +675,18 @@ class LLVoiceWebRTCConnection :
     // waits on.
     bool isClosed() const { return mVoiceConnectionState == VOICE_STATE_CLOSED; }
 
-    void OnVoiceConnectionRequestSuccess(const LLSD &body);
+    // A provisioning request made during 'attempt' succeeded, or failed.
+    void OnVoiceConnectionRequestSuccess(const LLSD &body, U32 attempt);
+    void OnVoiceConnectionRequestFailure(const LLCore::HttpStatus &status, U32 attempt);
+
+    // Whether a provisioning result from 'attempt' is too late to use: the
+    // connection is closing or restarting, or has already restarted.
+    bool isStaleProvisioning(U32 attempt) const;
+
+    // Retries after a failed provisioning attempt.  A transient failure is
+    // retried without reporting an error, which would hang up the call,
+    // unless there have already been several in a row.
+    void retryAfterProvisioningFailure(LLVoiceClientStatusObserver::EStatusType status, bool transient);
 
     void resetConnectionStats();
 
@@ -728,6 +740,19 @@ class LLVoiceWebRTCConnection :
 
     static void breakVoiceConnectionCoro(connectionPtr_t connection);
 
+    // Logs a viewer session out that the connection no longer wants: one the
+    // provisioning answer gave after the connection started closing.
+    static void logoutStaleSessionCoro(connectionPtr_t connection, LLUUID viewer_session);
+
+    // Asks the region to end a viewer session on the server.  Returns once
+    // the request completes, or at once if the region can't be asked.
+    static void postLogout(connectionPtr_t connection, const LLUUID& viewer_session);
+
+    // For requests and callbacks that complete asynchronously: restarts the
+    // connection, unless it is already closing or restarting.  Going back to
+    // SESSION_RETRY from there would run the teardown again.
+    void retryUnlessStopping();
+
     LLVoiceClientStatusObserver::EStatusType mCurrentStatus;
 
     LLUUID mRegionID;
@@ -749,6 +774,11 @@ class LLVoiceWebRTCConnection :
                            // waited since our last attempt to connect.
     F32  mRetryWaitSecs;   // number of seconds to wait before next retry
 
+    // Counts connection attempts (START_SESSION), so a provisioning result
+    // from an earlier attempt can be told from one for this attempt.
+    U32  mProvisioningAttempt;
+    // Transient provisioning failures in a row that weren't reported.
+    S32  mQuietProvisioningFailures;
 
 
     std::vector<llwebrtc::LLWebRTCIceCandidate> mIceCandidates;

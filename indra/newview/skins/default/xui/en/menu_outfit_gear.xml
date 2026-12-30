@@ -50,7 +50,7 @@
         function="Gear.Thumbnail" />
     </menu_item_call>
     <menu_item_call
-     label="Add to favorite outfits"
+     label="Add to favourite outfits"
      layout="topleft"
      name="favorites_add">
        <on_visible
@@ -60,7 +60,7 @@
         function="Gear.Favorite" />
     </menu_item_call>
     <menu_item_call
-     label="Remove from favorite outfits"
+     label="Remove from favourite outfits"
      layout="topleft"
      name="favorites_remove">
        <on_visible

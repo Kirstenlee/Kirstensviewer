@@ -259,7 +259,7 @@ Text: [MSG_DESCRIPTION]
          name="Fraud__US$"
          value="50" />       
         <combo_box.item
-         label="Harassment &gt; Targeted behavior intended to disrupt"
+         label="Harassment &gt; Targeted behaviour intended to disrupt"
          name="Harassment__Solicting_inciting_others_to_violate_ToS"
          value="55" />       
         <combo_box.item

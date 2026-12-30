@@ -126,7 +126,7 @@ bool isMarketplaceSendAction(const std::string& action)
 
 bool isPanelActive(const std::string& panel_name)
 {
-    LLInventoryPanel *active_panel = LLInventoryPanel::getActiveInventoryPanel(false);
+    LLInventoryPanel *active_panel = LLInventoryPanel::getActiveInventoryPanel(false, false); // [LL] only looking
     return (active_panel && (active_panel->getName() == panel_name));
 }
 

@@ -34,6 +34,7 @@
 #include "llappviewer.h"
 #include "llcolorswatch.h"
 #include "llcombobox.h"
+#include "lldbstrings.h"
 #include "llfloaterreg.h"
 #include "llfilesystem.h"
 #include "llgltfmateriallist.h"
@@ -1353,18 +1354,12 @@ bool LLMaterialEditor::decodeAsset(const std::vector<char>& buffer)
 
     const std::string& data = asset["data"];
 
-    tinygltf::TinyGLTF loader;
     tinygltf::Model model_in;
     std::string error_msg;
     std::string warn_msg;
 
-    if (!loader.LoadASCIIFromString(
-            &model_in,
-            &error_msg,
-            &warn_msg,
-            data.c_str(),
-            static_cast<unsigned int>(data.length()),
-            ""))
+    // S24 : asset data is untrusted, nothing it names is opened or decoded
+    if (!LLTinyGLTFHelper::loadModelFromUntrustedString(data, model_in, warn_msg, error_msg))
         return false;
 
     return setFromGltfModel(model_in, 0, true);
@@ -1412,7 +1407,10 @@ const std::string LLMaterialEditor::buildMaterialDescription()
     // str() - error: lvalue reference to type 'basic_string<...>' cannot bind to a
     // temporary of type 'basic_string<...>'
     std::string inv_desc = desc.str();
-    LLInventoryObject::correctInventoryName(inv_desc);
+    // description rules and length: the name rules cut it to half
+    LLInventoryItem::correctInventoryDescription(inv_desc);
+    LLStringUtil::trim(inv_desc);
+    LLStringUtil::truncate(inv_desc, DB_INV_ITEM_DESC_STR_LEN);
 
     // trim last char if it's a ',' in case there is no normal texture
     // present and the code above inserts one

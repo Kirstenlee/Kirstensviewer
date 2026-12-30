@@ -560,7 +560,13 @@ void KVInventoryFoot::draw()
     const F32 pulse = fetching ? 0.55f + 0.45f * (F32)std::sin(LLTimer::getElapsedSeconds().value() * 5.0) : 1.f;
     fillCircle(12.f, (F32)mid, 3.f, fetching ? withAlpha(kvpalette::tone(kvpalette::T_WARN), pulse) : kvpalette::tone(kvpalette::T_GOOD), 10);
     kvui::TextList text;
-    addText(text, fitText(sm, line, std::max(20, rect.getWidth() - 34)), sm, 22, mid, fetching ? kvpalette::tone(kvpalette::T_WARN) : kDim, DXFont::LEFT, DXFont::VCENTER);
+    // [S24] a filter left on is easy to forget: say so, in the theme colour (the Worn tab is a filter by nature)
+    LLPanelMainInventory* main = dynamic_cast<LLPanelMainInventory*>(inv);
+    LLInventoryPanel* panel = main ? main->getActivePanel() : nullptr;
+    const bool filtered = panel && panel->getName() != "Worn Items" && panel->getFilter().isNonTextFilterActive();
+    const std::string shown = filtered ? kvtr("The list is filtered") + "  -  " + line : line;
+    addText(text, fitText(sm, shown, std::max(20, rect.getWidth() - 34)), sm, 22, mid,
+        fetching ? kvpalette::tone(kvpalette::T_WARN) : (filtered ? a : kDim), DXFont::LEFT, DXFont::VCENTER);
     flushText(text);
 }
 

@@ -396,6 +396,7 @@ public:
     void notifyMeshLoaded();
     void notifySkinInfoLoaded(const LLMeshSkinInfo* skin);
     void notifySkinInfoUnavailable();
+    void reloadMesh(); // [S24] asks again for whatever of the mesh failed or never arrived
     void onMeshLODUnavailable(const LLVolumeParams& mesh_params, S32 failed_lod);
 
     // Returns 'true' iff the media data for this object is in flight

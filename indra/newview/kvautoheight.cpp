@@ -49,6 +49,7 @@ namespace
     constexpr F32 AGREE = 0.01f;        // two measurements this close are believed
     constexpr F32 TOLERANCE = 0.005f;   // smaller errors are left alone
     constexpr F32 RAMP = 0.6f;          // seconds taken to move to a new height
+    constexpr F32 SINK = 0.3f;          // a visible surface further below the one walked on is a miss
 
     struct Sole
     {
@@ -210,7 +211,8 @@ namespace
                 LLSpatialPartition* partition = region->getSpatialPartition(index);
                 if (!partition) { continue; }
                 LLVector4a hit;
-                if (partition->lineSegmentIntersect(start, end, false, false, true, false, nullptr, &hit, nullptr, nullptr, nullptr))
+                // ignoring visibility: a floor the camera is not looking at is still a floor
+                if (partition->lineSegmentIntersect(start, end, false, false, true, false, nullptr, &hit, nullptr, nullptr, nullptr, true))
                 {
                     end = hit;      // only something higher counts from here
                     hit_any = true;
@@ -219,6 +221,20 @@ namespace
         }
         floor_z = end.getF32ptr()[VZ];
         return hit_any;
+    }
+
+    // height of the surface the region is standing the avatar on, under a point
+    bool walkedOn(const LLVector3& point, F32& walk_z)
+    {
+        const LLVector4& plane = gAgentAvatarp->mFootPlane;
+        LLViewerRegion* region = gAgentAvatarp->getRegion();
+        if (!region || plane.isExactlyClear() || plane.mV[VZ] < 0.5f) { return false; }
+        const LLVector3 origin = region->getOriginAgent();
+        const LLVector3 local = point - origin;
+        // the reported plane sits about 5 cm high
+        walk_z = (plane.mV[VW] - plane.mV[VX] * local.mV[VX] - plane.mV[VY] * local.mV[VY]) / plane.mV[VZ]
+            - 0.05f + origin.mV[VZ];
+        return true;
     }
 
     // how far the lower sole is above the floor, negative when sunk into it
@@ -233,8 +249,18 @@ namespace
         F32 gap = NONE;
         for (const Sole& sole : soles)
         {
+            if (!sole.found) { continue; }
             F32 floor_z = 0.f;
-            if (sole.found && floorUnder(sole.point, from, floor_z)) { gap = llmin(gap, sole.point.mV[VZ] - floor_z); }
+            F32 walk_z = 0.f;
+            bool found = floorUnder(sole.point, from, floor_z);
+            // Invisible or click-through floors let the probe carry on to whatever lies below, which
+            // would bury the avatar. The surface walked on is the limit.
+            if (walkedOn(sole.point, walk_z) && (!found || floor_z < walk_z - SINK))
+            {
+                floor_z = walk_z;
+                found = true;
+            }
+            if (found) { gap = llmin(gap, sole.point.mV[VZ] - floor_z); }
         }
         return gap;
     }

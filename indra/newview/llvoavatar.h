@@ -502,7 +502,12 @@ public:
     void                resetVisualParams();
     void                applyDefaultParams();
     void                resetSkeleton(bool reset_animations);
-    void                requestAppearanceAgain(); // [S24] pie menu: fetch the baked textures again and have the sim resend the appearance
+    void                reloadAvatar(); // [S24] refetches another avatar's textures, meshes and appearance
+
+    // [S24] has the region send everything around us again, to bring in attachments that never arrived
+    static bool         startSceneRefresh();
+    static void         updateSceneRefresh(); // once per frame
+    bool                mSceneRefreshTried = false; // counted once: a refresh did or did not help
 
     LLVector3           mCurRootToHeadOffset;
     LLVector3           mTargetRootToHeadOffset;
@@ -776,6 +781,7 @@ public:
     S32         mLastImpostorUpdateReason;
     F32SecondsImplicit mLastImpostorUpdateFrameTime;
     const LLVector3*  getLastAnimExtents() const { return mLastAnimExtents; }
+    U32               getAnimExtentsGeneration() const { return mAnimExtentsGeneration; } // [LL] counts full recalculations
     void        setNeedsExtentUpdate(bool val) { mNeedsExtentUpdate = val; }
 
 private:
@@ -785,6 +791,7 @@ private:
     // idleUpdateMisc(). Not clear it serves any purpose.
     bool        mNeedsAnimUpdate;
     bool        mNeedsExtentUpdate;
+    U32         mAnimExtentsGeneration = 0;
     LLVector3   mImpostorAngle;
     F32         mImpostorDistance;
     F32         mImpostorPixelArea;

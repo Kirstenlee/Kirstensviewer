@@ -230,7 +230,7 @@
              left_pad="0"
              name="meters"
              width="60">
-                Meters
+                Metres
             </text>
             <button
              follows="top|left"

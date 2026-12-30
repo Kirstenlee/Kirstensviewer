@@ -1484,7 +1484,7 @@
   <key>CameraFocalLength</key>
   <map>
     <key>Comment</key>
-    <string>Camera focal length for DoF effect (in millimeters)</string>
+    <string>Camera focal length for DoF effect (in millimetres)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -1550,7 +1550,7 @@
   <key>CameraFramingType</key>
   <map>
     <key>Comment</key>
-    <string>Type of framing guide: 0=Rule of Thirds, 1=Golden Ratio, 2=Center Cross, 3=Safe Zones, 4=Diagonal, 5=Triangle</string>
+    <string>Type of framing guide: 0=Rule of Thirds, 1=Golden Ratio, 2=Centre Cross, 3=Safe Zones, 4=Diagonal, 5=Triangle</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -2839,7 +2839,7 @@
   <key>EffectScriptChatParticles</key>
   <map>
     <key>Comment</key>
-    <string>1 = normal behavior, 0 = disable display of swirling lights when scripts communicate</string>
+    <string>1 = normal behaviour, 0 = disable display of swirling lights when scripts communicate</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -4372,7 +4372,7 @@
   <key>GridDrawSize</key>
   <map>
     <key>Comment</key>
-    <string>Visible extent of 2D snap grid (meters)</string>
+    <string>Visible extent of 2D snap grid (metres)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -4405,7 +4405,7 @@
   <key>GridResolution</key>
   <map>
     <key>Comment</key>
-    <string>Size of single grid step (meters)</string>
+    <string>Size of single grid step (metres)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -4526,7 +4526,7 @@
   <key>HeightUnits</key>
   <map>
     <key>Comment</key>
-    <string>Determines which metric units are used: 1(TRUE) for meter and 0(FALSE) for foot.</string>
+    <string>Determines which metric units are used: 1(TRUE) for metre and 0(FALSE) for foot.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -4911,7 +4911,7 @@
   <key>InventoryAddAttachmentBehavior</key>
   <map>
     <key>Comment</key>
-    <string>Defines behavior when hitting return on an inventory item</string>
+    <string>Defines behaviour when hitting return on an inventory item</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -4977,7 +4977,7 @@
   <key>InventoryFavoritesColorText</key>
   <map>
     <key>Comment</key>
-    <string>render favorite items using InventoryFavoriteText as color</string>
+    <string>render favourite items using InventoryFavoriteText as color</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -4988,7 +4988,7 @@
   <key>InventoryFavoritesUseHollowStar</key>
   <map>
     <key>Comment</key>
-    <string>Show star near folders that contain favorites</string>
+    <string>Show star near folders that contain favourites</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -4999,7 +4999,7 @@
   <key>InventoryFavoritesUseStar</key>
   <map>
     <key>Comment</key>
-    <string>Show star near favorited items in inventory</string>
+    <string>Show star near favourited items in inventory</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -5087,7 +5087,7 @@
   <key>InventoryShowFavoritesTab</key>
   <map>
     <key>Comment</key>
-    <string>Show/hide Favorites tab in the Inventory floater</string>
+    <string>Show/hide Favourites tab in the Inventory floater</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -6561,7 +6561,7 @@
   <key>KVRAMStatsCompact</key>
   <map>
     <key>Comment</key>
-    <string>RAM Cache Statistics: show only the RAM and hit rate meters and three readouts.</string>
+    <string>RAM Cache Statistics: show only the RAM and hit rate metres and three readouts.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -6634,6 +6634,17 @@
     <string>U32</string>
     <key>Value</key>
     <integer>2</integer>
+  </map>
+  <key>SnapshotRawPixels</key>
+  <map>
+    <key>Comment</key>
+    <string>A snapshot that fits the window takes screen pixels from the middle of the view, without resizing</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
   </map>
   <key>KeepAspectForSnapshot</key>
   <map>
@@ -6809,7 +6820,7 @@
     <key>Type</key>
     <string>String</string>
     <key>Value</key>
-    <string>S24 Reference</string>
+    <string>Aero24 (default)</string>
   </map>
   <key>KVThemeLight</key>
   <map>
@@ -8365,7 +8376,7 @@
   <key>MaxDragDistance</key>
   <map>
     <key>Comment</key>
-    <string>Maximum allowed translation distance in a single operation of translate tool (meters from start point)</string>
+    <string>Maximum allowed translation distance in a single operation of translate tool (metres from start point)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -8409,7 +8420,7 @@
   <key>MaxSelectDistance</key>
   <map>
     <key>Comment</key>
-    <string>Maximum allowed selection distance (meters from avatar)</string>
+    <string>Maximum allowed selection distance (metres from avatar)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -8882,7 +8893,7 @@
   <key>MiniMapAutoCenter</key>
   <map>
     <key>Comment</key>
-    <string>Center the focal point of the minimap.</string>
+    <string>Centre the focal point of the minimap.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -9055,6 +9066,17 @@
     <key>Value</key>
     <integer>1</integer>
   </map>
+  <key>KVWindowButtonStyle</key>
+  <map>
+    <key>Comment</key>
+    <string>Look of the window title buttons. 0 - themed, 1 - standard, 2 - greyscale, 3 - round, 4 - minimal</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>S32</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
   <key>KVButtonStyle</key>
   <map>
     <key>Comment</key>
@@ -9069,7 +9091,7 @@
   <key>MouseWarpMode</key>
   <map>
     <key>Comment</key>
-    <string>Controls warping of the mouse to the center of the screen during alt-zoom and mouse look. Useful with certain input devices, mouse sharing programs like Synergy, or running under Parallels. 0 - automatic, 1 - on, 2 - off</string>
+    <string>Controls warping of the mouse to the centre of the screen during alt-zoom and mouse look. Useful with certain input devices, mouse sharing programs like Synergy, or running under Parallels. 0 - automatic, 1 - on, 2 - off</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -10070,7 +10092,7 @@
   <key>OutfitGallerySortOrder</key>
   <map>
     <key>Comment</key>
-    <string>Gallery sorting: 0 - sort outfits by name, 1 - images frst, 2 - favorites first</string>
+    <string>Gallery sorting: 0 - sort outfits by name, 1 - images frst, 2 - favourites first</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -10092,7 +10114,7 @@
   <key>OutfitListSortOrder</key>
   <map>
     <key>Comment</key>
-    <string>How outfit list in Avatar's floater is sorted. 0 - by name 1 - favorites to top</string>
+    <string>How outfit list in Avatar's floater is sorted. 0 - by name 1 - favourites to top</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -11717,6 +11739,17 @@
     <key>Value</key>
     <integer>0</integer>
   </map>
+  <key>S24AutoSceneRefresh</key>
+  <map>
+    <key>Comment</key>
+    <string>In a crowd, when several avatars are still missing attachments, ask the region to send the scene again (360 interest list mode for 45 seconds)</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
   <key>RenderAvatarMaxNonImpostors</key>
   <map>
     <key>Comment</key>
@@ -11764,7 +11797,7 @@
   <key>RenderBumpmapMinDistanceSquared</key>
   <map>
     <key>Comment</key>
-    <string>Maximum distance at which to render bumpmapped primitives (distance in meters, squared)</string>
+    <string>Maximum distance at which to render bumpmapped primitives (distance in metres, squared)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -11995,7 +12028,7 @@
   <key>RenderDXAsyncTextureRepack</key>
   <map>
     <key>Comment</key>
-    <string>S24 (DX_RENDER): offload texture-creation prep work onto a DXPool worker thread ahead of the main-thread createTexture() call - at minimum DXTexture::create()'s CPU-only pixel repack (RGBA8 channel expand/BGRA swap), and for non-mipped sources, the full D3D11 CreateTexture2D/CreateShaderResourceView build itself (device calls only - every ID3D11DeviceContext call, including UpdateSubresource/GenerateMips for mipped sources, always still happens on the main thread only - see DXTexture.h's threading comment). Falls back to the normal synchronous path with no behavior change if the worker hasn't finished in time, DXPool is unavailable, or this is off.</string>
+    <string>S24 (DX_RENDER): offload texture-creation prep work onto a DXPool worker thread ahead of the main-thread createTexture() call - at minimum DXTexture::create()'s CPU-only pixel repack (RGBA8 channel expand/BGRA swap), and for non-mipped sources, the full D3D11 CreateTexture2D/CreateShaderResourceView build itself (device calls only - every ID3D11DeviceContext call, including UpdateSubresource/GenerateMips for mipped sources, always still happens on the main thread only - see DXTexture.h's threading comment). Falls back to the normal synchronous path with no behaviour change if the worker hasn't finished in time, DXPool is unavailable, or this is off.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -12193,7 +12226,7 @@
   <key>RenderDiffuseLuminanceScale</key>
   <map>
     <key>Comment</key>
-    <string>Luminance adjustment for diffuse surfaces to aid auto-exposure behavior</string>
+    <string>Luminance adjustment for diffuse surfaces to aid auto-exposure behaviour</string>
     <key>Persist</key>
     <integer>0</integer>
     <key>Type</key>
@@ -12325,7 +12358,7 @@
   <key>RenderFarClip</key>
   <map>
     <key>Comment</key>
-    <string>Distance of far clip plane from camera (meters)</string>
+    <string>Distance of far clip plane from camera (metres)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -12655,7 +12688,7 @@
   <key>RenderHeroProbeDistance</key>
   <map>
     <key>Comment</key>
-    <string>Distance in meters for hero probes to render out to.</string>
+    <string>Distance in metres for hero probes to render out to.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -12809,7 +12842,7 @@
   <key>RenderLocalLightFrustumCulling</key>
   <map>
     <key>Comment</key>
-    <string>S24 HardLight Mode - excludes off-screen local lights from competing for rendering priority. In non-deferred mode this reserves the (genuinely limited, 6) hardware light units for on-screen lights; in deferred mode there is no such hard count limit (see RenderLocalLightCount instead), so this frustum cut is HardLight Mode's whole real effect. Lights near your own avatar are always exempt from the cut regardless of camera framing, so a cammed-out "beauty shot" doesn't extinguish your own surroundings. OFF = Traditional LL behavior where selected lights can bypass distance sorting and off-screen lights compete equally.</string>
+    <string>S24 HardLight Mode - excludes off-screen local lights from competing for rendering priority. In non-deferred mode this reserves the (genuinely limited, 6) hardware light units for on-screen lights; in deferred mode there is no such hard count limit (see RenderLocalLightCount instead), so this frustum cut is HardLight Mode's whole real effect. Lights near your own avatar are always exempt from the cut regardless of camera framing, so a cammed-out "beauty shot" doesn't extinguish your own surroundings. OFF = Traditional LL behaviour where selected lights can bypass distance sorting and off-screen lights compete equally.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -12820,7 +12853,7 @@
   <key>RenderLocalLightFrustumMargin</key>
   <map>
     <key>Comment</key>
-    <string>S24 DX_RENDER - extra world-space slack (meters) added to a local light's box radius ONLY for the CPU-side view-frustum visibility test (AABBInFrustumNoFarClip), not the light's actual drawn size. AABBInFrustumNoFarClip is a hard, zero-margin cutoff, so small lights right at the edge of the view cone pop in/out on the slightest camera pan. This is a blunt, brute-force mitigation (not a smooth fade/hysteresis system). A small (3m) default never makes culling more aggressive, only ever neutral or helpful - but 3m is negligible next to lights that are tens of degrees off-axis, which is most of the reported "popping" cases. At 32m (a sane default for a default midnight scene, alongside RenderLocalLightHoldTime/RenderLocalLightMinRadius) this setting mostly stops being "frustum edge forgiveness" and starts meaning "nearby local lights are gated by distance/light-count budget (RenderFarClip/RenderLocalLightCount, both independent of this) rather than view direction," which is a deliberate tradeoff, not an oversight. 0 = original hard-cutoff behavior.</string>
+    <string>S24 DX_RENDER - extra world-space slack (metres) added to a local light's box radius ONLY for the CPU-side view-frustum visibility test (AABBInFrustumNoFarClip), not the light's actual drawn size. AABBInFrustumNoFarClip is a hard, zero-margin cutoff, so small lights right at the edge of the view cone pop in/out on the slightest camera pan. This is a blunt, brute-force mitigation (not a smooth fade/hysteresis system). A small (3m) default never makes culling more aggressive, only ever neutral or helpful - but 3m is negligible next to lights that are tens of degrees off-axis, which is most of the reported "popping" cases. At 32m (a sane default for a default midnight scene, alongside RenderLocalLightHoldTime/RenderLocalLightMinRadius) this setting mostly stops being "frustum edge forgiveness" and starts meaning "nearby local lights are gated by distance/light-count budget (RenderFarClip/RenderLocalLightCount, both independent of this) rather than view direction," which is a deliberate tradeoff, not an oversight. 0 = original hard-cutoff behaviour.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -12831,7 +12864,7 @@
   <key>RenderLocalLightHoldTime</key>
   <map>
     <key>Comment</key>
-    <string>S24 DX_RENDER - minimum real-time (seconds) a local light holds its last visibility state before it's allowed to flip, once it has passed RenderLocalLightFrustumCulling's per-frame test at least once. Whole-light counterpart to the per-pixel N.L smoothing already applied in multiPointLightF.hlsl: a hard, zero-margin binary visibility test recomputed fresh every frame from camera-relative geometry pops visibly under continuous camera micro-motion at high frame rates. Only does real work when RenderLocalLightFrustumCulling is enabled (off by default in this fork) - a deliberate pairing for lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant, original hard-cutoff behavior. Replaces the previous RenderLocalLightSmartCulling/PriorityInnerRadius/PriorityMidRadius settings, which were UI-only and never read by any render code. 0.30 is a sane default for a default midnight scene.</string>
+    <string>S24 DX_RENDER - minimum real-time (seconds) a local light holds its last visibility state before it's allowed to flip, once it has passed RenderLocalLightFrustumCulling's per-frame test at least once. Whole-light counterpart to the per-pixel N.L smoothing already applied in multiPointLightF.hlsl: a hard, zero-margin binary visibility test recomputed fresh every frame from camera-relative geometry pops visibly under continuous camera micro-motion at high frame rates. Only does real work when RenderLocalLightFrustumCulling is enabled (off by default in this fork) - a deliberate pairing for lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant, original hard-cutoff behaviour. Replaces the previous RenderLocalLightSmartCulling/PriorityInnerRadius/PriorityMidRadius settings, which were UI-only and never read by any render code. 0.30 is a sane default for a default midnight scene.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -12842,7 +12875,7 @@
   <key>RenderLocalLightMinRadius</key>
   <map>
     <key>Comment</key>
-    <string>S24 DX_RENDER - extends how far a local light's glow reaches to at least this many meters via a soft tail, without changing its true brightness up close. Small decorative local lights (walkway lanterns etc.) are commonly built with a tiny real radius (1-3m), meaning the camera has to be almost standing inside one before it contributes any light at all. A light's TRUE radius still gates whether it's considered "on" at all (radius=0 stays off), and still fully determines its real near-field falloff - this setting only adds a soft reach-extension glow (strength controlled by RenderLocalLightReachGlow) between the light's true radius and this floor. 0 = original behavior, no extended reach.</string>
+    <string>S24 DX_RENDER - extends how far a local light's glow reaches to at least this many metres via a soft tail, without changing its true brightness up close. Small decorative local lights (walkway lanterns etc.) are commonly built with a tiny real radius (1-3m), meaning the camera has to be almost standing inside one before it contributes any light at all. A light's TRUE radius still gates whether it's considered "on" at all (radius=0 stays off), and still fully determines its real near-field falloff - this setting only adds a soft reach-extension glow (strength controlled by RenderLocalLightReachGlow) between the light's true radius and this floor. 0 = original behaviour, no extended reach.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -12853,7 +12886,7 @@
   <key>RenderLocalLightReachGlow</key>
   <map>
     <key>Comment</key>
-    <string>S24 DX_RENDER - peak strength of RenderLocalLightMinRadius's reach-extension glow, as a fraction of a light's own center brightness. 0 makes the extended reach invisible (same look as RenderLocalLightMinRadius=0). Deliberately modest by default (0.35) so the extension reads as a gentle ambient glow, not a second full-strength light.</string>
+    <string>S24 DX_RENDER - peak strength of RenderLocalLightMinRadius's reach-extension glow, as a fraction of a light's own centre brightness. 0 makes the extended reach invisible (same look as RenderLocalLightMinRadius=0). Deliberately modest by default (0.35) so the extension reads as a gentle ambient glow, not a second full-strength light.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -13139,7 +13172,7 @@
   <key>RenderProbeMinRecaptureInterval</key>
   <map>
     <key>Comment</key>
-    <string>S24 DX_RENDER - minimum real-time (seconds) an already-complete sphere/box reflection probe (every probe except the default one, which has its own RenderDefaultProbeUpdatePeriod) must wait before it's eligible to be picked for its next refresh. A full refresh is spread across ~12 frames (irradiance commits roughly halfway through, radiance at the end), and mComplete stays true the whole time, so an already-complete probe re-selected purely by staleness re-enters that torn window immediately and indefinitely with no throttle. This doesn't make a refresh atomic - it reduces how often an already-stable probe re-enters the torn window at all. 0 = original no-throttle behavior.</string>
+    <string>S24 DX_RENDER - minimum real-time (seconds) an already-complete sphere/box reflection probe (every probe except the default one, which has its own RenderDefaultProbeUpdatePeriod) must wait before it's eligible to be picked for its next refresh. A full refresh is spread across ~12 frames (irradiance commits roughly halfway through, radiance at the end), and mComplete stays true the whole time, so an already-complete probe re-selected purely by staleness re-enters that torn window immediately and indefinitely with no throttle. This doesn't make a refresh atomic - it reduces how often an already-stable probe re-enters the torn window at all. 0 = original no-throttle behaviour.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -13282,7 +13315,7 @@
   <key>RenderReflectionGateGlossAccept</key>
   <map>
     <key>Comment</key>
-    <string>Material reflection gate: gloss (roughness inverted) at or above this gets full reflection, ramped from Reject below it. 0 disables the gate. Default 0.65, equal to Reject's default - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp instead (S24 Runtime Tweak).</string>
+    <string>Material reflection gate: gloss (roughness inverted) at or above this gets full reflection, ramped from Reject below it. 0 disables the gate. Default 0.65, equal to Reject's default - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp instead (S24 Runtime Tweak).</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -13293,7 +13326,7 @@
   <key>RenderReflectionGateGlossReject</key>
   <map>
     <key>Comment</key>
-    <string>Material reflection gate: gloss (roughness inverted) at or below this gets no reflection. 0 disables the gate. Default 0.65 approximates original LL hardcoded glossy-reflection behavior; tune from there (S24 Runtime Tweak).</string>
+    <string>Material reflection gate: gloss (roughness inverted) at or below this gets no reflection. 0 disables the gate. Default 0.65 approximates original LL hardcoded glossy-reflection behaviour; tune from there (S24 Runtime Tweak).</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -13304,7 +13337,7 @@
   <key>RenderReflectionGateMetallicAccept</key>
   <map>
     <key>Comment</key>
-    <string>Material reflection gate: metallic at or above this gets full reflection, ramped from Reject below it. PBR materials only. 0 disables the gate. Default 0.65, equal to Reject's default - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp instead (S24 Runtime Tweak).</string>
+    <string>Material reflection gate: metallic at or above this gets full reflection, ramped from Reject below it. PBR materials only. 0 disables the gate. Default 0.65, equal to Reject's default - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp instead (S24 Runtime Tweak).</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -13315,7 +13348,7 @@
   <key>RenderReflectionGateMetallicReject</key>
   <map>
     <key>Comment</key>
-    <string>Material reflection gate: metallic at or below this gets no reflection. PBR materials only. 0 disables the gate. Default 0.65 approximates original LL hardcoded metallic-reflection behavior; tune from there (S24 Runtime Tweak).</string>
+    <string>Material reflection gate: metallic at or below this gets no reflection. PBR materials only. 0 disables the gate. Default 0.65 approximates original LL hardcoded metallic-reflection behaviour; tune from there (S24 Runtime Tweak).</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -13546,7 +13579,7 @@
   <key>RenderReflectionSkipUnsampledProbes</key>
   <map>
     <key>Comment</key>
-    <string>Performance: while the master reflection cube is on and complete, it and the default probe are the only ones actually sampled (see RenderReflectionMasterCube) - this stops the scheduler from still spending a full capture on local automatic probes nothing will sample in that state. Off restores pre-S24.1.2 behavior.</string>
+    <string>Performance: while the master reflection cube is on and complete, it and the default probe are the only ones actually sampled (see RenderReflectionMasterCube) - this stops the scheduler from still spending a full capture on local automatic probes nothing will sample in that state. Off restores pre-S24.1.2 behaviour.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -13645,7 +13678,7 @@
   <key>RenderSSAOScale</key>
   <map>
     <key>Comment</key>
-    <string>Scaling factor for the area to sample for occluders (pixels at 1 meter away, inversely varying with distance)</string>
+    <string>Scaling factor for the area to sample for occluders (pixels at 1 metre away, inversely varying with distance)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -14481,7 +14514,7 @@
   <key>RenderTerrainPBRScale</key>
   <map>
     <key>Comment</key>
-    <string>PBR terrain detail texture scale (meters)</string>
+    <string>PBR terrain detail texture scale (metres)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -14514,7 +14547,7 @@
   <key>RenderTerrainScale</key>
   <map>
     <key>Comment</key>
-    <string>Terrain detail texture scale (meters)</string>
+    <string>Terrain detail texture scale (metres)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -14888,7 +14921,7 @@
   <key>RenderWaterColorAbsorptionRate</key>
   <map>
     <key>Comment</key>
-    <string>S24 Advanced - How quickly water color tint ramps in with depth (Beer-Lambert style absorption, per meter). Lower=clearer shallow water with a longer gradient to full tint, Higher=tint appears almost immediately at the shore.</string>
+    <string>S24 Advanced - How quickly water color tint ramps in with depth (Beer-Lambert style absorption, per metre). Lower=clearer shallow water with a longer gradient to full tint, Higher=tint appears almost immediately at the shore.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -15152,7 +15185,7 @@
   <key>ResetUIScaleOnFirstRun</key>
   <map>
     <key>Comment</key>
-    <string>Resets the UI scale factor on first run due to changed display scaling behavior</string>
+    <string>Resets the UI scale factor on first run due to changed display scaling behaviour</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -15306,7 +15339,7 @@
   <key>ScaleUniform</key>
   <map>
     <key>Comment</key>
-    <string>Scale selected objects evenly about center of selection</string>
+    <string>Scale selected objects evenly about centre of selection</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -15350,7 +15383,7 @@
   <key>SceneLoadMinRadius</key>
   <map>
     <key>Comment</key>
-    <string>in meters, all objects (visible or invisible) within this radius will remain loaded in memory</string>
+    <string>in metres, all objects (visible or invisible) within this radius will remain loaded in memory</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -16061,7 +16094,7 @@
   <key>ShowNavbarFavoritesPanel</key>
   <map>
     <key>Comment</key>
-    <string>Show/hide navigation bar favorites panel</string>
+    <string>Show/hide navigation bar favourites panel</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -16542,7 +16575,7 @@
   <key>SnapToMouseCursor</key>
   <map>
     <key>Comment</key>
-    <string>When snapping to grid, center object on nearest grid point to mouse cursor</string>
+    <string>When snapping to grid, centre object on nearest grid point to mouse cursor</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -16630,7 +16663,7 @@
   <key>SnapshotGuideCenter</key>
   <map>
     <key>Comment</key>
-    <string>Show center crosshair guide on snapshot preview</string>
+    <string>Show centre crosshair guide on snapshot preview</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -16674,7 +16707,7 @@
   <key>SnapshotGuideMask</key>
   <map>
     <key>Comment</key>
-    <string>Snapshot composition guides overlay bitmask (1=thirds, 2=golden, 4=diagonals, 8=center, 16=safe16:9, 32=safe4:3, 64=safe1:1)</string>
+    <string>Snapshot composition guides overlay bitmask (1=thirds, 2=golden, 4=diagonals, 8=centre, 16=safe16:9, 32=safe4:3, 64=safe1:1)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -17059,7 +17092,7 @@
   <key>StereoMinFocalDistance</key>
   <map>
     <key>Comment</key>
-    <string>Minimum auto-focal distance in meters (prevents eye strain from excessive parallax at close range)</string>
+    <string>Minimum auto-focal distance in metres (prevents eye strain from excessive parallax at close range)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -17235,7 +17268,7 @@
   <key>TerrainColorHeightRange</key>
   <map>
     <key>Comment</key>
-    <string>Altitude range over which a given terrain texture has effect (meters)</string>
+    <string>Altitude range over which a given terrain texture has effect (metres)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -17246,7 +17279,7 @@
   <key>TerrainColorStartHeight</key>
   <map>
     <key>Comment</key>
-    <string>Starting altitude for terrain texturing (meters)</string>
+    <string>Starting altitude for terrain texturing (metres)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -19693,7 +19726,7 @@
   <key>YouAreHereDistance</key>
   <map>
     <key>Comment</key>
-    <string>Radius of distance for banner that indicates if the resident is "on" the Place.(meters from avatar to requested place)</string>
+    <string>Radius of distance for banner that indicates if the resident is "on" the Place.(metres from avatar to requested place)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>

@@ -659,6 +659,15 @@ class LLWebRTCPeerConnectionImpl : public LLWebRTCPeerConnectionInterface,
     void OnSignalingChange(webrtc::PeerConnectionInterface::SignalingState new_state) override {}
     void OnAddTrack(webrtc::scoped_refptr<webrtc::RtpReceiverInterface> receiver,
                     const std::vector<webrtc::scoped_refptr<webrtc::MediaStreamInterface>> &streams) override;
+    // Final close for a connection the viewer has freed.  Signaling thread
+    // only.  Drops the observers (the viewer has let go of the connection, so
+    // nothing may call back into it), closes the webrtc peer connection if it
+    // is still open, and releases the factory.  A connection freed without
+    // shutdownConnection() otherwise keeps a live peer connection -- ICE
+    // gathering on the network thread -- that terminate() no longer tracks
+    // and so tears the webrtc threads down underneath.
+    void closeOnSignalingThreadForFree();
+
     void OnRemoveTrack(webrtc::scoped_refptr<webrtc::RtpReceiverInterface> receiver) override;
     void OnDataChannel(webrtc::scoped_refptr<webrtc::DataChannelInterface> channel) override;
     void OnRenegotiationNeeded() override {}

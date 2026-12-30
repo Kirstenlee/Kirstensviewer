@@ -49,7 +49,7 @@
      top="208"
      left="10"
      name="Teleport"
-     tool_tip="Teleport to the center of this land."
+     tool_tip="Teleport to the centre of this land."
      width="80" />
     <button
      height="23"

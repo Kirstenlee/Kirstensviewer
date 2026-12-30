@@ -30,6 +30,8 @@
 #include "llfloaterreg.h"
 #include "llviewerfloaterreg.h"
 
+#include "lluri.h"
+
 #include "llcommandhandler.h"
 #include "llcompilequeue.h"
 #include "llfasttimerview.h"
@@ -217,7 +219,8 @@ public:
             return true; // will fail silently
         }
 
-        std::string fl_name = params[0].asString();
+        // S24 : unescape before the blacklist check; names are case sensitive
+        std::string fl_name = LLURI::unescape(params[0].asString());
 
         // External browsers explicitly ask user about opening links
         // so treat "external" same as "clicked" in this case,

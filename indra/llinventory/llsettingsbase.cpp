@@ -749,6 +749,7 @@ bool LLSettingsBase::Validator::verifyStringLength(LLSD &value, U32, S32 length)
 //=========================================================================
 void LLSettingsBlender::update(const LLSettingsBase::BlendFactor& blendf)
 {
+    LLSettingsBlender::ptr_t hold = shared_from_this(); // [LL] completing can drop the last reference
     F64 res = setBlendFactor(blendf);
     llassert(res >= 0.0 && res <= 1.0);
     (void)res;
@@ -757,11 +758,14 @@ void LLSettingsBlender::update(const LLSettingsBase::BlendFactor& blendf)
 
 F64 LLSettingsBlender::setBlendFactor(const LLSettingsBase::BlendFactor& blendf_in)
 {
+    LLSettingsBlender::ptr_t hold; // [LL] kept until this returns
+
     LLSettingsBase::TrackPosition blendf = (F32)blendf_in;
     llassert(!isnan(blendf));
     if (blendf >= 1.0)
     {
-        triggerComplete();
+        // never true from a constructor, where shared_from_this() would throw
+        hold = triggerComplete();
     }
     blendf = llclamp(blendf, 0.0f, 1.0f);
 
@@ -778,13 +782,15 @@ F64 LLSettingsBlender::setBlendFactor(const LLSettingsBase::BlendFactor& blendf_
     return blendf;
 }
 
-void LLSettingsBlender::triggerComplete()
+LLSettingsBlender::ptr_t LLSettingsBlender::triggerComplete()
 {
     if (mTarget)
         mTarget->replaceSettings(mFinal);
     LLSettingsBlender::ptr_t hold = shared_from_this();   // prevents this from deleting too soon
-    mTarget->update();
-    mOnFinished(shared_from_this());
+    if (mTarget)
+        mTarget->update(); // [S24] no target is possible, as above
+    mOnFinished(hold);
+    return hold;
 }
 
 //-------------------------------------------------------------------------

@@ -75,6 +75,14 @@ namespace
         return colourNow(name) != FLASH && (LLUIColorTable::instance().isDefault(name) || painted(name));
     }
 
+    // [S24] a name the theme holds ignores a session colour, so it is written through the theme layer
+    void showColour(const std::string& name, const LLColor4& colour)
+    {
+        LLUIColorTable& table = LLUIColorTable::instance();
+        if (table.isThemed(name)) { table.setThemeColor(name, colour); }
+        else { table.setTransientColor(name, colour); }
+    }
+
     // session-only colours, so nothing is stored; put back only if nothing repainted it meanwhile
     void flash(const std::string& name)
     {
@@ -86,13 +94,13 @@ namespace
             if (n != name && kvthemefile::isColourSet(n)) { continue; }
             if (!canFlash(n)) { continue; }
             old.emplace_back(n, colourNow(n));
-            LLUIColorTable::instance().setTransientColor(n, FLASH);
+            showColour(n, FLASH);
         }
         doAfterInterval([old]()
         {
             for (const auto& was : old)
             {
-                if (colourNow(was.first) == FLASH) { LLUIColorTable::instance().setTransientColor(was.first, was.second); }
+                if (colourNow(was.first) == FLASH) { showColour(was.first, was.second); }
             }
         }, 0.7f);
     }

@@ -60,6 +60,9 @@ namespace KVSnapshotCapture
     // [S24] World only. raw: width x height for anaglyph, twice as wide for side by side (left eye on the left).
     bool capture_stereo(LLImageRaw* raw, S32 width, S32 height, bool rebuild, const Stereo& stereo);
 
+    // [S24] resizes an RGB picture, with Lanczos-3 when it shrinks
+    bool resize(LLImageRaw* raw, S32 width, S32 height);
+
     // [S24] Render frames without reading them, so temporal effects (SSR, AO, exposure) have history again.
     void settle(bool rebuild, bool buffers_rebuilt);
 

@@ -230,6 +230,7 @@ namespace Details
             LLSD &httpResults = result["http_result"];
             LLCore::HttpStatus status = LLCoreHttpUtil::HttpCoroutineAdapter::getStatusFromLLSD(httpResults);
             
+            bool early_reply = false;
             if (!status)
             {
                 if (status == LLCore::HttpStatus(LLCore::HttpStatus::EXT_CURL_EASY, CURLE_OPERATION_TIMEDOUT) // A standard timeout, no events.
@@ -238,12 +239,13 @@ namespace Details
                     || status == LLCore::HttpStatus(HTTP_SERVICE_UNAVAILABLE)
                     || status == LLCore::HttpStatus(HTTP_GATEWAY_TIME_OUT))
             {
-                    if (message_time.getElapsedSeconds() < MIN_SECONDS_PASSED)
+                    if (message_time.getElapsedTimeF64() < MIN_SECONDS_PASSED) // [LL] getElapsedSeconds() is the global clock
                 {
+                    early_reply = true;
                         // Server is supposed to hold request for 20 to 30 seconds.
                         // If it didn't hold the request at least for 10s, treat as an error.
                         LL_WARNS("LLEventPollImpl") << "Response arrived too early, status: " << status.toTerseString()
-                            << ", time passed: " << message_time.getElapsedSeconds() << LL_ENDL;
+                            << ", time passed: " << message_time.getElapsedTimeF64() << LL_ENDL;
                 }
                 else
                 {
@@ -275,6 +277,12 @@ namespace Details
                 {
                 LL_WARNS("LLEventPollImpl") << "<" << counter << "> Error result from LLCoreHttpUtil::HttpCoroHandler. Code "
                     << status.toTerseString() << ": '" << httpResults["message"] << "'" << LL_ENDL;
+                }
+
+                // [S24] early replies slow the retries down but never add up to a disconnect
+                if (early_reply)
+                {
+                    errorCount = llmin(errorCount, MAX_EVENT_POLL_ERRORS / 2);
                 }
 
                 if (errorCount < MAX_EVENT_POLL_ERRORS)

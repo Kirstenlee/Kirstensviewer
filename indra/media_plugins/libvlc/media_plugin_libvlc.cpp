@@ -41,11 +41,6 @@ typedef SSIZE_T ssize_t;
 #include "vlc/vlc.h"
 #include "vlc/libvlc_version.h"
 
-#if LL_WINDOWS
-// needed for waveOut call - see below for description
-#include <mmsystem.h>
-#endif
-
 ////////////////////////////////////////////////////////////////////////////////
 //
 class MediaPluginLibVLC :
@@ -65,6 +60,7 @@ private:
 	void resetVLC();
 	void setVolume(const F64 volume);
 	void setVolumeVLC();
+	void restoreLostVolume();
 	void createEqualizer();
 	void updateTitle(const char* title);
 
@@ -198,6 +194,10 @@ void MediaPluginLibVLC::initVLC()
 	{
 		"--no-xlib",
 		"--video-filter=transform{type=vflip}",  // MAINT-6578 Y flip textures in plugin vs client
+		// [S24] every new sound output opens silent, otherwise it plays at the level Windows
+		// has saved until the requested volume reaches it
+		"--no-volume-save",
+		"--mmdevice-volume=0",
 	};
 
 	int vlc_argc = sizeof(vlc_argv) / sizeof(*vlc_argv);
@@ -647,7 +647,7 @@ void MediaPluginLibVLC::playMedia()
 
 	// volume level gets set before VLC is initialized (thanks media system) so we have to record
 	// it in mCurVolume and set it again here so that volume levels are correctly initialized
-	setVolume(mCurVolume);
+	setVolumeVLC();
 
 	// [S24] the player is new each time and does not inherit the equalizer
 	if (mEQEnabled && mLibVLCEqualizer)
@@ -707,46 +707,14 @@ void MediaPluginLibVLC::sendMetadataUpdate()
 	sendMessage(message);
 }
 
+// [S24] LibVLC is the only writer of the output level. waveOutSetVolume() moves the same
+// Windows session volume on a different curve, so using both makes the level jump.
 void MediaPluginLibVLC::setVolumeVLC()
 {
+	// without a player yet, the value is kept in mCurVolume and applied when one starts
 	if (mLibVLCMediaPlayer)
 	{
-		int vlc_vol = (int)(mCurVolume * 100);
-
-		int result = libvlc_audio_set_volume(mLibVLCMediaPlayer, vlc_vol);
-		if (result == 0)
-		{
-			// volume change was accepted by LibVLC
-		}
-		else
-		{
-			// volume change was NOT accepted by LibVLC and not actioned
-		}
-
-#if LL_WINDOWS
-		// https ://jira.secondlife.com/browse/MAINT-8119
-		// CEF media plugin uses code in media_plugins/cef/windows_volume_catcher.cpp to
-		// set the actual output volume of the plugin process since there is no API in 
-		// CEF to otherwise do this.
-		// There are explicit calls to change the volume in LibVLC but sometimes they
-		// are ignored SLPlugin.exe process volume is set to 0 so you never heard audio
-		// from the VLC media stream.
-		// The right way to solve this is to move the volume catcher stuff out of 
-		// the CEF plugin and into it's own folder under media_plugins and have it referenced
-		// by both CEF and VLC. That's for later. The code there boils down to this so for 
-                // now, as we approach a release, the less risky option is to do it directly vs
-                // calls to volume catcher code.
-		DWORD left_channel = (DWORD)(mCurVolume * 65535.0f);
-		DWORD right_channel = (DWORD)(mCurVolume * 65535.0f);
-		DWORD hw_volume = left_channel << 16 | right_channel;
-		waveOutSetVolume(NULL, hw_volume);
-#endif
-	}
-	else
-	{
-		// volume change was requested but VLC wasn't ready.
-		// that's okay though because we saved the value in mCurVolume and 
-		// the next volume change after the VLC system is initilzied  will set it
+		libvlc_audio_set_volume(mLibVLCMediaPlayer, (int)(mCurVolume * 100));
 	}
 }
 
@@ -757,6 +725,16 @@ void MediaPluginLibVLC::setVolume(const F64 volume)
 	mCurVolume = volume;
 
 	setVolumeVLC();
+}
+
+// [S24] Called on every idle. A new player opens its sound output silent (--mmdevice-volume=0) and
+// can ignore a volume until that output exists, so it is written again until the player holds it.
+void MediaPluginLibVLC::restoreLostVolume()
+{
+	if (mLibVLCMediaPlayer && libvlc_audio_get_volume(mLibVLCMediaPlayer) != (int)(mCurVolume * 100))
+	{
+		setVolumeVLC();
+	}
 }
 
 // +-------------------------------------------------------------------------+
@@ -813,6 +791,7 @@ void MediaPluginLibVLC::receiveMessage(const char* message_string)
 			else if (message_name == "idle")
 			{
 				setStatus(mVlcStatus);
+				restoreLostVolume();
 			}
 			else if (message_name == "cleanup")
 			{

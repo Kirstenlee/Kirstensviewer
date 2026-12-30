@@ -205,7 +205,7 @@
     allow_text_entry="true"
     control_name="NextLoginLocation"    
     follows="left|top"
-    label="My favorite places"
+    label="My favourite places"
            height="28"
     max_chars="128"
            combo_editor.font="SansSerifLarge"

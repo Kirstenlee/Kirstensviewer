@@ -200,7 +200,7 @@ namespace
 
     enum HitKind
     {
-        H_DEVICE, H_CALIBRATE, H_RESTORE, H_MODE, H_ENABLE, H_PART, H_ACTION, H_INVERT, H_SPEED, H_OPTION, H_FOLD, H_DZ, H_OFFSET, H_AXINV, H_MAPAXIS, H_MAPBTN, H_SERVER, H_SCROLL, H_POP
+        H_DEVICE, H_CALIBRATE, H_RESTORE, H_MODE, H_ENABLE, H_PART, H_ACTION, H_INVERT, H_SPEED, H_OPTION, H_FOLD, H_DZ, H_OFFSET, H_AXINV, H_CURVE, H_MAPAXIS, H_MAPBTN, H_SERVER, H_SCROLL, H_POP
     };
 
     struct Hit
@@ -211,7 +211,7 @@ namespace
         S32 b = 0;
     };
 
-    enum DragKind { D_NONE, D_SPEED, D_DZ, D_OFFSET, D_SCROLL };
+    enum DragKind { D_NONE, D_SPEED, D_DZ, D_OFFSET, D_CURVE, D_SCROLL };
 
     struct Choice
     {
@@ -955,7 +955,7 @@ S32 KVPadView::drawDevice(S32 x, S32 y, S32 w)
     const LLColor4 tint = fromRgb(kPageColor);
     const LLGameControl::Device* dev = selectedDevice();
     const S32 top = y;
-    static const char* const kFoldTitles[3] = { KVTR_NOOP("Device tuning: dead zone, offset and invert for each axis"), KVTR_NOOP("Device mapping: for controllers the viewer does not know"), KVTR_NOOP("Data for scripts") };
+    static const char* const kFoldTitles[3] = { KVTR_NOOP("Device tuning: dead zone, offset, curve and invert for each axis"), KVTR_NOOP("Device mapping: for controllers the viewer does not know"), KVTR_NOOP("Data for scripts") };
     for (S32 f = 0; f < 3; ++f)
     {
         const S32 head_h = mLh + 16;
@@ -1018,23 +1018,24 @@ S32 KVPadView::drawDevice(S32 x, S32 y, S32 w)
                     addHit(LLRect(ix, ty, x1, ty - line), H_AXINV, a);
                     ty -= line;
                     const S32 sl = mLh + 10;
-                    const S32 half = (x1 - x0 - 20) / 2;
+                    const S32 part = (x1 - x0 - 40) / 3;
                     auto slider = [&](S32 sx0, const std::string& name, F32 frac, const std::string& val, S32 kind)
                     {
                         const S32 cy = ty - sl / 2;
                         const S32 L = sx0 + 60;
-                        const S32 Rr = sx0 + half - 44;
+                        const S32 Rr = sx0 + part - 36;
                         addText(mText, name, sm, sx0, cy, kMute, DXFont::LEFT, DXFont::VCENTER);
                         dx_rect_2d(LLRect(L, cy + 1, Rr, cy - 2), kvpalette::veil(0.12f), true);
                         const S32 kx = L + (S32)(std::clamp(frac, 0.f, 1.f) * (F32)(Rr - L));
                         dx_rect_2d(LLRect(L, cy + 1, kx, cy - 2), withAlpha(mA, 0.7f), true);
                         const LLRect knob(kx - 4, cy + 4, kx + 4, cy - 4);
                         kvui::sliderKnob(knob, mA);
-                        addText(mText, val, sm, sx0 + half, cy, kDim, DXFont::RIGHT, DXFont::VCENTER);
+                        addText(mText, val, sm, sx0 + part, cy, kDim, DXFont::RIGHT, DXFont::VCENTER);
                         addHit(LLRect(L - 4, ty, Rr + 4, ty - sl), kind, a);
                     };
                     slider(x0, kvtr("Dead zone"), (F32)ao.mDeadZone / (F32)LLGameControl::MAX_AXIS_DEAD_ZONE, llformat("%d", (S32)ao.mDeadZone), H_DZ);
-                    slider(x0 + half + 20, kvtr("Offset"), ((F32)ao.mOffset + (F32)LLGameControl::MAX_AXIS_OFFSET) / (2.f * (F32)LLGameControl::MAX_AXIS_OFFSET), llformat("%d", (S32)ao.mOffset), H_OFFSET);
+                    slider(x0 + part + 20, kvtr("Offset"), ((F32)ao.mOffset + (F32)LLGameControl::MAX_AXIS_OFFSET) / (2.f * (F32)LLGameControl::MAX_AXIS_OFFSET), llformat("%d", (S32)ao.mOffset), H_OFFSET);
+                    slider(x0 + 2 * (part + 20), kvtr("Curve"), (ao.mCurve - LLGameControl::MIN_AXIS_CURVE) / (LLGameControl::MAX_AXIS_CURVE - LLGameControl::MIN_AXIS_CURVE), llformat("%.1f", ao.mCurve), H_CURVE);
                     ty -= sl;
                 }
             }
@@ -1250,6 +1251,7 @@ void KVPadView::dragTo(S32 x, S32 y)
     }
     case D_DZ:
     case D_OFFSET:
+    case D_CURVE:
     {
         const LLGameControl::Device* dev = selectedDevice();
         if (!dev) { break; }
@@ -1258,7 +1260,12 @@ void KVPadView::dragTo(S32 x, S32 y)
         const F64 frac = std::clamp((F64)(x - (mDragRect.mLeft + 4)) / (F64)std::max(1, mDragRect.getWidth() - 8), 0.0, 1.0);
         LLGameControl::Options::AxisOptions& ao = opt.getAxisOptions()[mDragAxis];
         if (mDragKind == D_DZ) { ao.mDeadZone = (U16)std::round(frac * (F64)LLGameControl::MAX_AXIS_DEAD_ZONE); }
-        else { ao.mOffset = (S16)std::round((frac * 2.0 - 1.0) * (F64)LLGameControl::MAX_AXIS_OFFSET); }
+        else if (mDragKind == D_OFFSET) { ao.mOffset = (S16)std::round((frac * 2.0 - 1.0) * (F64)LLGameControl::MAX_AXIS_OFFSET); }
+        else
+        {   // tenths
+            const F64 curve = LLGameControl::MIN_AXIS_CURVE + frac * (LLGameControl::MAX_AXIS_CURVE - LLGameControl::MIN_AXIS_CURVE);
+            ao.mCurve = (F32)(std::round(curve * 10.0) / 10.0);
+        }
         saveDevice(*dev, opt);
         break;
     }
@@ -1335,7 +1342,8 @@ void KVPadView::applyHit(const Hit& h, S32 x, S32 y)
     case H_FOLD: mFoldOpen[h.a] = !mFoldOpen[h.a]; break;
     case H_DZ:
     case H_OFFSET:
-        mDragKind = h.kind == H_DZ ? D_DZ : D_OFFSET;
+    case H_CURVE:
+        mDragKind = h.kind == H_DZ ? D_DZ : (h.kind == H_OFFSET ? D_OFFSET : D_CURVE);
         mDragAxis = h.a;
         mDragRect = h.rect;
         gFocusMgr.setMouseCapture(this);

@@ -90,6 +90,12 @@ void LLViewerAudio::registerIdleListener()
 	}
 }
 
+// [S24] True once login or teleport has finished and the world is on screen.
+static bool world_present()
+{
+	return LLStartUp::getStartupState() >= STATE_STARTED && !gViewerWindow->getShowProgress();
+}
+
 void LLViewerAudio::startInternetStreamWithAutoFade(const std::string &streamURI)
 {
     LL_DEBUGS("AudioEngine") << "Start with outo fade: " << streamURI << LL_ENDL;
@@ -106,6 +112,21 @@ void LLViewerAudio::startInternetStreamWithAutoFade(const std::string &streamURI
 		LL_DEBUGS("AudioEngine") << "Skipped - external music player owns the stream" << LL_ENDL;
 		return;
 	}
+
+	// [S24] No stream is opened before the world is on screen: a player opened behind the
+	// progress screen can burst at full volume. Stopping is never held back.
+	if (!streamURI.empty() && !world_present())
+	{
+		mHeldStreamURI = streamURI;
+		if (!mStreamHeld)
+		{
+			mStreamHeld = true;
+			doOnIdleRepeating([this]() { return releaseHeldStream(); });
+		}
+		return;
+	}
+	// a later request replaces one still waiting
+	mHeldStreamURI.clear();
 
 	// Old and new stream are identical
 	if (mNextStreamURI == streamURI)
@@ -159,6 +180,24 @@ void LLViewerAudio::startInternetStreamWithAutoFade(const std::string &streamURI
 	}
 
 	registerIdleListener();
+}
+
+// [S24] Runs on idle until the world is present, then starts whatever is still wanted.
+bool LLViewerAudio::releaseHeldStream()
+{
+	if (!mHeldStreamURI.empty() && !world_present())
+	{
+		return false;
+	}
+
+	mStreamHeld = false;
+	const std::string uri = mHeldStreamURI;
+	mHeldStreamURI.clear();
+	if (!uri.empty())
+	{
+		startInternetStreamWithAutoFade(uri);
+	}
+	return true;
 }
 
 // A return of false from onIdleUpdate means it will be called again next idle update.
@@ -242,6 +281,7 @@ void LLViewerAudio::stopInternetStreamWithAutoFade()
 {
 	mFadeState = FADE_IDLE;
 	mNextStreamURI = LLStringUtil::null;
+	mHeldStreamURI.clear();
 	mDone = true;
 	
 	if (gAudiop)

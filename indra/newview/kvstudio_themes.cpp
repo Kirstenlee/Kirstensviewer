@@ -51,7 +51,7 @@ namespace
     U32 sLastFrame = 0;
     std::string sMessage;
 
-    constexpr S32 CARD_H = 54;
+    constexpr S32 CARD_H = 66;
     constexpr S32 GAP = 6;
 
     // +---------------------------------------------------------------------+
@@ -113,7 +113,8 @@ namespace
         }
         std::string tag = e.builtin ? kvtr("Built-in") : kvtr("Yours");
         if (e.light) { tag += " - " + kvtr("Light theme"); }
-        c.text(r.mRight - 8, r.mBottom + 22, tag, kvpalette::tone(e.light ? kvpalette::T_WARN : kvpalette::T_DIM), false, 0, DXFont::RIGHT);
+        // a line of its own: beside the swatches a long tag ran over them
+        c.text(r.mLeft + 8, r.mTop - 24, tag, kvpalette::tone(e.light ? kvpalette::T_WARN : kvpalette::T_DIM), false, r.getWidth() - 16);
     }
 
     void drawCards(kvstudio::Canvas& c, const LLRect& area)

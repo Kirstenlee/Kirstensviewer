@@ -6675,13 +6675,13 @@ class LLAvatarResetSkeletonAndAnimations : public view_listener_t
 };
 
 // [S24] re-request another avatar's appearance (avatar pie menu)
-class LLAvatarRequestAppearance : public view_listener_t
+class LLAvatarReload : public view_listener_t
 {
     bool handleEvent(const LLSD& userdata)
     {
         if (LLVOAvatar* avatar = find_avatar_from_object(LLSelectMgr::getInstance()->getSelection()->getPrimaryObject()))
         {
-            avatar->requestAppearanceAgain();
+            avatar->reloadAvatar();
         }
         return true;
     }
@@ -10124,7 +10124,7 @@ void initialize_menus()
     view_listener_t::addMenu(new LLAvatarResetSkeleton(), "Avatar.ResetSkeleton");
     view_listener_t::addMenu(new LLAvatarEnableResetSkeleton(), "Avatar.EnableResetSkeleton");
     view_listener_t::addMenu(new LLAvatarResetSkeletonAndAnimations(), "Avatar.ResetSkeletonAndAnimations");
-    view_listener_t::addMenu(new LLAvatarRequestAppearance(), "Avatar.RequestAppearance");
+    view_listener_t::addMenu(new LLAvatarReload(), "Avatar.Reload");
     view_listener_t::addMenu(new LLAvatarResetSelfSkeleton(), "Avatar.ResetSelfSkeleton");
     view_listener_t::addMenu(new LLAvatarResetSelfSkeletonAndAnimations(), "Avatar.ResetSelfSkeletonAndAnimations");
 

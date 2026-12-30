@@ -1410,6 +1410,45 @@ void LLViewerFetchedTexture::destroyTexture()
     mFullyLoaded = false;
 }
 
+// [S24] A bad copy in the disk or RAM cache would only load again, so those go too. Loaded callbacks
+// stay registered (the avatar's bake masks hang off them) and fire when the new data arrives.
+void LLViewerFetchedTexture::reloadFromServer()
+{
+    // only pictures that came from the grid, and never one half way to the GPU
+    if (mNeedsCreateTexture || hasParcelMedia() || (mFTType != FTT_DEFAULT && mFTType != FTT_SERVER_BAKE))
+    {
+        return;
+    }
+
+    if (mIsMissingAsset)
+    {
+        setIsMissingAsset(false);
+    }
+    // also restarts a first download that has stuck
+    if (mHasFetcher)
+    {
+        LLAppViewer::getTextureFetch()->deleteRequest(mID, true);
+    }
+    const F32 virtual_size = mMaxVirtualSize;
+    forceToDeleteRequest();
+
+    LLAppViewer::getTextureCache()->removeFromCache(mID);
+    if (KVRAMCache::instanceExists())
+    {
+        KVRAMCache::getInstance()->remove(mID);
+    }
+
+    destroyRawImage();
+    mSavedRawImage = NULL;
+    mSavedRawDiscardLevel = -1;
+    destroyTexture();
+
+    // The texture list skips a deleted texture and drawing one with no GPU copy does not revive it, so
+    // left like that it stays white. The size is kept for textures that have no faces to measure it from.
+    mTextureState = ACTIVE;
+    addTextureStats(virtual_size);
+}
+
 void LLViewerFetchedTexture::addToCreateTexture()
 {
     bool force_update = false;

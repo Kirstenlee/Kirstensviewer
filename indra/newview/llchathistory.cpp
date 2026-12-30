@@ -1369,7 +1369,7 @@ void LLChatHistory::appendMessage(const LLChat& chat, const LLSD &args, const LL
         name_params.readonly_color(txt_color);
     }
 
-    bool prependNewLineState = mEditor->getText().size() != 0;
+    bool prependNewLineState = mEditor->getLength() != 0; // [LL] getText() rebuilds the whole history
 
     // compact mode: show a timestamp and name
     if (use_plain_text_chat_history)
@@ -1624,7 +1624,7 @@ void LLChatHistory::kvAddMarker(const std::string& text)
     const LLColor4 amber(1.f, 0.706f, 0.329f, 1.f);
     style.color(amber);
     style.readonly_color(amber);
-    mEditor->appendText(text, !mEditor->getText().empty(), style);
+    mEditor->appendText(text, mEditor->getLength() != 0, style);
     // the next message gets its name again
     mLastFromName.clear();
 }

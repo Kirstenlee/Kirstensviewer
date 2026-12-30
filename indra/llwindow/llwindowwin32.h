@@ -184,7 +184,9 @@ protected:
 	U32     fillReconvertString(const LLWString& text, S32 focus, S32 focus_length, RECONVERTSTRING* reconvert_string);
 	void    handleStartCompositionMessage();
 	void    handleCompositionMessage(const LLImeCompositionSnapshot& snapshot);
-	bool    handleImeRequests(WPARAM request, LPARAM param, LRESULT* result);
+    bool    handleImeRequests(WPARAM request, LPARAM param, LRESULT* result);
+    bool    rememberImeCaret();    // [S24] main thread
+    bool    getImeCaret(LLCoordYUp& caret, LLRect& bounds, LLRect& control);
 
 	// #5611: Discrete GPU selection for hybrid graphics systems
 	static void selectHighPerformanceAdapter();
@@ -247,8 +249,13 @@ protected:
 	static DWORD    sWinIMEConversionMode;
 	static DWORD    sWinIMESentenceMode;
 	static LLCoordWindow sWinIMEWindowPosition;
+	// [S24] text cursor as last measured on the main thread, read by the window thread for IME
+	// requests: measuring text there can create glyphs on the graphics device
+	LLMutex          mImeCaretMutex;
 	LLCoordYUp       mLanguageTextInputPoint;
 	LLRect          mLanguageTextInputArea;
+	LLRect          mLanguageTextInputControl;
+	bool             mImeCaretValid = false;
 
 	LLPreeditor* mPreeditor;
 

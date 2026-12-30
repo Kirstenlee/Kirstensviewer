@@ -101,6 +101,9 @@ bool LLFloaterGestureAutocompletePicker::handleKey(KEY key, MASK mask, bool call
                 mGestureList->scrollToShowSelected();
                 return true;
             case KEY_RETURN:
+                // S24 : fill in, then let the chat input send on the same keypress
+                commitSelected();
+                return false;
             case KEY_TAB:
                 commitSelected();
                 return true;

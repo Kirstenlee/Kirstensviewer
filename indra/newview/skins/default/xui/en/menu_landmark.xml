@@ -33,7 +33,7 @@
          parameter="can_create_pick" />
     </menu_item_call>
     <menu_item_call
-     label="Add to Favorites Bar"
+     label="Add to Favourites Bar"
      layout="topleft"
      name="add_to_favbar">
         <menu_item_call.on_click

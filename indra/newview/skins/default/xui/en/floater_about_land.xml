@@ -1359,7 +1359,7 @@ Only large parcels can be listed in search.
              layout="topleft"
              left_pad="35"
              name="PushRestrictCheck"
-             tool_tip="Prevents scripts from pushing. Checking this option may be useful for preventing disruptive behavior on your land."
+             tool_tip="Prevents scripts from pushing. Checking this option may be useful for preventing disruptive behaviour on your land."
              top="130"
              width="119" />
             <check_box

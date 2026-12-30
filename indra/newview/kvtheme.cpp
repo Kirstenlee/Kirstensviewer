@@ -56,7 +56,7 @@ namespace
 
     const Preset kPresets[P_COUNT] = {
         { KVTR_NOOP("Match Skin"), { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } },
-        { KVTR_NOOP("Aero Navy"),  { { 95, 208, 232 }, { 138, 140, 255 }, { 11, 17, 29 } } },
+        { KVTR_NOOP("Marine"),     { { 95, 208, 232 }, { 138, 140, 255 }, { 11, 17, 29 } } },
         { KVTR_NOOP("Graphite"),   { { 205, 214, 229 }, { 120, 133, 153 }, { 48, 49, 53 } } },
         { KVTR_NOOP("Amber"),      { { 255, 180, 84 }, { 255, 122, 184 }, { 26, 18, 10 } } },
         { KVTR_NOOP("Malachite"),  { { 79, 227, 163 }, { 53, 209, 255 }, { 8, 24, 19 } } },

@@ -763,6 +763,26 @@ bool LLInventoryFilter::isNotDefault() const
     return not_default != 0;
 }
 
+bool LLInventoryFilter::isNonTextFilterActive() const
+{
+    const FilterOps& now = mFilterOps;
+    const FilterOps& def = mDefaultFilterOps;
+    return now.mFilterTypes != def.mFilterTypes
+        || now.mFilterObjectTypes != def.mFilterObjectTypes
+        || now.mFilterCategoryTypes != def.mFilterCategoryTypes
+        || now.mFilterWearableTypes != def.mFilterWearableTypes
+        || now.mFilterSettingsTypes != def.mFilterSettingsTypes
+        || now.mFilterThumbnails != def.mFilterThumbnails
+        || now.mFilterFavorites != def.mFilterFavorites
+        || now.mFilterLinks != def.mFilterLinks
+        || now.mFilterCreatorType != def.mFilterCreatorType
+        || now.mSearchVisibility != def.mSearchVisibility
+        || now.mPermissions != def.mPermissions
+        || now.mMinDate != def.mMinDate
+        || now.mMaxDate != def.mMaxDate
+        || now.mHoursAgo != def.mHoursAgo;
+}
+
 bool LLInventoryFilter::isActive() const
 {
     return mFilterOps.mFilterObjectTypes != 0xffffffffffffffffULL

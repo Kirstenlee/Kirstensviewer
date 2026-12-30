@@ -61,7 +61,7 @@ namespace
         "KVThemeMatchDesktop", "KVThemeEffect", "KVThemeSpeed", "KVThemeStrength", "KVThemeEffectGround", "KVToolbarTheme",
         "KVFrameDesign", "KVFrameCorner", "KVFrameShadow", "KVFrameOutline", "KVFrameFocus", "KVFrameTitle", "KVFrameHeader",
         "KVFrameOpacity", "KVFrameBlur", "KVWindowGlass", "ActiveFloaterTransparency", "InactiveFloaterTransparency",
-        "KVButtonStyle", "KVMenuStyle", "KVMenuTransparency", "KVToolbarStyleLeft", "KVToolbarStyleRight", "KVToolbarStyleBottom", "KVTopBarStyle",
+        "KVButtonStyle", "KVWindowButtonStyle", "KVMenuStyle", "KVMenuTransparency", "KVToolbarStyleLeft", "KVToolbarStyleRight", "KVToolbarStyleBottom", "KVTopBarStyle",
         "KVTopStyle", "ChatBubbleOpacity", "RenderUIGrayscale",
         "RenderUIContrast", "RenderUIShine", "RenderUIHueShiftFloaters", "RenderUIHueShiftMenus", "RenderUIHueShiftControls",
         "RenderUIHueShiftText", "RenderUIHueShiftInventory", "RenderUIHueShiftMap", "RenderUIHueShiftScript", "RenderUIHueShiftMisc",

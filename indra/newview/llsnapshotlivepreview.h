@@ -130,6 +130,7 @@ public:
 	bool setThumbnailImageSize();
 	void generateThumbnailImage(bool force_update = false);
 	void resetThumbnailImage() { mThumbnailImage = NULL; }
+	bool useRawPixels() const; // [S24] no resizing when the picture fits the window
 	void drawPreviewRect(S32 offset_x, S32 offset_y, LLColor4 alpha_color = LLColor4(0.5f, 0.5f, 0.5f, 0.8f));
 	void prepareFreezeFrame();
 

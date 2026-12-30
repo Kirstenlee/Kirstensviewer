@@ -990,12 +990,12 @@
   <word en="Wear" to="Надеть" />
   <word en="Replaces what is on that point" to="Заменяет то, что на этой точке" />
   <word en="INVENTORY SETTINGS" to="НАСТРОЙКИ ИНВЕНТАРЯ" />
-  <word en="FAVORITES" to="ИЗБРАННОЕ" />
-  <word en="Star on favorite items" to="Звезда на избранных вещах" />
-  <word en="Star on folders containing a favorite" to="Звезда на папках с избранным" />
+  <word en="FAVOURITES" to="ИЗБРАННОЕ" />
+  <word en="Star on favourite items" to="Звезда на избранных вещах" />
+  <word en="Star on folders containing a favourite" to="Звезда на папках с избранным" />
   <word en="Colored text" to="Цветной текст" />
-  <word en="My Favorite Outfit" to="Мой любимый костюм" />
-  <word en="Folder with a favorite inside" to="Папка с избранным внутри" />
+  <word en="My Favourite Outfit" to="Мой любимый костюм" />
+  <word en="Folder with a favourite inside" to="Папка с избранным внутри" />
   <word en="OK" to="OK" />
   <word en="Every choice applies as you click" to="Выбор применяется сразу по щелчку" />
   <word en="CONTENTS" to="СОДЕРЖИМОЕ" />
@@ -1250,7 +1250,7 @@
   <word en="Last 7 days" to="Последние 7 дней" />
   <word en="Older" to="Раньше" />
   <word en="here" to="здесь" />
-  <word en="Favorites" to="Избранное" />
+  <word en="Favourites" to="Избранное" />
   <word en="finding where it is..." to="определяем, где это..." />
   <word en="New folder" to="Новая папка" />
   <word en="Landmark the place you are in" to="Сделать закладку на этом месте" />
@@ -1458,7 +1458,7 @@
   <word en="Language (restart)" to="Язык (перезапуск)" />
   <word en="Time format" to="Формат времени" />
   <word en="Content I want to access" to="Доступный мне контент" />
-  <word en="Show favorite locations on the login screen" to="Показывать избранные места на экране входа" />
+  <word en="Show favourite locations on the login screen" to="Показывать избранные места на экране входа" />
   <word en="Name tags" to="Теги имен" />
   <word en="My name" to="Мое имя" />
   <word en="Show username, like bobsmith123" to="Показывать имя пользователя, напр. bobsmith123" />
@@ -1653,7 +1653,7 @@
   <word en="Sensitivity" to="Чувствительность" />
   <word en="Invert" to="Инверсия" />
   <word en="Mouse warp" to="Перенос курсора мыши" />
-  <word en="Controls warping of the mouse to the center of the screen during alt-zoom and mouse look." to="Управляет переносом курсора в центр экрана при Alt-приближении и обзоре мышью." />
+  <word en="Controls warping of the mouse to the centre of the screen during alt-zoom and mouse look." to="Управляет переносом курсора в центр экрана при Alt-приближении и обзоре мышью." />
   <word en="Show me in mouselook" to="Видеть себя при обзоре мышью" />
   <word en="Show crosshairs" to="Показывать прицел" />
   <word en="Vertical" to="По вертикали" />
@@ -1704,7 +1704,7 @@
   <word en="f-number" to="Диафрагма (f)" />
   <word en="Camera f-number value for DoF effect" to="Диафрагменное число камеры для эффекта глубины резкости" />
   <word en="Focal length (mm)" to="Фокусное расст. (мм)" />
-  <word en="Camera focal length for DoF effect (in millimeters)" to="Фокусное расстояние камеры для эффекта глубины резкости (в миллиметрах)" />
+  <word en="Camera focal length for DoF effect (in millimetres)" to="Фокусное расстояние камеры для эффекта глубины резкости (в миллиметрах)" />
   <word en="Aspect ratio" to="Соотношение сторон" />
   <word en="Camera aspect ratio for DoF effect" to="Соотношение сторон камеры для эффекта глубины резкости" />
   <word en="Focus transition (s)" to="Перевод фокуса (с)" />
@@ -1714,7 +1714,7 @@
   <word en="Auto-adjust (recommended)" to="Автоподстройка (реком.)" />
   <word en="Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!" to="Автоматически подстраивает фокусное расстояние под точку вашего интереса при движении камеры - без ручной настройки!" />
   <word en="Eye separation" to="Расстояние между глаз" />
-  <word en="Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)" to="Межзрачковое расстояние в метрах (0.065m = 65mm у среднего взрослого, диапазон 50-80mm)" />
+  <word en="Inter-pupillary distance in metres (0.065m = 65mm typical adult, range 50-80mm)" to="Межзрачковое расстояние в метрах (0.065m = 65mm у среднего взрослого, диапазон 50-80mm)" />
   <word en="3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)" to="Множитель силы 3D-эффекта (1.0 = нормально, 0.5 = половина для больших мониторов, 1.5 = усиленно)" />
   <word en="Manual focal distance" to="Фокусное расст. вручную" />
   <word en="Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, &gt;6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!" to="Расстояние конвергенции: ОТРИЦАТЕЛЬНОЕ = эффектный выход из экрана (нарушение окна - все объекты перед экраном), 0m = на экране, 1-6m = оптимум с выраженной глубиной, &gt;6m = глубина убывает. Отрицательные значения могут утомлять - используйте умеренно, ради эффекта!" />
@@ -1723,7 +1723,7 @@
   <word en="Focal smoothing" to="Сглаживание фокуса" />
   <word en="Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)" to="Плавность перехода автофокуса (0.01=мгновенно/дергано, 0.15=сбалансированно, 0.95=очень плавно/с задержкой)" />
   <word en="Near clip offset" to="Смещение ближней плоскости" />
-  <word en="Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)" to="Смещение ближней плоскости отсечения в метрах (для опытных, по умолчанию 0.01, обычно около 0)" />
+  <word en="Near clipping plane offset in metres (advanced, default 0.01, usually kept close to 0)" to="Смещение ближней плоскости отсечения в метрах (для опытных, по умолчанию 0.01, обычно около 0)" />
   <word en="FOV multiplier" to="Множитель FOV" />
   <word en="Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)" to="Коэффициент масштабирования поля зрения для ширины стереоусеченной пирамиды (не влияет на конвергенцию - ее задают расстояние между глаз и фокусное расстояние)" />
   <word en="Black and white" to="Черно-белый" />
@@ -2051,7 +2051,10 @@
   <word en="Left trigger" to="Левый триггер" />
   <word en="Right trigger" to="Правый триггер" />
   <word en="Both triggers" to="Оба триггера" />
-  <word en="Device tuning: dead zone, offset and invert for each axis" to="Настройка устройства: мертвая зона, смещение и инверсия для каждой оси" />
+  <word en="Device tuning: dead zone, offset, curve and invert for each axis" to="Настройка устройства: мёртвая зона, смещение, кривая и инверсия каждой оси" />
+  <word en="Curve" to="Кривая" />
+  <word en="Scene refresh: [COUNT] avatars are incomplete, asking the region to send them again" to="Обновление сцены: неполных аватаров: [COUNT], запрашиваем их у региона повторно" />
+  <word en="Scene refresh done: [RECOVERED] of [COUNT] avatars recovered" to="Обновление завершено: восстановлено аватаров: [RECOVERED] из [COUNT]" />
   <word en="Device mapping: for controllers the viewer does not know" to="Сопоставление: для контроллеров, неизвестных клиенту" />
   <word en="Data for scripts" to="Данные для скриптов" />
   <word en="Send the controller state to the region so scripts can read it" to="Отправлять состояние контроллера в регион для чтения скриптами" />
@@ -2316,6 +2319,8 @@
   <word en="Width" to="Ширина" />
   <word en="Height" to="Высота" />
   <word en="Keep proportions" to="Сохранять пропорции" />
+  <word en="Raw pixels" to="Исходные пиксели" />
+  <word en="resized" to="изменён размер" />
   <word en="Layer" to="Слой" />
   <word en="COLOUR" to="ЦВЕТ" />
   <word en="DEPTH" to="ГЛУБИНА" />
@@ -2558,7 +2563,7 @@
   <word en="Showing a reduced detail level, the rest is still arriving" to="Показана сниженная детализация, остальное еще загружается" />
   <word en="Full image loaded" to="Картинка загружена полностью" />
   <word en="Match Skin" to="Как в скине" />
-  <word en="Aero Navy" to="Aero Navy" />
+  <word en="Marine" to="Marine" />
   <word en="Graphite" to="Графит" />
   <word en="Amber" to="Янтарь" />
   <word en="Malachite" to="Малахит" />
@@ -2744,7 +2749,7 @@
   <word en="Terrain LOD Factor" to="Коэффициент LOD ландшафта" />
   <word en="Tree LOD Factor" to="Коэффициент LOD деревьев" />
   <word en="Flexi Prim Time Factor" to="Коэфф. времени гибких примов" />
-  <word en="Draw Distance (meters)" to="Дальность отрисовки (метры)" />
+  <word en="Draw Distance (metres)" to="Дальность отрисовки (метры)" />
   <word en="Auto-Mute Surface Area Limit (m²)" to="Лимит площади для автоскрытия (m²)" />
   <word en="Automatically mute avatars exceeding this surface area" to="Автоматически заглушать аватары с площадью поверхности больше этой" />
   <word en="Avatar Extent Refresh Period (frames)" to="Период обновления габаритов аватара (кадры)" />
@@ -2801,15 +2806,15 @@
   <word en="Enable Attached Lights" to="Свет от прикрепленных объектов" />
   <word en="Spotlights in Non-Deferred Mode" to="Прожекторы в режиме без Deferred" />
   <word en="⚡ HardLight Mode" to="⚡ Режим HardLight" />
-  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - исключает локальные источники света за кадром из борьбы за приоритет отрисовки, чтобы видимые (и ближайшие к вашему аватару, которые сохраняются всегда, независимо от кадра) имели приоритет над дальними за кадром. Резко повышает стабильность освещения в сложных сценах. ВЫКЛ = традиционное поведение LL (выбранные источники обходят расстояние, дальние могут перехватывать приоритет)." />
+  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behaviour (selected lights bypass distance, distant lights can steal priority)." to="S24 - исключает локальные источники света за кадром из борьбы за приоритет отрисовки, чтобы видимые (и ближайшие к вашему аватару, которые сохраняются всегда, независимо от кадра) имели приоритет над дальними за кадром. Резко повышает стабильность освещения в сложных сценах. ВЫКЛ = традиционное поведение LL (выбранные источники обходят расстояние, дальние могут перехватывать приоритет)." />
   <word en="Light Hold Time (s)" to="Время удержания света (с)" />
-  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="Минимальное время, в течение которого локальный источник сохраняет последнее состояние видимости, прежде чем его можно переключить. Сглаживает остаточные «хлопки» на краях пирамиды видимости - реально работает, только когда включен режим HardLight (выше). Полезно на слабых системах: отсекайте агрессивно ради запаса производительности и кратко удерживайте, чтобы не было видимого мерцания. 0 = мгновенно, исходное жесткое отсечение." />
+  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behaviour." to="Минимальное время, в течение которого локальный источник сохраняет последнее состояние видимости, прежде чем его можно переключить. Сглаживает остаточные «хлопки» на краях пирамиды видимости - реально работает, только когда включен режим HardLight (выше). Полезно на слабых системах: отсекайте агрессивно ради запаса производительности и кратко удерживайте, чтобы не было видимого мерцания. 0 = мгновенно, исходное жесткое отсечение." />
   <word en="Frustum Cull Margin (m)" to="Запас отсечения по пирамиде (м)" />
   <word en="Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff." to="Дополнительный запас в мировых единицах к радиусу бокса источника для проверки видимости в режиме HardLight. Чем больше значение, тем реже исключаются источники на краю обзора. 0 = точное жесткое отсечение." />
   <word en="Min Light Radius (m)" to="Мин. радиус света (м)" />
-  <word en="Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach." to="Увеличивает дальность свечения малого локального источника минимум до стольких метров, не меняя его настоящую яркость вблизи. Исправляет случай, когда мелкие декоративные огни (фонарики у дорожек и т. п.) дают свет, только если камера стоит почти внутри них. Дополнительная дальность - мягкое свечение, сила задается ниже в «Сила дальнего свечения». 0 = исходное поведение, без расширения." />
+  <word en="Extends how far a small local light's glow reaches, out to at least this many metres, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behaviour, no extended reach." to="Увеличивает дальность свечения малого локального источника минимум до стольких метров, не меняя его настоящую яркость вблизи. Исправляет случай, когда мелкие декоративные огни (фонарики у дорожек и т. п.) дают свет, только если камера стоит почти внутри них. Дополнительная дальность - мягкое свечение, сила задается ниже в «Сила дальнего свечения». 0 = исходное поведение, без расширения." />
   <word en="Reach Glow Strength" to="Сила дальнего свечения" />
-  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="Насколько сильно светит расширенная дальность источника (выше), в долях его яркости в центре. 0 делает ее невидимой - как при «Мин. радиус света (м)» = 0." />
+  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own centre brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="Насколько сильно светит расширенная дальность источника (выше), в долях его яркости в центре. 0 делает ее невидимой - как при «Мин. радиус света (м)» = 0." />
   <word en="Pointlight Shadows for Non-Projected Lights" to="Тени точечных источников без проекции" />
   <word en="S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default." to="S24 - тени в реальном времени от обычных локальных точечных/всенаправленных источников (не прожекторов) через захват кубической карты из 6 граней. СУГУБО ЭКСПЕРИМЕНТАЛЬНО: значительная нагрузка на GPU при работе, а швы на границах граней при ручной кубической карте - известное, не до конца решенное ограничение. Выключено по умолчанию." />
   <word en="Sort mode (0 or 1)" to="Режим сортировки (0 или 1)" />
@@ -2921,11 +2926,11 @@
   <word en="Shadows in Captures" to="Тени в захватах" />
   <word en="Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected." to="Рассчитывает настоящие тени солнца в захватах зондов отражений и зеркал и в захватах 360. Выключите, чтобы не тратить эти ресурсы на каждую грань в моменты с множеством зондов (напр., сразу после входа): отражения и захваты 360 потеряют детали теней, тени в основном виде не изменятся." />
   <word en="Reject below" to="Отклонять ниже" />
-  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="Глянец, равный этому значению или меньше, не получает отражения. 0 отключает нижний порог. 0.65 по умолчанию близко к исходному жестко заданному поведению LL." />
+  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="Глянец, равный этому значению или меньше, не получает отражения. 0 отключает нижний порог. 0.65 по умолчанию близко к исходному жестко заданному поведению LL." />
   <word en="Accept above" to="Принимать выше" />
-  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="Глянец, равный этому значению или больше, получает полное отражение. По умолчанию 0.65, как «Отклонять ниже», - жесткое отсечение, близкое к исходному поведению LL; разведите значения для плавного перехода." />
-  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="Металличность, равная этому значению или меньше, не получает отражения (только PBR). 0 отключает нижний порог. 0.65 по умолчанию близко к исходному жестко заданному поведению LL." />
-  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="Металличность, равная этому значению или больше, получает полное отражение (только PBR). По умолчанию 0.65, как «Отклонять ниже», - жесткое отсечение, близкое к исходному поведению LL; разведите значения для плавного перехода." />
+  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="Глянец, равный этому значению или больше, получает полное отражение. По умолчанию 0.65, как «Отклонять ниже», - жесткое отсечение, близкое к исходному поведению LL; разведите значения для плавного перехода." />
+  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="Металличность, равная этому значению или меньше, не получает отражения (только PBR). 0 отключает нижний порог. 0.65 по умолчанию близко к исходному жестко заданному поведению LL." />
+  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="Металличность, равная этому значению или больше, получает полное отражение (только PBR). По умолчанию 0.65, как «Отклонять ниже», - жесткое отсечение, близкое к исходному поведению LL; разведите значения для плавного перехода." />
   <word en="Normal Map Scale" to="Масштаб карт нормалей" />
   <word en="Height-map scale used when generating normal maps from bump textures." to="Масштаб карты высот при создании карт нормалей из текстур рельефа." />
   <word en="Legacy Specular Exponent" to="Степень блика (legacy)" />
@@ -2950,9 +2955,9 @@
   <word en="Reflection Color Temperature" to="Цветовая темп. отражений" />
   <word en="&lt;1.0=cool/cold moonlight, 1.0=neutral, &gt;1.0=warm golden hour. Artistic color grading." to="&lt;1.0=холодный лунный свет, 1.0=нейтрально, &gt;1.0=теплый золотой час. Художественная цветокоррекция." />
   <word en="Gloss Gate Reject below (0=off)" to="Порог глянца: отклонять ниже (0=выкл.)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="СОБСТВЕННЫЙ порог глянца для отражений воды - не связан с общим на вкладке «Материалы». 0 (по умолчанию) отключает его, это исходное поведение LL - у воды в оригинале никогда не было такого порога. Глянец воды зависит от множителя размытия (Blur Multiplier) активного набора воды, а не от постоянного значения около 1.0, поэтому порог, настроенный для всего остального, вполне может его обрезать." />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="СОБСТВЕННЫЙ порог глянца для отражений воды - не связан с общим на вкладке «Материалы». 0 (по умолчанию) отключает его, это исходное поведение LL - у воды в оригинале никогда не было такого порога. Глянец воды зависит от множителя размытия (Blur Multiplier) активного набора воды, а не от постоянного значения около 1.0, поэтому порог, настроенный для всего остального, вполне может его обрезать." />
   <word en="Gloss Gate Accept above (0=off)" to="Порог глянца: принимать выше (0=выкл.)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff." to="СОБСТВЕННЫЙ порог глянца для отражений воды - не связан с общим на вкладке «Материалы». 0 (по умолчанию) отключает его, это исходное поведение LL. Задается отдельно от «отклонять» для плавного перехода вместо жесткого отсечения." />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour. Separate from Reject for a smooth ramp instead of a hard cutoff." to="СОБСТВЕННЫЙ порог глянца для отражений воды - не связан с общим на вкладке «Материалы». 0 (по умолчанию) отключает его, это исходное поведение LL. Задается отдельно от «отклонять» для плавного перехода вместо жесткого отсечения." />
   <word en="Red Channel" to="Красный канал" />
   <word en="Red tint (1.0=neutral, &lt;1.0=less red, &gt;1.0=more red)" to="Красный оттенок (1.0=нейтрально, &lt;1.0=меньше красного, &gt;1.0=больше красного)" />
   <word en="Green Channel" to="Зеленый канал" />
@@ -3555,4 +3560,12 @@
   <word en="Start recording" to="Начать запись" />
   <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="В OBS: Сервис, настройки сервера WebSocket. См. руководство S24, OBS Recording." />
   <word en="Password" to="Пароль" />
+  <word en="Window buttons" to="Кнопки окна" />
+  <word en="Themed" to="По теме" />
+  <word en="Standard" to="Стандартные" />
+  <word en="Greyscale" to="Оттенки серого" />
+  <word en="Round" to="Круглые" />
+  <word en="Minimal" to="Минимальные" />
+  <word en="[COUNT] year" to="[COUNT] год" />
+  <word en="[COUNT] years" to="лет: [COUNT]" />
 </words>

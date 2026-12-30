@@ -10,7 +10,7 @@
 		"Parcel_R_Dark"
 	</floater.string>
 	<floater.string name="Hours">
-		[HEURES] hrs.
+		[HOURS] hrs.
 	</floater.string>
 	<floater.string name="Hour">h</floater.string>
 	<floater.string name="Minutes">

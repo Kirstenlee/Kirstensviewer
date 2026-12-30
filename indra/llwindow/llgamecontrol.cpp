@@ -27,6 +27,7 @@
 #include "llgamecontrol.h"
 
 #include <algorithm>
+#include <cmath>
 #include <unordered_map>
 
 #include "SDL3/SDL.h"
@@ -46,7 +47,9 @@ namespace std
     string to_string(const SDL_GUID& guid)
     {
         char buffer[33] = { 0 };
-        SDL_GUIDToString(guid, buffer, sizeof(guid));
+        // Third arg is the output buffer size, not the GUID size: a full GUID is 32 hex
+        // chars + NUL = 33. Passing sizeof(guid) (16) truncated every GUID to 15 chars.
+        SDL_GUIDToString(guid, buffer, sizeof(buffer));
         return buffer;
     }
 
@@ -644,6 +647,23 @@ namespace
     // FlyCam/Mouselook speed multiplier (see LLGameControl::getSpeedFactor()).
     // Absent means the default (1.0, i.e. unscaled) is used.
     const std::string GC_SPEED_FACTOR("SpeedFactor");
+    // Valid range for the speed multiplier; the preferences slider enforces it, but a
+    // corrupt or hand-edited setting must be clamped before it reaches a consumer.
+    constexpr F32 SPEED_FACTOR_MIN = 0.5f;
+    constexpr F32 SPEED_FACTOR_MAX = 2.0f;
+    // Clamp a speed multiplier into the valid range, treating a non-finite value as
+    // the 1.0 default. std::clamp alone is not enough: every comparison with NaN is
+    // false, so std::clamp(NaN, lo, hi) returns NaN unchanged, and a corrupt/hand-
+    // edited setting (or any Inf) would otherwise flow live into the FlyCam/agent
+    // speed consumers. Check finiteness first, then clamp.
+    F32 sanitizeSpeedFactor(F32 value)
+    {
+        if (!std::isfinite(value))
+        {
+            return 1.0f;
+        }
+        return std::clamp(value, SPEED_FACTOR_MIN, SPEED_FACTOR_MAX);
+    }
     // FlyCam-only flag gating whether a centered crosshair is drawn over the
     // 3D view while flycam is engaged (see LLViewerWindow::draw()).
     // Absent/false means no crosshair is drawn.
@@ -919,6 +939,30 @@ namespace
         }
     }
 
+    // [S24] settings saved under the old 15 character controller id move to the full id
+    void adoptShortIdSettings(const std::string& guid)
+    {
+        constexpr size_t SHORT_ID = 15;
+        if (guid.size() <= SHORT_ID)
+            return;
+
+        const std::string short_id = guid.substr(0, SHORT_ID);
+        ensureGameControlSettings();
+        LLSD& devices = g_gameControlSettings[GC_DEVICES];
+        if (devices.has(short_id) && !devices.has(guid))
+        {
+            devices[guid] = devices[short_id];
+            devices.erase(short_id);
+        }
+
+        const auto it = g_deviceOptions.find(short_id);
+        if (it != g_deviceOptions.end())
+        {
+            g_deviceOptions.emplace(guid, it->second);
+            g_deviceOptions.erase(short_id);
+        }
+    }
+
 }
 
 LLGameControl::~LLGameControl()
@@ -1020,6 +1064,15 @@ S16 LLGameControl::Options::AxisOptions::computeModifiedValue(S16 raw_value) con
     {
         new_value = 0;
     }
+    else if (mCurve != DEFAULT_AXIS_CURVE)
+    {
+        // [S24] the travel past the dead zone is curved from zero, so a move starts without a step
+        const F32 reach = new_value < 0 ? 32768.f : 32767.f;
+        const F32 range = std::max(reach - (F32)mDeadZone, 1.f);
+        const F32 travel = std::clamp(((F32)abs((S32)new_value) - (F32)mDeadZone) / range, 0.f, 1.f);
+        const S32 magnitude = (S32)std::lround(std::pow(travel, mCurve) * reach);
+        new_value = (S16)std::clamp(new_value < 0 ? -magnitude : magnitude, -32768, 32767);
+    }
     return new_value;
 }
 
@@ -1028,6 +1081,7 @@ void LLGameControl::Options::AxisOptions::resetToDefaults()
     mMultiplier = 1;
     mDeadZone = DEFAULT_AXIS_DEAD_ZONE;
     mOffset = 0;
+    mCurve = DEFAULT_AXIS_CURVE;
 }
 
 LLGameControl::Options::Options()
@@ -1135,6 +1189,10 @@ std::string LLGameControl::Options::AxisOptions::saveToString() const
     if (mOffset)
     {
         options.push_back(llformat("offset:%d", mOffset));
+    }
+    if (mCurve != DEFAULT_AXIS_CURVE)
+    {
+        options.push_back(llformat("curve:%.1f", mCurve));
     }
 
     std::string result = LLStringUtil::join(options);
@@ -1257,7 +1315,10 @@ void LLGameControl::Options::AxisOptions::loadFromString(std::string options)
     if (!offset.empty())
     {
         S32 number;
-        if (!LLStringUtil::convertToS32(offset, number) || abs(number) > MAX_AXIS_OFFSET
+        // Range-check without abs(number): convertToS32 accepts INT_MIN, and abs(INT_MIN)
+        // is undefined behavior.
+        if (!LLStringUtil::convertToS32(offset, number)
+            || number < -MAX_AXIS_OFFSET || number > MAX_AXIS_OFFSET
             || std::to_string(number) != offset)
         {
             LL_WARNS("SDL3") << "Invalid offset value: '" << offset << "'" << LL_ENDL;
@@ -1266,6 +1327,14 @@ void LLGameControl::Options::AxisOptions::loadFromString(std::string options)
         {
             mOffset = (S16)number;
         }
+    }
+
+    std::string curve = pairs["curve"];
+    F32 exponent;
+    if (!curve.empty() && LLStringUtil::convertToF32(curve, exponent)
+        && exponent >= MIN_AXIS_CURVE && exponent <= MAX_AXIS_CURVE)
+    {
+        mCurve = exponent;
     }
 }
 
@@ -1303,6 +1372,7 @@ void LLGameControllerManager::applyRememberedDeviceOptions()
 {
     for (LLGameControl::Device& device : mDevices)
     {
+        adoptShortIdSettings(device.getGUID());
         device.loadOptionsFromString(getDeviceOptionsString(device.getGUID()));
     }
 }
@@ -1359,6 +1429,7 @@ void LLGameControllerManager::addController(SDL_JoystickID id, const std::string
         }
     }
 
+    adoptShortIdSettings(guid);
     mDevices.emplace_back(id, guid, name).loadOptionsFromString(getDeviceOptionsString(guid));
     ++g_settingsRevision;
 }
@@ -1508,8 +1579,10 @@ static void routeAxisValue(LLGameControl::State& state, U8 phys, bool phys_is_tr
         // our half, using the press magnitude so the two triggers do not clobber each
         // other; inversion is not meaningful here (the half is fixed by which trigger).
         U8 slot = (phys == LT) ? (U8)(out * 2 + 1) : (U8)(out * 2);
-        storeOneHalf(state.mAxes, slot, (S16)abs((S32)value));
-        storeOneHalf(state.mRawAxes, slot, (S16)abs((S32)raw_value));
+        // Clamp the magnitude to the S16 max: abs(-32768) == 32768 would wrap to -32768
+        // on the cast to S16 and then store as 0, silently dropping a full deflection.
+        storeOneHalf(state.mAxes, slot, (S16)std::min(abs((S32)value), 32767));
+        storeOneHalf(state.mRawAxes, slot, (S16)std::min(abs((S32)raw_value), 32767));
         return;
     }
 
@@ -3106,24 +3179,32 @@ void LLGameControllerManager::setExternalInput(U32 action_flags, U32 buttons, bo
     // button the user has mapped to that keyboard action.  Labels bound to a
     // one-shot AvatarMiscAction (avatarMiscButtonBridge()) have no persistent
     // flag to test and are absent from avatarButtonBridge(), so they're
-    // skipped automatically here.
+    // skipped automatically here.  Nothing is mirrored while the active mode is
+    // disabled in the preferences, so keyboard movement can't show up as button
+    // input (e.g. D-pad) for a mode the user turned off.
     rebuildActionLookup();
-    const auto& button_bridge = avatarButtonBridge();
-    for (U8 btn = 0; btn < LLGameControl::NUM_BUTTONS; ++btn)
+    const std::string& mode_name = modeToString(g_agentControlMode);
+    // modeToString() is empty for CONTROL_MODE_NONE, which has no settings entry
+    // (isModeEnabled() would create one) and no button labels either.
+    if (!mode_name.empty() && LLGameControl::isModeEnabled(mode_name))
     {
-        const std::string& label = mButtonActionLabels[btn];
-        if (label.empty())
+        const auto& button_bridge = avatarButtonBridge();
+        for (U8 btn = 0; btn < LLGameControl::NUM_BUTTONS; ++btn)
         {
-            continue;
-        }
-        auto it = button_bridge.find(label);
-        if (it == button_bridge.end())
-        {
-            continue;
-        }
-        if (action_flags & it->second)
-        {
-            mExternalServerState.mButtons |= (0x01U << btn);
+            const std::string& label = mButtonActionLabels[btn];
+            if (label.empty())
+            {
+                continue;
+            }
+            auto it = button_bridge.find(label);
+            if (it == button_bridge.end())
+            {
+                continue;
+            }
+            if (action_flags & it->second)
+            {
+                mExternalServerState.mButtons |= (0x01U << btn);
+            }
         }
     }
 
@@ -3146,6 +3227,15 @@ void LLGameControllerManager::setMouseCursorButtons(bool left_down, bool right_d
 
 void LLGameControllerManager::clear()
 {
+    // Each device was opened via SDL_OpenGamepad in onControllerDeviceAdded;
+    // close any still-connected ones before dropping their records.
+    for (const LLGameControl::Device& device : mDevices)
+    {
+        if (SDL_Gamepad* controller = SDL_GetGamepadFromID(device.getJoystickID()))
+        {
+            SDL_CloseGamepad(controller);
+        }
+    }
     mDevices.clear();
     ++g_settingsRevision;
 }
@@ -3877,7 +3967,10 @@ F32 LLGameControl::getSpeedFactor(const std::string& mode)
     // the value is absent, e.g. settings saved before this flag existed.
     if (mode_map.isMap() && mode_map.has(GC_SPEED_FACTOR))
     {
-        return (F32)mode_map[GC_SPEED_FACTOR].asReal();
+        // Sanitize to the valid range: the stored value can be corrupt, stale, non-
+        // finite (NaN/Inf), or of the wrong LLSD type (asReal() == 0), and it feeds
+        // camera/turn-speed consumers live. See sanitizeSpeedFactor() re: NaN.
+        return sanitizeSpeedFactor((F32)mode_map[GC_SPEED_FACTOR].asReal());
     }
     return 1.0f;
 }
@@ -3886,7 +3979,7 @@ F32 LLGameControl::getSpeedFactor(const std::string& mode)
 void LLGameControl::setSpeedFactor(const std::string& mode, F32 speed_factor)
 {
     ensureGameControlSettings();
-    g_gameControlSettings[GC_MODEMAPPINGS][mode][GC_SPEED_FACTOR] = speed_factor;
+    g_gameControlSettings[GC_MODEMAPPINGS][mode][GC_SPEED_FACTOR] = sanitizeSpeedFactor(speed_factor);
     // The runtime reads this value live each frame (LLAgentCamera::updateFlycam(),
     // LLAgent::applyExternalActions()), so no action-lookup rebuild is needed here.
     ++g_settingsRevision;

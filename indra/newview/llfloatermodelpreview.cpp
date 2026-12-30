@@ -1162,11 +1162,19 @@ void LLFloaterModelPreview::onPhysicsStageExecute(LLUICtrl* ctrl, void* data)
             for (S32 i = 0; i < sInstance->mModelPreview->mModel[LLModel::LOD_PHYSICS].size(); ++i)
             {
                 LLModel* mdl = sInstance->mModelPreview->mModel[LLModel::LOD_PHYSICS][i];
+                // [LL] an empty model has nothing to decompose and crashes the worker
+                if (!mdl) { continue; }
                 DecompRequest* request = new DecompRequest(stage, mdl);
+                if (!request->isValid())
+                {
+                    delete request;
+                    continue;
+                }
                 sInstance->mCurRequest.insert(request);
                 gMeshRepo.mDecompThread->submitRequest(request);
             }
         }
+        if (sInstance->mCurRequest.empty()) { return; }
         if (stage == "Analyze")
         {
             sInstance->setStatusMessage(sInstance->getString("decomposing"));

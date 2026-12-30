@@ -22,7 +22,7 @@
   <menu_item_separator/>
 
   <menu_item_check
-   label="Sort favorites to top"
+   label="Sort favourites to top"
    layout="topleft"
    name="sort_favorites_to_top">
     <on_click

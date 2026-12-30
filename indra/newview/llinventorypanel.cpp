@@ -1945,7 +1945,7 @@ bool is_inventorysp_active()
 }
 
 // static
-LLInventoryPanel* LLInventoryPanel::getActiveInventoryPanel(bool auto_open)
+LLInventoryPanel* LLInventoryPanel::getActiveInventoryPanel(bool auto_open, bool restore_minimized)
 {
     S32 z_min = S32_MAX;
     LLInventoryPanel* res = NULL;
@@ -1983,7 +1983,7 @@ LLInventoryPanel* LLInventoryPanel::getActiveInventoryPanel(bool auto_open)
     if (res)
     {
         // Make sure the floater is not minimized (STORM-438).
-        if (active_inv_floaterp && active_inv_floaterp->isMinimized())
+        if (restore_minimized && active_inv_floaterp && active_inv_floaterp->isMinimized())
         {
             active_inv_floaterp->setMinimized(false);
         }

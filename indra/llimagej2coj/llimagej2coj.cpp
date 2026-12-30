@@ -1101,6 +1101,8 @@ bool LLImageJ2COJ::decodeImpl(LLImageJ2C &base, LLImageRaw &raw_image, F32 decod
             raw_image.resize(raw_image.getWidth(), raw_image.getHeight(), S8(channels));
         }
 
+        // [LL] reported, so the bad cached copy is dropped and fetched again
+        base.decodeFailed();
         LL_DEBUGS("Texture") << "ERROR -> decodeImpl: failed to decode image!" << LL_ENDL;
         return true; // done (decode attempt complete, even though it failed)
     }
@@ -1125,7 +1127,11 @@ bool LLImageJ2COJ::decodeImpl(LLImageJ2C &base, LLImageRaw &raw_image, F32 decod
         {
             const U32 width = table.width;
             const U32 height = table.height;
-            raw_image.resize(U16(width), U16(height), S8(gpuChannels));
+            if (!raw_image.resize(U16(width), U16(height), S8(gpuChannels)))
+            {
+                base.decodeFailed();
+                return true;
+            }
             U8* dst = raw_image.getData();
             for (U32 row = 0; row < height; row++)
             {
@@ -1156,7 +1162,7 @@ bool LLImageJ2COJ::decodeImpl(LLImageJ2C &base, LLImageRaw &raw_image, F32 decod
         decoded = decoder.decode(base.getData(), max_bytes, &image_channels, base.mDiscardLevel, false);
         if (!decoded)
         {
-            raw_image.resize(raw_image.getWidth(), raw_image.getHeight(), S8(channels));
+            base.decodeFailed();
             return true;
         }
         image = decoder.getImage();
@@ -1188,7 +1194,11 @@ bool LLImageJ2COJ::decodeImpl(LLImageJ2C &base, LLImageRaw &raw_image, F32 decod
         }
     }
 
-    raw_image.resize(U16(width), U16(height), S8(channels));
+    if (!raw_image.resize(U16(width), U16(height), S8(channels)))
+    {
+        base.decodeFailed();
+        return true;
+    }
 
     U8 *rawp = raw_image.getData();
 

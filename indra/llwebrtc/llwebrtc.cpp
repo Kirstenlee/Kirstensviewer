@@ -907,9 +907,8 @@ void LLWebRTCImpl::setVoiceEnabled(bool enable)
 void LLWebRTCImpl::workerRestartCapture()
 {
     mDeviceModule->ForceStopRecording();
-    mDeviceModule->ForceInitRecording(mStopCaptureOnMute.load() ? webrtc::AudioDeviceModule::AudioCategory::kMedia
-                                                                : webrtc::AudioDeviceModule::AudioCategory::kCommunications);
-    mDeviceModule->ForceStartRecording();
+    // [S24] the full start: the chosen device, built-in processing off, the right category
+    workerStartRecording();
 }
 
 void LLWebRTCImpl::setStopCaptureOnMute(bool stop)
@@ -1234,10 +1233,8 @@ void LLWebRTCImpl::intSetMute(bool mute, int delay_ms)
         {
             // S24 : only start capture that is not already running, an unmute with
             // the option off must never restart the device (AEC cold-start hiss)
-            if (!mDeviceModule->Recording())
-            {
-                workerRestartCapture();
-            }
+            // [LL] the full start, so a device chosen while muted is applied; it does nothing if running
+            workerStartRecording();
         }
         else if (mStopCaptureOnMute.load())
         {
@@ -1292,6 +1289,11 @@ void LLWebRTCImpl::freePeerConnection(LLWebRTCPeerConnectionInterface* peer_conn
     std::find(mPeerConnections.begin(), mPeerConnections.end(), peer_connection);
     if (it != mPeerConnections.end())
     {
+        // S24 : close before letting go. Posted, so it follows work the connection already queued
+        // on the signaling thread, and terminate() drains that thread before dropping the factory.
+        webrtc::scoped_refptr<LLWebRTCPeerConnectionImpl> connection = *it;
+        PostSignalingTask([connection]() { connection->closeOnSignalingThreadForFree(); });
+
         // Todo: make sure conection had no jobs in workers
         mPeerConnections.erase(it);
         if (mPeerConnections.empty())
@@ -1410,6 +1412,21 @@ void LLWebRTCPeerConnectionImpl::terminate()
             self->closeOnSignalingThread(false);
             self->mPendingJobs--;
         });
+}
+
+// Signaling thread only.
+void LLWebRTCPeerConnectionImpl::closeOnSignalingThreadForFree()
+{
+    // Clear the observers first so the close below doesn't report
+    // OnPeerConnectionClosed() to a viewer that has already let go of this
+    // connection -- for one that was shut down normally it's already been
+    // reported once.  With the lists empty, closeOnSignalingThread() only does
+    // the webrtc teardown (a no-op if the peer connection is already closed)
+    // and releases the factory.
+    mSignalingObserverList.clear();
+    mDataObserverList.clear();
+    closeOnSignalingThread(true);
+    mPeerConnectionFactory = nullptr;
 }
 
 // Signaling thread only.

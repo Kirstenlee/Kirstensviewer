@@ -279,9 +279,9 @@ void KVInvSettingsView::draw()
     {
         const S32 ch = m.favCard();
         const LLRect card(pad, y, pad + cw, y - ch);
-        m.card(card, kvtr("FAVORITES"));
+        m.card(card, kvtr("FAVOURITES"));
         S32 ry = card.mTop - 10 - m.lh - 8;
-        const char* const labels[3] = { KVTR_NOOP("Star on favorite items"), KVTR_NOOP("Star on folders containing a favorite"), KVTR_NOOP("Colored text") };
+        const char* const labels[3] = { KVTR_NOOP("Star on favourite items"), KVTR_NOOP("Star on folders containing a favourite"), KVTR_NOOP("Colored text") };
         const char* const keys[3] = { "InventoryFavoritesUseStar", "InventoryFavoritesUseHollowStar", "InventoryFavoritesColorText" };
         bool on[3];
         for (S32 i = 0; i < 3; ++i)
@@ -319,12 +319,12 @@ void KVInvSettingsView::draw()
             {
                 S32 x = pr.mLeft + 8;
                 if (on[0]) { kv_draw_type_glyph(KV_ICON_FAVORITES, x, mid - 7, kv_type_colour(KV_ICON_FAVORITES)); x += 20; }
-                addText(m.text, kvtr("My Favorite Outfit"), sm, x, mid, on[2] ? fav : kText, DXFont::LEFT, DXFont::VCENTER);
+                addText(m.text, kvtr("My Favourite Outfit"), sm, x, mid, on[2] ? fav : kText, DXFont::LEFT, DXFont::VCENTER);
             }
             else
             {
                 kv_draw_type_glyph(KV_ICON_FOLDER, pr.mLeft + 8, mid - 7, kv_type_colour(KV_ICON_FOLDER));
-                addText(m.text, kvtr("Folder with a favorite inside"), sm, pr.mLeft + 28, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
+                addText(m.text, kvtr("Folder with a favourite inside"), sm, pr.mLeft + 28, mid, kDim, DXFont::LEFT, DXFont::VCENTER);
                 if (on[1]) { kv_draw_type_glyph(KV_ICON_FAVORITES, pr.mRight - 24, mid - 7, withAlpha(kv_type_colour(KV_ICON_FAVORITES), 0.55f)); }
             }
             ry -= ph;

@@ -43,6 +43,12 @@
 // floater with Keep / Revert. The tabs themselves are in kvstudio_*.cpp.
 using namespace kvui;
 
+namespace
+{
+    // [S24] how far a slider takes a press past each end of its track: the knob overhangs by 7
+    const S32 SLIDER_REACH = 8;
+}
+
 // +-------------------------------------------------------------------------+
 // | CANVAS                                                                  |
 // +-------------------------------------------------------------------------+
@@ -119,8 +125,9 @@ void kvstudio::Canvas::slider(const LLRect& r, F32 frac, Drag drag)
     const S32 at = r.mLeft + ll_round(llclamp(frac, 0.f, 1.f) * (F32)r.getWidth());
     fill(LLRect(r.mLeft, mid + 2, r.mRight, mid - 2), kvpalette::veil(0.14f));
     fill(LLRect(r.mLeft, mid + 2, at, mid - 2), withAlpha(accent, 0.8f));
-    sliderKnob(LLRect(at - 7, mid + 7, at + 7, mid - 7), accent, true, hovered(r));
-    state.hits.push_back({ r, Click(), std::move(drag) });
+    const LLRect press(r.mLeft - SLIDER_REACH, r.mTop, r.mRight + SLIDER_REACH, r.mBottom);
+    sliderKnob(LLRect(at - 7, mid + 7, at + 7, mid - 7), accent, true, hovered(press));
+    state.hits.push_back({ press, Click(), std::move(drag) });
 }
 
 void kvstudio::Canvas::labelledSlider(S32 x, S32 y, S32 w, const std::string& label, F32 value, F32 min, F32 max, int decimals, std::function<void(F32)> set)
@@ -352,7 +359,7 @@ namespace
         void drag(S32 x)
         {
             const kvstudio::Drag d = mDrag;
-            d(llclamp((F32)(x - mDragRect.mLeft) / (F32)llmax(1, mDragRect.getWidth()), 0.f, 1.f));
+            d(llclamp((F32)(x - mDragRect.mLeft - SLIDER_REACH) / (F32)llmax(1, mDragRect.getWidth() - 2 * SLIDER_REACH), 0.f, 1.f));
         }
 
         static S32 thumbHeight(const kvstudio::Scroll& s) { return llmax(20, s.rect.getHeight() * s.rect.getHeight() / llmax(1, s.content)); }

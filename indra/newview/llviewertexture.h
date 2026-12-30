@@ -357,6 +357,7 @@ public:
     void scheduleCreateTexture();
 
     void destroyTexture() ;
+    void reloadFromServer(); // [S24] drops every copy of the picture and fetches it again
 
     virtual void processTextureStats() ;
 

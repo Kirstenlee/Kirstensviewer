@@ -63,6 +63,9 @@ namespace kvshape
     // the plate behind the mark: a glossy button, a checkbox, a radio button, a scroll thumb or rail, none, or a slider knob
     enum EPlate { PLATE_BUTTON = 0, PLATE_BOX = 1, PLATE_ROUND = 2, PLATE_THUMB = 3, PLATE_TRACK = 4, PLATE_NONE = 5, PLATE_KNOB = 6 };
 
+    // values of the KVWindowButtonStyle setting: the look of close, minimise, pop-out, dock and help
+    enum ETitleSet { TITLE_THEMED = 0, TITLE_STANDARD = 1, TITLE_GREY = 2, TITLE_ROUND = 3, TITLE_MINIMAL = 4 };
+
     struct Shape
     {
         EPlate plate = PLATE_BUTTON;
@@ -79,6 +82,7 @@ namespace kvshape
         LLColor4 fill = LLColor4(0.f, 0.f, 0.f, 0.f);   // alpha 0: the usual fill
         LLColor4 rim = LLColor4(0.f, 0.f, 0.f, 0.f);    // alpha 0: the usual edge
         bool always = false;    // drawn in the Classic style too: the KV windows have no skin pictures
+        bool title = false;     // a window button: takes the KVWindowButtonStyle set
     };
 
     // +--------------------------------------------------------------------------+

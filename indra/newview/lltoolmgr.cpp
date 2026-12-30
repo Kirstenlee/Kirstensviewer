@@ -422,7 +422,9 @@ bool LLToolMgr::inBuildMode()
     // when entering mouselook inEdit() immediately returns true before
     // cameraMouselook() actually starts returning true.  Also, appearance edit
     // sets build mode to true, so let's exclude that.
+    // S24 : a transient grab (touch or drag) is not building
     bool b=(inEdit()
+            && !gGrabTransientTool
             && !gAgentCamera.cameraMouselook()
             && mCurrentToolset != gFaceEditToolset);
 

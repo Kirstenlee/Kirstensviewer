@@ -335,6 +335,7 @@ public:
     // +-------------------------------------------------------------------+
     bool                isDefault() const;
     bool                isNotDefault() const;
+    bool                isNonTextFilterActive() const; // [LL] anything but the search text is hiding items
     void                markDefault();
     void                resetDefault();
 

@@ -152,7 +152,7 @@ public:
 	// main thread.
 	static void setDeferredActionsForThisThread(LLDeferredAudioActions* actions);
 
-	bool preloadSound(const LLUUID& id);
+	bool preloadSound(const LLUUID& id, bool keep_loaded = false);
 
 	// [S24] interface sounds shipped with the viewer: server sound id -> local .wav file. Only sounds played as
 	// AUDIO_TYPE_UI are swapped, so the same id played in-world is still the server's. Empty goes back to those.
@@ -403,6 +403,8 @@ public:
 	bool hasWAVLoadFailed() const { return mHasWAVLoadFailed; }
 
 	void setHasLocalData(const bool hld) { mHasLocalData = hld; }
+	void setKeepLoaded() { mKeepLoaded = true; }
+	bool keepLoaded() const { return mKeepLoaded; }
 	void setHasDecodedData(const bool hdd) { mHasDecodedData = hdd; }
 	void setHasCompletedDecode(const bool hcd) { mHasCompletedDecode = hcd; }
 	void setHasDecodeFailed(const bool hdf) { mHasDecodeFailed = hdf; }
@@ -413,6 +415,7 @@ public:
 protected:
 	LLUUID         mID;
 	LLAudioBuffer* mBufferp;             // If this data is being used by the audio system, a pointer to the buffer will be set here.
+	bool           mKeepLoaded = false;  // [S24] interface sounds keep their buffer
 	bool           mHasLocalData;        // Set true if the encoded sound asset file is available locally
 	bool           mHasDecodedData;      // Set true if the decoded sound file is available on disk
 	bool           mHasCompletedDecode;  // Set true when the sound is decoded

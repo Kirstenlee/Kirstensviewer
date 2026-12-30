@@ -455,7 +455,8 @@ void LLAudioEngine::idle()
 	{
 		if (mBuffers[i])
 		{
-			if (!mBuffers[i]->mInUse && mBuffers[i]->mLastUseTimer.getElapsedTimeF32() > 30.f)
+			if (!mBuffers[i]->mInUse && !mBuffers[i]->mAudioDatap->keepLoaded()
+				&& mBuffers[i]->mLastUseTimer.getElapsedTimeF32() > 30.f)
 			{
 				mBuffers[i]->mAudioDatap->mBufferp = NULL;
 				delete mBuffers[i];
@@ -640,12 +641,16 @@ void LLAudioEngine::cleanupBuffer(LLAudioBuffer* bufferp)
 	}
 }
 
-bool LLAudioEngine::preloadSound(const LLUUID& uuid)
+bool LLAudioEngine::preloadSound(const LLUUID& uuid, bool keep_loaded)
 {
 	LL_DEBUGS("AudioEngine") << "( " << uuid << " )" << LL_ENDL;
 
-	getAudioData(uuid);	// We don't care about the return value, this is just to make sure
-	// that we have an entry, which will mean that the audio engine knows about this
+	// an entry, so the audio engine knows about this
+	LLAudioData* datap = getAudioData(uuid);
+	if (datap && keep_loaded)
+	{
+		datap->setKeepLoaded(); // [S24] not dropped when idle, so it is read from disk once
+	}
 
 	if (LLAudioDecodeMgr::getInstance()->addDecodeRequest(uuid))
 	{

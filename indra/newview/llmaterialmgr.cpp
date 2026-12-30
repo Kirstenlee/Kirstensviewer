@@ -460,8 +460,8 @@ void LLMaterialMgr::onGetAllResponse(bool success, const LLSD& content, const LL
 {
 	if (!success)
 	{
-		// *TODO: is there any kind of error handling we can do here?
 		LL_WARNS("Materials")<< "failed"<<LL_ENDL;
+		onGetAllFailed(region_id);
 		return;
 	}
 
@@ -476,6 +476,7 @@ void LLMaterialMgr::onGetAllResponse(bool success, const LLSD& content, const LL
 	if (uzip_result != LLUZipHelper::ZR_OK)
 	{
 		LL_WARNS("Materials") << "Cannot unzip LLSD binary content: " << uzip_result << LL_ENDL;
+		onGetAllFailed(region_id);
 		return;
 	}
 
@@ -521,6 +522,21 @@ void LLMaterialMgr::onGetAllResponse(bool success, const LLSD& content, const LL
 	LL_DEBUGS("Materials")<< "recording that getAll has been done for region id " << region_id << LL_ENDL;	
 	mGetAllRequested.insert(region_id); // prevents subsequent getAll requests for this region
 	mGetAllPending.erase(region_id);	// Invalidates region_id
+}
+
+// [LL] The per object lookups wait for a region's getAll, so a failed one is counted as done.
+// Left unmarked, it was asked for again after every timeout and nothing else was ever requested.
+void LLMaterialMgr::onGetAllFailed(const LLUUID& region_id)
+{
+    mGetAllRequested.insert(region_id);
+    mGetAllPending.erase(region_id);
+
+    getall_callback_map_t::iterator itCallback = mGetAllCallbacks.find(region_id);
+    if (itCallback != mGetAllCallbacks.end())
+    {
+        delete itCallback->second;
+        mGetAllCallbacks.erase(itCallback);
+    }
 }
 
 void LLMaterialMgr::onPutResponse(bool success, const LLSD& content)
@@ -709,13 +725,14 @@ void LLMaterialMgr::processGetAllQueue()
 	{
 		getall_queue_t::iterator itRegion = loopRegion++;
 
-		const LLUUID& region_id = *itRegion;
+        // [LL] copy the id and settle the queues first: the coroutine starts at once and its early
+        // exits call clearGetQueues(), which erases both
+        const LLUUID region_id = *itRegion;
+        mGetAllQueue.erase(itRegion);
+        mGetAllPending[region_id] = LLFrameTimer::getTotalSeconds();
 
         LLCoros::instance().launch("LLMaterialMgr::processGetAllQueueCoro", boost::bind(&LLMaterialMgr::processGetAllQueueCoro,
             this, region_id));
-
-        mGetAllPending.insert(std::pair<LLUUID, F64>(region_id, LLFrameTimer::getTotalSeconds()));
-		mGetAllQueue.erase(itRegion);	// Invalidates region_id
 	}
 }
 
@@ -915,7 +932,14 @@ void LLMaterialMgr::clearGetQueues(const LLUUID& region_id)
 	mGetAllQueue.erase(region_id);
 	mGetAllRequested.erase(region_id);
 	mGetAllPending.erase(region_id);
-	mGetAllCallbacks.erase(region_id);
+
+	// [S24] the signal is owned by the map
+	getall_callback_map_t::iterator itCallback = mGetAllCallbacks.find(region_id);
+	if (itCallback != mGetAllCallbacks.end())
+	{
+		delete itCallback->second;
+		mGetAllCallbacks.erase(itCallback);
+	}
 }
 void LLMaterialMgr::onRegionRemoved(LLViewerRegion* regionp)
 {

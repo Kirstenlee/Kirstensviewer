@@ -73,6 +73,8 @@ const std::string FAVORITES("Favorites");
 
 static LLPanelInjector<LLPanelMainInventory> t_inventory("panel_main_inventory");
 
+constexpr F64 DAYS_PER_YEAR = 365.2425;
+
 ///----------------------------------------------------------------------------
 /// LLFloaterInventoryFinder
 ///----------------------------------------------------------------------------
@@ -98,6 +100,7 @@ public:
     void selectNoTypes();
 private:
     LLPanelMainInventory*   mPanelMainInventory{ nullptr };
+    LLSpinCtrl*         mSpinSinceYears{ nullptr };
     LLSpinCtrl*         mSpinSinceDays{ nullptr };
     LLSpinCtrl*         mSpinSinceHours{ nullptr };
     LLCheckBoxCtrl*     mCreatorSelf{ nullptr };
@@ -1245,6 +1248,9 @@ bool LLFloaterInventoryFinder::postBuild()
     mSpinSinceDays = getChild<LLSpinCtrl>("spin_days_ago");
     mSpinSinceDays->setCommitCallback([this](LLUICtrl*, const LLSD&) { onTimeAgo(); });
 
+    mSpinSinceYears = getChild<LLSpinCtrl>("spin_years_ago");
+    mSpinSinceYears->setCommitCallback([this](LLUICtrl*, const LLSD&) { onTimeAgo(); });
+
     mCreatorSelf = getChild<LLCheckBoxCtrl>("check_created_by_me");
     mCreatorOthers = getChild<LLCheckBoxCtrl>("check_created_by_others");
     mCreatorSelf->setCommitCallback(boost::bind(&LLFloaterInventoryFinder::onCreatorSelfFilterCommit, this));
@@ -1280,7 +1286,7 @@ bool LLFloaterInventoryFinder::postBuild()
 
 void LLFloaterInventoryFinder::onTimeAgo()
 {
-    if (mSpinSinceDays->get() || mSpinSinceHours->get())
+    if (mSpinSinceYears->get() || mSpinSinceDays->get() || mSpinSinceHours->get())
     {
         mCheckSinceLogoff->setValue(false);
 
@@ -1354,7 +1360,11 @@ void LLFloaterInventoryFinder::updateElementsFromFilter()
 
     mCheckSinceLogoff->setValue(mFilter->isSinceLogoff());
     mSpinSinceHours->set((F32)(hours % 24));
-    mSpinSinceDays->set((F32)(hours / 24));
+    // [LL] shown as years and days; the filter itself only keeps hours
+    const U32 total_days = hours / 24;
+    const U32 years = llmin((U32)((total_days + 0.5) / DAYS_PER_YEAR), 100u);
+    mSpinSinceYears->set((F32)years);
+    mSpinSinceDays->set((F32)(total_days - (U32)ll_round(years * DAYS_PER_YEAR)));
     mRadioDateSearchDirection->setSelectedIndex(date_search_direction);
 }
 
@@ -1486,6 +1496,7 @@ void LLFloaterInventoryFinder::draw()
 
     if (getCheckSinceLogoff())
     {
+        mSpinSinceYears->set(0);
         mSpinSinceDays->set(0);
         mSpinSinceHours->set(0);
     }
@@ -1502,7 +1513,7 @@ void LLFloaterInventoryFinder::draw()
         mSpinSinceHours->set((F32)hours);
         mSpinSinceHours->setFocus(true);
     }
-    hours += days * 24;
+    hours += (days + (U32)ll_round(mSpinSinceYears->get() * DAYS_PER_YEAR)) * 24;
 
 
     mPanelMainInventory->setFilterTextFromFilter();

@@ -49,7 +49,7 @@
        function="Object.ShowOriginal" />
     </menu_item_call>
     <menu_item_call
-     label="Add to favorites"
+     label="Add to favourites"
      layout="topleft"
      name="Add to favorites">
         <menu_item_call.on_click
@@ -60,7 +60,7 @@
          parameter="Add"/>
     </menu_item_call>
     <menu_item_call
-     label="Remove from favorites"
+     label="Remove from favourites"
      layout="topleft"
      name="Remove from favorites">
         <menu_item_call.on_click

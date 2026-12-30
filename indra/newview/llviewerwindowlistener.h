@@ -35,17 +35,21 @@ class LLViewerWindow;
 class LLSD;
 
 /// Listen on an LLEventPump with specified name for LLViewerWindow request events.
+class LLLoadingListener;
+
 class LLViewerWindowListener: public LLEventAPI
 {
 public:
     /// Bind the LLViewerWindow instance to use (e.g. gViewerWindow).
     LLViewerWindowListener(LLViewerWindow* llviewerwindow);
+    ~LLViewerWindowListener();
 
 private:
     void saveSnapshot(const LLSD& event) const;
     void requestReshape(LLSD const & event_data) const;
 
     LLViewerWindow* mViewerWindow;
+    std::unique_ptr<LLLoadingListener> mLoading;
 };
 
 #endif /* ! defined(LL_LLVIEWERWINDOWLISTENER_H) */

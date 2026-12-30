@@ -165,13 +165,13 @@ reverse byte-range size for texture headers (0=disabled)
 S24 runtime control - LL hardcodes this at 1.0, now fully adjustable
 
 [note RenderWaterRoughnessOverride]
-0.0 = LL behavior, 0.01+ = manual override for custom reflections
+0.0 = LL behaviour, 0.01+ = manual override for custom reflections
 
 [note RenderWaterReflectionIntensity RenderWaterSpecularIntensity]
 Global reflection strength, and sun/moon specular sparkle intensity
 
 [note RenderWaterReflectionGateGlossReject RenderWaterReflectionGateGlossAccept]
-Water's OWN gloss reflection gate, independent of the Materials section's shared one - 0 disables it (canonical LL behavior, water has never been gloss-gated upstream). Water's gloss tracks the active preset's Blur Multiplier, not a fixed constant, so a gate tuned for everything else can legitimately clip it.
+Water's OWN gloss reflection gate, independent of the Materials section's shared one - 0 disables it (canonical LL behaviour, water has never been gloss-gated upstream). Water's gloss tracks the active preset's Blur Multiplier, not a fixed constant, so a gate tuned for everything else can legitimately clip it.
 
 [note RenderWaterColorTintR RenderWaterColorTintG RenderWaterColorTintB RenderWaterColorTintA]
 A is the master strength - 0.0 disables the tint entirely regardless of RGB
@@ -276,7 +276,7 @@ Distant cascades update less often while the camera is still, for free performan
 Altitude-based bias/offset correction
 
 [note RenderLocalLightFrustumCulling]
-Excludes off-screen local lights from competing for rendering priority - dramatically improves lighting stability in complex scenes. Lights near your own avatar are always exempt, so a cammed-out shot doesn't extinguish your own surroundings. Off = traditional LL behavior (distant off-screen lights can steal priority).
+Excludes off-screen local lights from competing for rendering priority - dramatically improves lighting stability in complex scenes. Lights near your own avatar are always exempt, so a cammed-out shot doesn't extinguish your own surroundings. Off = traditional LL behaviour (distant off-screen lights can steal priority).
 
 [note RenderLocalLightHoldTime]
 Minimum time a local light holds its last visibility state before flipping - smooths flicker from marginal frustum-edge cases. Only does real work when Frustum Culling is enabled. 0=instant/hard cutoff.
@@ -285,10 +285,10 @@ Minimum time a local light holds its last visibility state before flipping - smo
 Extra world-space slack added to a light's frustum visibility test
 
 [note RenderLocalLightMinRadius]
-Extends how far a local light's glow reaches to at least this many meters via a soft tail, without changing its true brightness up close - fixes small decorative lights needing the camera almost inside them to light anything. 0 = no extended reach.
+Extends how far a local light's glow reaches to at least this many metres via a soft tail, without changing its true brightness up close - fixes small decorative lights needing the camera almost inside them to light anything. 0 = no extended reach.
 
 [note RenderLocalLightReachGlow]
-Peak strength of the reach-extension glow above, as a fraction of a light's own center brightness. 0 = extended reach is invisible (same look as RenderLocalLightMinRadius=0).
+Peak strength of the reach-extension glow above, as a fraction of a light's own centre brightness. 0 = extended reach is invisible (same look as RenderLocalLightMinRadius=0).
 
 [note RenderPointLightShadows]
 Real-time shadow casting for ordinary point/omni lights via a 6-face cubemap capture. Significant GPU cost while active, face-boundary seams are a known limitation.
@@ -324,7 +324,7 @@ Strength and clamp of ambient occlusion applied to probe irradiance
 Computes real sun shadows inside reflection/mirror/360 captures. Off skips that per-face cost during probe-heavy moments (e.g. right after login) at the cost of shadow detail in reflections only.
 
 [note RenderReflectionGateGlossReject RenderReflectionGateGlossAccept]
-Gloss (=1-roughness) at or below Reject gets no probe reflection; at or above Accept gets full reflection; ramped between. Probes only - SSR has its own separate threshold on the Screen Space section. Equal defaults approximate the original LL hardcoded hard-cutoff behavior.
+Gloss (=1-roughness) at or below Reject gets no probe reflection; at or above Accept gets full reflection; ramped between. Probes only - SSR has its own separate threshold on the Screen Space section. Equal defaults approximate the original LL hardcoded hard-cutoff behaviour.
 
 [note RenderReflectionGateMetallicReject RenderReflectionGateMetallicAccept]
 Same gate shape, for the PBR-only metallic channel. Legacy materials have no metallic channel and are unaffected.
@@ -540,7 +540,7 @@ cmd: lookat <name|uuid>
   Point camera at avatar or object (partial name matching)
   e.g. lookat john
 cmd: scan [range]
-  Show all avatars in sim with distance and UUID (optional range in meters,
+  Show all avatars in sim with distance and UUID (optional range in metres,
   default unlimited)
   e.g. scan 50
 cmd: whois <name|uuid>
@@ -745,7 +745,7 @@ Symptom: Another avatar stays a cloud, grey or bare, usually in a busy region
 
 Solutions:
 - Give it a little time: busy regions can be slow to send appearance
-- Right-click the avatar and choose Re-request Appearance
+- Right-click the avatar and choose Reload Avatar
 - For your own avatar, use Advanced → Rebake Textures
 - If it still does not fill in, the region has probably not sent the data
 

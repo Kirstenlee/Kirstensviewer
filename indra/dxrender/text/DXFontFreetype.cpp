@@ -554,6 +554,7 @@ DXFontGlyphInfo* DXFontFreetype::addGlyphFromFont(const DXFontFreetype *fontp, l
     fontp->renderGlyph(requested_glyph_type, glyph_index, wch);
 
     EFontGlyphType bitmap_glyph_type = EFontGlyphType::Unspecified;
+    bool blank = false;
     switch (fontp->mFTFace->glyph->bitmap.pixel_mode)
     {
         case FT_PIXEL_MODE_MONO:
@@ -564,11 +565,13 @@ DXFontGlyphInfo* DXFontFreetype::addGlyphFromFont(const DXFontFreetype *fontp, l
             bitmap_glyph_type = EFontGlyphType::Color;
             break;
         default:
-            llassert_always(true);
+            // [S24] a format that cannot be uploaded is stored as an empty glyph, at a real atlas position
+            bitmap_glyph_type = EFontGlyphType::Grayscale;
+            blank = true;
             break;
     }
-    S32 width = fontp->mFTFace->glyph->bitmap.width;
-    S32 height = fontp->mFTFace->glyph->bitmap.rows;
+    S32 width = blank ? 0 : fontp->mFTFace->glyph->bitmap.width;
+    S32 height = blank ? 0 : fontp->mFTFace->glyph->bitmap.rows;
 
     S32 pos_x, pos_y;
     U32 bitmap_num;

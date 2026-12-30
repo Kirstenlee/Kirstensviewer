@@ -52,6 +52,7 @@
 #include "dxdrawpoolbump.h"
 #include "llface.h"
 #include "llspatialpartition.h"
+#include "llhudicon.h"
 #include "llhudmanager.h"
 #include "llflexibleobject.h"
 #include "llskinningutil.h"
@@ -1433,6 +1434,43 @@ void LLVOVolume::notifySkinInfoLoaded(const LLMeshSkinInfo* skin)
 	mSkinInfo = skin;
 
 	notifyMeshLoaded();
+}
+
+// [S24] the retry behind Reload Avatar; a mesh that is all there is left alone
+void LLVOVolume::reloadMesh()
+{
+    const LLSculptParams* sculpt = getSculptParams();
+    if (!sculpt || (sculpt->getSculptType() & LL_SCULPT_TYPE_MASK) != LL_SCULPT_TYPE_MESH || !getVolume())
+    {
+        return;
+    }
+
+    const LLUUID mesh_id = sculpt->getSculptTexture();
+    LLVolumeParams params = getVolume()->getParams();
+    const bool loaded = getVolume()->isMeshAssetLoaded();
+    // given up: a stand-in prim without the mesh id, or marked unavailable. One still loading is left to finish.
+    const bool no_data = params.getSculptID() != mesh_id || (!loaded && getVolume()->isMeshAssetUnavaliable());
+    const bool no_skin = !mSkinInfo && (no_data || (loaded && gMeshRepo.hasSkinInfo(mesh_id)));
+    if (!no_data && !no_skin)
+    {
+        return;
+    }
+
+    if (no_data)
+    {
+        gMeshRepo.forgetFailedMesh(mesh_id);
+    }
+    if (mIcon)
+    {
+        mIcon->markDead();
+        mIcon = NULL;
+    }
+
+    mSkinInfo = nullptr;
+    mSkinInfoUnavaliable = false;
+    mSculptChanged = true;
+    params.setSculptID(mesh_id, sculpt->getSculptType());
+    setVolume(params, mLOD);
 }
 
 // [S24] records missing skin info and queues a rebuild
@@ -4743,29 +4781,35 @@ void LLVOVolume::updateReflectionProbePtr()
 {
 	if (isReflectionProbe())
 	{
-		if (mReflectionProbe.isNull() && !getReflectionProbeIsMirror())
-		{
-			mReflectionProbe = gPipeline.mSphereProbes.registerViewerObject(this);
-		}
-		else if (mReflectionProbe.isNull() && getReflectionProbeIsMirror())
-		{
-			// Geenz: This is a special case - what we want here is a hero probe.
-			// What we want to do here is instantiate a hero probe from the hero probe manager.
-
-			if (!mIsHeroProbe)
-				mIsHeroProbe = gPipeline.mMirrorProbes.registerViewerObject(this);
-		}
-	}
-	else if (mReflectionProbe.notNull() || getReflectionProbeIsMirror())
-	{
-		if (mReflectionProbe.notNull())
-		{
-			mReflectionProbe = nullptr;
-		}
-
 		if (getReflectionProbeIsMirror())
 		{
+			// [LL] a mirror is a hero probe and not a sphere probe as well
+			mReflectionProbe = nullptr;
+			gPipeline.mMirrorProbes.registerViewerObject(this); // does nothing if already registered
+			mIsHeroProbe = true;
+		}
+		else
+		{
+			if (mIsHeroProbe)
+			{
+				gPipeline.mMirrorProbes.unregisterViewerObject(this);
+				mIsHeroProbe = false;
+			}
+
+			if (mReflectionProbe.isNull())
+			{
+				mReflectionProbe = gPipeline.mSphereProbes.registerViewerObject(this);
+			}
+		}
+	}
+	else
+	{
+		mReflectionProbe = nullptr;
+
+		if (mIsHeroProbe)
+		{
 			gPipeline.mMirrorProbes.unregisterViewerObject(this);
+			mIsHeroProbe = false;
 		}
 	}
 }

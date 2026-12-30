@@ -584,6 +584,13 @@ void DXRenderTarget::clearColor(float r, float g, float b, float a)
     }
 }
 
+void DXRenderTarget::clearColorAttachment(uint32_t index, float r, float g, float b, float a)
+{
+    if (index >= mColor.size() || !mColor[index].rtv) { return; }
+    const float color[4] = { r, g, b, a };
+    gDXDevice.getContext()->ClearRenderTargetView(mColor[index].rtv, color);
+}
+
 // +--------------------------------------------------------------------------+
 // | SAMPLING - attachments as shader inputs and mip generation               |
 // +--------------------------------------------------------------------------+

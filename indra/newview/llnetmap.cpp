@@ -1025,6 +1025,8 @@ bool LLNetMap::handleToolTip(S32 x, S32 y, MASK mask)
     args["[PARCEL_SALE_AREA_MSG]"]  = parcel_sale_area_msg.empty() ? "" : parcel_sale_area_msg + '\n';
     args["[PARCEL_OWNER_MSG]"]      = parcel_owner_msg.empty() ? "" : parcel_owner_msg + '\n';
     args["[REGION_NAME_MSG]"]       = region_name_msg.empty() ? "" : region_name_msg + '\n';
+    // S24 : the translated floater_map.xml files still use [REGION]
+    args["[REGION]"]                = (region && !region->getName().empty()) ? region->getName() + '\n' : "";
     args["[TOOL_TIP_HINT_MSG]"]     = tool_tip_hint_msg.empty() ? "" : tool_tip_hint_msg + '\n';
 
     std::string msg                 = mToolTipMsg;

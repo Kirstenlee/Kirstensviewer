@@ -1339,6 +1339,15 @@ void LLViewerObjectList::fetchObjectCostsCoro(std::string url)
 		return;
 	}
 
+    // [LL] the simulator fails a request for more objects than this; the rest stay stale and go next
+    constexpr size_t MAX_OBJECT_COST_IDS = 500;
+    if (diff.size() > MAX_OBJECT_COST_IDS)
+    {
+        uuid_set_t::iterator split = std::next(diff.begin(), MAX_OBJECT_COST_IDS);
+        mStaleObjectCost.insert(split, diff.end());
+        diff.erase(split, diff.end());
+    }
+
 	LLSD idList(LLSD::emptyArray());
 
 	for (uuid_set_t::iterator it = diff.begin(); it != diff.end(); ++it)
@@ -1367,7 +1376,7 @@ void LLViewerObjectList::fetchObjectCostsCoro(std::string url)
 			{
 				LL_WARNS("ObjectCost") << "Object cost fetch error (future errors suppressed). Message: " << result["error"]["message"].asString()
 					<< ", identifier: " << result["error"]["identifier"].asString()
-					<< ", requested: " << idList.size() << " objects. Batching enabled." << LL_ENDL;
+					<< ", requested: " << idList.size() << " objects." << LL_ENDL;
 				logged_cost_error = true;
 			}
 

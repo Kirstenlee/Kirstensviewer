@@ -232,7 +232,7 @@ If you feel this is an error, please contact support@secondlife.com</string>
     <string name="Cartoon">Cartoon</string>
     <string name="Darken">Darken</string>
     <string name="Edges">Glowing Edges</string>
-    <string name="Focus">Center Focus</string>
+    <string name="Focus">Centre Focus</string>
     <string name="Heatwave">Heatwave</string>
     <string name="Julesverne">Jules Verne</string>
     <string name="Lightleak">Light Leak</string>
@@ -429,7 +429,7 @@ http://secondlife.com/support for help fixing this problem.
 	<string name="animation">animation</string>
 	<string name="gesture">gesture</string>
 	<string name="simstate">simstate</string>
-	<string name="favorite">favorite</string>
+	<string name="favorite">favourite</string>
 	<string name="symbolic link">link</string>
 	<string name="symbolic folder link">folder link</string>
 	<string name="settings blob">settings</string>
@@ -746,11 +746,11 @@ Removes listen event callback number
 	</string>
 	<string name="LSLTipText_llSensor" translate="false">
 llSensor(string name, key id, integer type, float range, float arc)
-Performs a single scan for name and id with type (AGENT, ACTIVE, PASSIVE, and/or SCRIPTED) within range meters and arc radians of forward vector (name, id, and/or keytype can be empty or 0)
+Performs a single scan for name and id with type (AGENT, ACTIVE, PASSIVE, and/or SCRIPTED) within range metres and arc radians of forward vector (name, id, and/or keytype can be empty or 0)
 	</string>
 	<string name="LSLTipText_llSensorRepeat" translate="false">
 llSensorRepeat(string name, key id, integer type, float range, float arc, float rate)
-Sets a callback for name and id with type (AGENT, ACTIVE, PASSIVE, and/or SCRIPTED) within range meters and arc radians of forward vector (name, id, and/or keytype can be empty or 0) and repeats every rate seconds
+Sets a callback for name and id with type (AGENT, ACTIVE, PASSIVE, and/or SCRIPTED) within range metres and arc radians of forward vector (name, id, and/or keytype can be empty or 0) and repeats every rate seconds
 	</string>
 	<string name="LSLTipText_llSensorRemove" translate="false">
 llSensorRemove()
@@ -998,7 +998,7 @@ Plays attached sound once at volume (0.0 - 1.0), synced to next loop of most aud
 	</string>
 	<string name="LSLTipText_llTriggerSound" translate="false">
 llTriggerSound(string sound, float volume)
-Plays sound at volume (0.0 - 1.0), centered at but not attached to object
+Plays sound at volume (0.0 - 1.0), centred at but not attached to object
 	</string>
 	<string name="LSLTipText_llStopSound" translate="false">
 llStopSound()
@@ -1367,7 +1367,7 @@ Returns the owner of object id
 	</string>
 	<string name="LSLTipText_llGetCenterOfMass" translate="false">
 vector llGetCenterOfMass()
-Returns the prim&apos;s center of mass (unless called from the root prim, where it returns the object&apos;s center of mass)
+Returns the prim&apos;s centre of mass (unless called from the root prim, where it returns the object&apos;s centre of mass)
 	</string>
 	<string name="LSLTipText_llListSort" translate="false">
 list llListSort(list src, integer stride, integer ascending)
@@ -1433,7 +1433,7 @@ Copies the strided slice of the list from start to end
 	</string>
 	<string name="LSLTipText_llGetRegionCorner" translate="false">
 vector llGetRegionCorner()
-Returns a vector in meters that is the global location of the south-west corner of the region which the object is in
+Returns a vector in metres that is the global location of the south-west corner of the region which the object is in
 	</string>
 	<string name="LSLTipText_llListInsertList" translate="false">
 list llListInsertList(list dest, list src, integer start)
@@ -1488,7 +1488,7 @@ Animates the texture on the specified face/faces
 	</string>
 	<string name="LSLTipText_llTriggerSoundLimited" translate="false">
 llTriggerSoundLimited(string sound, float volume, vector top_north_east, vector bottom_south_west)
-Plays sound at volume (0.0 - 1.0), centered at but not attached to object, limited to the box defined by vectors top_north_east and bottom_south_west
+Plays sound at volume (0.0 - 1.0), centred at but not attached to object, limited to the box defined by vectors top_north_east and bottom_south_west
 	</string>
 	<string name="LSLTipText_llEjectFromLand" translate="false">
 llEjectFromLand(key avatar)
@@ -1695,7 +1695,7 @@ If the conversion creates any unprintable characters, they are converted to spac
 	<string name="LSLTipText_llXorBase64Strings" translate="false">
 string llXorBase64Strings(string s1, string s2)
 DEPRECATED!  Please use llXorBase64StringsCorrect instead.
-Incorrectly performs an exclusive or on two Base64 strings and returns a Base64 string.  s2 repeats if it is shorter than s1.  Retained for backwards compatability.
+Incorrectly performs an exclusive or on two Base64 strings and returns a Base64 string.  s2 repeats if it is shorter than s1.  Retained for backwards compatibility.
 	</string>
 	<string name="LSLTipText_llRemoteDataSetRegion" translate="false">
 llRemoteDataSetRegion()
@@ -1760,7 +1760,7 @@ Returns the bounding box around the object (including any linked prims) relative
 	</string>
 	<string name="LSLTipText_llGetGeometricCenter" translate="false">
 vector llGetGeometricCenter()
-Returns the geometric center of the linked set the script is attached to.
+Returns the geometric centre of the linked set the script is attached to.
 	</string>
 	<string name="LSLTipText_llGetPrimitiveParams" translate="false">
 list llGetPrimitiveParams(list params)
@@ -1887,7 +1887,7 @@ Returns an unescaped/ unencoded version of url, replacing %20 with spaces etc.
 	</string>
 	<string name="LSLTipText_llMapDestination" translate="false">
 llMapDestination(string simname, vector pos, vector look_at)
-Opens the World Map centered on the region simname with pos highlighted. (NOTE: look_at currently does nothing.)
+Opens the World Map centred on the region simname with pos highlighted. (NOTE: look_at currently does nothing.)
 Only works for scripts attached to avatar, or during touch events.
 	</string>
 	<string name="LSLTipText_llAddToLandBanList" translate="false">
@@ -2189,7 +2189,7 @@ llGetMassMKS() returns the mass of the linkset in kilograms.
 	</string>
 	<string name="LSLTipText_llGenerateKey" translate="false">
 llGenerateKey()
-Retun a unique generated key
+Return a unique generated key
 	</string>
 	<string name="LSLTipText_llSetKeyframedMotion" translate="false">
 llSetKeyframedMotion(list keyframes, list options)
@@ -2352,9 +2352,9 @@ For AI Character: Get the closest navigable point to the point provided.
 	<!-- inventory -->
 	<string name="InventoryNoMatchingItems">No matching items.</string>
 	<string name="InventoryNoMatchingRecentItems">Didn't find what you're looking for? Try [secondlife:///app/inventory/filters Show filters].</string>	
-        <string name="InventoryNoMatchingFavorites">You haven't marked any items as favorites.</string>
+        <string name="InventoryNoMatchingFavorites">You haven't marked any items as favourites.</string>
 	<string name="PlacesNoMatchingItems">To add a place to your landmarks, click the star to the right of the location name.</string>
-	<string name="FavoritesNoMatchingItems">To add a place to your favorites, click the star to the right of the location name, then save the landmark to "Favorites bar".</string>
+	<string name="FavoritesNoMatchingItems">To add a place to your favourites, click the star to the right of the location name, then save the landmark to "Favourites bar".</string>
 	<string name="MarketplaceNoListing">You have no listings yet.</string>
 	<string name="MarketplaceNoMatchingItems">No items found. Check the spelling of your search string and try again.</string>
 	<string name="InventorySingleFolderEmpty">Folder is empty.</string>
@@ -2517,13 +2517,13 @@ If you continue to receive this message, please contact Second Life support for 
 	<string name="InvFolder Uncompressed Sounds">Uncompressed Sounds</string>
 	<string name="InvFolder Animations">Animations</string>
 	<string name="InvFolder Gestures">Gestures</string>
-	<string name="InvFolder Favorite">Favorites Bar</string>
+	<string name="InvFolder Favorite">Favourites Bar</string>
   <!-- historically default name of the Favorites folder can start from either "f" or "F" letter.
       Also, it can be written as "Favorite" or "Favorites".
   We should localize all variants of them with the same value -->
-	<string name="InvFolder favorite">Favorites Bar</string>
-	<string name="InvFolder Favorites">Favorites Bar</string>
-	<string name="InvFolder favorites">Favorites Bar</string>
+	<string name="InvFolder favorite">Favourites Bar</string>
+	<string name="InvFolder Favorites">Favourites Bar</string>
+	<string name="InvFolder favorites">Favourites Bar</string>
 	<string name="InvFolder Current Outfit">Current Outfit</string>
 	<string name="InvFolder Initial Outfits">Initial Outfits</string>
 	<string name="InvFolder My Outfits">My Outfits</string>
@@ -2592,7 +2592,7 @@ If you continue to receive this message, please contact Second Life support for 
 	<string name="Left Pec">Left Pec</string>
 	<string name="Right Pec">Right Pec</string>
     <string name="Neck">Neck</string>
-    <string name="Avatar Center">Avatar Center</string>
+    <string name="Avatar Center">Avatar Centre</string>
     <string name="Left Ring Finger">Left Ring Finger</string>
     <string name="Right Ring Finger">Right Ring Finger</string>
     <string name="Tail Base">Tail Base</string>
@@ -2671,11 +2671,11 @@ If you continue to receive this message, please contact Second Life support for 
   <string name="NotAgeVerified">Not Age-verified</string>
 
   <!-- HUD Position -->
-	<string name="Center 2">Center 2</string>
+	<string name="Center 2">Centre 2</string>
 	<string name="Top Right">Top Right</string>
 	<string name="Top">Top</string>
 	<string name="Top Left">Top Left</string>
-	<string name="Center">Center</string>
+	<string name="Center">Centre</string>
 	<string name="Bottom Left">Bottom Left</string>
 	<string name="Bottom">Bottom</string>
 	<string name="Bottom Right">Bottom Right</string>
@@ -2800,16 +2800,16 @@ If you continue to receive this message, please contact Second Life support for 
 	<string name="ATTACH_BELLY">Stomach</string>
 	<string name="ATTACH_LEFT_PEC">Left Pec</string>
 	<string name="ATTACH_RIGHT_PEC">Right Pec</string>
-	<string name="ATTACH_HUD_CENTER_2">HUD Center 2</string>
+	<string name="ATTACH_HUD_CENTER_2">HUD Centre 2</string>
 	<string name="ATTACH_HUD_TOP_RIGHT">HUD Top Right</string>
-	<string name="ATTACH_HUD_TOP_CENTER">HUD Top Center</string>
+	<string name="ATTACH_HUD_TOP_CENTER">HUD Top Centre</string>
 	<string name="ATTACH_HUD_TOP_LEFT">HUD Top Left</string>
-	<string name="ATTACH_HUD_CENTER_1">HUD Center 1</string>
+	<string name="ATTACH_HUD_CENTER_1">HUD Centre 1</string>
 	<string name="ATTACH_HUD_BOTTOM_LEFT">HUD Bottom Left</string>
 	<string name="ATTACH_HUD_BOTTOM">HUD Bottom</string>
 	<string name="ATTACH_HUD_BOTTOM_RIGHT">HUD Bottom Right</string>
 	<string name="ATTACH_NECK">Neck</string>
-	<string name="ATTACH_AVATAR_CENTER">Avatar Center</string>
+	<string name="ATTACH_AVATAR_CENTER">Avatar Centre</string>
     <string name="ATTACH_LHAND_RING1">Left Ring Finger</string>
     <string name="ATTACH_RHAND_RING1">Right Ring Finger</string>
     <string name="ATTACH_TAIL_BASE">Tail Base</string>
@@ -3419,7 +3419,7 @@ Please reinstall the viewer from https://sourceforge.net/projects/kirstensviewer
 
 <string name="Mouth Corner">Mouth Corner</string>
 <string name="Mouth Position">Mouth Position</string>
-<string name="Mowhawk">Mowhawk</string>
+<string name="Mowhawk">Mohawk</string>
 <string name="Muscular">Muscular</string>
 <string name="Mutton Chops">Mutton Chops</string>
 
@@ -4262,7 +4262,7 @@ Try enclosing path to the editor with double quotes.
   <string name="Command_Move_Tooltip">Moving your avatar</string>
   <string name="Command_People_Tooltip">Friends, groups, and nearby people</string>
   <string name="Command_Performance_Tooltip">S24 Tune-Up: check your frame rate and see what costs most</string>
-  <string name="Command_Picks_Tooltip">Places to show as favorites in your profile</string>
+  <string name="Command_Picks_Tooltip">Places to show as favourites in your profile</string>
   <string name="Command_Places_Tooltip">Places you've saved</string>
   <string name="Command_Preferences_Tooltip">Preferences</string>
   <string name="Command_Profile_Tooltip">Edit or view your profile</string>

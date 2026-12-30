@@ -1079,7 +1079,7 @@ void LLPanelVolume::onCopyFeatures()
 void LLPanelVolume::onPasteFeatures()
 {
     LLViewerObject* objectp = mObject;
-    if (!objectp && mClipboardParams.has("features"))
+    if (!objectp || !mClipboardParams.has("features"))
     {
         return;
     }
@@ -1119,9 +1119,8 @@ void LLPanelVolume::onPasteFeatures()
 
     // Flexible
     bool is_flexible = clipboard.has("flex");
-    if (is_flexible && volobjp->canBeFlexible())
+    if (volobjp && is_flexible && volobjp->canBeFlexible()) // [LL] a tree or grass is not a volume
     {
-        LLVOVolume *volobjp = (LLVOVolume *)objectp;
         bool update_shape = false;
 
         // do before setParameterEntry or it will think that it is already flexi
@@ -1156,9 +1155,8 @@ void LLPanelVolume::onPasteFeatures()
             LLSelectMgr::getInstance()->selectionUpdatePhantom(volobjp->flagPhantom());
         }
     }
-    else
+    else if (volobjp)
     {
-        LLVOVolume *volobjp = (LLVOVolume *)objectp;
         if (volobjp->setIsFlexible(false))
         {
             mObject->sendShapeUpdate();
@@ -1224,7 +1222,7 @@ void LLPanelVolume::onCopyLight()
 void LLPanelVolume::onPasteLight()
 {
     LLViewerObject* objectp = mObject;
-    if (!objectp && mClipboardParams.has("light"))
+    if (!objectp || !mClipboardParams.has("light"))
     {
         return;
     }

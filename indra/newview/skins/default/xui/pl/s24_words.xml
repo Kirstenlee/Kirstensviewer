@@ -990,12 +990,12 @@
   <word en="Wear" to="Załóż" />
   <word en="Replaces what is on that point" to="Zastępuje to, co jest w tym punkcie" />
   <word en="INVENTORY SETTINGS" to="USTAWIENIA SZAFY" />
-  <word en="FAVORITES" to="ULUBIONE" />
-  <word en="Star on favorite items" to="Gwiazdka przy ulubionych" />
-  <word en="Star on folders containing a favorite" to="Gwiazdka na folderach z ulubionymi" />
+  <word en="FAVOURITES" to="ULUBIONE" />
+  <word en="Star on favourite items" to="Gwiazdka przy ulubionych" />
+  <word en="Star on folders containing a favourite" to="Gwiazdka na folderach z ulubionymi" />
   <word en="Colored text" to="Kolorowy tekst" />
-  <word en="My Favorite Outfit" to="Mój ulubiony strój" />
-  <word en="Folder with a favorite inside" to="Folder z ulubionym w środku" />
+  <word en="My Favourite Outfit" to="Mój ulubiony strój" />
+  <word en="Folder with a favourite inside" to="Folder z ulubionym w środku" />
   <word en="OK" to="OK" />
   <word en="Every choice applies as you click" to="Każdy wybór działa po kliknięciu" />
   <word en="CONTENTS" to="ZAWARTOŚĆ" />
@@ -1250,7 +1250,7 @@
   <word en="Last 7 days" to="Ostatnie 7 dni" />
   <word en="Older" to="Starsze" />
   <word en="here" to="tutaj" />
-  <word en="Favorites" to="Ulubione" />
+  <word en="Favourites" to="Ulubione" />
   <word en="finding where it is..." to="ustalanie położenia..." />
   <word en="New folder" to="Nowy folder" />
   <word en="Landmark the place you are in" to="Zapisz landmark tego miejsca" />
@@ -1458,7 +1458,7 @@
   <word en="Language (restart)" to="Język (restart)" />
   <word en="Time format" to="Format czasu" />
   <word en="Content I want to access" to="Treści, do których chcę mieć dostęp" />
-  <word en="Show favorite locations on the login screen" to="Pokazuj ulubione miejsca na ekranie logowania" />
+  <word en="Show favourite locations on the login screen" to="Pokazuj ulubione miejsca na ekranie logowania" />
   <word en="Name tags" to="Etykiety imion" />
   <word en="My name" to="Moje imię" />
   <word en="Show username, like bobsmith123" to="Pokazuj nazwę użytkownika, np. bobsmith123" />
@@ -1653,7 +1653,7 @@
   <word en="Sensitivity" to="Czułość" />
   <word en="Invert" to="Odwróć" />
   <word en="Mouse warp" to="Przeskok kursora" />
-  <word en="Controls warping of the mouse to the center of the screen during alt-zoom and mouse look." to="Steruje przenoszeniem kursora myszy na środek ekranu podczas alt-zoom i w widoku z oczu." />
+  <word en="Controls warping of the mouse to the centre of the screen during alt-zoom and mouse look." to="Steruje przenoszeniem kursora myszy na środek ekranu podczas alt-zoom i w widoku z oczu." />
   <word en="Show me in mouselook" to="Pokazuj mnie w widoku z oczu" />
   <word en="Show crosshairs" to="Pokazuj celownik" />
   <word en="Vertical" to="Pionowo" />
@@ -1704,7 +1704,7 @@
   <word en="f-number" to="Przysłona (f)" />
   <word en="Camera f-number value for DoF effect" to="Liczba przysłony kamery dla efektu głębi ostrości" />
   <word en="Focal length (mm)" to="Ogniskowa (mm)" />
-  <word en="Camera focal length for DoF effect (in millimeters)" to="Ogniskowa kamery dla efektu głębi ostrości (w milimetrach)" />
+  <word en="Camera focal length for DoF effect (in millimetres)" to="Ogniskowa kamery dla efektu głębi ostrości (w milimetrach)" />
   <word en="Aspect ratio" to="Proporcje obrazu" />
   <word en="Camera aspect ratio for DoF effect" to="Proporcje obrazu kamery dla efektu głębi ostrości" />
   <word en="Focus transition (s)" to="Zmiana ostrości (s)" />
@@ -1714,7 +1714,7 @@
   <word en="Auto-adjust (recommended)" to="Autoregulacja (zalecane)" />
   <word en="Automatically adjust focal distance to match your point of interest as you move the camera - no manual tweaking needed!" to="Automatycznie dopasowuje odległość ogniskowania do punktu zainteresowania, gdy poruszasz kamerą - bez ręcznych poprawek!" />
   <word en="Eye separation" to="Rozstaw oczu" />
-  <word en="Inter-pupillary distance in meters (0.065m = 65mm typical adult, range 50-80mm)" to="Rozstaw źrenic w metrach (0.065m = 65mm, typowy dorosły, zakres 50-80mm)" />
+  <word en="Inter-pupillary distance in metres (0.065m = 65mm typical adult, range 50-80mm)" to="Rozstaw źrenic w metrach (0.065m = 65mm, typowy dorosły, zakres 50-80mm)" />
   <word en="3D effect strength multiplier (1.0 = normal, 0.5 = half for large monitors, 1.5 = enhanced)" to="Mnożnik siły efektu 3D (1.0 = normalnie, 0.5 = połowa dla dużych monitorów, 1.5 = wzmocniony)" />
   <word en="Manual focal distance" to="Ręczna odległość ostrości" />
   <word en="Convergence distance: NEGATIVE = dramatic pop-out (window violation - all objects in front of screen), 0m = at screen, 1-6m = sweet spot with strong depth, &gt;6m = diminishing depth. Negative values can be tiring - use sparingly for dramatic effect!" to="Odległość zbieżności: UJEMNA = efektowne wyskakiwanie z ekranu (naruszenie okna - wszystkie obiekty przed ekranem), 0m = na ekranie, 1-6m = optymalnie, z mocną głębią, &gt;6m = malejąca głębia. Wartości ujemne mogą męczyć - dla dramatycznego efektu używaj ich oszczędnie!" />
@@ -1723,7 +1723,7 @@
   <word en="Focal smoothing" to="Wygładzanie ostrości" />
   <word en="Auto-focal transition smoothness (0.01=instant/jittery, 0.15=balanced, 0.95=very smooth/laggy)" to="Płynność przejść autoostrości (0.01=natychmiast/nerwowo, 0.15=zrównoważenie, 0.95=bardzo płynnie/z opóźnieniem)" />
   <word en="Near clip offset" to="Przesunięcie bliskiego cięcia" />
-  <word en="Near clipping plane offset in meters (advanced, default 0.01, usually kept close to 0)" to="Przesunięcie bliskiej płaszczyzny obcinania w metrach (zaawansowane, domyślnie 0.01, zwykle blisko 0)" />
+  <word en="Near clipping plane offset in metres (advanced, default 0.01, usually kept close to 0)" to="Przesunięcie bliskiej płaszczyzny obcinania w metrach (zaawansowane, domyślnie 0.01, zwykle blisko 0)" />
   <word en="FOV multiplier" to="Mnożnik FOV" />
   <word en="Field-of-view scaling factor for the stereo frustum width (does not affect convergence - eye separation/focal distance handle that)" to="Współczynnik skalowania pola widzenia dla szerokości bryły widzenia stereo (nie wpływa na zbieżność - odpowiadają za nią rozstaw oczu i odległość ostrości)" />
   <word en="Black and white" to="Czarno-biały" />
@@ -2051,7 +2051,10 @@
   <word en="Left trigger" to="Lewy spust" />
   <word en="Right trigger" to="Prawy spust" />
   <word en="Both triggers" to="Oba spusty" />
-  <word en="Device tuning: dead zone, offset and invert for each axis" to="Strojenie urządzenia: martwa strefa, przesunięcie i odwrócenie każdej osi" />
+  <word en="Device tuning: dead zone, offset, curve and invert for each axis" to="Strojenie urządzenia: martwa strefa, przesunięcie, krzywa i odwrócenie każdej osi" />
+  <word en="Curve" to="Krzywa" />
+  <word en="Scene refresh: [COUNT] avatars are incomplete, asking the region to send them again" to="Odświeżanie sceny: niekompletne awatary: [COUNT], prośba do regionu o ponowne przesłanie" />
+  <word en="Scene refresh done: [RECOVERED] of [COUNT] avatars recovered" to="Odświeżanie zakończone: odzyskane awatary: [RECOVERED] z [COUNT]" />
   <word en="Device mapping: for controllers the viewer does not know" to="Mapowanie urządzenia: dla kontrolerów nieznanych przeglądarce" />
   <word en="Data for scripts" to="Dane dla skryptów" />
   <word en="Send the controller state to the region so scripts can read it" to="Wysyłaj stan kontrolera do regionu, aby skrypty mogły go odczytać" />
@@ -2316,6 +2319,8 @@
   <word en="Width" to="Szerokość" />
   <word en="Height" to="Wysokość" />
   <word en="Keep proportions" to="Zachowaj proporcje" />
+  <word en="Raw pixels" to="Surowe piksele" />
+  <word en="resized" to="przeskalowane" />
   <word en="Layer" to="Warstwa" />
   <word en="COLOUR" to="KOLOR" />
   <word en="DEPTH" to="GŁĘBIA" />
@@ -2558,7 +2563,7 @@
   <word en="Showing a reduced detail level, the rest is still arriving" to="Pokazano niższy poziom detali, reszta jeszcze dochodzi" />
   <word en="Full image loaded" to="Wczytano pełny obraz" />
   <word en="Match Skin" to="Jak skórka" />
-  <word en="Aero Navy" to="Aero Navy" />
+  <word en="Marine" to="Marine" />
   <word en="Graphite" to="Grafit" />
   <word en="Amber" to="Bursztyn" />
   <word en="Malachite" to="Malachit" />
@@ -2744,7 +2749,7 @@
   <word en="Terrain LOD Factor" to="Współczynnik LOD terenu" />
   <word en="Tree LOD Factor" to="Współczynnik LOD drzew" />
   <word en="Flexi Prim Time Factor" to="Współczynnik czasu flexiprimów" />
-  <word en="Draw Distance (meters)" to="Zasięg widzenia (metry)" />
+  <word en="Draw Distance (metres)" to="Zasięg widzenia (metry)" />
   <word en="Auto-Mute Surface Area Limit (m²)" to="Auto-wyciszanie: limit pow. (m²)" />
   <word en="Automatically mute avatars exceeding this surface area" to="Automatycznie wyciszaj awatary przekraczające tę powierzchnię" />
   <word en="Avatar Extent Refresh Period (frames)" to="Odświeżanie rozmiarów awatara (klatki)" />
@@ -2801,15 +2806,15 @@
   <word en="Enable Attached Lights" to="Włącz światła z dodatków" />
   <word en="Spotlights in Non-Deferred Mode" to="Reflektory w trybie non-deferred" />
   <word en="⚡ HardLight Mode" to="⚡ Tryb HardLight" />
-  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behavior (selected lights bypass distance, distant lights can steal priority)." to="S24 - Wyklucza światła lokalne spoza ekranu z walki o priorytet renderowania, więc widoczne światła (oraz te blisko Twojego awatara, zawsze zachowywane niezależnie od kadru) mają pierwszeństwo przed dalekimi spoza ekranu. Znacznie poprawia stabilność oświetlenia w złożonych scenach. WYŁ. = tradycyjne zachowanie LL (zaznaczone światła pomijają odległość, dalekie mogą przejąć priorytet)." />
+  <word en="S24 - Excludes off-screen local lights from competing for rendering priority, so visible lights (and lights near your own avatar, which are always kept regardless of camera framing) get priority over distant off-screen ones. Dramatically improves lighting stability in complex scenes. OFF = Traditional LL behaviour (selected lights bypass distance, distant lights can steal priority)." to="S24 - Wyklucza światła lokalne spoza ekranu z walki o priorytet renderowania, więc widoczne światła (oraz te blisko Twojego awatara, zawsze zachowywane niezależnie od kadru) mają pierwszeństwo przed dalekimi spoza ekranu. Znacznie poprawia stabilność oświetlenia w złożonych scenach. WYŁ. = tradycyjne zachowanie LL (zaznaczone światła pomijają odległość, dalekie mogą przejąć priorytet)." />
   <word en="Light Hold Time (s)" to="Czas podtrzymania światła (s)" />
-  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behavior." to="Minimalny czas, przez który światło lokalne zachowuje ostatni stan widoczności, zanim może go zmienić. Wygładza resztkowe przeskoki w skrajnych przypadkach na granicy bryły widzenia - działa tylko, gdy włączony jest Tryb HardLight (powyżej). Przydatne na słabszych komputerach: ostro odrzucaj dla realnego zapasu wydajności i krótko podtrzymuj, aby nie było widocznego migotania. 0 = natychmiastowe/pierwotne ostre odcięcie." />
+  <word en="Minimum time a local light holds its last visibility state before it's allowed to flip. Smooths residual popping from marginal frustum-edge cases - only does real work when HardLight Mode (above) is on. Useful on lower-end systems: cull aggressively for real performance headroom, hold briefly to pay for it with no visible flicker cost. 0 = instant/original hard-cutoff behaviour." to="Minimalny czas, przez który światło lokalne zachowuje ostatni stan widoczności, zanim może go zmienić. Wygładza resztkowe przeskoki w skrajnych przypadkach na granicy bryły widzenia - działa tylko, gdy włączony jest Tryb HardLight (powyżej). Przydatne na słabszych komputerach: ostro odrzucaj dla realnego zapasu wydajności i krótko podtrzymuj, aby nie było widocznego migotania. 0 = natychmiastowe/pierwotne ostre odcięcie." />
   <word en="Frustum Cull Margin (m)" to="Margines odrzucania świateł (m)" />
   <word en="Extra world-space slack added to a light's box radius for the HardLight Mode visibility test. Larger values make marginal/edge-of-view lights less likely to be excluded. 0 = exact hard cutoff." to="Dodatkowy zapas w przestrzeni świata dodawany do promienia bryły światła na potrzeby testu widoczności w Trybie HardLight. Większe wartości sprawiają, że światła na skraju widoku rzadziej są wykluczane. 0 = dokładne ostre odcięcie." />
   <word en="Min Light Radius (m)" to="Min. promień światła (m)" />
-  <word en="Extends how far a small local light's glow reaches, out to at least this many meters, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behavior, no extended reach." to="Rozszerza zasięg poświaty małego światła lokalnego co najmniej do tylu metrów, nie zmieniając jego prawdziwej jasności z bliska. Naprawia małe światła dekoracyjne (latarenki przy ścieżkach itp.), które świeciły dopiero, gdy kamera stała niemal w nich. Dodatkowy zasięg to miękka poświata - jej siłę ustawia opcja Siła poświaty zasięgu poniżej. 0 = pierwotne zachowanie, bez rozszerzonego zasięgu." />
+  <word en="Extends how far a small local light's glow reaches, out to at least this many metres, without changing its true brightness up close. Fixes small decorative lights (walkway lanterns etc.) requiring the camera to be almost standing inside them before they contribute any light. The extra reach is a soft glow - strength set by Reach Glow Strength below. 0 = original behaviour, no extended reach." to="Rozszerza zasięg poświaty małego światła lokalnego co najmniej do tylu metrów, nie zmieniając jego prawdziwej jasności z bliska. Naprawia małe światła dekoracyjne (latarenki przy ścieżkach itp.), które świeciły dopiero, gdy kamera stała niemal w nich. Dodatkowy zasięg to miękka poświata - jej siłę ustawia opcja Siła poświaty zasięgu poniżej. 0 = pierwotne zachowanie, bez rozszerzonego zasięgu." />
   <word en="Reach Glow Strength" to="Siła poświaty zasięgu" />
-  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own center brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="Jak mocno świeci rozszerzony zasięg światła (powyżej), jako ułamek jasności w jego środku. 0 sprawia, że jest niewidoczny - wygląda to jak Min. promień światła = 0." />
+  <word en="How strongly a light's extended reach (above) glows, as a fraction of the light's own centre brightness. 0 makes the extended reach invisible - same look as Min Light Radius = 0." to="Jak mocno świeci rozszerzony zasięg światła (powyżej), jako ułamek jasności w jego środku. 0 sprawia, że jest niewidoczny - wygląda to jak Min. promień światła = 0." />
   <word en="Pointlight Shadows for Non-Projected Lights" to="Cienie świateł punktowych bez projekcji" />
   <word en="S24 - Real-time shadow casting for ordinary local point/omni lights (non-projector), via a 6-face cubemap capture. VERY EXPERIMENTAL: significant GPU cost while active, and manual-cubemap face-boundary seams are a known, not-fully-solved limitation. Off by default." to="S24 - Rzucanie cieni w czasie rzeczywistym przez zwykłe lokalne światła punktowe/dookólne (nieprojektorowe) przez przechwytywanie mapy sześciennej o 6 ścianach. BARDZO EKSPERYMENTALNE: znaczny koszt GPU, gdy aktywne, a szwy na granicach ścian ręcznej mapy sześciennej to znane, nie w pełni rozwiązane ograniczenie. Domyślnie wyłączone." />
   <word en="Sort mode (0 or 1)" to="Tryb sortowania (0 lub 1)" />
@@ -2921,11 +2926,11 @@
   <word en="Shadows in Captures" to="Cienie w przechwytach" />
   <word en="Computes real sun shadows inside reflection/mirror probe captures and 360 captures. Turn off to skip that per-face cost during probe-heavy moments (e.g. right after login) - reflections and 360 captures lose shadow detail, the main view's own shadows are unaffected." to="Oblicza prawdziwe cienie słońca w przechwytach sond odbić/luster i w przechwytach 360. Wyłącz, aby pominąć ten koszt na każdej ścianie w chwilach z dużą liczbą sond (np. tuż po logowaniu) - odbicia i przechwyty 360 tracą szczegóły cieni, cienie w głównym widoku pozostają bez zmian." />
   <word en="Reject below" to="Odrzucaj poniżej" />
-  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="Połysk równy tej wartości lub niższy nie daje odbicia. 0 wyłącza próg dolny. Domyślne 0.65 przybliża pierwotne, zaszyte zachowanie LL." />
+  <word en="Gloss at or below this value gets no reflection. 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="Połysk równy tej wartości lub niższy nie daje odbicia. 0 wyłącza próg dolny. Domyślne 0.65 przybliża pierwotne, zaszyte zachowanie LL." />
   <word en="Accept above" to="Przyjmuj powyżej" />
-  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="Połysk równy tej wartości lub wyższy daje pełne odbicie. Domyślnie 0.65, tyle co próg odrzucania - ostre odcięcie przybliżające pierwotne, zaszyte zachowanie LL; rozsuń oba progi, aby uzyskać płynne przejście." />
-  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behavior." to="Metaliczność równa tej wartości lub niższa nie daje odbicia (tylko PBR). 0 wyłącza próg dolny. Domyślne 0.65 przybliża pierwotne, zaszyte zachowanie LL." />
-  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behavior; separate the two for a smooth ramp." to="Metaliczność równa tej wartości lub wyższa daje pełne odbicie (tylko PBR). Domyślnie 0.65, tyle co próg odrzucania - ostre odcięcie przybliżające pierwotne, zaszyte zachowanie LL; rozsuń oba progi, aby uzyskać płynne przejście." />
+  <word en="Gloss at or above this value gets full reflection. Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="Połysk równy tej wartości lub wyższy daje pełne odbicie. Domyślnie 0.65, tyle co próg odrzucania - ostre odcięcie przybliżające pierwotne, zaszyte zachowanie LL; rozsuń oba progi, aby uzyskać płynne przejście." />
+  <word en="Metallic at or below this value gets no reflection (PBR only). 0 disables the floor. Default 0.65 approximates original LL hardcoded behaviour." to="Metaliczność równa tej wartości lub niższa nie daje odbicia (tylko PBR). 0 wyłącza próg dolny. Domyślne 0.65 przybliża pierwotne, zaszyte zachowanie LL." />
+  <word en="Metallic at or above this value gets full reflection (PBR only). Default 0.65, equal to Reject - a hard cutoff approximating original LL hardcoded behaviour; separate the two for a smooth ramp." to="Metaliczność równa tej wartości lub wyższa daje pełne odbicie (tylko PBR). Domyślnie 0.65, tyle co próg odrzucania - ostre odcięcie przybliżające pierwotne, zaszyte zachowanie LL; rozsuń oba progi, aby uzyskać płynne przejście." />
   <word en="Normal Map Scale" to="Skala map normalnych" />
   <word en="Height-map scale used when generating normal maps from bump textures." to="Skala mapy wysokości używana przy tworzeniu map normalnych z tekstur wypukłości." />
   <word en="Legacy Specular Exponent" to="Wykładnik starego specular" />
@@ -2950,9 +2955,9 @@
   <word en="Reflection Color Temperature" to="Temperatura barwowa odbić" />
   <word en="&lt;1.0=cool/cold moonlight, 1.0=neutral, &gt;1.0=warm golden hour. Artistic color grading." to="&lt;1.0=chłodny blask księżyca, 1.0=neutralnie, &gt;1.0=ciepła złota godzina. Artystyczna korekcja barw." />
   <word en="Gloss Gate Reject below (0=off)" to="Bramka połysku: odrzuć poniżej (0=wył.)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="WŁASNA bramka odbić wg połysku dla wody - niezależna od wspólnej na karcie Materiały. 0 (domyślnie) wyłącza ją, co jest kanonicznym, pierwotnym zachowaniem LL - woda nigdy nie miała tej bramki w oryginale. Połysk wody zależy od wartości Mnożnik rozmycia aktywnego zestawu wody, a nie od stałej bliskiej 1.0, więc bramka dostrojona do reszty może go słusznie obciąć." />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour - water has never been gloss-gated upstream. Water's gloss tracks the active water preset's Blur Multiplier, not a fixed near-1.0 constant, so a gate tuned for everything else can legitimately clip it." to="WŁASNA bramka odbić wg połysku dla wody - niezależna od wspólnej na karcie Materiały. 0 (domyślnie) wyłącza ją, co jest kanonicznym, pierwotnym zachowaniem LL - woda nigdy nie miała tej bramki w oryginale. Połysk wody zależy od wartości Mnożnik rozmycia aktywnego zestawu wody, a nie od stałej bliskiej 1.0, więc bramka dostrojona do reszty może go słusznie obciąć." />
   <word en="Gloss Gate Accept above (0=off)" to="Bramka połysku: przyjmij powyżej (0=wył.)" />
-  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behavior. Separate from Reject for a smooth ramp instead of a hard cutoff." to="WŁASNA bramka odbić wg połysku dla wody - niezależna od wspólnej na karcie Materiały. 0 (domyślnie) wyłącza ją, co jest kanonicznym, pierwotnym zachowaniem LL. Oddzielna od progu odrzucania, aby dać płynne przejście zamiast ostrego odcięcia." />
+  <word en="Water's OWN gloss reflection gate - independent of the Materials tab's shared one. 0 (default) disables it, the canonical original LL behaviour. Separate from Reject for a smooth ramp instead of a hard cutoff." to="WŁASNA bramka odbić wg połysku dla wody - niezależna od wspólnej na karcie Materiały. 0 (domyślnie) wyłącza ją, co jest kanonicznym, pierwotnym zachowaniem LL. Oddzielna od progu odrzucania, aby dać płynne przejście zamiast ostrego odcięcia." />
   <word en="Red Channel" to="Kanał czerwony" />
   <word en="Red tint (1.0=neutral, &lt;1.0=less red, &gt;1.0=more red)" to="Odcień czerwieni (1.0=neutralnie, &lt;1.0=mniej czerwieni, &gt;1.0=więcej czerwieni)" />
   <word en="Green Channel" to="Kanał zielony" />
@@ -3555,4 +3560,12 @@
   <word en="Start recording" to="Rozpocznij nagrywanie" />
   <word en="In OBS: Tools, WebSocket Server Settings. See the S24 guide, OBS Recording." to="W OBS: Narzędzia, Ustawienia serwera WebSocket. Zob. przewodnik S24, OBS Recording." />
   <word en="Password" to="Hasło" />
+  <word en="Window buttons" to="Przyciski okna" />
+  <word en="Themed" to="Motyw" />
+  <word en="Standard" to="Standardowe" />
+  <word en="Greyscale" to="Odcienie szarości" />
+  <word en="Round" to="Okrągłe" />
+  <word en="Minimal" to="Minimalne" />
+  <word en="[COUNT] year" to="[COUNT] rok" />
+  <word en="[COUNT] years" to="lat: [COUNT]" />
 </words>

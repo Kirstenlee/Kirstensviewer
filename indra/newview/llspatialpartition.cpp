@@ -45,6 +45,7 @@
 #include "llviewerregion.h"
 #include "llcamera.h"
 #include "dxpipeline.h"
+#include "llreflectionmap.h"
 #include "llmeshrepository.h"
 #include "DXRender.h"
 #include "dxdrawpool.h"
@@ -108,6 +109,12 @@ LLSpatialGroup::~LLSpatialGroup()
     sNodeCount--;
 
     clearDrawMap();
+
+    // [LL] a probe can outlive its group until the next sweep, or until its capture finishes
+    if (mReflectionProbe.notNull() && mReflectionProbe->mGroup == this)
+    {
+        mReflectionProbe->mGroup = nullptr;
+    }
 }
 
 // [LL] drops every batch

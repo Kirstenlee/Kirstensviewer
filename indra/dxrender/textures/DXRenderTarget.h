@@ -155,6 +155,9 @@ public:
     // [S24] sets the remembered clear color and clears now; D3D11 has no ambient clear color
     void clearColor(float r, float g, float b, float a);
 
+    // [S24] clears one color attachment, leaving the remembered clear color alone
+    void clearColorAttachment(uint32_t index, float r, float g, float b, float a);
+
     // +----------------------------------------------------------------------+
     // | SAMPLING - using attachments as shader inputs or raw textures        |
     // +----------------------------------------------------------------------+

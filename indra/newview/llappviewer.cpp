@@ -3684,6 +3684,7 @@ bool LLAppViewer::initConfiguration()
 		if (!kvtheme::accents(accent, second)) { accent = LLUIColorTable::instance().getColor("EmphasisColor").get(); }
 		ground = kvtheme::color(kvtheme::R_GROUND);
 	});
+	kvbutton::setSecondFunc([]() { return kvtheme::color(kvtheme::R_SECOND); });
 
 	// Let anyone else who cares know that we've populated our settings
 	// variables.
@@ -5881,6 +5882,7 @@ void LLAppViewer::idle()
 			LLKeyframeMotion::sSmoothAnimation = smooth_animation;
 
 			gObjectList.update(gAgent);
+			LLVOAvatar::updateSceneRefresh(); // [S24]
 			LL::GLTFSceneManager::instance().update();
 		}
 	}

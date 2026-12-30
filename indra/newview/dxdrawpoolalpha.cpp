@@ -736,7 +736,8 @@ struct AlphaDrawCarry
         }
         else
         {
-            mat = DXPipeline::sRenderingHUDs ? nullptr : params.mMaterial;
+            // [LL] impostors are lit later, so they take the colour unlit
+            mat = (DXPipeline::sRenderingHUDs || DXPipeline::sImpostorRender) ? nullptr : params.mMaterial;
 
             if (params.mFullbright)
             {

@@ -36,7 +36,7 @@
     </text>
         </panel>
         <panel follows="right|top" height="150" top_pad="4" width="238" left="1" name="layout_panel_2">
-          <button follows="right|top" height="22" image_overlay="map_avatar_16.tga" scale_image="true" left="4" layout="topleft" name="Show My Location" tool_tip="Center map on my avatar's location" top="6" width="24">
+          <button follows="right|top" height="22" image_overlay="map_avatar_16.tga" scale_image="true" left="4" layout="topleft" name="Show My Location" tool_tip="Centre map on my avatar's location" top="6" width="24">
             <button.commit_callback function="WMap.ShowAgent" />
           </button>
           <text type="string" length="1" follows="top|right" halign="left" height="13" top_delta="6" left_pad="5" layout="topleft" name="me_label" width="90">
@@ -134,7 +134,7 @@
           <button follows="right|bottom" height="23" label="Copy SLurl" layout="topleft" left_pad="5" name="copy_slurl" tool_tip="Copies current location as SLurl to be used on the web." top_delta="0" width="104">
             <button.commit_callback function="WMap.CopySLURL" />
           </button>
-          <button enabled="false" follows="right|bottom" height="23" label="Show Selection" left="25" top_pad="5" name="Show Destination" tool_tip="Center map on selected location" width="213">
+          <button enabled="false" follows="right|bottom" height="23" label="Show Selection" left="25" top_pad="5" name="Show Destination" tool_tip="Centre map on selected location" width="213">
             <button.commit_callback function="WMap.ShowTarget" />
           </button>
         </panel>

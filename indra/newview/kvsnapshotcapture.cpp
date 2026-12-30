@@ -95,37 +95,83 @@ namespace
     inline void store(U8& out, F64 value)  { out = (U8)llclamp(value + 0.5, 0.0, 255.0); }
     inline void store(F32& out, F64 value) { out = (F32)value; }
 
-    // [S24] Area average along one axis; enlarging blends linearly. step is between samples, line between runs.
+    // [S24] What goes into each output sample along one axis. Lanczos-3 keeps fine lines crisp when a
+    // picture is shrunk; the area average is for HDR, where its negative lobes would ring round lights.
+    // Enlarging blends linearly either way.
+    struct Taps
+    {
+        S32 first = 0;
+        std::vector<F64> weights; // add up to 1
+    };
+
+    inline F64 lanczos3(F64 x)
+    {
+        x = std::fabs(x);
+        if (x < 1e-6) { return 1.0; }
+        if (x >= 3.0) { return 0.0; }
+        const F64 px = 3.14159265358979323846 * x;
+        return 3.0 * std::sin(px) * std::sin(px / 3.0) / (px * px);
+    }
+
+    std::vector<Taps> make_taps(S32 src_len, S32 dst_len, bool sharp)
+    {
+        const F64 ratio = (F64)src_len / (F64)dst_len;
+        const bool lanczos = sharp && ratio > 1.0;
+        const F64 span = llmax(ratio, 1.0);
+        const F64 reach = lanczos ? 3.0 * ratio : span * 0.5;
+
+        std::vector<Taps> taps(dst_len);
+        for (S32 o = 0; o < dst_len; ++o)
+        {
+            const F64 centre = (o + 0.5) * ratio;
+            const F64 lo = llmax(0.0, centre - reach);
+            const F64 hi = llmin((F64)src_len, centre + reach);
+            const S32 first = (S32)lo;
+            const S32 last = llmin(src_len - 1, (S32)std::ceil(hi) - 1);
+
+            Taps& tap = taps[o];
+            tap.first = first;
+            F64 total = 0.0;
+            for (S32 s = first; s <= last; ++s)
+            {
+                const F64 weight = lanczos ? lanczos3((s + 0.5 - centre) / ratio)
+                                           : llmin(hi, (F64)(s + 1)) - llmax(lo, (F64)s);
+                tap.weights.push_back(weight);
+                total += weight;
+            }
+            for (F64& weight : tap.weights)
+            {
+                weight /= total;
+            }
+        }
+        return taps;
+    }
+
+    // step is between samples, line between runs; 8 bit is sharpened, float is averaged
     template <typename T>
     void resample_axis(const T* src, S32 src_len, size_t src_step, size_t src_line,
                        T* dst, S32 dst_len, size_t dst_step, size_t dst_line, S32 lines)
     {
-        const F64 ratio = (F64)src_len / (F64)dst_len;
-        const F64 span = llmax(ratio, 1.0);
+        const std::vector<Taps> taps = make_taps(src_len, dst_len, sizeof(T) == 1);
 
         for (S32 o = 0; o < dst_len; ++o)
         {
-            const F64 centre = (o + 0.5) * ratio;
-            const F64 lo = llmax(0.0, centre - span * 0.5);
-            const F64 hi = llmin((F64)src_len, centre + span * 0.5);
-            const S32 first = (S32)lo;
-            const S32 last = llmin(src_len - 1, (S32)std::ceil(hi) - 1);
-
+            const Taps& tap = taps[o];
             for (S32 l = 0; l < lines; ++l)
             {
                 F64 sum[3] = { 0.0, 0.0, 0.0 };
-                for (S32 s = first; s <= last; ++s)
+                const T* p = src + l * src_line + tap.first * src_step;
+                for (const F64 weight : tap.weights)
                 {
-                    const F64 weight = llmin(hi, (F64)(s + 1)) - llmax(lo, (F64)s);
-                    const T* p = src + l * src_line + s * src_step;
                     sum[0] += p[0] * weight;
                     sum[1] += p[1] * weight;
                     sum[2] += p[2] * weight;
+                    p += src_step;
                 }
                 T* q = dst + l * dst_line + o * dst_step;
                 for (S32 c = 0; c < 3; ++c)
                 {
-                    store(q[c], sum[c] / (hi - lo));
+                    store(q[c], sum[c]);
                 }
             }
         }
@@ -205,6 +251,39 @@ bool KVSnapshotCapture::HDRImage::save(const std::string& path) const
 // +-------------------------------------------------------------------------+
 // | CAPTURE                                                                 |
 // +-------------------------------------------------------------------------+
+
+bool KVSnapshotCapture::resize(LLImageRaw* raw, S32 width, S32 height)
+{
+    if (!raw || raw->isBufferInvalid() || raw->getComponents() != 3 || width <= 0 || height <= 0)
+    {
+        return false;
+    }
+
+    const S32 src_w = raw->getWidth();
+    const S32 src_h = raw->getHeight();
+    std::vector<U8> source;
+    std::vector<U8> narrowed;
+    try
+    {
+        source.assign(raw->getData(), raw->getData() + (size_t)src_w * src_h * 3);
+        narrowed.resize((size_t)width * src_h * 3);
+    }
+    catch (const std::bad_alloc&)
+    {
+        LL_WARNS("Snapshot") << "Not enough memory to resize to " << width << " x " << height << LL_ENDL;
+        return false;
+    }
+
+    raw->resize(width, height, 3);
+    if (raw->isBufferInvalid())
+    {
+        return false;
+    }
+
+    resample_axis(source.data(), src_w, 3, (size_t)src_w * 3, narrowed.data(), width, 3, (size_t)width * 3, src_h);
+    resample_axis(narrowed.data(), src_h, (size_t)width * 3, 3, raw->getData(), height, (size_t)width * 3, 3, width);
+    return true;
+}
 
 void KVSnapshotCapture::settle(bool rebuild, bool buffers_rebuilt)
 {

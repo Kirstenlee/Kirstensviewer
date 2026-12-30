@@ -92,6 +92,8 @@ private:
 	bool mIdleListnerActive;
 	bool mForcedTeleportFade;
 	bool mWasPlaying;
+	std::string mHeldStreamURI; // [S24] asked for before the world was on screen
+	bool mStreamHeld = false;
 	boost::signals2::connection	mTeleportFailedConnection;
 	boost::signals2::connection	mTeleportFinishedConnection;
 	boost::signals2::connection mTeleportStartedConnection;
@@ -99,6 +101,7 @@ private:
 	void registerIdleListener();
 	void deregisterIdleListener() { mIdleListnerActive = false; };
 	void startFading();
+	bool releaseHeldStream();
 	void onTeleportFailed();
 	void onTeleportFinished(const LLVector3d& pos, const bool& local);
 	void onTeleportStarted();

@@ -559,7 +559,7 @@ sold with objects
      name="account_reason"
      right="400"
      width="180">
-        Only premimum members may own land.
+        Only premium members may own land.
     </text>
     <combo_box
      follows="top|left"

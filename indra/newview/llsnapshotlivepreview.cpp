@@ -247,7 +247,7 @@ void LLSnapshotLivePreview::drawPreviewRect(S32 offset_x, S32 offset_y, LLColor4
 		mPreviewRect.mRight + offset_x, mPreviewRect.mBottom + offset_y, color, false);
 
 	//draw four alpha rectangles to cover areas outside of the snapshot image
-	if (!mKeepAspectRatio)
+	if (!mKeepAspectRatio || useRawPixels())
 	{
 		S32 dwl = 0, dwr = 0;
 		if (mThumbnailWidth > mPreviewRect.getWidth())
@@ -625,7 +625,17 @@ bool LLSnapshotLivePreview::setThumbnailImageSize()
 	}
 
 	S32 left = 0, top = mThumbnailHeight, right = mThumbnailWidth, bottom = 0;
-	if (!mKeepAspectRatio)
+	if (useRawPixels() && !mThumbnailSubsampled && getWidth() <= width && getHeight() <= height)
+	{
+	    // [S24] the middle of the view, at the size asked for
+	    right = ll_round((F32)mThumbnailWidth * getWidth() / width);
+	    top = ll_round((F32)mThumbnailHeight * getHeight() / height);
+	    left = (mThumbnailWidth - right) / 2;
+	    bottom = (mThumbnailHeight - top) / 2;
+	    top += bottom;
+	    right += left;
+	}
+	else if (!mKeepAspectRatio)
 	{
 		F32 ratio_x = (F32)getWidth() / width;
 		F32 ratio_y = (F32)getHeight() / height;
@@ -967,6 +977,12 @@ void LLSnapshotLivePreview::save3D(S32 layout, const snapshot_saved_signal_t::sl
 	saveLocal(formatted, success_cb, failure_cb);
 }
 
+bool LLSnapshotLivePreview::useRawPixels() const
+{
+    static LLCachedControl<bool> raw_pixels(gSavedSettings, "SnapshotRawPixels", false);
+    return raw_pixels && getSnapshotType() != LLSnapshotModel::SNAPSHOT_TEXTURE;
+}
+
 bool LLSnapshotLivePreview::captureImage(bool full_size)
 {
 	static LLCachedControl<bool> render_ui(gSavedSettings, "RenderUIInSnapshot", false);
@@ -1012,7 +1028,9 @@ bool LLSnapshotLivePreview::captureImage(bool full_size)
 		false,
 		render_no_post,
 		render_balance,
-		hdr.get()))
+		hdr.get(),
+		nullptr,
+		!proxy && useRawPixels()))
 	{
 		return false;
 	}

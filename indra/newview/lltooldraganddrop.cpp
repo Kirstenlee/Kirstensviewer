@@ -2650,6 +2650,12 @@ EAcceptance LLToolDragAndDrop::dad3dRezScript(
 
 bool is_water_exclusion_face(LLViewerObject* obj, S32 face)
 {
+    // [LL] a pick that found no surface gives face -1, and getTEImage() treats a bad face as fatal
+    if (!obj || face < 0 || face >= obj->getNumTEs())
+    {
+        return false;
+    }
+
     LLViewerTexture* image = obj->getTEImage(face);
     if (!image)
         return false;
@@ -2722,6 +2728,12 @@ EAcceptance LLToolDragAndDrop::dad3dApplyToObject(
     if(!obj->permModify())
     {
         return ACCEPT_NO_LOCKED;
+    }
+
+    // [S24] without SHIFT, a texture or material goes on the one face picked, so there must be one
+    if (cargo_type != DAD_MESH && !(mask & MASK_SHIFT) && (face < 0 || face >= obj->getNumTEs()))
+    {
+        return ACCEPT_NO;
     }
 
     if (cargo_type == DAD_TEXTURE && (mask & MASK_ALT) == 0)

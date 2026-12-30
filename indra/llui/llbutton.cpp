@@ -1014,6 +1014,7 @@ void LLButton::draw()
         shape.enabled = enabled;
         shape.pressed = pressed && mDisplayPressedState;
         shape.danger = shape.glyph == kvshape::GLYPH_CLOSE;
+        shape.title = true;
         shape.lit = mCurGlowStrength / llmax(mHoverGlowStrength, 0.01f);
         shape.alpha = alpha;
         shaped = kvshape::draw(getLocalRect(), shape);

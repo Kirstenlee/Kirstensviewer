@@ -62,7 +62,7 @@ LLFloaterRegListener::LLFloaterRegListener():
         requiredName);
     add("toggleInstanceOrBringToFront",
         "Ask to toggle the state of the floater specified in [\"name\"] or bring it to front if already opened",
-        &LLFloaterRegListener::toggleInstance,
+        &LLFloaterRegListener::toggleInstanceOrBringToFront,
         requiredName);
     add("instanceVisible",
         "Return on [\"reply\"] an event whose [\"visible\"] indicates the visibility "

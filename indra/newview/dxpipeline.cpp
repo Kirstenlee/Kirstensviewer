@@ -5334,6 +5334,11 @@ void DXPipeline::generateSunShadow(LLPipeline& pipeline, LLCamera& camera)
     // for the sun-shadow/SSAO lightmap combine pass consuming this function's output.
     if (!DXPipeline::sRenderDeferred || DXPipeline::RenderShadowDetail <= 0)
     {
+        // [LL] no shadow maps are drawn, so no light may keep pointing at one
+        pipeline.mShadowSpotLight[0] = pipeline.mShadowSpotLight[1] = NULL;
+        pipeline.mSpotLightFade[0] = pipeline.mSpotLightFade[1] = 0.f;
+        pipeline.mShadowPointLight[0] = NULL; // [S24]
+        pipeline.mPointLightFade[0] = 0.f;
         return;
     }
 
@@ -7866,6 +7871,11 @@ void DXPipeline::generateImpostor(LLPipeline& pipeline, LLVOAvatar* avatar, bool
     else
     {
         avatar->mImpostor.clear();
+        // [LL] alpha faces write no normal, and a zero one lights black: start facing the camera
+        if (DXPipeline::sRenderDeferred)
+        {
+            avatar->mImpostor.clearColorAttachment(2, 0.5f, 0.5f, 0.f, 0.f);
+        }
         DXPipeline::renderGeomDeferred(pipeline, camera, false);
 
         DXPipeline::renderGeomPostDeferred(pipeline, camera);

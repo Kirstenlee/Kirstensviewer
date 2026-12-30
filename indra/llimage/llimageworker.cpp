@@ -226,9 +226,10 @@ bool ImageRequest::processRequest()
 											  mFormattedImage->getHeight(),
 											  mFormattedImage->getComponents());
 		}
-		done = mFormattedImage->decode(mDecodedImageRaw, decode_time_slice);
+		// [S24] time slicing is off, so false is a failed decode, not work left over: requeued, it never ends
+		const bool ok = mFormattedImage->decode(mDecodedImageRaw, decode_time_slice);
 		// some decoders are removing data when task is complete and there were errors
-		mDecodedRaw = done && mDecodedImageRaw->getData();
+		mDecodedRaw = ok && mDecodedImageRaw->getData();
 
         // Pick up errors from decoding
         mErrorString = LLImage::getLastThreadError();
@@ -242,8 +243,8 @@ bool ImageRequest::processRequest()
 											  mFormattedImage->getHeight(),
 											  1);
 		}
-		done = mFormattedImage->decodeChannels(mDecodedImageAux, decode_time_slice, 4, 4);
-		mDecodedAux = done && mDecodedImageAux->getData();
+		const bool ok = mFormattedImage->decodeChannels(mDecodedImageAux, decode_time_slice, 4, 4);
+		mDecodedAux = ok && mDecodedImageAux->getData();
 
         // Pick up errors from decoding
         mErrorString = LLImage::getLastThreadError();
