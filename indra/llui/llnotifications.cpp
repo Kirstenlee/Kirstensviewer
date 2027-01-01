@@ -497,7 +497,6 @@ LLNotification::LLNotification(const LLSDParamAdapter<Params>& p) :
     mPriority(p.priority),
     mCancelled(false),
     mIgnored(false),
-    mResponderObj(NULL),
     mId(p.id.isProvided() ? p.id : LLUUID::generateNewID()),
     mOfferFromAgent(p.offer_from_agent),
     mIsDND(p.is_dnd)
@@ -516,11 +515,6 @@ LLNotification::LLNotification(const LLSDParamAdapter<Params>& p) :
     else if(p.functor.responder.isChosen())
     {
         mResponder = p.functor.responder;
-    }
-
-    if(p.responder.isProvided())
-    {
-        mResponderObj = p.responder;
     }
 
     init(p.name, p.form_elements);
@@ -681,7 +675,8 @@ std::string LLNotification::getSelectedOptionName(const LLSD& response)
 
 void LLNotification::respond(const LLSD& response)
 {
-    // *TODO may remove mRespondedTo and use mResponce.isDefined() in isRespondedTo()
+    // S24 WONTFIX (would regress) : repost() clears mRespondedTo but keeps mResponse, and a response may be
+    // undefined, so the flag cannot be derived from it.
     mRespondedTo = true;
     mResponse = response;
 
@@ -873,8 +868,7 @@ void LLNotification::init(const std::string& template_name, const LLSD& form_ele
     }
     mSubstitutions["_URL"] = getURL();
     mSubstitutions["_NAME"] = template_name;
-    // TODO: something like this so that a missing alert is sensible:
-    //mSubstitutions["_ARGS"] = get_all_arguments_as_text(mSubstitutions);
+    // S24 NOTE : missing alert arguments are not listed; no catch-all _ARGS substitution is provided.
 
     mForm = std::make_shared<LLNotificationForm>(*mTemplatep->mForm);
     mForm->append(form_elements);
@@ -1963,7 +1957,8 @@ bool LLNotifications::isVisibleByRules(LLNotificationPtr n)
             {
                 // Response property is not empty.  Return the specified response.
                 LLSD response = n->getResponseTemplate(LLNotification::WITHOUT_DEFAULT_BUTTON);
-                // TODO: verify that the response template has an item with the correct name
+                // S24 WONTFIX (not applicable) : the name comes from a respond rule in notification_visibility.xml,
+                // and the shipped file has none.
                 response[(*it)->mResponse] = true;
 
                 LL_DEBUGS("Notifications") << "responding to notification " << n->getName() << " with response = " << response << LL_ENDL;

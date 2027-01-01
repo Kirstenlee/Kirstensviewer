@@ -1811,7 +1811,8 @@ void KVEnvironmentView::draw()
         box(mListRect, kvtheme::themed(LLColor4(0.05f, 0.075f, 0.12f, 0.8f)), kvpalette::veil(0.14f));
         const S32 item_h = lh + 9;
         const S32 page = std::max(1, (mListRect.getHeight() - 4) / item_h);
-        mScroll = llclamp(mScroll, 0, std::max(0, (S32)mList.size() - page));
+        mScrollMax = std::max(0, (S32)mList.size() - page);
+        mScroll = llclamp(mScroll, 0, mScrollMax);
         for (S32 n = 0; n < page && mScroll + n < (S32)mList.size(); ++n)
         {
             const Entry& e = mEntries[mList[mScroll + n]];
@@ -2306,7 +2307,7 @@ bool KVEnvironmentView::handleHover(S32 x, S32 y, MASK mask)
 bool KVEnvironmentView::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
     if (!mListRect.pointInRect(x, y)) { return LLView::handleScrollWheel(x, y, clicks); }
-    mScroll = std::max(0, mScroll + clicks * 3);
+    mScroll = std::clamp(mScroll + clicks * 3, 0, mScrollMax);
     return true;
 }
 

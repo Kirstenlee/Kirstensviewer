@@ -4741,4 +4741,15 @@ RAM 快取設定需重新啟動瀏覽器才會生效。
 <notification name="RenameGesture" label="重新命名姿勢">新的姿勢名稱：<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification><notification name="RenameLandmark" label="重新命名地標">請為 [NAME] 選擇新名稱<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification><notification name="RenameItem" label="重新命名所選物項">
 請為下列項目選擇新名稱：
 [NAME]
-<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification></notifications>
+<form name="form"><button name="OK" text="確定" /><button name="Cancel" text="取消" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="包含材質"
+     notext="僅形狀"
+     canceltext="取消"/>
+  </notification>
+</notifications>

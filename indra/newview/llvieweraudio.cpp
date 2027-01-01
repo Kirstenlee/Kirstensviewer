@@ -398,7 +398,7 @@ void LLViewerAudio::onTeleportFinished(const LLVector3d& pos, const bool& local)
 	mWasPlaying = false;
 }
 
-// [S24] 0 keeps the grid's interface sounds; 1 and 2 play ours from app_settings/ui_sounds. A sound whose setting
+// [S24] 0 keeps the grid's interface sounds; 1 to 3 play ours from app_settings/ui_sounds. A sound whose setting
 // has been changed keeps the user's own choice, and a missing file leaves the grid's in place.
 void kv_apply_ui_sound_theme()
 {
@@ -409,7 +409,7 @@ void kv_apply_ui_sound_theme()
         "BadKeystroke", "Alert", "NewIncomingIMSession", "StartIM", "ChatMention",
         "ChatPing", "MoneyChangeUp", "MoneyChangeDown", "TeleportOut", "ObjectCreate",
         "ObjectDelete", "ObjectRezIn", "Restart", "Typing" };
-    static const char* const kFolders[] = { "pure", "deep" };
+    static const char* const kFolders[] = { "pure", "deep", "musical" };
     std::map<LLUUID, std::string> files;
     const S32 theme = gSavedSettings.getS32("KVUISoundTheme");
     if (theme >= 1 && theme <= (S32)LL_ARRAY_SIZE(kFolders))
@@ -648,7 +648,7 @@ void audio_update_listener()
 		gAudiop->setListener(lpos_global_f,
 							 // LLViewerCamera::getInstance()VelocitySmoothed, 
 							 // LLVector3::zero,	
-							 get_listener_velocity(),    // !!! *TODO: need to replace this with smoothed velocity!
+							 get_listener_velocity(),    // S24 NOTE : unsmoothed on purpose; it must match the source objects' velocity or Doppler shifts falsely.
 							 LLViewerCamera::getInstance()->getUpAxis(),
 							 LLViewerCamera::getInstance()->getAtAxis());
 	}

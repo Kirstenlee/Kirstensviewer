@@ -249,9 +249,7 @@ bool LLFeatureManager::maskFeatures(const std::string& name)
 
 bool LLFeatureManager::loadFeatureTables()
 {
-	// *TODO - if I or anyone else adds something else to the skipped list
-	// make this data driven.  Put it in the feature table and parse it
-	// correctly
+	// S24 WONTFIX (no benefit) : a short fixed list of user preferences that feature masks must not overwrite.
 	mSkippedFeatures.insert("RenderAnisotropicLevel");
 	mSkippedFeatures.insert("RenderGamma");
 	mSkippedFeatures.insert("RenderVBOEnable");
@@ -366,34 +364,7 @@ bool LLFeatureManager::parseFeatureTable(std::string filename)
 	return parse_ok;
 }
 
-F32 gpu_benchmark();
-
-#if LL_WINDOWS
-
-F32 logExceptionBenchmark()
-{
-	// FIXME: gpu_benchmark uses many C++ classes on the stack to control state.
-	//  SEH exceptions with our current exception handling options do not call
-	//  destructors for these classes, resulting in an undefined state should
-	//  this handler be invoked.
-	F32 gbps = -1;
-	__try
-	{
-		gbps = gpu_benchmark();
-	}
-	__except (msc_exception_filter(GetExceptionCode(), GetExceptionInformation()))
-	{
-		// HACK - ensure that profiling is disabled
-		DXShaderProgram::finishProfile();
-
-		// convert to C++ styled exception
-		char integer_string[32];
-		sprintf(integer_string, "SEH, code: %lu\n", GetExceptionCode());
-		throw std::exception(integer_string);
-	}
-	return gbps;
-}
-#endif
+// S24 FIX : removed logExceptionBenchmark(), which had no callers since the GPU class comes from VRAM.
 
 bool checkRDNA35()
 {

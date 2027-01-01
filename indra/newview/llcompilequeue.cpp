@@ -281,10 +281,7 @@ void LLFloaterCompileQueue::handleHTTPResponse(std::string pumpName, const LLSD 
     LLEventPumps::instance().post(pumpName, expresult);
 }
 
-// *TODO: handleSCriptRetrieval is passed into the cache via a legacy C function pointer
-// future project would be to convert these to C++ callables (std::function<>) so that
-// we can use bind and remove the userData parameter.
-//
+// S24 WONTFIX (no benefit) : handleScriptRetrieval matches the asset storage's C callback and userData; converting it changes nothing for users.
 void LLFloaterCompileQueue::handleScriptRetrieval(const LLUUID& assetId,
     LLAssetType::EType type, void* userData, S32 status, LLExtStat extStatus)
 {
@@ -772,7 +769,6 @@ void LLFloaterScriptQueue::objectScriptProcessingQueueCoro(std::string action, L
     {
         for (object_data_list_t::iterator itObj(objectList.begin()); (itObj != objectList.end()); ++itObj)
         {
-            bool firstForObject = true;
             LLUUID object_id = (*itObj).mObjectId;
             LL_INFOS("SCRIPTQ") << "Next object in queue with ID=" << object_id.asString() << LL_ENDL;
 
@@ -812,8 +808,7 @@ void LLFloaterScriptQueue::objectScriptProcessingQueueCoro(std::string action, L
                 continue;
             }
 
-            // TODO: Get the name of the object we are looking at here so that we can display it below.
-            //std::string objName = (dynamic_cast<LLInventoryObject *>(obj.get()))->getName();
+            // S24 FIX : dead name lookup removed; the object name is already shown by the LoadingObjInv message above.
             LL_DEBUGS("SCRIPTQ") << "Object has " << inventory.size() << " items." << LL_ENDL;
 
             for (LLInventoryObject::object_list_t::iterator itInv = inventory.begin();
@@ -827,11 +822,6 @@ void LLFloaterScriptQueue::objectScriptProcessingQueueCoro(std::string action, L
                 if (((*itInv)->getType() == LLAssetType::AT_LSL_TEXT))
                 {
                     LL_DEBUGS("SCRIPTQ") << "Inventory item " << (*itInv)->getUUID().asString() << "\"" << (*itInv)->getName() << "\"" << LL_ENDL;
-                    if (firstForObject)
-                    {
-                        //floater->addStringMessage(objName + ":");
-                        firstForObject = false;
-                    }
 
                     if (!func(obj, (*itInv), maildrop))
                     {

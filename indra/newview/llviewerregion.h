@@ -144,7 +144,6 @@ public:
     inline bool getAllowTerraform()         const;
     inline bool getRestrictPushObject()     const;
     inline bool getAllowEnvironmentOverride()   const;
-    inline bool getReleaseNotesRequested()      const;
 
     bool isAlive(); // can become false if circuit disconnects
 
@@ -446,8 +445,6 @@ public:
         }
     };
 
-    void showReleaseNotes();
-
 protected:
     void disconnectAllNeighbors();
     void initStats();
@@ -551,7 +548,6 @@ public:
     bool                                    mCacheDirty;
     bool    mAlive;                 // can become false if circuit disconnects
     bool    mSimulatorFeaturesReceived;
-    bool    mReleaseNotesRequested;
     bool    mDead;  //if true, this region is in the process of deleting.
 
     typedef enum
@@ -688,11 +684,6 @@ inline bool LLViewerRegion::getRestrictPushObject() const
 inline bool LLViewerRegion::getAllowEnvironmentOverride() const
 {
     return ((mRegionFlags & REGION_FLAGS_ALLOW_ENVIRONMENT_OVERRIDE) != 0);
-}
-
-inline bool LLViewerRegion::getReleaseNotesRequested() const
-{
-    return mReleaseNotesRequested;
 }
 
 #endif

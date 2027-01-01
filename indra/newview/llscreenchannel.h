@@ -225,8 +225,6 @@ public:
 
 
 	// Channel's other interface functions functions
-	// update number of notifications in the StartUp Toast
-	void	updateStartUpString(S32 num);
 
 	LLToast* getToastByNotificationID(LLUUID id);
 

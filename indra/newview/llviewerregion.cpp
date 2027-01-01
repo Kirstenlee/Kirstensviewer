@@ -337,7 +337,7 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
 
         if (impl->mSeedCapAttempts > impl->mSeedCapMaxAttempts)
         {
-            // *TODO: Give a user pop-up about this error?
+            // S24 WONTFIX (no benefit) : login shows its own message; in world this also runs for neighbouring regions, where a pop-up is noise.
             LL_WARNS("AppInit", "Capabilities") << "Giving up on seed capabilities for region handle " << regionHandle
                                                 << " after " << impl->mSeedCapAttempts << " attempts" << LL_ENDL;
             regionp->setCapabilitiesError();
@@ -417,12 +417,6 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCoro(U64 regionHandle)
         break;
     }
     while (true);
-
-    if (regionp && regionp->isCapabilityAvailable("ServerReleaseNotes") &&
-            regionp->getReleaseNotesRequested())
-    {   // *HACK: we're waiting for the ServerReleaseNotes
-        regionp->showReleaseNotes();
-    }
 }
 
 // [LL] repeat grant for the same seed: keeps the larger capability set
@@ -529,10 +523,8 @@ void LLViewerRegionImpl::requestBaseCapabilitiesCompleteCoro(U64 regionHandle)
 
             if (impl->mSecondCapabilitiesTracker.size() > impl->mCapabilities.size())
             {
-                // *HACK Since we were granted more base capabilities in this grant request than the initial, replace
-                // the old with the new. This shouldn't happen i.e. we should always get the same capabilities from a
-                // sim. The simulator fix from SH-3895 should prevent it from happening, at least in the case of the
-                // inventory api capability grants.
+                // S24 WONTFIX (by design) : a repeat grant with more base capabilities than the first replaces it. Sims should return
+                // the same set (SH-3895), so this is a safety net.
 
                 // [S24] the tracker never holds SimulatorFeatures, so carry it across
                 std::string features_url;
@@ -655,7 +647,6 @@ LLViewerRegion::LLViewerRegion(const U64 &handle,
     mViewerAssetUrl(""),
     mCacheLoaded(false),
     mCacheDirty(false),
-    mReleaseNotesRequested(false),
     mCapabilitiesState(CAPABILITIES_STATE_INIT),
     mSimulatorFeaturesReceived(false),
     mBitsReceived(0.f),
@@ -849,7 +840,7 @@ void LLViewerRegion::saveObjectCache()
             sRegionCacheCleanup.push_back(cached.second);
         }
         mImpl->mCacheMap.clear();
-        // TODO - probably need to do the same for overrides cache
+        // S24 NOTE : the overrides map needs no queue; it is only written to cache here and is freed with mImpl.
     }
 }
 
@@ -1088,7 +1079,7 @@ U8 LLViewerRegion::shortStringToAccess(const std::string &sim_access)
 // static
 void LLViewerRegion::processRegionInfo(LLMessageSystem* msg, void**)
 {
-    // *TODO: switch the floaters to using LLRegionInfoModel
+    // S24 WONTFIX (no benefit) : LLRegionInfoModel reads the message first; the floaters parse it again for their widgets.
     LLRegionInfoModel::instance().update(msg);
     LLFloaterGodTools::processRegionInfo(msg);
     LLFloaterRegionInfo::processRegionInfo(msg);
@@ -2301,23 +2292,7 @@ void LLViewerRegion::setSimulatorFeatures(const LLSD& sim_features)
                 gSavedSettings.setBOOL("UIPreviewMaterial", false);
             }
 
-            if (features.has("GLTFEnabled"))
-            {
-                bool sim_enabled = features["GLTFEnabled"];
-
-                // S24: Only let the sim ENABLE GLTF, never disable it
-                // Users may have manually enabled it for sims that support it but don't advertise it
-                // Or they may TP between GLTF and non-GLTF sims and want to keep it on
-                if (sim_enabled && !gSavedSettings.getBOOL("GLTFEnabled"))
-                {
-                    // Sim supports GLTF and it's not enabled yet - enable it and reload shaders
-                    gSavedSettings.setBOOL("GLTFEnabled", true);
-                    LLViewerShaderMgr::instance()->setShaders();
-                }
-                // If sim says false, ignore it - user choice is preserved
-            }
-            // S24: Don't force GLTFEnabled to false if simulator doesn't support it
-            // Users may want to keep it enabled for other sims or manual use
+            // S24: GLTFEnabled is the user's own switch; region features never change it
 
             if (features.has("PBRTerrainTransformsEnabled"))
             {
@@ -2980,7 +2955,7 @@ void LLViewerRegion::unpackRegionHandshake()
 
     // After loading cache, signal that simulator can start
     // sending data.
-    // TODO: Send all upstream viewer->sim handshake info here.
+    // S24 WONTFIX (not applicable) : RegionHandshakeReply carries only the agent ids and a flags word; other settings have own messages.
     LLHost host = msg->getSender();
     msg->newMessage("RegionHandshakeReply");
     msg->nextBlock("AgentData");
@@ -3480,22 +3455,6 @@ void LLViewerRegion::getNeighboringRegionsStatus( std::vector<S32>& regions )
 {
     mImpl->mLandp->getNeighboringRegionsStatus( regions );
 }
-// [LL] opens the server release notes
-void LLViewerRegion::showReleaseNotes()
-{
-    std::string url = this->getCapability("ServerReleaseNotes");
-
-    if (url.empty()) {
-        // HACK haven't received the capability yet, we'll wait until
-        // it arives.
-        mReleaseNotesRequested = true;
-        return;
-    }
-
-    LLWeb::loadURL(url);
-    mReleaseNotesRequested = false;
-}
-
 // [LL] host and name for capability errors
 std::string LLViewerRegion::getDescription() const
 {

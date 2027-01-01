@@ -393,9 +393,6 @@ const LLSD& LLSDMessageBuilder::getMessage() const
 }
 
 //virtual
-void LLSDMessageBuilder::setBuilt(bool b) { mbSBuilt = b; }
-
-//virtual
 bool LLSDMessageBuilder::isBuilt() const {return mbSBuilt;}
 
 //virtual

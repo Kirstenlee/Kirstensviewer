@@ -477,6 +477,13 @@ static LLDefaultChildRegistry::Register<KVTweaksView> r("kv_tweaks_view");
 // | THE SETTINGS                                                             |
 // +--------------------------------------------------------------------------+
 
+// a row shows one number: a boolean as 0 or 1, a vector as its first component
+static F64 rowNumber(const LLSD& v)
+{
+    if (v.isArray()) { return v[0].asReal(); }
+    return v.isBoolean() ? (v.asBoolean() ? 1.0 : 0.0) : v.asReal();
+}
+
 // [S24] looks every row's setting up once, and works out where each sits
 void KVTweaksView::bind()
 {
@@ -509,7 +516,7 @@ void KVTweaksView::bind()
                     if (st.ctl)
                     {
                         const LLSD d = st.ctl->getDefault();
-                        st.def = d.isBoolean() ? (d.asBoolean() ? 1.0 : 0.0) : d.asReal();
+                        st.def = rowNumber(d);
                     }
                     st.first = seen.insert(it.key).second;
                     if (st.first && st.ctl) { mUnique.push_back(i); }
@@ -525,8 +532,7 @@ F64 KVTweaksView::val(S32 i) const
 {
     LLControlVariable* c = mItems[i].ctl;
     if (!c) { return 0.0; }
-    const LLSD v = c->getValue();
-    return v.isBoolean() ? (v.asBoolean() ? 1.0 : 0.0) : v.asReal();
+    return rowNumber(c->getValue());
 }
 
 // a row that depends on a boolean setting is dimmed and does nothing while that setting is off
@@ -561,6 +567,14 @@ void KVTweaksView::write(S32 i, F64 v, bool user)
     case TYPE_BOOLEAN: c->set(LLSD(v > 0.5)); break;
     case TYPE_S32:
     case TYPE_U32: c->set(LLSD((S32)std::llround(v))); break;
+    case TYPE_VEC3:
+    {
+        // the row edits the first component and leaves the others as they are
+        LLSD vec = c->getValue();
+        vec[0] = v;
+        c->set(vec);
+        break;
+    }
     default: c->set(LLSD((F64)v)); break;
     }
     afterChange(i, user);
@@ -595,6 +609,10 @@ void KVTweaksView::afterChange(S32 i, bool user)
     {
         LLViewerShaderMgr::instance()->setShaders();
         DXPipeline::refreshCachedSettings();
+    }
+    else if (key == "GLTFEnabled" && val(i) > 0.5)
+    {
+        LLViewerShaderMgr::instance()->setShaders(); // the GLTF shader is only built while the setting is on
     }
     else if (key == "StreamingAudioEngine")
     {
@@ -2012,7 +2030,7 @@ bool KVTweaksView::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
     if (mPopItem >= 0) { return true; }
     commitValue();
-    mScroll = std::max(0, mScroll + clicks * 54);
+    mScroll = std::clamp(mScroll + clicks * 54, 0, std::max(0, mContentH - mContent.getHeight()));
     return true;
 }
 

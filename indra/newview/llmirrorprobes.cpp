@@ -38,6 +38,7 @@
 #include "llstartup.h"
 #include "llagent.h"
 #include "llagentcamera.h"
+#include "llvoavatarself.h"
 #include "llviewerwindow.h"
 #include "llviewerjoystick.h"
 #include "llviewermediafocus.h"
@@ -256,6 +257,13 @@ void LLMirrorProbes::renderProbes()
         bool radiance_pass = gPipeline.mSphereProbes.setRadiancePass(true);
         mRenderingMirror = true;
 
+        // [S24] mouselook switches head attachments off; show them for the mirror faces
+        const bool show_all_attachments = isAgentAvatarValid() && gAgentCamera.cameraMouselook() && LLVOAvatar::sVisibleInFirstPerson;
+        if (show_all_attachments)
+        {
+            gAgentAvatarp->updateAttachmentVisibility(CAMERA_MODE_MOUSELOOK);
+        }
+
         S32 rate = sUpdateRate;
 
         // rate must be divisor of 6 (1, 2, 3, or 6)
@@ -291,6 +299,11 @@ void LLMirrorProbes::renderProbes()
         }
 
         mRenderingMirror = false;
+
+        if (show_all_attachments)
+        {
+            gAgentAvatarp->updateAttachmentVisibility(gAgentCamera.getCameraMode());
+        }
 
         gPipeline.mSphereProbes.setRadiancePass(radiance_pass);
 

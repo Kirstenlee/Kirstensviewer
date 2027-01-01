@@ -63,11 +63,6 @@ bool LLWindowCallbacks::handleMouseUp(LLWindow *window, const LLCoordYUp pos, MA
     return false;
 }
 
-void LLWindowCallbacks::handleMouseLeave(LLWindow *window)
-{
-    return;
-}
-
 bool LLWindowCallbacks::handleCloseRequest(LLWindow *window, bool from_user)
 {
     //allow the window to close

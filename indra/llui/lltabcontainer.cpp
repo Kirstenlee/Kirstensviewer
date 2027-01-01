@@ -70,13 +70,12 @@ void LLTabContainer::TabPositions::declareValues()
 class LLTabTuple
 {
 public:
-    LLTabTuple( LLTabContainer* c, LLPanel* p, LLButton* b, LLTextBox* placeholder = NULL)
+    LLTabTuple( LLTabContainer* c, LLPanel* p, LLButton* b)
         :
         mTabContainer(c),
         mTabPanel(p),
         mButton(b),
         mOldState(false),
-        mPlaceholderText(placeholder),
         mPadding(0),
         mVisible(true)
     {}
@@ -85,7 +84,6 @@ public:
     LLPanel*         mTabPanel;
     LLButton*        mButton;
     bool             mOldState;
-    LLTextBox*       mPlaceholderText;
     S32              mPadding;
 
     mutable bool mVisible;
@@ -183,14 +181,6 @@ private:
 };
 //============================================================================
 
-struct LLPlaceHolderPanel : public LLPanel
-{
-    // create dummy param block to register with "placeholder" nane
-    struct Params : public LLPanel::Params{};
-    LLPlaceHolderPanel(const Params& p) : LLPanel(p)
-    {}
-};
-static LLDefaultChildRegistry::Register<LLPlaceHolderPanel> r1("placeholder");
 static LLDefaultChildRegistry::Register<LLTabContainer> r2("tab_container");
 
 LLTabContainer::TabParams::TabParams()
@@ -282,8 +272,8 @@ LLTabContainer::LLTabContainer(const LLTabContainer::Params& p)
     }
     else
     {
-        // *HACK: support default min width for legacy vertical
-        // tab containers
+        // S24 WONTFIX (by design) : vertical tab containers without tab_width use the
+        // UITabCntrVertTabMinWidth setting.
         mMinTabWidth = tabcntr_vert_tab_min_width;
     }
 
@@ -376,7 +366,7 @@ bool LLTabContainer::addChild(LLView* view, S32 tab_group)
 
     if (panelp)
     {
-        addTabPanel(TabPanelParams().panel(panelp).label(panelp->getLabel()).is_placeholder(dynamic_cast<LLPlaceHolderPanel*>(view) != NULL));
+        addTabPanel(TabPanelParams().panel(panelp).label(panelp->getLabel()));
         return true;
     }
     else
@@ -968,7 +958,6 @@ void LLTabContainer::addTabPanel(const TabPanelParams& panel)
             : panel.panel()->getLabel();
     bool select = panel.select_tab();
     S32 indent = panel.indent();
-    bool placeholder = panel.is_placeholder;
     eInsertionPoint insertion_point = panel.insert_at();
 
     static LLUICachedControl<S32> tabcntrv_pad ("UITabCntrvPad", 0);
@@ -1064,7 +1053,6 @@ void LLTabContainer::addTabPanel(const TabPanelParams& panel)
         tab_selected_img = mMiddleTabParams.tab_bottom_image_selected;
     }
 
-    LLTextBox* textbox = NULL;
     LLButton* btn = NULL;
     LLCustomButtonIconCtrl::Params custom_btn_params;
     {
@@ -1072,74 +1060,58 @@ void LLTabContainer::addTabPanel(const TabPanelParams& panel)
     }
     LLButton::Params normal_btn_params;
 
-    if (placeholder)
-    {
-        btn_rect.translate(0, -6); // *TODO: make configurable
-        LLTextBox::Params params;
-        params.name(trimmed_label);
-        params.rect(btn_rect);
-        params.initial_value(trimmed_label);
-        params.font(mFont);
-        textbox = LLUICtrlFactory::create<LLTextBox> (params);
+    // S24 FIX : removed the unused <placeholder> tab support.
+    LLButton::Params& p = (mCustomIconCtrlUsed ? custom_btn_params : normal_btn_params);
 
-        LLButton::Params p;
-        p.name("placeholder");
-        btn = LLUICtrlFactory::create<LLButton>(p);
+    p.rect(btn_rect);
+    p.font(mFont);
+    p.font_halign = mFontHalign;
+    p.label(trimmed_label);
+    p.click_callback.function(boost::bind(&LLTabContainer::onTabBtn, this, _2, child));
+    if (indent)
+    {
+        p.pad_left(indent);
+    }
+    p.pad_bottom( mLabelPadBottom );
+    p.scale_image(true);
+    p.tab_stop(false);
+    p.label_shadow(false);
+    p.follows.flags = FOLLOWS_LEFT;
+
+    if (mIsVertical)
+    {
+      p.name("vtab_"+std::string(child->getName()));
+      p.image_unselected(mMiddleTabParams.tab_left_image_unselected);
+      p.image_selected(mMiddleTabParams.tab_left_image_selected);
+      p.follows.flags = p.follows.flags() | FOLLOWS_TOP;
     }
     else
     {
-        LLButton::Params& p = (mCustomIconCtrlUsed ? custom_btn_params : normal_btn_params);
-
-        p.rect(btn_rect);
-        p.font(mFont);
-        p.font_halign = mFontHalign;
-        p.label(trimmed_label);
-        p.click_callback.function(boost::bind(&LLTabContainer::onTabBtn, this, _2, child));
-        if (indent)
-        {
-            p.pad_left(indent);
-        }
-        p.pad_bottom( mLabelPadBottom );
-        p.scale_image(true);
-        p.tab_stop(false);
-        p.label_shadow(false);
-        p.follows.flags = FOLLOWS_LEFT;
-
-        if (mIsVertical)
-        {
-          p.name("vtab_"+std::string(child->getName()));
-          p.image_unselected(mMiddleTabParams.tab_left_image_unselected);
-          p.image_selected(mMiddleTabParams.tab_left_image_selected);
-          p.follows.flags = p.follows.flags() | FOLLOWS_TOP;
-        }
-        else
-        {
-            p.name("htab_"+std::string(child->getName()));
-            p.visible(false);
-            p.image_unselected(tab_img);
-            p.image_selected(tab_selected_img);
-            p.follows.flags = p.follows.flags() | (getTabPosition() == TOP ? FOLLOWS_TOP : FOLLOWS_BOTTOM);
-            // Try to squeeze in a bit more text
-            p.pad_left( mLabelPadLeft );
-            p.pad_right(2);
-        }
-
-        // inits flash timer
-        p.button_flash_enable = mEnableTabsFlashing;
-        p.flash_color = mTabsFlashingColor;
-
-        // *TODO : It seems wrong not to use p in both cases considering the way p is initialized
-        if (mCustomIconCtrlUsed)
-        {
-            btn = LLUICtrlFactory::create<LLCustomButtonIconCtrl>(custom_btn_params);
-        }
-        else
-        {
-            btn = LLUICtrlFactory::create<LLButton>(p);
-        }
+        p.name("htab_"+std::string(child->getName()));
+        p.visible(false);
+        p.image_unselected(tab_img);
+        p.image_selected(tab_selected_img);
+        p.follows.flags = p.follows.flags() | (getTabPosition() == TOP ? FOLLOWS_TOP : FOLLOWS_BOTTOM);
+        // Try to squeeze in a bit more text
+        p.pad_left( mLabelPadLeft );
+        p.pad_right(2);
     }
 
-    LLTabTuple* tuple = new LLTabTuple( this, child, btn, textbox );
+    // inits flash timer
+    p.button_flash_enable = mEnableTabsFlashing;
+    p.flash_color = mTabsFlashingColor;
+
+    // S24 NOTE : p is a base-class reference; the icon button needs custom_btn_params for its derived Params type (same object).
+    if (mCustomIconCtrlUsed)
+    {
+        btn = LLUICtrlFactory::create<LLCustomButtonIconCtrl>(custom_btn_params);
+    }
+    else
+    {
+        btn = LLUICtrlFactory::create<LLButton>(p);
+    }
+
+    LLTabTuple* tuple = new LLTabTuple( this, child, btn );
     insertTuple( tuple, insertion_point );
 
     // if new tab was added as a first or last tab, update button image
@@ -1167,13 +1139,9 @@ void LLTabContainer::addTabPanel(const TabPanelParams& panel)
         }
     }
 
-    //Don't add button and textbox if tab buttons are invisible(EXT - 576)
+    //Don't add button if tab buttons are invisible(EXT - 576)
     if (!getTabsHidden())
     {
-        if (textbox)
-        {
-            addChild( textbox, 0 );
-        }
         if (btn)
         {
             addChild( btn, 0 );
@@ -1181,10 +1149,6 @@ void LLTabContainer::addTabPanel(const TabPanelParams& panel)
     }
     else
     {
-        if (textbox)
-        {
-            LLUICtrl::addChild(textbox, 0);
-        }
         if (btn)
         {
             LLUICtrl::addChild(btn, 0);
@@ -1211,11 +1175,6 @@ void LLTabContainer::addTabPanel(const TabPanelParams& panel)
 
 }
 
-void LLTabContainer::addPlaceholder(LLPanel* child, const std::string& label)
-{
-    addTabPanel(TabPanelParams().panel(child).label(label).is_placeholder(true));
-}
-
 void LLTabContainer::removeTabPanel(LLPanel* child)
 {
     static LLUICachedControl<S32> tabcntrv_pad ("UITabCntrvPad", 0);
@@ -1231,14 +1190,7 @@ void LLTabContainer::removeTabPanel(LLPanel* child)
                                    (getRect().getHeight() - LLPANEL_BORDER_WIDTH - 1) - ((BTN_HEIGHT + tabcntrv_pad) * (tab_count)),
                                    mMinTabWidth,
                                    BTN_HEIGHT);
-            if (tuple->mPlaceholderText)
-            {
-                tuple->mPlaceholderText->setRect(rect);
-            }
-            else
-            {
-                tuple->mButton->setRect(rect);
-            }
+            tuple->mButton->setRect(rect);
             tab_count++;
         }
     }

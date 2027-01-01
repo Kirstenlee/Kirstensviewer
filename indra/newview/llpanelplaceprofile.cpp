@@ -292,14 +292,13 @@ void LLPanelPlaceProfile::processParcelInfo(const LLParcelData& parcel_data)
 {
     LLPanelPlaceInfo::processParcelInfo(parcel_data);
 
-    // HACK: Flag 0x2 == adult region,
-    // Flag 0x1 == mature region, otherwise assume PG
-    if (parcel_data.flags & 0x2)
+    // S24 FIX : named flags for the literal 0x2 and 0x1, otherwise assume PG
+    if (parcel_data.flags & PARCEL_INFO_ADULT)
     {
         mMaturityRatingIcon->setValue(icon_r);
         mMaturityRatingText->setText(LLViewerRegion::accessToString(SIM_ACCESS_ADULT));
     }
-    else if (parcel_data.flags & 0x1)
+    else if (parcel_data.flags & PARCEL_INFO_MATURE)
     {
         mMaturityRatingIcon->setValue(icon_m);
         mMaturityRatingText->setText(LLViewerRegion::accessToString(SIM_ACCESS_MATURE));
@@ -355,8 +354,7 @@ void LLPanelPlaceProfile::displaySelectedParcelInfo(LLParcel* parcel,
 
     LLParcelData parcel_data;
 
-    // HACK: Converting sim access flags to the format
-    // returned by remote parcel response.
+    // S24 WONTFIX (by design) : maps sim access to the flag bits a remote parcel response uses.
     U8 sim_access = region->getSimAccess();
     switch(sim_access)
     {
@@ -528,7 +526,7 @@ void LLPanelPlaceProfile::displaySelectedParcelInfo(LLParcel* parcel,
 
         if(!parcel->getGroupID().isNull())
         {
-            // FIXME: Using parcel group as region group.
+            // S24 WONTFIX (server side) : the viewer is sent no region group, so the Group field shows the parcel's group.
             gCacheName->getGroup(parcel->getGroupID(),
                             boost::bind(&LLPanelPlaceInfo::onNameCache, mRegionGroupText, _2));
         }

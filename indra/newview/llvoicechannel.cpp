@@ -320,24 +320,7 @@ void LLVoiceChannel::updateSessionID(const LLUUID& new_session_id)
 
 void LLVoiceChannel::setState(EState state)
 {
-    switch(state)
-    {
-    case STATE_RINGING:
-        //TODO: remove or redirect this call status notification
-//      LLCallInfoDialog::show("ringing", mNotifyArgs);
-        break;
-    case STATE_CONNECTED:
-        //TODO: remove or redirect this call status notification
-//      LLCallInfoDialog::show("connected", mNotifyArgs);
-        break;
-    case STATE_HUNG_UP:
-        //TODO: remove or redirect this call status notification
-//      LLCallInfoDialog::show("hang_up", mNotifyArgs);
-        break;
-    default:
-        break;
-    }
-
+    // S24 FIX : call state changes raise no notification here; the call info dialog does not exist.
     doSetState(state);
 }
 
@@ -526,7 +509,8 @@ void LLVoiceChannelGroup::setChannelInfo(const LLSD& channelInfo)
         }
         else
         {
-            //*TODO: notify user
+            // S24 FIX : tell the user the call failed instead of dropping it silently.
+            LLNotificationsUtil::add("VoiceChannelJoinFailed", mNotifyArgs);
             LL_WARNS("Voice") << "Received invalid credentials for channel " << mSessionName << LL_ENDL;
             deactivate();
         }
@@ -606,23 +590,7 @@ void LLVoiceChannelGroup::handleError(EStatusType status)
     LLVoiceChannel::handleError(status);
 }
 
-void LLVoiceChannelGroup::setState(EState state)
-{
-    switch(state)
-    {
-    case STATE_RINGING:
-        if ( !mIsRetrying )
-        {
-            //TODO: remove or redirect this call status notification
-//          LLCallInfoDialog::show("ringing", mNotifyArgs);
-        }
-
-        doSetState(state);
-        break;
-    default:
-        LLVoiceChannel::setState(state);
-    }
-}
+// S24 FIX : group channels use LLVoiceChannel::setState(); no override is needed.
 
 //static
 void LLVoiceChannelGroup::voiceCallCapCoro(std::string url, LLUUID session_id, LLHandle<LLVoiceChannel> channel_handle)
@@ -765,12 +733,7 @@ void LLVoiceChannelProximal::handleStatusChange(EStatusType status)
     case STATUS_VOICE_DISABLED:
         LLVoiceClient::getInstance()->setUserPTTState(false);
         gAgent.setVoiceConnected(false);
-        //skip showing "Voice not available at your current location" when agent voice is disabled (EXT-4749)
-        if(LLVoiceClient::getInstance()->voiceEnabled() && LLVoiceClient::getInstance()->isVoiceWorking())
-        {
-            //TODO: remove or redirect this call status notification
-//          LLCallInfoDialog::show("unavailable", mNotifyArgs);
-        }
+        // S24 FIX : no notification when the user has voice disabled (EXT-4749).
         return;
     default:
         break;
@@ -837,7 +800,7 @@ void LLVoiceChannelP2P::handleStatusChange(EStatusType type)
     case STATUS_LEFT_CHANNEL:
         if (callStarted() && !mIgnoreNextSessionLeave && !sSuspended)
         {
-            // *TODO: use it to show DECLINE voice notification
+            // S24 WONTFIX (already done) : leaving while still ringing means the call was declined, which raises P2PCallDeclined below.
             if (mState == STATE_RINGING)
             {
                 // other user declined call
@@ -984,18 +947,7 @@ void LLVoiceChannelP2P::setState(EState state)
 {
     LL_INFOS("Voice") << "P2P CALL STATE CHANGE: incoming=" << int(mReceivedCall) << " oldstate=" << mState << " newstate=" << state << LL_ENDL;
 
-    if (mReceivedCall) // incoming call
-    {
-        // you only "answer" voice invites in p2p mode
-        // so provide a special purpose message here
-        if (mReceivedCall && state == STATE_RINGING)
-        {
-            //TODO: remove or redirect this call status notification
-    //          LLCallInfoDialog::show("answering", mNotifyArgs);
-            doSetState(state);
-            return;
-        }
-    }
+    // S24 FIX : answering an incoming call needs no special state handling.
 
     LLVoiceChannel::setState(state);
 }

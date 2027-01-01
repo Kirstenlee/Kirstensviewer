@@ -291,11 +291,9 @@ void inventory_offer_handler(LLOfferInfo* info)
     }
     else // Agent -> Agent Inventory Offer
     {
-        p.responder = info;
         // Note: sets inventory_offer_callback as the callback
-        // *TODO fix memory leak
-        // inventory_offer_callback() is not invoked if user received notification and
-        // closes viewer(without responding the notification)
+        // S24 NOTE : no leak; the notification owns info through LLNotificationResponderPtr, so it is freed with it
+        // even if the offer is never answered (mPersist stops the callback deleting it).
         p.substitutions(args).payload(payload).functor.responder(LLNotificationResponderPtr(info));
         info->mPersist = true;
         p.name = "UserGiveItem";
@@ -833,15 +831,11 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
 
             std::string str(message);
 
-            // Tokenize the string.
-            // TODO: Support escaped tokens ("||" -> "|")
-            typedef boost::tokenizer<boost::char_separator<char> > tokenizer;
-            boost::char_separator<char> sep("|", "", boost::keep_empty_tokens);
-            tokenizer tokens(str, sep);
-            tokenizer::iterator iter = tokens.begin();
-
-            std::string subj(*iter++);
-            std::string mes(*iter++);
+            // S24 FIX : a notice arrives as "subject|message". Only the first | divides them: splitting on
+            // every one cut the message at its own first |, and with none it read past the end.
+            const size_t bar = str.find('|');
+            const std::string subj = bar == std::string::npos ? std::string() : str.substr(0, bar);
+            const std::string mes = bar == std::string::npos ? str : str.substr(bar + 1);
 
             // Send the notification down the new path.
             // For requested notices, we don't want to send the popups.
@@ -1048,7 +1042,7 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
             LLNotificationsUtil::add("InventoryDeclined", args, payload);
             break;
         }
-        // TODO: _DEPRECATED suffix as part of vote removal - DEV-24856
+        // S24 NOTE : voting has been removed; an IM of this type is only logged.
         case IM_GROUP_VOTE:
         {
             LL_WARNS("Messaging") << "Received IM: IM_GROUP_VOTE_DEPRECATED" << LL_ENDL;
@@ -1355,7 +1349,7 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
                 }
 
                 LLSD args;
-                // *TODO: Translate -> [FIRST] [LAST] (maybe)
+                // S24 WONTFIX (not applicable) : NAME_SLURL is an agent link that displays the sender's name; no name text is built here.
                 args["NAME_SLURL"] = LLSLURL("agent", from_id, "about").getSLURLString();
                 args["MESSAGE"] = message;
                 args["MATURITY_STR"] = region_access_str;
@@ -1482,7 +1476,7 @@ void LLIMProcessing::processNewMessage(LLUUID from_id,
             }
 
             LLSD args;
-            // *TODO: Translate -> [FIRST] [LAST] (maybe)
+            // S24 WONTFIX (not applicable) : NAME_SLURL is an agent link that displays the sender's name; no name text is built here.
             args["NAME_SLURL"] = LLSLURL("agent", from_id, "about").getSLURLString();
             args["MESSAGE"] = message;
             args["MATURITY_STR"] = region_access_str;

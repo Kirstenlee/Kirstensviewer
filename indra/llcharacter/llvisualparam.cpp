@@ -141,21 +141,6 @@ bool LLVisualParamInfo::parseXml(LLXmlTreeNode *node)
     return true;
 }
 
-//virtual
-void LLVisualParamInfo::toStream(std::ostream &out)
-{
-	out <<  mID << "\t";
-	out << mName << "\t";
-	out <<  mDisplayName << "\t";
-	out <<  mMinName << "\t";
-	out <<  mMaxName << "\t";
-	out <<  mGroup << "\t";
-	out <<  mMinWeight << "\t";
-	out <<  mMaxWeight << "\t";
-	out <<  mDefaultWeight << "\t";
-	out <<  mSex << "\t";
-}
-
 //-----------------------------------------------------------------------------
 // LLVisualParam()
 //-----------------------------------------------------------------------------

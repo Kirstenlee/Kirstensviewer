@@ -54,18 +54,6 @@ class LLScrollListCtrl : public LLUICtrl, public LLEditMenuHandler,
     public LLCtrlListInterface, public LLCtrlScrollInterface
 {
 public:
-    typedef enum e_selection_type
-    {
-        ROW, // default
-        CELL, // does not support multi-selection
-        HEADER, // when pointing to cells in column 0 will highlight whole row, otherwise cell, no multi-select
-    } ESelectionType;
-
-    struct SelectionTypeNames : public LLInitParam::TypeValuesHelper<LLScrollListCtrl::ESelectionType, SelectionTypeNames>
-    {
-        static void declareValues();
-    };
-
     struct Contents : public LLInitParam::Block<Contents>
     {
         Multiple<LLScrollListColumn::Params>    columns;
@@ -76,7 +64,7 @@ public:
         Contents();
     };
 
-    // *TODO: Add callbacks to Params
+    // S24 WONTFIX (no benefit) : these callbacks are set in code; none needs to come from XUI Params.
     typedef std::function<void (void)> callback_t;
 
     template<typename T> struct maximum
@@ -111,8 +99,6 @@ public:
                         commit_on_keyboard_movement,
                         commit_on_selection_change,
                         mouse_wheel_opaque;
-
-        Optional<ESelectionType, SelectionTypeNames> selection_type;
 
         // display flags
         Optional<bool>  has_border,
@@ -228,7 +214,6 @@ public:
     bool            selectItemAt(S32 x, S32 y, MASK mask);
 
     void            deleteSingleItem( S32 index );
-    void            deleteItems(const LLSD& sd);
     void            deleteSelectedItems();
     void            deselectAllItems(bool no_commit_on_change = false); // by default, go ahead and commit on selection change
 
@@ -241,7 +226,8 @@ public:
     void            setDoubleClickCallback( callback_t cb ) { mOnDoubleClickCallback = cb; }
     void            setMaximumSelectCallback( callback_t cb) { mOnMaximumSelectCallback = cb; }
     void            setSortChangedCallback( callback_t cb)  { mOnSortChangedCallback = cb; }
-    // Convenience function; *TODO: replace with setter above + boost::bind() in calling code
+    // Convenience overload for callbacks that take a user data pointer.
+    // S24 WONTFIX (no benefit) : replacing it would only move std::bind into each caller.
     void            setDoubleClickCallback( std::function<void (void* userdata)> cb, void* userdata) { mOnDoubleClickCallback = std::bind(cb, userdata); }
 
     void            swapWithNext(S32 index);
@@ -463,7 +449,7 @@ private:
     void            updateLineHeightInsert(LLScrollListItem* item);
     void            reportInvalidInput();
     bool            isRepeatedChars(const LLWString& string) const;
-    void            selectItem(LLScrollListItem* itemp, S32 cell, bool single_select = true);
+    void            selectItem(LLScrollListItem* itemp, bool single_select = true);
     void            deselectItem(LLScrollListItem* itemp);
     void            commitIfChanged();
     bool            setSort(S32 column, bool ascending);
@@ -489,7 +475,6 @@ private:
     bool            mCommitOnKeyboardMovement;
     bool            mCommitOnSelectionChange;
     bool            mSelectionChanged;
-    ESelectionType  mSelectionType;
     bool            mNeedsScroll;
     bool            mMouseWheelOpaque;
     bool            mCanSelect;

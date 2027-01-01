@@ -628,7 +628,7 @@ F32 LLDrawable::updateXform(bool undamped)
 		dist_squared = dist_vec_squared(new_pos, target_pos);
 
 		LLQuaternion new_rot = nlerp(lerp_amt, old_rot, target_rot);
-		// FIXME: This can be negative! It is be possible for some rots to 'cancel out' pos or size changes.
+		// S24 NOTE : for unit quaternions 1 - dot is 0 to 2 (bar rounding), so this only adds distance and cannot cancel pos or size changes.
 		dist_squared += (1.f - dot(new_rot, target_rot)) * 10.f;
 
 		LLVector3 new_scale = lerp(old_scale, target_scale, lerp_amt);
@@ -1075,13 +1075,7 @@ void LLDrawable::updateBinRadius()
 	}
 }
 
-void LLDrawable::updateSpecialHoverCursor(bool enabled)
-{
-	// TODO: maintain a list of objects that have special
-	// hover cursors, then use that list for per-frame
-	// hover cursor selection. JC
-}
-
+// S24 FIX : removed the empty updateSpecialHoverCursor() and its only call.
 F32 LLDrawable::getVisibilityRadius() const
 {
 	if (isDead())

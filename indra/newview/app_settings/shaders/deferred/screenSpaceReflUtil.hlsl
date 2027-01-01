@@ -47,7 +47,7 @@ uniform float4x4 inv_proj;
 uniform float2 screen_res;
 #endif
 uniform float4x4 projection_matrix;
-// last_projection_matrix: same dedicated uniform temporalResolveSSAOF.hlsl
+// last_projection_matrix: same dedicated uniform blurLightF.hlsl
 // uses for projecting a position already moved into last-frame view space.
 // Uploaded by LLPipeline::bindReflectionProbes() (pipeline.cpp).
 uniform float4x4 last_projection_matrix;

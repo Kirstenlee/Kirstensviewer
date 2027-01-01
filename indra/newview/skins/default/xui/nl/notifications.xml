@@ -1615,4 +1615,15 @@ Verwijder enkele stappen en sla opnieuw op.
 </notification><notification name="ConfirmNotecardSave">Deze notitiekaart moet worden opgeslagen voordat het item kan worden gekopieerd of bekeken. Notitiekaart opslaan?<usetemplate name="okcancelbuttons" notext="Annuleren" /></notification><notification name="AddAutoReplaceList" label="Autovervanglijst toevoegen">Naam voor de nieuwe lijst:<form name="form"><button name="Cancel" text="Annuleren" /></form></notification><notification name="SaveOutfitAs" label="Outfit opslaan">Wat ik draag opslaan als nieuwe outfit:<form name="form"><button name="Cancel" text="Annuleren" /></form></notification><notification name="SaveWearableAs" label="Draagbaar item opslaan">Item in mijn inventaris opslaan als:<form name="form"><button name="Cancel" text="Annuleren" /></form></notification><notification name="RenameOutfit" label="Outfit hernoemen">Nieuwe naam voor outfit:<form name="form"><button name="Cancel" text="Annuleren" /></form></notification><notification name="RenameGesture" label="Gebaar hernoemen">Nieuwe naam voor gebaar:<form name="form"><button name="Cancel" text="Annuleren" /></form></notification><notification name="RenameLandmark" label="Landmark hernoemen">Kies een nieuwe naam voor [NAME]<form name="form"><button name="Cancel" text="Annuleren" /></form></notification><notification name="RenameItem" label="Geselecteerd item hernoemen">
 Kies een nieuwe naam voor:
 [NAME]
-<form name="form"><button name="Cancel" text="Annuleren" /></form></notification></notifications>
+<form name="form"><button name="Cancel" text="Annuleren" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="Met textures"
+     notext="Alleen vormen"
+     canceltext="Annuleren"/>
+  </notification>
+</notifications>

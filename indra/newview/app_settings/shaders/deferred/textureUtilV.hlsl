@@ -91,12 +91,8 @@ float2 terrain_texture_transform(float2 vertex_texcoord, float4 khr_gltf_transfo
 // rotation is applied to it.
 // In practice, this applies the inverse of the texture transform to the tangent.
 // It is effectively an inverse of the rotation
-// *HACK: Assume the imported GLTF model did not have both normal texture
-// transforms and tangent vertices. The use of this function is inconsistent
-// with the GLTF sample viewer when that is the case. See getNormalInfo in
-// https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Viewer/47a191931461a6f2e14de48d6da0f0eb6ec2d147/source/Renderer/shaders/material_info.glsl
-// We may want to account for this case during GLTF model import.
-// -Cosmic,2023-06-06
+// S24 WONTFIX (no benefit) : this assumes an imported GLTF model does not combine a normal texture transform with
+// vertex tangents. If it does, the result differs from getNormalInfo in the Khronos glTF Sample Viewer (rare).
 float4 tangent_space_transform(float4 vertex_tangent, float3 vertex_normal, float4 khr_gltf_transform[2], float4x4 sl_animation_transform)
 {
     // Immediately convert to left-handed coordinate system, but it has no

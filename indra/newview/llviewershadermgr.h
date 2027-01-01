@@ -267,7 +267,6 @@ extern DXShaderProgram         gDeferredSunProbeProgram;
 extern DXShaderProgram         gHazeProgram;
 extern DXShaderProgram         gHazeWaterProgram;
 extern DXShaderProgram         gDeferredBlurLightProgram;
-extern DXShaderProgram         gDeferredTemporalResolveSSAOProgram;
 extern DXShaderProgram         gDeferredAvatarProgram;
 extern DXShaderProgram         gDeferredSoftenProgram;
 extern DXShaderProgram         gDeferredShadowProgram;
@@ -310,6 +309,7 @@ extern DXShaderProgram         gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camd
 // Final stereo composite; see stereoAnaglyphF.hlsl.
 extern DXShaderProgram         gStereoAnaglyphProgram;
 extern DXShaderProgram         gGreenScreenProgram;
+extern DXShaderProgram         gGreenBackdropProgram;
 extern DXShaderProgram         gDeferredPostGammaCorrectProgram;
 extern DXShaderProgram         gLegacyPostGammaCorrectProgram;
 extern DXShaderProgram         gDeferredPostTonemapProgram;

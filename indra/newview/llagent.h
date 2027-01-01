@@ -164,9 +164,6 @@ public:
 	  // Name
 	  //--------------------------------------------------------------------
 public:
-	//*TODO remove, is not used as of August 20, 2009
-	void			buildFullnameAndTitle(std::string& name) const;
-
 	//--------------------------------------------------------------------
 	// Gender
 	//--------------------------------------------------------------------
@@ -217,7 +214,6 @@ private:
 	//--------------------------------------------------------------------
 public:
 	LLVector3		getVelocity() const;
-	F32				getVelocityZ() const { return getVelocity().mV[VZ]; } // ! HACK !
 
 	//--------------------------------------------------------------------
 	// Coordinate System
@@ -459,6 +455,8 @@ public:
 	void			standUp();
 	/// @brief ground-sit at agent's current position
 	void			sitDown();
+	// game-control ground-sit
+	void			sitDownNearby();
 
 	//--------------------------------------------------------------------
 	// Do Not Disturb
@@ -710,7 +708,7 @@ public:
 	static void 	parseTeleportMessages(const std::string& xml_filename);
 	const void getTeleportSourceSLURL(LLSLURL& slurl) const;
 public:
-	// ! TODO ! Define ERROR and PROGRESS enums here instead of exposing the mappings.
+	// S24 WONTFIX (no benefit) : these maps are keyed by message name strings from XML and the simulator, so enums would add a second mapping.
 	static std::map<std::string, std::string> sTeleportErrorMessages;
 	static std::map<std::string, std::string> sTeleportProgressMessages;
 private:

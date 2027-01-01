@@ -135,11 +135,11 @@ Vá para o menu Mundo &gt; Sobre o terreno ou selecione outro lote para mostrar 
 			<text name="DwellText">
 				Carregando...
 			</text>
-			<button label="Comprar terreno..." label_selected="Comprar terreno..." left="130" name="Buy Land..." width="125" />
+			<button label="Comprar terreno..." label_selected="Comprar terreno..." name="Buy Land..." />
 			<button label="Venda Linden" name="Linden Sale..." tool_tip="O terreno precisa ser possuído, estar com o conteúdo configurado e não estar pronto para leilão." />
 			<button label="Dados do script" name="Scripts..." />
 			<button label="Comprar para o grupo" name="Buy For Group..." />
-			<button label="Comprar passe..." label_selected="Comprar passe..." left="130" name="Buy Pass..." tool_tip="Um passe concede a você acesso temporário a este terreno." width="125" />
+			<button label="Comprar passe..." label_selected="Comprar passe..." name="Buy Pass..." tool_tip="Um passe concede a você acesso temporário a este terreno." />
 			<button label="Abandonar terreno..." label_selected="Abandonar terreno..." name="Abandon Land..." />
 			<button label="Retomar terreno" name="Reclaim Land..." />
 		</panel>
@@ -356,11 +356,11 @@ Apenas lotes maiores podem ser listados na busca.
 				Foto:
 			</text>
 			<texture_picker label="" name="snapshot_ctrl" tool_tip="Clique para escolher uma imagem" />
-			<text name="allow_see_label" top="170">
+			<text name="allow_see_label">
 				Avatares em outros lotes podem ver e conversar com avatares neste lote
 			</text>
-			<check_box label="Ver avatares" name="SeeAvatarsCheck" top="170" tool_tip="Permite que os avatares em outros lotes vejam e batam papo com avatares neste lote. Você poderá vê-los e conversar com eles." />
-			<text name="landing_point" width="225">
+			<check_box label="Ver avatares" name="SeeAvatarsCheck" tool_tip="Permite que os avatares em outros lotes vejam e batam papo com avatares neste lote. Você poderá vê-los e conversar com eles." />
+			<text name="landing_point">
 				Ponto de Aterrissagem: [LANDING]
 			</text>
 			<button label="Definir" label_selected="Definir" name="Set" tool_tip="Define o ponto de aterrissagem de visitantes. Define para o ponto em que seu avatar se encontra neste lote." />
@@ -368,39 +368,39 @@ Apenas lotes maiores podem ser listados na busca.
 			<text name="Teleport Routing: ">
 				Rota de teletransporte:
 			</text>
-			<combo_box name="landing type" tool_tip="Rota de Teletransporte -- Selecione como tratar os teletransportes no seu lote." width="160">
+			<combo_box name="landing type" tool_tip="Rota de Teletransporte -- Selecione como tratar os teletransportes no seu lote.">
 				<combo_box.item label="Bloqueado" name="Blocked" />
 				<combo_box.item label="Ponto de aterrissagem" name="LandingPoint" />
 				<combo_box.item label="Qualquer lugar" name="Anywhere" />
 			</combo_box>
 		</panel>
 		<panel label="MÍDIA" name="land_media_panel">
-			<text name="with media:" width="85">
+			<text name="with media:">
 				Tipo de Mídia:
 			</text>
-			<combo_box left="97" name="media type" tool_tip="Especificar se a URL é um filme, uma página web ou outra mídia" />
-			<text name="at URL:" width="85">
+			<combo_box name="media type" tool_tip="Especificar se a URL é um filme, uma página web ou outra mídia" />
+			<text name="at URL:">
 				Página web:
 			</text>
-			<line_editor left="97" name="media_url" />
+			<line_editor name="media_url" />
 			<button label="Definir..." label_selected="Definir..." name="set_media_url" />
 			<text name="Description:">
 				Descrição:
 			</text>
-			<line_editor left="97" name="url_description" tool_tip="Texto mostrado ao lado do botão reproduzir/carregar" />
+			<line_editor name="url_description" tool_tip="Texto mostrado ao lado do botão reproduzir/carregar" />
 			<text name="Media texture:">
 				Substituir
 Textura:
 			</text>
-			<texture_picker label="" left="97" name="media texture" tool_tip="Clique para escolher uma imagem" />
+			<texture_picker label="" name="media texture" tool_tip="Clique para escolher uma imagem" />
 			<text name="replace_texture_help">
 				Objetos com esta textura vão aparecer no filme ou página da web depois de clicar em Tocar. Selecione outras texturas clicando nas miniaturas.
 			</text>
-			<check_box label="Escala automática" left="97" name="media_auto_scale" tool_tip="Marcando esta opção o conteúdo se ajustará ao lote automaticamente. A mídia pode se tornar lenta e com baixa qualidade visual mas nenhum outro ajuste de textura ou alinhamento será necessário." />
-			<text left="102" name="media_size" tool_tip="Tamanho para desenhar a mídia Web, deixar 0 como padrão." width="115">
+			<check_box label="Escala automática" name="media_auto_scale" tool_tip="Marcando esta opção o conteúdo se ajustará ao lote automaticamente. A mídia pode se tornar lenta e com baixa qualidade visual mas nenhum outro ajuste de textura ou alinhamento será necessário." />
+			<text name="media_size" tool_tip="Tamanho para desenhar a mídia Web, deixar 0 como padrão.">
 				Tamanho da mídia:
 			</text>
-			<spinner left_delta="99" name="media_size_width" tool_tip="Tamanho para desenhar a mídia Web, deixar 0 como padrão." />
+			<spinner name="media_size_width" tool_tip="Tamanho para desenhar a mídia Web, deixar 0 como padrão." />
 			<spinner name="media_size_height" tool_tip="Tamanho para desenhar a mídia Web, deixar 0 como padrão." />
 			<text name="pixels">pixels</text>
 			<text name="Options:">

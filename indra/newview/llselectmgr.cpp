@@ -42,7 +42,6 @@
 #include "llpermissions.h"
 #include "llpermissionsflags.h"
 #include "lltrans.h"
-#include "llundo.h"
 #include "lluuid.h"
 #include "llvolume.h"
 #include "llcontrolavatar.h"
@@ -1547,10 +1546,10 @@ void LLSelectMgr::remove(LLViewerObject *objectp, S32 te, bool undoable)
         // ...all faces now turned off, so remove
         if (!found)
         {
-            mSelectedObjects->removeNode(nodep);
+            // S24 FIX : removing the last face now tells the simulator too. It must run while the node is still listed:
+            // it ends by calling remove() for the whole object, which drops the node and the selected flag.
             nodep = NULL;
-            objectp->setSelected( false );
-            // *FIXME: Doesn't update simulator that object is no longer selected
+            deselectObjectOnly(objectp);
         }
     }
     else
@@ -1834,7 +1833,7 @@ bool LLObjectSelection::applyRestrictedPbrMaterialToTEs(LLViewerInventoryItem* i
 //-----------------------------------------------------------------------------
 // selectionSetImage()
 //-----------------------------------------------------------------------------
-// *TODO: re-arch texture applying out of lltooldraganddrop
+// S24 WONTFIX (no benefit) : texture drop and apply share the permission handling in LLToolDragAndDrop; moving it is a refactor only.
 bool LLSelectMgr::selectionSetImage(const LLUUID& imageid)
 {
     // First for (no copy) textures and multiple object selection
@@ -4256,7 +4255,7 @@ bool LLSelectMgr::confirmDelete(const LLSD& notification, const LLSD& response, 
     {
     case 0:
         {
-            // TODO: Make sure you have delete permissions on all of them.
+            // S24 WONTFIX (server side) : the simulator checks delete permission on each object in the DeRezObject request.
             const LLUUID trash_id = gInventory.findCategoryUUIDForType(LLFolderType::FT_TRASH);
             // attempt to derez into the trash.
             LLDeRezInfo info(DRD_TRASH, trash_id);
@@ -4790,7 +4789,7 @@ struct LLPermData
     bool mOverride;
 };
 
-// TODO: Make this able to fail elegantly.
+// S24 WONTFIX (server side) : the simulator validates each object and applies only the changes it allows.
 void LLSelectMgr::selectionSetObjectPermissions(U8 field,
                                        bool set,
                                        U32 mask,
@@ -4914,8 +4913,8 @@ void LLSelectMgr::deselectAllIfTooFar()
         return;
     }
 
-    // HACK: Don't deselect when we're navigating to rate an object's
-    // owner or creator.  JC
+    // Don't deselect while the object menu is up, e.g. when rating an object's owner or creator.
+    // S24 WONTFIX (by design) : distance deselection waits until the menu closes.
     if (gMenuObject->getVisible())
     {
         return;
@@ -7338,8 +7337,7 @@ void dialog_refresh_all()
     // and call into this function.  Yuck.
     LLSelectMgr::getInstance()->mUpdateSignal();
 
-    // *TODO: Eliminate all calls into outside classes below, make those
-    // objects register with the update signal.
+    // S24 WONTFIX (no benefit) : these direct refreshes work; moving them to mUpdateSignal is a refactor only.
 
     if (gFloaterTools)
     {
@@ -7411,8 +7409,8 @@ S32 get_family_count(LLViewerObject *parent)
 //-----------------------------------------------------------------------------
 // updateSelectionCenter
 //
-// FIXME this is a grab bag of functionality only some of which has to do
-// with the selection center
+// TODO S24 : besides the selection centre this also overrides incoming avatar and object updates and resets HUD zoom;
+// left as one function as splitting it risks changing the order of those steps.
 // -----------------------------------------------------------------------------
 void LLSelectMgr::updateSelectionCenter()
 {
@@ -7618,7 +7616,7 @@ LLBBox LLSelectMgr::getBBoxOfSelection() const
 bool LLSelectMgr::canUndo() const
 {
     // Can edit or can move
-    return const_cast<LLSelectMgr*>(this)->mSelectedObjects->getFirstUndoEnabledObject() != NULL; // HACK: casting away constness - MG;
+    return const_cast<LLSelectMgr*>(this)->mSelectedObjects->getFirstUndoEnabledObject() != NULL; // S24 WONTFIX (no benefit) : getFirst...() is non-const.
 }
 
 //-----------------------------------------------------------------------------
@@ -7636,7 +7634,7 @@ void LLSelectMgr::undo()
 //-----------------------------------------------------------------------------
 bool LLSelectMgr::canRedo() const
 {
-    return const_cast<LLSelectMgr*>(this)->mSelectedObjects->getFirstEditableObject() != NULL; // HACK: casting away constness - MG
+    return const_cast<LLSelectMgr*>(this)->mSelectedObjects->getFirstEditableObject() != NULL; // S24 WONTFIX (no benefit) : getFirst...() is non-const.
 }
 
 //-----------------------------------------------------------------------------
@@ -7700,7 +7698,7 @@ void LLSelectMgr::deselect()
 //-----------------------------------------------------------------------------
 bool LLSelectMgr::canDuplicate() const
 {
-    return const_cast<LLSelectMgr*>(this)->mSelectedObjects->getFirstCopyableObject() != NULL; // HACK: casting away constness - MG
+    return const_cast<LLSelectMgr*>(this)->mSelectedObjects->getFirstCopyableObject() != NULL; // S24 WONTFIX (no benefit) : getFirst...() is non-const.
 }
 //-----------------------------------------------------------------------------
 // duplicate()

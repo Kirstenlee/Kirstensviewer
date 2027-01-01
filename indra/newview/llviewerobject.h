@@ -55,7 +55,7 @@ namespace LL
     }
 }
 
-class LLAgent;          // TODO: Get rid of this.
+class LLAgent;          // S24 NOTE : needed by idleUpdate() and setPixelAreaAndAngle()
 class LLAudioSource;
 class LLAudioSourceVO;
 class LLColor4;
@@ -369,7 +369,7 @@ public:
     /*virtual*/ S32     setTERotation(const U8 te, const F32 r);
     /*virtual*/ S32     setTEBumpmap(const U8 te, const U8 bump );
     /*virtual*/ S32     setTETexGen(const U8 te, const U8 texgen );
-    /*virtual*/ S32     setTEMediaTexGen(const U8 te, const U8 media ); // *FIXME: this confusingly acts upon a superset of setTETexGen's flags without absorbing its semantics
+    /*virtual*/ S32     setTEMediaTexGen(const U8 te, const U8 media ); // S24 WONTFIX (by design) : takes the media flag and texgen bits as one wire byte, unlike setTETexGen()
     /*virtual*/ S32     setTEShiny(const U8 te, const U8 shiny );
     /*virtual*/ S32     setTEFullbright(const U8 te, const U8 fullbright );
     /*virtual*/ S32     setTEMediaFlags(const U8 te, const U8 media_flags );
@@ -449,10 +449,8 @@ public:
     bool isAudioSource() const {return mAudioSourcep != NULL;}
 
     U8 getMediaType() const;
-    void setMediaType(U8 media_type);
 
     std::string getMediaURL() const;
-    void setMediaURL(const std::string& media_url);
 
     bool getMediaPassedWhitelist() const;
     void setMediaPassedWhitelist(bool passed);
@@ -843,7 +841,7 @@ public:
     // In bits
     S32             mBestUpdatePrecision;
 
-    // TODO: Make all this stuff private.  JC
+    // S24 WONTFIX (no benefit) : other classes use these members directly (e.g. llviewerjointattachment.cpp).
     LLPointer<LLHUDText> mText;
     LLPointer<class LLHUDIcon> mIcon;
 

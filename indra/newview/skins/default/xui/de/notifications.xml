@@ -3432,4 +3432,15 @@ Klicken Sie auf Anmelden, wenn Sie bereit sind.
 <notification name="RenameGesture" label="Geste umbenennen">Neuer Gestenname:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification><notification name="RenameLandmark" label="Landmarke umbenennen">Neuen Namen für [NAME] wählen<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification><notification name="RenameItem" label="Ausgewähltes Objekt umbenennen">
 Neuen Namen wählen für:
 [NAME]
-<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification></notifications>
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Abbrechen" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="Mit Texturen"
+     notext="Nur Formen"
+     canceltext="Abbrechen"/>
+  </notification>
+</notifications>

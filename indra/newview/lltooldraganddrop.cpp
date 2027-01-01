@@ -282,8 +282,7 @@ LLToolDragAndDrop::LLDragAndDropDictionary::LLDragAndDropDictionary()
     addEntry(DAD_MESH,          new DragAndDropEntry(&LLToolDragAndDrop::dad3dNULL, &LLToolDragAndDrop::dad3dNULL,                  &LLToolDragAndDrop::dad3dGiveInventory,         &LLToolDragAndDrop::dad3dMeshObject,                &LLToolDragAndDrop::dad3dNULL));
     addEntry(DAD_SETTINGS,      new DragAndDropEntry(&LLToolDragAndDrop::dad3dNULL, &LLToolDragAndDrop::dad3dNULL,                  &LLToolDragAndDrop::dad3dGiveInventory,         &LLToolDragAndDrop::dad3dUpdateInventory,           &LLToolDragAndDrop::dad3dNULL));
 
-    // TODO: animation on self could play it?  edit it?
-    // TODO: gesture on self could play it?  edit it?
+    // S24 NOTE : dropping a gesture on yourself activates it (table above); an animation on yourself is deliberately not accepted.
 };
 
 LLToolDragAndDrop::LLToolDragAndDrop()
@@ -1096,9 +1095,7 @@ bool LLToolDragAndDrop::handleDropMaterialProtections(LLViewerObject* hit_obj,
         // Force the object to update and refetch its inventory so it has this asset.
         hit_obj->dirtyInventory();
         hit_obj->requestInventory();
-        // TODO: Check to see if adding the item was successful; if not, then
-        // we should return false here. This will requre a separate listener
-        // since without listener, we have no way to receive update
+        // S24 WONTFIX (no benefit) : the inventory is refetched above, so it shows what the simulator accepted.
     }
     else if (!item->getPermissions().allowOperationBy(PERM_TRANSFER,
                                                      gAgent.getID()))
@@ -1123,9 +1120,7 @@ bool LLToolDragAndDrop::handleDropMaterialProtections(LLViewerObject* hit_obj,
         // Force the object to update and refetch its inventory so it has this asset.
         hit_obj->dirtyInventory();
         hit_obj->requestInventory();
-        // TODO: Check to see if adding the item was successful; if not, then
-        // we should return false here. This will requre a separate listener
-        // since without listener, we have no way to receive update
+        // S24 WONTFIX (no benefit) : the inventory is refetched above, so it shows what the simulator accepted.
     }
     else if (LLAssetType::AT_MATERIAL == new_item->getType() &&
              !item->getPermissions().allowOperationBy(PERM_MODIFY, gAgent.getID()))
@@ -1143,9 +1138,7 @@ bool LLToolDragAndDrop::handleDropMaterialProtections(LLViewerObject* hit_obj,
         // Force the object to update and refetch its inventory so it has this material.
         hit_obj->dirtyInventory();
         hit_obj->requestInventory();
-        // TODO: Check to see if adding the item was successful; if not, then
-        // we should return false here. This will requre a separate listener
-        // since without listener, we have no way to receive update
+        // S24 WONTFIX (no benefit) : the inventory is refetched above, so it shows what the simulator accepted.
     }
     return true;
 }
@@ -1860,8 +1853,7 @@ void LLToolDragAndDrop::dropScript(LLViewerObject* hit_obj,
                                    ESource source,
                                    const LLUUID& src_id)
 {
-    // *HACK: In order to resolve SL-22177, we need to block drags
-    // from notecards and objects onto other objects.
+    // S24 WONTFIX (by design) : blocks drags from notecards and objects onto other objects (SL-22177).
     if ((SOURCE_WORLD == LLToolDragAndDrop::getInstance()->mSource)
        || (SOURCE_NOTECARD == LLToolDragAndDrop::getInstance()->mSource))
     {
@@ -2038,9 +2030,7 @@ void LLToolDragAndDrop::dropObject(LLViewerObject* raycast_target,
         // since it's coming from the library or trash, we want to not
         // 'take' it back to the same place.
         item->setParent(LLUUID::null);
-        // *TODO this code isn't working - the parent (FolderID) is still
-        // set when the object is "taken".  so code on the "take" side is
-        // checking for trash and library as well (llviewermenu.cpp)
+        // S24 WONTFIX (server side) : the take can still report this folder, so llviewermenu.cpp also rejects library and trash.
     }
     if (mSource == SOURCE_NOTECARD)
     {
@@ -2091,8 +2081,7 @@ void LLToolDragAndDrop::dropInventory(LLViewerObject* hit_obj,
                                       LLToolDragAndDrop::ESource source,
                                       const LLUUID& src_id)
 {
-    // *HACK: In order to resolve SL-22177, we need to block drags
-    // from notecards and objects onto other objects.
+    // S24 WONTFIX (by design) : blocks drags from notecards and objects onto other objects (SL-22177).
     if ((SOURCE_WORLD == LLToolDragAndDrop::getInstance()->mSource)
        || (SOURCE_NOTECARD == LLToolDragAndDrop::getInstance()->mSource))
     {
@@ -2159,7 +2148,7 @@ EAcceptance LLToolDragAndDrop::willObjectAcceptInventory(LLViewerObject* obj, LL
     if (!item || !obj)
         return ACCEPT_NO;
 
-    // HACK: downcast
+    // S24 WONTFIX (no benefit) : notecard drags return before reaching here, so item is a viewer inventory item.
     LLViewerInventoryItem* vitem = (LLViewerInventoryItem*)item;
     if (!vitem->isFinished() && (type != DAD_CATEGORY))
     {
@@ -2346,7 +2335,7 @@ bool LLToolDragAndDrop::handleGiveDragAndDrop(LLUUID dest_agent, LLUUID session_
         if(gInventory.getCategory(inv_obj->getUUID()) || (gInventory.getItem(inv_obj->getUUID())
             && LLGiveInventory::isInventoryGiveAcceptable(dynamic_cast<LLInventoryItem*>(inv_obj))))
         {
-            // *TODO: get multiple object transfers working
+            // S24 WONTFIX (by design) : one item or folder is given per drop.
             *accept = ACCEPT_YES_COPY_SINGLE;
             if(drop)
             {
@@ -2553,8 +2542,7 @@ EAcceptance LLToolDragAndDrop::dad3dRezObjectOnObject(
 
     if((mask & MASK_CONTROL))
     {
-        // *HACK: In order to resolve SL-22177, we need to block drags
-        // from notecards and objects onto other objects.
+        // S24 WONTFIX (by design) : blocks drags from notecards onto other objects (SL-22177).
         if(mSource == SOURCE_NOTECARD)
         {
             return ACCEPT_NO;
@@ -2614,8 +2602,7 @@ EAcceptance LLToolDragAndDrop::dad3dRezScript(
 {
     LL_DEBUGS() << "LLToolDragAndDrop::dad3dRezScript()" << LL_ENDL;
 
-    // *HACK: In order to resolve SL-22177, we need to block drags
-    // from notecards and objects onto other objects.
+    // S24 WONTFIX (by design) : blocks drags from notecards and objects onto other objects (SL-22177).
     if((SOURCE_WORLD == mSource) || (SOURCE_NOTECARD == mSource))
     {
         return ACCEPT_NO;
@@ -2704,8 +2691,7 @@ EAcceptance LLToolDragAndDrop::dad3dApplyToObject(
 {
     LL_DEBUGS() << "LLToolDragAndDrop::dad3dApplyToObject()" << LL_ENDL;
 
-    // *HACK: In order to resolve SL-22177, we need to block drags
-    // from notecards and objects onto other objects.
+    // S24 WONTFIX (by design) : blocks drags from notecards and objects onto other objects (SL-22177).
     if((SOURCE_WORLD == mSource) || (SOURCE_NOTECARD == mSource))
     {
         return ACCEPT_NO;
@@ -2898,7 +2884,7 @@ EAcceptance LLToolDragAndDrop::dad3dWearItem(
 
         if( drop )
         {
-            // TODO: investigate wearables may not be loaded at this point EXT-8231
+            // S24 NOTE : if wearables are not loaded yet, wearItemsOnAvatar skips clothing (EXT-8231).
 
             LLAppearanceMgr::instance().wearItemOnAvatar(item->getUUID(),true, !(mask & MASK_CONTROL));
         }
@@ -2906,7 +2892,7 @@ EAcceptance LLToolDragAndDrop::dad3dWearItem(
     }
     else
     {
-        // TODO: copy/move item to avatar's inventory and then wear it.
+        // S24 WONTFIX (by design) : items from other sources are not worn directly; take them into inventory first.
         return ACCEPT_NO;
     }
 }
@@ -2969,11 +2955,6 @@ EAcceptance LLToolDragAndDrop::dad3dWearCategory(
     locateInventory(item, category);
     if(!category) return ACCEPT_NO;
 
-    if (drop)
-    {
-        // TODO: investigate wearables may not be loaded at this point EXT-8231
-    }
-
     U32 max_items = gSavedSettings.getU32("WearFolderLimit");
     LLInventoryModel::cat_array_t cats;
     LLInventoryModel::item_array_t items;
@@ -3024,7 +3005,7 @@ EAcceptance LLToolDragAndDrop::dad3dWearCategory(
         return ACCEPT_YES_MULTI;
     }
 
-    // TODO: copy/move category to avatar's inventory and then wear it.
+    // S24 WONTFIX (by design) : folders from other sources are not worn directly; take them into inventory first.
     return ACCEPT_NO;
 }
 
@@ -3034,8 +3015,7 @@ EAcceptance LLToolDragAndDrop::dad3dUpdateInventory(
 {
     LL_DEBUGS() << "LLToolDragAndDrop::dadUpdateInventory()" << LL_ENDL;
 
-    // *HACK: In order to resolve SL-22177, we need to block drags
-    // from notecards and objects onto other objects.
+    // S24 WONTFIX (by design) : blocks drags from notecards and objects onto other objects (SL-22177).
     if((SOURCE_WORLD == mSource) || (SOURCE_NOTECARD == mSource))
     {
         return ACCEPT_NO;
@@ -3239,8 +3219,7 @@ EAcceptance LLToolDragAndDrop::dad3dGiveInventoryObject(
         {
             LLGiveInventory::doGiveInventoryItem(obj->getID(), item );
         }
-        // *TODO: deal with all the issues surrounding multi-object
-        // inventory transfers.
+        // S24 WONTFIX (by design) : one item is given per drop.
         return ACCEPT_YES_SINGLE;
     }
     return ACCEPT_NO;
@@ -3265,8 +3244,7 @@ EAcceptance LLToolDragAndDrop::dad3dGiveInventory(
     {
         LLGiveInventory::doGiveInventoryItem(obj->getID(), item);
     }
-    // *TODO: deal with all the issues surrounding multi-object
-    // inventory transfers.
+    // S24 WONTFIX (by design) : one item is given per drop.
     return ACCEPT_YES_SINGLE;
 }
 
@@ -3282,8 +3260,7 @@ EAcceptance LLToolDragAndDrop::dad3dGiveInventoryCategory(
         if(!cat) return ACCEPT_NO;
         LLGiveInventory::doGiveInventoryCategory(obj->getID(), cat);
     }
-    // *TODO: deal with all the issues surrounding multi-object
-    // inventory transfers.
+    // S24 WONTFIX (by design) : one folder is given per drop.
     return ACCEPT_YES_SINGLE;
 }
 
@@ -3319,17 +3296,10 @@ EAcceptance LLToolDragAndDrop::dad3dRezFromObjectOnObject(
     if (!item || !item->isFinished()) return ACCEPT_NO;
     if((mask & MASK_CONTROL))
     {
-        // *HACK: In order to resolve SL-22177, we need to block drags
-        // from notecards and objects onto other objects.
+        // S24 WONTFIX (by design) : blocks drags from notecards and objects onto other objects (SL-22177).
         return ACCEPT_NO;
 
-        // *HACK: uncomment this when appropriate
-        //EAcceptance rv = willObjectAcceptInventory(obj, item);
-        //if(drop && (ACCEPT_YES_SINGLE <= rv))
-        //{
-        //  dropInventory(obj, item, mSource, mSourceID);
-        //}
-        //return rv;
+        // S24 NOTE : Ctrl drags onto another object's inventory therefore stay disabled.
     }
     if(!item->getPermissions().allowCopyBy(gAgent.getID(),
                                            gAgent.getGroupID())

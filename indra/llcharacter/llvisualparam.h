@@ -79,8 +79,6 @@ public:
 
 	S32 getID() const { return mID; }
 
-	virtual void toStream(std::ostream &out);
-	
 protected:
 	S32					mID;				// ID associated with VisualParam
 	

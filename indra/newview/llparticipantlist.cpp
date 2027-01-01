@@ -46,14 +46,12 @@ LLParticipantList::LLParticipantList(LLSpeakerMgr* data_source, LLFolderViewMode
     mSpeakerAddListener = new SpeakerAddListener(*this);
     mSpeakerRemoveListener = new SpeakerRemoveListener(*this);
     mSpeakerClearListener = new SpeakerClearListener(*this);
-    mSpeakerModeratorListener = new SpeakerModeratorUpdateListener(*this);
     mSpeakerUpdateListener = new SpeakerUpdateListener(*this);
     mSpeakerMuteListener = new SpeakerMuteListener(*this);
 
     mSpeakerMgr->addListener(mSpeakerAddListener, "add");
     mSpeakerMgr->addListener(mSpeakerRemoveListener, "remove");
     mSpeakerMgr->addListener(mSpeakerClearListener, "clear");
-    mSpeakerMgr->addListener(mSpeakerModeratorListener, "update_moderator");
     mSpeakerMgr->addListener(mSpeakerUpdateListener, "update_speaker");
 
     setSessionID(mSpeakerMgr->getSessionID());
@@ -66,14 +64,6 @@ LLParticipantList::LLParticipantList(LLSpeakerMgr* data_source, LLFolderViewMode
         const LLPointer<LLSpeaker>& speakerp = *it;
 
         addAvatarIDExceptAgent(speakerp->mID);
-        if ( speakerp->mIsModerator )
-        {
-            mModeratorList.insert(speakerp->mID);
-        }
-        else
-        {
-            mModeratorToRemoveList.insert(speakerp->mID);
-        }
     }
 
     // Identify and store what kind of session we are
@@ -153,32 +143,6 @@ bool LLParticipantList::onSpeakerUpdateEvent(LLPointer<LLOldEvents::LLEvent> eve
     return true;
 }
 
-bool LLParticipantList::onModeratorUpdateEvent(LLPointer<LLOldEvents::LLEvent> event, const LLSD& userdata)
-{
-    const LLSD& evt_data = event->getValue();
-    if ( evt_data.has("id") && evt_data.has("is_moderator") )
-    {
-        LLUUID id = evt_data["id"];
-        bool is_moderator = evt_data["is_moderator"];
-        if ( id.notNull() )
-        {
-            if ( is_moderator )
-                mModeratorList.insert(id);
-            else
-            {
-                std::set<LLUUID>::iterator it = mModeratorList.find (id);
-                if ( it != mModeratorList.end () )
-                {
-                    mModeratorToRemoveList.insert(id);
-                    mModeratorList.erase(id);
-                }
-            }
-            // *TODO : do we have to fire an event so that LLFloaterIMSessionTab::refreshConversation() gets called
-        }
-    }
-    return true;
-}
-
 bool LLParticipantList::onSpeakerMuteEvent(LLPointer<LLOldEvents::LLEvent> event, const LLSD& userdata)
 {
     LLPointer<LLSpeaker> speakerp = (LLSpeaker*)event->getSource();
@@ -219,8 +183,7 @@ void LLParticipantList::addAvatarIDExceptAgent(const LLUUID& avatar_id)
         participant = new LLConversationItemParticipant(display_name.empty() ? LLTrans::getString("AvatarNameWaiting") : display_name, avatar_id, mRootViewModel);
     }
 
-    // *TODO : Need to update the online/offline status of the participant
-    // Hack for this: LLAvatarTracker::instance().isBuddyOnline(avatar_id))
+    // S24 WONTFIX (no benefit) : the list holds the session's speakers; rows show voice and moderation state, not online status.
 
     // Add the participant model to the session's children list
     // This will post "add_participant" event
@@ -278,14 +241,6 @@ bool LLParticipantList::SpeakerClearListener::handleEvent(LLPointer<LLOldEvents:
 bool LLParticipantList::SpeakerUpdateListener::handleEvent(LLPointer<LLOldEvents::LLEvent> event, const LLSD& userdata)
 {
     return mParent.onSpeakerUpdateEvent(event, userdata);
-}
-
-//
-// LLParticipantList::SpeakerModeratorListener
-//
-bool LLParticipantList::SpeakerModeratorUpdateListener::handleEvent(LLPointer<LLOldEvents::LLEvent> event, const LLSD& userdata)
-{
-    return mParent.onModeratorUpdateEvent(event, userdata);
 }
 
 bool LLParticipantList::SpeakerMuteListener::handleEvent(LLPointer<LLOldEvents::LLEvent> event, const LLSD& userdata)

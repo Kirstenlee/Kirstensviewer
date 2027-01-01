@@ -42,9 +42,8 @@ uniform float4x4 modelview_projection_matrix;
 uniform float region_scale;
 #endif
 
-// *HACK: Each material uses only one texture transform, but the KHR texture
-// transform spec allows handling texture transforms separately for each
-// individual texture info.
+// S24 WONTFIX (too costly) : terrain uses one texture transform per material (the base colour one), although the KHR spec
+// allows one per texture; supporting that means more uniforms and interpolators.
 uniform float4 terrain_texture_transforms[5];
 
 float2 terrain_texture_transform(float2 vertex_texcoord, float4 khr_gltf_transform[2]);

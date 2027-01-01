@@ -194,11 +194,6 @@ LLColor4 LLSky::getSkyFogColor() const
     return LLColor4(1.f, 1.f, 1.f, 1.f);
 }
 
-void LLSky::updateCull()
-{
-    // *TODO: do culling for wl sky properly -Brad
-}
-
 void LLSky::updateSky()
 {
     if (!DXPipeline::hasRenderType(gPipeline, LLPipeline::RENDER_TYPE_SKY))

@@ -137,11 +137,11 @@
 			<text name="DwellText">
 				Chargement...
 			</text>
-			<button label="Acheter le terrain" label_selected="Acheter le terrain..." left_delta="60" name="Buy Land..." width="125" />
+			<button label="Acheter le terrain" label_selected="Acheter le terrain..." name="Buy Land..." />
 			<button label="Vente Linden" label_selected="Vente Linden..." name="Linden Sale..." tool_tip="Le terrain doit être la propriété d'un résident, avoir un contenu défini et ne pas être aux enchères." />
-			<button label="Infos sur les scripts" name="Scripts..." width="110" />
+			<button label="Infos sur les scripts" name="Scripts..." />
 			<button label="Acheter pour le groupe" label_selected="Acheter pour le groupe..." name="Buy For Group..." />
-			<button label="Acheter un pass" label_selected="Acheter un pass..." left_delta="-127" name="Buy Pass..." tool_tip="Un pass vous donne un accès temporaire à ce terrain." width="125" />
+			<button label="Acheter un pass" label_selected="Acheter un pass..." name="Buy Pass..." tool_tip="Un pass vous donne un accès temporaire à ce terrain." />
 			<button label="Abandonner le terrain" label_selected="Abandonner le terrain..." name="Abandon Land..." />
 			<button label="Récupérer le terrain" label_selected="Récupérer le terrain…" name="Reclaim Land..." />
 		</panel>
@@ -344,10 +344,10 @@ Seules les parcelles de grande taille peuvent apparaître dans la recherche.
 				Photo :
 			</text>
 			<texture_picker label="" name="snapshot_ctrl" tool_tip="Cliquez pour sélectionner une image" />
-			<text name="allow_see_label" top="170">
+			<text name="allow_see_label">
 				Les avatars sur d'autres parcelles peuvent voir et chatter avec les avatars sur cette parcelle.
 			</text>
-			<check_box label="Voir les avatars" name="SeeAvatarsCheck" top="170" tool_tip="Permettre aux avatars présents sur d'autres parcelles de voir et chatter avec les avatars présents sur cette parcelle et à vous de les voir et de chatter avec eux." />
+			<check_box label="Voir les avatars" name="SeeAvatarsCheck" tool_tip="Permettre aux avatars présents sur d'autres parcelles de voir et chatter avec les avatars présents sur cette parcelle et à vous de les voir et de chatter avec eux." />
 			<text name="landing_point">
 				Lieu d'arrivée : [LANDING]
 			</text>
@@ -356,32 +356,32 @@ Seules les parcelles de grande taille peuvent apparaître dans la recherche.
 			<text name="Teleport Routing: ">
 				Règles de téléportation :
 			</text>
-			<combo_box name="landing type" tool_tip="Règles de téléportation - Choisissez les règles de téléportation sur votre terrain" width="140">
+			<combo_box name="landing type" tool_tip="Règles de téléportation - Choisissez les règles de téléportation sur votre terrain">
 				<combo_box.item label="Bloqué" name="Blocked" />
 				<combo_box.item label="Lieu d'arrivée fixe" name="LandingPoint" />
 				<combo_box.item label="Lieu d'arrivée libre" name="Anywhere" />
 			</combo_box>
 		</panel>
 		<panel label="MÉDIA" name="land_media_panel">
-			<text name="with media:" width="85">
+			<text name="with media:">
 				Type :
 			</text>
-			<combo_box left="97" name="media type" tool_tip="Indiquez s'il s'agit de l'URL d'un film, d'une page web ou autre" />
+			<combo_box name="media type" tool_tip="Indiquez s'il s'agit de l'URL d'un film, d'une page web ou autre" />
 			<text name="mime_type" />
-			<text name="at URL:" width="85">
+			<text name="at URL:">
 				Page d'accueil :
 			</text>
-			<line_editor left="97" name="media_url" />
+			<line_editor name="media_url" />
 			<button label="Choisir" name="set_media_url" />
 			<text name="Description:">
 				Description :
 			</text>
-			<line_editor left="97" name="url_description" tool_tip="Texte affiché à côté du bouton Jouer/Charger" />
+			<line_editor name="url_description" tool_tip="Texte affiché à côté du bouton Jouer/Charger" />
 			<text name="Media texture:">
 				Remplacer la 
 texture :
 			</text>
-			<texture_picker label="" left="97" name="media texture" tool_tip="Cliquez pour sélectionner une image" />
+			<texture_picker label="" name="media texture" tool_tip="Cliquez pour sélectionner une image" />
 			<text name="replace_texture_help">
 				Les objets avec cette texture affichent le film ou la page web quand vous cliquez sur la flèche Jouer.  Sélectionnez l'image miniature pour choisir une texture différente.
 			</text>
@@ -430,7 +430,7 @@ musique :
 			<check_box label="Les infos de paiement doivent être enregistrées dans le dossier  [ESTATE_PAYMENT_LIMIT]" name="limit_payment" tool_tip="Pour pouvoir accéder à cette parcelle, les résidents doivent avoir enregistré des informations de paiement. Consultez le [SUPPORT_SITE] pour plus d'informations." />
 			<check_box label="Autoriser le groupe [GROUP] sans restrictions" name="GroupCheck" tool_tip="Définir le groupe à l'onglet Général." />
 			<check_box label="Vendre des pass à :" name="PassCheck" tool_tip="Autoriser un accès temporaire à cette parcelle" />
-			<combo_box name="pass_combo" width="110">
+			<combo_box name="pass_combo">
 				<combo_box.item label="Tout le monde" name="Anyone" />
 				<combo_box.item label="Groupe" name="Group" />
 			</combo_box>

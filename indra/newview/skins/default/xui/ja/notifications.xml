@@ -6916,4 +6916,15 @@ RAMキャッシュの設定は、ビューワの再起動後に有効になり�
 <notification name="RenameItem" label="選択したアイテムの名前を変更">
 新しい名前を入力してください：
 [NAME]
-<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="キャンセル" /></form></notification></notifications>
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="キャンセル" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="テクスチャも"
+     notext="形状のみ"
+     canceltext="キャンセル"/>
+  </notification>
+</notifications>

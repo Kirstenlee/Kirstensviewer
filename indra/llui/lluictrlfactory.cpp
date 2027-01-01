@@ -241,13 +241,6 @@ void LLUICtrlFactory::copyName(LLXMLNodePtr src, LLXMLNodePtr dest)
     dest->setName(src->getName()->mString);
 }
 
-template<typename T>
-const LLInitParam::BaseBlock& get_empty_param_block()
-{
-    static typename T::Params params;
-    return params;
-}
-
 // adds a widget and its param block to various registries
 //static
 void LLUICtrlFactory::registerWidget(std::type_index widget_type, std::type_index param_block_type, const std::string& name)
@@ -271,9 +264,6 @@ void LLUICtrlFactory::registerWidget(std::type_index widget_type, std::type_inde
     }
 
     LLWidgetNameRegistry::instance().defaultRegistrar().add(param_block_type, name);
-    //FIXME: comment this in when working on schema generation
-    //LLWidgetTypeRegistry::instance().defaultRegistrar().add(tag, widget_type);
-    //LLDefaultParamBlockRegistry::instance().defaultRegistrar().add(widget_type, &get_empty_param_block<T>);
 }
 
 

@@ -74,6 +74,8 @@ uniform float3 moon_dir;
 #ifdef HAS_ALPHA_MASK
 uniform float minimum_alpha; // PBR alphaMode: MASK, See: mAlphaCutoff, setAlphaCutoff()
 #endif
+// S24 FIX : non-zero only in the depth of field passes (dxdrawpoolalpha.cpp): discard cutoff
+uniform float dof_min_alpha;
 uniform float4 light_position[8];
 uniform float3 light_direction[8];
 uniform float4 light_attenuation[8];
@@ -156,6 +158,8 @@ float4 main(PSInput IN) : SV_Target
     if (basecolor.a < minimum_alpha)
         discard;
 #endif
+    if (basecolor.a < dof_min_alpha)
+        discard;
 
     float3 vNt = bumpMap.Sample(bumpMapSampler, IN.normal_texcoord.xy).xyz * 2.0 - 1.0;
     float sign = IN.vary_sign;

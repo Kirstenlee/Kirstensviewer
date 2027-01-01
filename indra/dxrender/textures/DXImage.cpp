@@ -802,7 +802,7 @@ bool DXImage::createDynamicGLTexture(const LLImageRaw* imageraw)
 
     mCurrentDiscardLevel = 0;
 
-    bool success = mDXTexture.createDynamic(imageraw->getData(), w, h, mComponents, isAlphaOnlyFormat(), isBGRAFormat());
+    bool success = mDXTexture.createDynamic(imageraw->getData(), w, h, mComponents, isAlphaOnlyFormat(), isBGRAFormat(), false, mUseMipMaps);
     mGLTextureCreated = success;
     mTexName = success ? 1 : 0;
 

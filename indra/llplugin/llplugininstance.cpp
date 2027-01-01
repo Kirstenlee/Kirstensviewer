@@ -42,14 +42,14 @@ LLPluginInstanceMessageListener::~LLPluginInstanceMessageListener()
 }
 
 /** 
- * TODO:DOC describe how it's used
+ * S24 NOTE : name of the symbol every plugin exports; load() looks it up and calls it.
  */
 const char *LLPluginInstance::PLUGIN_INIT_FUNCTION_NAME = "LLPluginInitEntryPoint";
 
 /** 
  * Constructor.
  *
- * @param[in] owner Plugin instance. TODO:DOC is this a good description of what "owner" is?
+ * @param[in] owner S24 NOTE : listener that receives the messages the plugin sends (LLPluginProcessChild).
  */
 LLPluginInstance::LLPluginInstance(LLPluginInstanceMessageListener *owner) :
 	mDSOHandle(NULL),
@@ -74,7 +74,7 @@ LLPluginInstance::~LLPluginInstance()
 /** 
  * Dynamically loads the plugin and runs the plugin's init function.
  *
- * @param[in] plugin_file Name of plugin dll/dylib/so. TODO:DOC is this correct? see .h
+ * @param[in] plugin_file S24 NOTE : path of the plugin DLL given to apr_dso_load(); plugin_dir is made current first.
  * @return 0 if successful, APR error code or error code from the plugin's init function on failure.
  */
 int LLPluginInstance::load(const std::string& plugin_dir, std::string &plugin_file)
@@ -150,19 +150,12 @@ void LLPluginInstance::sendMessage(const std::string &message)
 	}
 }
 
-/**
- * Idle. TODO:DOC what's the purpose of this?
- *
- */
-void LLPluginInstance::idle(void)
-{
-}
+// S24 FIX : removed the empty idle(); plugins get their idle time from the "base"/"idle" message.
 
 // static
 void LLPluginInstance::staticReceiveMessage(const char *message_string, void **user_data)
 {
-	// TODO: validate that the user_data argument is still a valid LLPluginInstance pointer
-	// we could also use a key that's looked up in a map (instead of a direct pointer) for safety, but that's probably overkill
+	// S24 WONTFIX (no benefit) : user_data is the instance pointer handed to the plugin at init; checking it guards no known fault.
 	LLPluginInstance *self = (LLPluginInstance*)*user_data;
 	self->receiveMessage(message_string);
 }

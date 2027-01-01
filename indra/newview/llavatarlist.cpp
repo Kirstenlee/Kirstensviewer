@@ -265,9 +265,7 @@ void LLAvatarList::refresh()
 	bool modified			= false;
 	bool have_filter		= !mNameFilter.empty();
 
-	// Save selection.	
-	uuid_vec_t selected_ids;
-	getSelectedUUIDs(selected_ids);
+	// Save the current item.
 	LLUUID current_id = getSelectedUUID();
 
 	// Determine what to add and what to remove.
@@ -343,8 +341,7 @@ void LLAvatarList::refresh()
 		notifyParentItemsRectChanged();
 	}
 
-	// re-select items
-	//	selectMultiple(selected_ids); // TODO: implement in LLFlatListView if need
+	// S24 FIX : rows that stay keep their selection, so only the current item is re-selected; removed the unused saved list.
 	selectItemByUUID(current_id);
 
 	// If the name filter is specified and the names are incomplete,
@@ -564,7 +561,7 @@ void LLAvatarList::updateLastInteractionTimes()
 
 	for( std::vector<LLPanel*>::const_iterator it = items.begin(); it != items.end(); it++)
 	{
-		// *TODO: error handling
+		// S24 WONTFIX (invalid) : every row is an LLAvatarListItem, added only by addNewItem(), so the cast is safe.
 		LLAvatarListItem* item = static_cast<LLAvatarListItem*>(*it);
 		S32 secs_since = now - (S32) LLRecentPeople::instance().getDate(item->getAvatarId()).secondsSinceEpoch();
 		if (secs_since >= 0)

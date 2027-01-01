@@ -1046,7 +1046,6 @@ public:
     void regen();
     void genTangents(S32 face);
 
-    bool isConvex() const;
     bool isCap(S32 face);
     bool isFlat(S32 face);
     bool isUnique() const                                   { return mUnique; }
@@ -1083,8 +1082,7 @@ public:
     static S32 sNumMeshPoints;
 
     friend std::ostream& operator<<(std::ostream &s, const LLVolume &volume);
-    friend std::ostream& operator<<(std::ostream &s, const LLVolume *volumep);      // HACK to bypass Windoze confusion over
-                                                                                // conversion if *(LLVolume*) to LLVolume&
+    // S24 FIX : removed the unused LLVolume pointer overload of operator<<.
     const LLVolumeFace &getVolumeFace(const S32 f) const {return mVolumeFaces[f];} // DO NOT DELETE VOLUME WHILE USING THIS REFERENCE, OR HOLD A POINTER TO THIS VOLUMEFACE
 
     LLVolumeFace &getVolumeFace(const S32 f) {return mVolumeFaces[f];} // DO NOT DELETE VOLUME WHILE USING THIS REFERENCE, OR HOLD A POINTER TO THIS VOLUMEFACE

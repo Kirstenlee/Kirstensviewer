@@ -810,7 +810,6 @@ public:
     void    setCircuitProtection(bool b_protect);
     U32     findCircuitCode(const LLHost &host);
     LLHost  findHost(const U32 circuit_code);
-    void    sanityCheck();
 
     bool    has(const char *blockname) const;
     S32     getNumberOfBlocksFast(const char *blockname) const;

@@ -318,11 +318,6 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
     S32 dialog_width = llmax( btn_total_width, text_rect.getWidth() + ICON_SIZE + ICON_GAP ) + 2 * HPAD;
     S32 dialog_height = llmax(text_rect.getHeight(), ICON_SIZE) + 3 * VPAD + BTN_HEIGHT;
 
-    if (hasTitleBar())
-    {
-        dialog_height += LINE_HEIGHT; // room for title bar
-    }
-
     // it's ok for the edit text body to be empty, but we want the name to exist if we're going to draw it
     if (!edit_text_name.empty())
     {
@@ -337,10 +332,6 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
 
     S32 msg_y = LLToastPanel::getRect().getHeight() - VPAD;
     S32 msg_x = HPAD;
-    if (hasTitleBar())
-    {
-        msg_y -= LINE_HEIGHT; // room for title
-    }
 
     // the icon plate is drawn in draw(); the message sits beside it, in the light text colour of the S24 windows. A message
     // shorter than the plate is centred against it, a taller one hangs from the top beside it. The plate is kept as a
@@ -498,8 +489,7 @@ LLToastAlertPanel::LLToastAlertPanel( LLNotificationPtr notification, bool modal
         }
     }
 
-    // *TODO: check necessity of this code
-    //gFloaterView->adjustToFitScreen(this, false);
+    // S24 NOTE : no fit to screen call here; the alert is placed by its screen channel.
     if (mLineEditor)
     {
         mLineEditor->selectAll();
@@ -558,16 +548,7 @@ LLToastAlertPanel::~LLToastAlertPanel()
     }
 }
 
-bool LLToastAlertPanel::hasTitleBar() const
-{
-    // *TODO: check necessity of this code
-    /*
-    return (getCurrentTitle() != "" && getCurrentTitle() != " ")    // has title
-            || isMinimizeable()
-            || isCloseable();
-    */
-    return false;
-}
+// S24 FIX : removed hasTitleBar(), which always returned false; alerts have no title bar.
 
 bool LLToastAlertPanel::handleKeyHere(KEY key, MASK mask )
 {

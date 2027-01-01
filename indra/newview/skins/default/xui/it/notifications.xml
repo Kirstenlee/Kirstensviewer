@@ -3414,4 +3414,15 @@ Premi Accedi quando vuoi.
 <notification name="RenameGesture" label="Rinomina gesture">Nuovo nome della gesture:<form name="form"><button name="Cancel" text="Annulla" /></form></notification><notification name="RenameLandmark" label="Rinomina punto di riferimento">Scegli un nuovo nome per [NAME]<form name="form"><button name="Cancel" text="Annulla" /></form></notification><notification name="RenameItem" label="Rinomina l'oggetto selezionato">
 Scegli un nuovo nome per:
 [NAME]
-<form name="form"><button name="Cancel" text="Annulla" /></form></notification></notifications>
+<form name="form"><button name="Cancel" text="Annulla" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="Con texture"
+     notext="Solo forme"
+     canceltext="Annulla"/>
+  </notification>
+</notifications>

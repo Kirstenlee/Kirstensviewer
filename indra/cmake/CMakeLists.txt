@@ -13,7 +13,6 @@ set(cmake_SOURCE_FILES
         Boost.cmake
         BuildVersion.cmake
         CefPlugin.cmake
-        CMakeCopyIfDifferent.cmake
         Curl.cmake
 
         DragDrop.cmake
@@ -51,7 +50,6 @@ set(cmake_SOURCE_FILES
         Mikktspace.cmake
         Ndof.cmake
         NgHttp2.cmake
-        OpenAL.cmake
         OpenGL.cmake
         DxRender.cmake
         OpenJPEG.cmake

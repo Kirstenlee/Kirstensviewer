@@ -472,18 +472,7 @@ LLChicletPanel::~LLChicletPanel()
     }
 }
 
-void LLChicletPanel::onMessageCountChanged(const LLSD& data)
-{
-    // *TODO : we either suppress this method or return a value. Right now, it servers no purpose.
-    /*
-
-    //LLFloaterIMSession* im_floater = LLFloaterIMSession::findInstance(session_id);
-    //if (im_floater && im_floater->getVisible() && im_floater->hasFocus())
-    //{
-    //  unread = 0;
-    //}
-    */
-}
+// S24 FIX : removed onMessageCountChanged(), its whole body was commented out.
 
 void LLChicletPanel::objectChicletCallback(const LLSD& data)
 {
@@ -505,8 +494,6 @@ void LLChicletPanel::objectChicletCallback(const LLSD& data)
 bool LLChicletPanel::postBuild()
 {
     LLPanel::postBuild();
-    LLIMModel::instance().addNewMsgCallback(boost::bind(&LLChicletPanel::onMessageCountChanged, this, _1));
-    LLIMModel::instance().addNoUnreadMsgsCallback(boost::bind(&LLChicletPanel::onMessageCountChanged, this, _1));
     LLScriptFloaterManager::getInstance()->addNewObjectCallback(boost::bind(&LLChicletPanel::objectChicletCallback, this, _1));
     LLScriptFloaterManager::getInstance()->addToggleObjectFloaterCallback(boost::bind(&LLChicletPanel::objectChicletCallback, this, _1));
     LLIMChiclet::sFindChicletsSignal.connect(boost::bind(&LLChicletPanel::findChiclet<LLChiclet>, this, _1));

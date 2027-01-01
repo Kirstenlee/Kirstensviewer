@@ -291,6 +291,10 @@ uniform float4 specular_color;  // specular color RGB and specular exponent (glo
 #if (DIFFUSE_ALPHA_MODE == DIFFUSE_ALPHA_MODE_MASK)
 uniform float minimum_alpha;
 #endif
+#if (DIFFUSE_ALPHA_MODE == DIFFUSE_ALPHA_MODE_BLEND)
+// S24 FIX : non-zero only in the depth of field passes (dxdrawpoolalpha.cpp): discard cutoff, and no glare in alpha
+uniform float dof_min_alpha;
+#endif
 
 // get the transformed normal and apply glossiness component from normal map
 float3 getNormal(inout float glossiness, PSInput IN)
@@ -375,6 +379,10 @@ PSOutput main(PSInput IN)
     float4 diffcol = diffuseMap.Sample(diffuseMapSampler, IN.vary_texcoord0.xy);
     diffcol.rgb *= IN.vertex_color.rgb;
     alphaMask(diffcol.a);
+#if (DIFFUSE_ALPHA_MODE == DIFFUSE_ALPHA_MODE_BLEND)
+    if (diffcol.a * IN.vertex_color.a < dof_min_alpha)
+        discard;
+#endif
 
     // spec == specular map combined with specular color
     float4 spec = getSpecular(IN);
@@ -501,7 +509,7 @@ PSOutput main(PSInput IN)
 
     glare *= 1.0-emissive;
     glare = min(glare, 1.0);
-    float al = max(diffcol.a, glare) * IN.vertex_color.a;
+    float al = max(diffcol.a, dof_min_alpha > 0.0 ? 0.0 : glare) * IN.vertex_color.a;
     float final_scale = 1;
     if (classic_mode > 0)
         final_scale = 1.1;

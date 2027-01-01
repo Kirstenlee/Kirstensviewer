@@ -138,7 +138,6 @@ private:
     bool            mShowFavorites;
 
     static LLPanelLogin* sInstance;
-    static bool     sCapslockDidNotification;
 
     static bool sCredentialSet;
 

@@ -1631,7 +1631,8 @@ public:
                     // done callback
                     LL_INFOS("Material") << "inventory item uploaded.  item: " << item_id << " new_item_id: " << new_item_id << " response: " << response << LL_ENDL;
 
-                    // *HACK: Sometimes permissions do not stick in the UI. They are correct on the server-side, though.
+                    // S24 WONTFIX (by design) : permissions sometimes do not stick in the UI although the server has them,
+                    // so they are applied again here.
                     if (changed)
                     {
                         update_inventory_item(new_item_id, updates, NULL);
@@ -1663,7 +1664,7 @@ void LLMaterialEditor::createInventoryItem(const std::string &buffer, const std:
     LLTransactionID tid;
     tid.generate();     // timestamp-based randomization + uniquification
     LLUUID parent = upload_folder.isNull() ? gInventory.findUserDefinedCategoryUUIDForType(LLFolderType::FT_MATERIAL) : upload_folder;
-    const U8 subtype = NO_INV_SUBTYPE;  // TODO maybe use AT_SETTINGS and LLSettingsType::ST_MATERIAL ?
+    const U8 subtype = NO_INV_SUBTYPE;  // S24 WONTFIX (not applicable) : materials have no inventory subtype; AT_SETTINGS belongs to settings items.
 
     LLPointer<LLObjectsMaterialItemCallback> cb = new LLObjectsMaterialItemCallback(permissions, buffer, name);
     create_inventory_item(gAgent.getID(), gAgent.getSessionID(), parent, tid, name, desc,
@@ -1810,8 +1811,8 @@ void LLMaterialEditor::refreshFromInventory(const LLUUID& new_item_id)
         else if (mObjectUUID.notNull())
         {
             LLSD floater_key;
-            floater_key["taskid"] = new_item_id;
-            floater_key["itemid"] = mObjectUUID;
+            floater_key["taskid"] = mObjectUUID;
+            floater_key["itemid"] = new_item_id;
             setKey(floater_key);
         }
         else

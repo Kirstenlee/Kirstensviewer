@@ -325,7 +325,6 @@ public:
         Optional<LLDate>                        time_stamp,
                                                 expiry;
         Optional<LLNotificationContext*>        context;
-        Optional<void*>                         responder;
         Optional<bool>                          offer_from_agent;
         Optional<bool>                          is_dnd;
 
@@ -358,7 +357,6 @@ public:
             is_dnd("is_dnd", false)
         {
             time_stamp = LLDate::now();
-            responder = NULL;
         }
 
         Params(const std::string& _name)
@@ -375,7 +373,6 @@ public:
             functor.name = _name;
             name = _name;
             time_stamp = LLDate::now();
-            responder = NULL;
         }
     };
 
@@ -394,7 +391,7 @@ private:
     bool mIgnored;
     ENotificationPriority mPriority;
     LLNotificationFormPtr mForm;
-    void* mResponderObj; // TODO - refactor/remove this field
+    // S24 FIX : removed the raw mResponderObj pointer, nothing read it. mResponder below owns the responder.
     LLNotificationResponderPtr mResponder;
     bool mOfferFromAgent;
     bool mIsDND;
@@ -483,10 +480,6 @@ public:
 
     void respond(const LLSD& sd);
     void respondWithDefault();
-
-    void* getResponder() { return mResponderObj; }
-
-    void setResponder(void* responder) { mResponderObj = responder; }
 
     void setIgnored(bool ignore);
 

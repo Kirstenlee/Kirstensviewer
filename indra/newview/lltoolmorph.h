@@ -31,7 +31,6 @@
 #include "m4math.h"
 #include "v2math.h"
 #include "lldynamictexture.h"
-#include "llundo.h"
 #include "lltextbox.h"
 #include "llstrider.h"
 #include "llviewervisualparam.h"

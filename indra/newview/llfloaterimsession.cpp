@@ -380,8 +380,8 @@ bool LLFloaterIMSession::postBuild()
 
     LLVoiceClient::addObserver(this);
 
-    //*TODO if session is not initialized yet, add some sort of a warning message like "starting session...blablabla"
-    //see LLFloaterIMPanel for how it is done (IB)
+    // S24 WONTFIX (no benefit) : text sent before the session starts is queued and sent once it has;
+    // a start that times out reports an error.
 
     initIMFloater();
 
@@ -607,8 +607,7 @@ LLFloaterIMSession* LLFloaterIMSession::show(const LLUUID& session_id)
     // Do not add again existing floaters
     if (!exist)
     {
-        //      LLTabContainer::eInsertionPoint i_pt = user_initiated ? LLTabContainer::RIGHT_OF_CURRENT : LLTabContainer::END;
-        // TODO: mantipov: use LLTabContainer::RIGHT_OF_CURRENT if it exists
+        // S24 FIX : removed a commented-out insertion point choice; the container hides its tabs, so tab order is not visible.
         LLTabContainer::eInsertionPoint i_pt = LLTabContainer::END;
         if (floater_container)
         {
@@ -650,8 +649,8 @@ void LLFloaterIMSession::onClose(bool app_quitting)
     // EXT-3516 X Button should end IM session, _ button should hide
     gIMMgr->leaveSession(mSessionID);
     mSession = nullptr; // leaveSession should have deleted it.
-    // *TODO: Study why we need to restore the floater before we close it.
-    // Might be because we want to save some state data in some clean open state.
+    // S24 WONTFIX (by design) : restoring expands a collapsed message pane first, so the saved rect
+    // and collapsed state are those of the full conversation.
     LLFloaterIMSessionTab::restoreFloater();
     // Clean up the conversation *after* the session has been ended
     LLFloaterIMSessionTab::onClose(app_quitting);
@@ -815,7 +814,7 @@ void LLFloaterIMSession::sessionInitReplyReceived(const LLUUID& im_session_id)
 
     initIMFloater();
     LLFloaterIMSessionTab::updateGearBtn();
-    //*TODO here we should remove "starting session..." warning message if we added it in postBuild() (IB)
+    // S24 NOTE : no "starting session..." line is added to the history, so there is none to remove here.
 
     //need to send delayed messages collected while waiting for session initialization
     if (mQueuedMsgsForInit.size())
@@ -1110,27 +1109,7 @@ void LLFloaterIMSession::processAgentListUpdates(const LLSD& body)
 
 void LLFloaterIMSession::processSessionUpdate(const LLSD& session_update)
 {
-    // *TODO : verify following code when moderated mode will be implemented
-    if ( false && session_update.has("moderated_mode") &&
-         session_update["moderated_mode"].has("voice") )
-    {
-        bool voice_moderated = session_update["moderated_mode"]["voice"];
-        const std::string session_label = LLIMModel::instance().getName(mSessionID);
-
-        if (voice_moderated)
-        {
-            setTitle(session_label + std::string(" ")
-                            + LLTrans::getString("IM_moderated_chat_label"));
-        }
-        else
-        {
-            setTitle(session_label);
-        }
-
-        // *TODO : uncomment this when/if LLPanelActiveSpeakers panel will be added
-        //update the speakers dropdown too
-        //mSpeakerPanel->setVoiceModerationCtrlMode(voice_moderated);
-    }
+    // S24 FIX : moderated mode is not shown in the title, so there is nothing to update here.
 }
 
 // virtual

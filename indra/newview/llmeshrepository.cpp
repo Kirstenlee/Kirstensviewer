@@ -286,22 +286,9 @@
 //   For major changes, see the LL_MESH_FASTTIMER_ENABLE below and
 //   instructions for looking for frame stalls using fast timers.
 //
-// *TODO:  Work list for followup actions:
-//   * Review anything marked as unsafe above, verify if there are real issues.
-//   * See if we can put ::run() into a hard sleep.  May not actually perform better
-//     than the current scheme so be prepared for disappointment.  You'll likely
-//     need to introduce a condition variable class that references a mutex in
-//     methods rather than derives from mutex which isn't correct.
-//   * On upload failures, make more information available to the alerting
-//     dialog.  Get the structured information going into the log into a
-//     tree there.
-//   * Header parse failures come without much explanation.  Elaborate.
-//   * Work queue for uploads?  Any need for this or is the current scheme good
-//     enough?
-//   * Move data structures holding mesh data used by main thread into main-
-//     thread-only access so that no locking is needed.  May require duplication
-//     of some data so that worker thread has a minimal data set to guide
-//     operations.
+// TODO S24 : known limits of this design. The upload alert now carries the server error details and
+// run() sleeps on mSignal each pass. Still open: review the [0] (no alibi) entries above, give header
+// parse failures more detail than the mesh ID, and make mesh data used by the main thread main thread only.
 //
 // --------------------------------------------------------------------------
 //                    Development/Debug/QA Tools
@@ -1001,18 +988,8 @@ void LLMeshRepoThread::run()
 
     while (!LLApp::isExiting())
     {
-        // *TODO:  Revise sleep/wake strategy and try to move away
-        // from polling operations in this thread.  We can sleep
-        // this thread hard when:
-        // * All Http requests are serviced
-        // * LOD request queue empty
-        // * Header request queue empty
-        // * Skin info request queue empty
-        // * Decomposition request queue empty
-        // * Physics shape request queue empty
-        // We wake the thread when any of the above become untrue.
-        // Will likely need a correctly-implemented condition variable to do this.
-        // On the other hand, this may actually be an effective and efficient scheme...
+        // S24 WONTFIX (no benefit) : the thread blocks on a condition that the main thread signals once per frame, so idle
+        // cost is only a few empty-queue checks. This scheme is adequate.
 
         mSignal->wait();
 
@@ -1197,9 +1174,7 @@ void LLMeshRepoThread::run()
             // so we bounce it.
 
             // holding lock, try next list
-            // *TODO:  For UI/debug-oriented lists, we might drop the fine-
-            // grained locking as there's a lowered expectation of smoothness
-            // in these cases.
+            // S24 WONTFIX (no benefit) : these lists are rarely populated, so coarser locking would gain nothing measurable.
             if (!mDecompositionRequests.empty())
             {
                 std::set<UUIDBasedRequest> incomplete;
@@ -3261,7 +3236,7 @@ void LLMeshUploadThread::onCompleted(LLCore::HttpHandle handle, LLCore::HttpResp
             }
             else
             {
-                // *TODO:  handle error in conversion process
+                // S24 WONTFIX (already done) : a failed conversion leaves no "complete" state, which is reported as an upload failure below.
                 LLCoreHttpUtil::responseToLLSD(response, true, body);
             }
             dump_llsd_to_file(body, make_dump_name("whole_model_upload_response_", dump_num));
@@ -3321,7 +3296,7 @@ void LLMeshUploadThread::onCompleted(LLCore::HttpHandle handle, LLCore::HttpResp
             }
             else
             {
-                // *TODO:  handle error in conversion process
+                // S24 WONTFIX (already done) : a failed conversion leaves no "upload" state, which is reported as a fee error below.
                 LLCoreHttpUtil::responseToLLSD(response, true, body);
             }
             dump_llsd_to_file(body, make_dump_name("whole_model_fee_response_", dump_num));
@@ -3643,10 +3618,8 @@ void LLMeshHandlerBase::onCompleted(LLCore::HttpHandle handle, LLCore::HttpRespo
                 goto common_exit;
             }
 
-            // *TODO: Try to get rid of data copying and add interfaces
-            // that support BufferArray directly.  Introduce a two-phase
-            // handler, optional first that takes a body, fallback second
-            // that requires a temporary allocation and data copy.
+            // S24 WONTFIX (no benefit) : one copy of a mesh block is cheap beside the HTTP fetch; handlers taking a
+            // BufferArray directly would need a new two-phase interface.
             body_offset = mOffset - offset;
             data = new(std::nothrow) U8[data_size - body_offset];
             if (data)
@@ -3721,7 +3694,8 @@ void LLMeshHeaderHandler::processData(LLCore::BufferArray * /* body */, S32 /* b
     }
     if (! success)
     {
-        // *TODO:  Get real reason for parse failure here.  Might we want to retry?
+        // S24 WONTFIX (by design) : the result code is logged and the LODs are marked unavailable. No retry, as the
+        // same asset bytes would be expected to fail again.
         LL_WARNS(LOG_MESH) << "Unable to parse mesh header.  ID:  " << mesh_id
                            << ", Size: " << data_size
                            << ", Reason: " << res << " Not retrying."
@@ -4087,8 +4061,8 @@ void LLMeshDecompositionHandler::processFailure(LLCore::HttpStatus status)
                        << ", Reason:  " << status.toString()
                        << " (" << status.toTerseString() << ").  Not retrying."
                        << LL_ENDL;
-    // *TODO:  Mark mesh unavailable on error.  For now, simply leave
-    // request unfulfilled rather than retry forever.
+    // S24 WONTFIX (no benefit) : the request stays unfulfilled, rather than retrying for ever: the id remains in
+    // mLoadingDecompositions, so it is not asked for again.
 }
 
 void LLMeshDecompositionHandler::processData(LLCore::BufferArray * /* body */, S32 /* body_offset */,
@@ -4149,7 +4123,7 @@ void LLMeshDecompositionHandler::processData(LLCore::BufferArray * /* body */, S
         LL_WARNS(LOG_MESH) << "Error during mesh decomposition processing.  ID:  " << mMeshID
                            << ", Unknown reason.  Not retrying."
                            << LL_ENDL;
-        // *TODO:  Mark mesh unavailable on error
+        // S24 WONTFIX (no benefit) : the id remains in mLoadingDecompositions, so it is not asked for again.
     }
 }
 
@@ -4167,7 +4141,7 @@ void LLMeshPhysicsShapeHandler::processFailure(LLCore::HttpStatus status)
                        << ", Reason:  " << status.toString()
                        << " (" << status.toTerseString() << ").  Not retrying."
                        << LL_ENDL;
-    // *TODO:  Mark mesh unavailable on error
+    // S24 WONTFIX (no benefit) : the id remains in mLoadingPhysicsShapes, so it is not asked for again.
 }
 
 void LLMeshPhysicsShapeHandler::processData(LLCore::BufferArray * /* body */, S32 /* body_offset */,
@@ -4222,7 +4196,7 @@ void LLMeshPhysicsShapeHandler::processData(LLCore::BufferArray * /* body */, S3
         LL_WARNS(LOG_MESH) << "Error during mesh physics shape processing.  ID:  " << mMeshID
                            << ", Unknown reason.  Not retrying."
                            << LL_ENDL;
-        // *TODO:  Mark mesh unavailable on error
+        // S24 WONTFIX (no benefit) : the id remains in mLoadingPhysicsShapes, so it is not asked for again.
     }
 }
 
@@ -4965,7 +4939,8 @@ void LLMeshRepository::fetchPhysicsShape(const LLUUID& mesh_id)
             std::unordered_set<LLUUID>::iterator iter = mLoadingPhysicsShapes.find(mesh_id);
             if (iter == mLoadingPhysicsShapes.end())
             { //no request pending for this skin info
-                // *FIXME:  Nothing ever deletes entries, can't be right
+                // S24 WONTFIX (already done) : notifyDecompositionReceived() erases the entry when the shape arrives;
+                // a failed fetch keeps it so that it is not asked for again.
                 mLoadingPhysicsShapes.insert(mesh_id);
                 mPendingPhysicsShapeRequests.push(mesh_id);
             }
@@ -5211,161 +5186,6 @@ F32 LLMeshRepository::getEstTrianglesStreamingCost(LLUUID mesh_id)
     {
         return 0.f;
     }
-}
-
-// FIXME replace with calc based on LLMeshCostData
-F32 LLMeshRepository::getStreamingCostLegacy(LLUUID mesh_id, F32 radius, S32* bytes, S32* bytes_visible, S32 lod, F32 *unscaled_value)
-{
-    F32 result = 0.f;
-    if (mThread && mesh_id.notNull())
-    {
-        LLMutexLock lock(mThread->mHeaderMutex);
-        LLMeshRepoThread::mesh_header_map::iterator iter = mThread->mMeshHeader.find(mesh_id);
-        if (iter != mThread->mMeshHeader.end() && iter->second.mHeaderSize > 0)
-        {
-            result  = getStreamingCostLegacy(iter->second, radius, bytes, bytes_visible, lod, unscaled_value);
-        }
-    }
-    if (result > 0.f)
-    {
-        LLMeshCostData data;
-        if (getCostData(mesh_id, data))
-        {
-            F32 ref_streaming_cost = data.getRadiusBasedStreamingCost(radius);
-            F32 ref_weighted_tris = data.getRadiusWeightedTris(radius);
-            if (!is_approx_equal(ref_streaming_cost,result))
-            {
-                LL_WARNS() << mesh_id << "streaming mismatch " << result << " " << ref_streaming_cost << LL_ENDL;
-            }
-            if (unscaled_value && !is_approx_equal(ref_weighted_tris,*unscaled_value))
-            {
-                LL_WARNS() << mesh_id << "weighted_tris mismatch " << *unscaled_value << " " << ref_weighted_tris << LL_ENDL;
-            }
-            if (bytes && (*bytes != data.getSizeTotal()))
-            {
-                LL_WARNS() << mesh_id << "bytes mismatch " << *bytes << " " << data.getSizeTotal() << LL_ENDL;
-            }
-            if (bytes_visible && (lod >=0) && (lod < LLVolumeLODGroup::NUM_LODS) && (*bytes_visible != data.getSizeByLOD(lod)))
-            {
-                LL_WARNS() << mesh_id << "bytes_visible mismatch " << *bytes_visible << " " << data.getSizeByLOD(lod) << LL_ENDL;
-            }
-        }
-        else
-        {
-            LL_WARNS() << "getCostData failed!!!" << LL_ENDL;
-        }
-    }
-    return result;
-}
-
-// FIXME replace with calc based on LLMeshCostData
-//static
-F32 LLMeshRepository::getStreamingCostLegacy(LLMeshHeader& header, F32 radius, S32* bytes, S32* bytes_visible, S32 lod, F32 *unscaled_value)
-{
-    if (header.m404
-        || header.mLodSize[0] <= 0
-        || (header.mVersion > MAX_MESH_VERSION))
-    {
-        return 0.f;
-    }
-
-    F32 max_distance = 512.f;
-
-    F32 dlowest = llmin(radius/0.03f, max_distance);
-    F32 dlow = llmin(radius/0.06f, max_distance);
-    F32 dmid = llmin(radius/0.24f, max_distance);
-
-    static LLCachedControl<U32> metadata_discount_ch(gSavedSettings, "MeshMetaDataDiscount", 384);  //discount 128 bytes to cover the cost of LLSD tags and compression domain overhead
-    static LLCachedControl<U32> minimum_size_ch(gSavedSettings, "MeshMinimumByteSize", 16); //make sure nothing is "free"
-    static LLCachedControl<U32> bytes_per_triangle_ch(gSavedSettings, "MeshBytesPerTriangle", 16);
-
-    F32 metadata_discount = (F32)metadata_discount_ch;
-    F32 minimum_size = (F32)minimum_size_ch;
-    F32 bytes_per_triangle = (F32)bytes_per_triangle_ch;
-
-    S32 bytes_lowest = header.mLodSize[0];
-    S32 bytes_low = header.mLodSize[1];
-    S32 bytes_mid = header.mLodSize[2];
-    S32 bytes_high = header.mLodSize[3];
-
-    if (bytes_high == 0)
-    {
-        return 0.f;
-    }
-
-    if (bytes_mid == 0)
-    {
-        bytes_mid = bytes_high;
-    }
-
-    if (bytes_low == 0)
-    {
-        bytes_low = bytes_mid;
-    }
-
-    if (bytes_lowest == 0)
-    {
-        bytes_lowest = bytes_low;
-    }
-
-    F32 triangles_lowest = llmax((F32) bytes_lowest-metadata_discount, minimum_size)/bytes_per_triangle;
-    F32 triangles_low = llmax((F32) bytes_low-metadata_discount, minimum_size)/bytes_per_triangle;
-    F32 triangles_mid = llmax((F32) bytes_mid-metadata_discount, minimum_size)/bytes_per_triangle;
-    F32 triangles_high = llmax((F32) bytes_high-metadata_discount, minimum_size)/bytes_per_triangle;
-
-    if (bytes)
-    {
-        *bytes = 0;
-        *bytes += header.mLodSize[0];
-        *bytes += header.mLodSize[1];
-        *bytes += header.mLodSize[2];
-        *bytes += header.mLodSize[3];
-    }
-
-    if (bytes_visible)
-    {
-        lod = LLMeshRepository::getActualMeshLOD(header, lod);
-        if (lod >= 0 && lod <= 3)
-        {
-            *bytes_visible = header.mLodSize[lod];
-        }
-    }
-
-    F32 max_area = 102944.f; //area of circle that encompasses region (see MAINT-6559)
-    F32 min_area = 1.f;
-
-    F32 high_area = llmin(F_PI*dmid*dmid, max_area);
-    F32 mid_area = llmin(F_PI*dlow*dlow, max_area);
-    F32 low_area = llmin(F_PI*dlowest*dlowest, max_area);
-    F32 lowest_area = max_area;
-
-    lowest_area -= low_area;
-    low_area -= mid_area;
-    mid_area -= high_area;
-
-    high_area = llclamp(high_area, min_area, max_area);
-    mid_area = llclamp(mid_area, min_area, max_area);
-    low_area = llclamp(low_area, min_area, max_area);
-    lowest_area = llclamp(lowest_area, min_area, max_area);
-
-    F32 total_area = high_area + mid_area + low_area + lowest_area;
-    high_area /= total_area;
-    mid_area /= total_area;
-    low_area /= total_area;
-    lowest_area /= total_area;
-
-    F32 weighted_avg = triangles_high*high_area +
-                       triangles_mid*mid_area +
-                       triangles_low*low_area +
-                       triangles_lowest*lowest_area;
-
-    if (unscaled_value)
-    {
-        *unscaled_value = weighted_avg;
-    }
-
-    static LLCachedControl<U32> mesh_triangle_budget(gSavedSettings, "MeshTriangleBudget");
-    return weighted_avg / mesh_triangle_budget * 15000.f;
 }
 
 LLMeshCostData::LLMeshCostData()

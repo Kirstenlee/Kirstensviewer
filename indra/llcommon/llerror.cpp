@@ -575,7 +575,7 @@ namespace LLError
         case LEVEL_INFO:  mLevelString = "INFO";    break;
         case LEVEL_WARN:  mLevelString = "WARNING"; break;
         case LEVEL_ERROR: mLevelString = "ERROR";   break;
-        default:          mLevelString = "XXX";     break;
+        default:          mLevelString = "UNKNOWN";     break;
 		};
 
 		mLocationString = llformat("%s(%d)", abbreviateFile(mFile).c_str(), mLine);

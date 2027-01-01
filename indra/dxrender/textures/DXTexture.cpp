@@ -592,7 +592,7 @@ bool DXTexture::updateSubImage(const uint8_t* data, int data_width, int x_pos, i
     return true;
 }
 
-bool DXTexture::createDynamic(const uint8_t* data, int width, int height, int components, bool alpha_only, bool bgra, bool raw_channels)
+bool DXTexture::createDynamic(const uint8_t* data, int width, int height, int components, bool alpha_only, bool bgra, bool raw_channels, bool mipped)
 {
     if (width <= 0 || height <= 0)
     {
@@ -670,6 +670,32 @@ bool DXTexture::createDynamic(const uint8_t* data, int width, int height, int co
         return false;
     }
 
+    if (mipped)
+    {
+        // [S24] D3D11 forbids mips on a dynamic texture: keep it for uploads and sample a mipped copy
+        mUploadTexture = mTexture;
+        mTexture = nullptr;
+        mSRV->Release();
+        mSRV = nullptr;
+
+        desc.MipLevels = 0;
+        desc.Usage = D3D11_USAGE_DEFAULT;
+        desc.BindFlags = D3D11_BIND_SHADER_RESOURCE | D3D11_BIND_RENDER_TARGET;
+        desc.MiscFlags = D3D11_RESOURCE_MISC_GENERATE_MIPS;
+        desc.CPUAccessFlags = 0;
+
+        if (FAILED(gDXDevice.getDevice()->CreateTexture2D(&desc, nullptr, &mTexture))
+            || FAILED(gDXDevice.getDevice()->CreateShaderResourceView(mTexture, nullptr, &mSRV)))
+        {
+            LL_WARNS("Texture") << "DXTexture::createDynamic: mipped copy failed" << LL_ENDL;
+            destroyLocked();
+            return false;
+        }
+        mGenerateMips = true;
+        gDXDevice.getContext()->CopySubresourceRegion(mTexture, 0, 0, 0, 0, mUploadTexture, 0, nullptr);
+        gDXDevice.getContext()->GenerateMips(mSRV);
+    }
+
     return true;
 }
 
@@ -680,8 +706,11 @@ bool DXTexture::updateDynamic(const uint8_t* data, int data_width, int data_heig
         return false;
     }
 
+    // [S24] a mipped dynamic texture is written through its upload texture
+    ID3D11Texture2D* target = mUploadTexture ? mUploadTexture : mTexture;
+
     D3D11_TEXTURE2D_DESC desc = {};
-    mTexture->GetDesc(&desc);
+    target->GetDesc(&desc);
 
     // DISCARD invalidates the whole resource - clamp to this texture's real
     // size rather than writing out of bounds if the caller's buffer disagrees.
@@ -689,7 +718,7 @@ bool DXTexture::updateDynamic(const uint8_t* data, int data_width, int data_heig
     const int write_height = std::min(data_height, (int)desc.Height);
 
     D3D11_MAPPED_SUBRESOURCE mapped = {};
-    HRESULT hr = gDXDevice.getContext()->Map(mTexture, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
+    HRESULT hr = gDXDevice.getContext()->Map(target, 0, D3D11_MAP_WRITE_DISCARD, 0, &mapped);
     gDXDevice.logPendingDebugMessages("DXTexture::updateDynamic:Map");
     if (FAILED(hr))
     {
@@ -720,13 +749,19 @@ bool DXTexture::updateDynamic(const uint8_t* data, int data_width, int data_heig
         if (!repackPixels(src_row, (size_t)write_width, components, dst_row, alpha_only, bgra))
         {
             LL_WARNS("Texture") << "DXTexture::updateDynamic: unsupported component count " << components << LL_ENDL;
-            gDXDevice.getContext()->Unmap(mTexture, 0);
+            gDXDevice.getContext()->Unmap(target, 0);
             return false;
         }
     }
 
-    gDXDevice.getContext()->Unmap(mTexture, 0);
+    gDXDevice.getContext()->Unmap(target, 0);
     gDXDevice.logPendingDebugMessages("DXTexture::updateDynamic:Unmap");
+
+    if (mUploadTexture)
+    {
+        gDXDevice.getContext()->CopySubresourceRegion(mTexture, 0, 0, 0, 0, mUploadTexture, 0, nullptr);
+        gDXDevice.getContext()->GenerateMips(mSRV);
+    }
     return true;
 }
 
@@ -941,6 +976,7 @@ void DXTexture::destroy()
 
 void DXTexture::destroyLocked()
 {
+    if (mUploadTexture) { mUploadTexture->Release(); mUploadTexture = nullptr; }
     if (mSRV) { mSRV->Release(); mSRV = nullptr; }
     if (mTexture) { mTexture->Release(); mTexture = nullptr; }
 }

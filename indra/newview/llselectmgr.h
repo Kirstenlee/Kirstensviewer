@@ -29,7 +29,6 @@
 
 #include "llcharacter.h"
 #include "lleditmenuhandler.h"
-#include "llundo.h"
 #include "lluuid.h"
 #include "llpointer.h"
 #include "llsafehandle.h"
@@ -844,7 +843,8 @@ public:
     void updatePointAt();
     void clearWaterExclusion();
 
-    // Internal list maintenance functions. TODO: Make these private!
+    // Internal list maintenance functions.
+    // S24 WONTFIX (invalid) : tools, menus and previews call several of these, so they stay public.
     void remove(std::vector<LLViewerObject*>& objects);
     void remove(LLViewerObject* object, S32 te = SELECT_ALL_TES, bool undoable = true);
     void removeAll();

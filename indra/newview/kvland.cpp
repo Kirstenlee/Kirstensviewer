@@ -65,29 +65,43 @@ namespace
 {
     using namespace kvui;
 
-    // a frame round the controls from the highest to the lowest of these, on one page
-    struct Group { const char* panel; std::vector<const char*> names; };
+    // a frame round the controls from the highest to the lowest of these, on one page.
+    // SIDE_PAIR pages have two columns; SIDE_OWN hugs its one member.
+    enum ESide { SIDE_FULL, SIDE_LEFT, SIDE_RIGHT, SIDE_OWN };
+    constexpr S32 RIGHT_COLUMN = 264;   // from the page's right edge: matches floater_about_land.xml
+    constexpr S32 TITLE_ROW = 18;
+    constexpr S32 PAD = 4;              // frame edge to the controls inside it
+
+    struct Group { const char* panel; std::vector<const char*> names; const char* title; ESide side; };
     const std::vector<Group>& groups()
     {
         static const std::vector<Group> list = {
-            { "land_general_panel", { "Name:", "Description" } },
-            { "land_general_panel", { "LandType", "check contrib" } },
-            { "land_general_panel", { "For Sale:", "Claimed:", "Traffic:", "Scripts...", "Buy Pass...", "Buy For Group..." } },
-            { "land_covenant_panel", { "estate_section_lbl", "covenant_timestamp_text" } },
-            { "land_covenant_panel", { "region_section_lbl", "changeable_clause" } },
-            { "land_objects_panel", { "Simulator primitive usage:", "clean other time" } },
-            { "land_objects_panel", { "Object Owners:", "owner list" } },
-            { "land_options_panel", { "allow_label", "check safe" } },
-            { "land_options_panel", { "ShowDirectoryCheck", "snapshot_ctrl", "landing type" } },
-            { "land_media_panel", { "with media:", "media_loop" } },
-            { "land_audio_panel", { "MusicURL:", "obscure_moap" } },
-            { "land_access_panel", { "public_access", "OwnerLimited" } },
-            { "land_access_panel", { "access_stack" } },
+            { "land_general_panel", { "Name", "Description" }, nullptr, SIDE_FULL },
+            { "land_general_panel", { "LandType", "check contrib" }, KVTR_NOOP("Ownership"), SIDE_FULL },
+            { "land_general_panel", { "Claimed:", "For Sale:", "Sell Land...", "For sale to", "Sell with landowners objects in parcel.",
+                                      "Selling with no objects in parcel." }, KVTR_NOOP("Sale"), SIDE_FULL },
+            { "land_covenant_panel", { "estate_section_lbl", "estate_owner_text" }, nullptr, SIDE_FULL },
+            { "land_covenant_panel", { "covenant_editor", "covenant_timestamp_text" }, KVTR_NOOP("Covenant"), SIDE_FULL },
+            { "land_covenant_panel", { "region_section_lbl", "changeable_clause" }, nullptr, SIDE_FULL },
+            { "land_objects_panel", { "Simulator primitive usage:", "total_objects_text" }, KVTR_NOOP("Capacity"), SIDE_FULL },
+            { "land_objects_panel", { "ShowOwner", "clean other time" }, KVTR_NOOP("On this parcel"), SIDE_FULL },
+            { "land_objects_panel", { "Refresh List", "owner list" }, nullptr, SIDE_FULL },
+            { "land_options_panel", { "allow_label", "check safe" }, nullptr, SIDE_LEFT },
+            { "land_options_panel", { "ShowDirectoryCheck", "allow_see_label" }, KVTR_NOOP("Listing and privacy"), SIDE_LEFT },
+            { "land_options_panel", { "Snapshot:", "snapshot_ctrl" }, nullptr, SIDE_RIGHT },
+            { "land_options_panel", { "landing_point", "landing type" }, KVTR_NOOP("Arrival"), SIDE_RIGHT },
+            { "land_media_panel", { "media type", "url_description" }, KVTR_NOOP("Parcel media"), SIDE_FULL },
+            { "land_media_panel", { "media texture", "media_loop" }, KVTR_NOOP("Display"), SIDE_FULL },
+            { "land_audio_panel", { "music_url", "group av sound check" }, KVTR_NOOP("Music and sounds"), SIDE_FULL },
+            { "land_audio_panel", { "Voice settings:", "obscure_moap" }, KVTR_NOOP("Voice and media"), SIDE_FULL },
+            { "land_access_panel", { "public_access", "OwnerLimited" }, KVTR_NOOP("Who can visit"), SIDE_FULL },
+            { "land_access_panel", { "Allowed_layout_panel" }, nullptr, SIDE_OWN },
+            { "land_access_panel", { "Banned_layout_panel" }, nullptr, SIDE_OWN },
         };
         return list;
     }
 
-    struct Frame { LLHandle<LLView> page; std::vector<LLHandle<LLView>> members; };
+    struct Frame { LLHandle<LLView> page; std::vector<LLHandle<LLView>> members; const char* title; ESide side; };
 
     KVPickView::EFace faceFor(const std::string& name)
     {
@@ -159,6 +173,8 @@ void kvland::dress(LLFloater* floater, LLTabContainer* tabs)
         if (!page) { continue; }
         Frame frame;
         frame.page = page->getHandle();
+        frame.title = group.title;
+        frame.side = group.side;
         for (const char* name : group.names)
         {
             if (LLView* member = page->findChild<LLView>(name)) { frame.members.push_back(member->getHandle()); }
@@ -226,22 +242,28 @@ void kvland::dress(LLFloater* floater, LLTabContainer* tabs)
             if (!page || !page->isInVisibleChain()) { continue; }
             LLRect area;
             page->localRectToOtherView(page->getLocalRect(), &area, ground);
-            S32 top = S32_MIN, bottom = S32_MAX;
+            S32 top = S32_MIN, bottom = S32_MAX, left = S32_MAX, right = S32_MIN;
             for (const LLHandle<LLView>& handle : frame.members)
             {
-                if (LLView* member = handle.get())
+                if (LLView* member = handle.get(); member && member->getVisible())   // a box fits what is showing
                 {
                     LLRect rc;
                     member->localRectToOtherView(member->getLocalRect(), &rc, ground);
                     top = std::max(top, rc.mTop);
                     bottom = std::min(bottom, rc.mBottom);
+                    left = std::min(left, rc.mLeft);
+                    right = std::max(right, rc.mRight);
                 }
             }
             if (top <= bottom) { continue; }
-            const LLRect box(area.mLeft + 3, std::min(top + 2, area.mTop), area.mRight - 3, std::max(bottom - 1, area.mBottom));
+            LLRect box(area.mLeft + 3, std::min(top + PAD + (frame.title ? TITLE_ROW : 0), area.mTop), area.mRight - 3, std::max(bottom - PAD, area.mBottom));
+            if (frame.side == SIDE_LEFT) { box.mRight = area.mRight - RIGHT_COLUMN - 4; }
+            else if (frame.side == SIDE_RIGHT) { box.mLeft = area.mRight - RIGHT_COLUMN; }
+            else if (frame.side == SIDE_OWN) { box.mLeft = left - 4; box.mRight = right + 4; }
             gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
             dx_rect_2d(box, kvpalette::veil(0.025f), true);
             dx_rect_2d(box, kvpalette::veil(0.13f), false);
+            if (frame.title) { addText(text, kvtr(frame.title), bold, box.mLeft + 9, box.mTop - 11, accent, DXFont::LEFT, DXFont::VCENTER); }
         }
         flushText(text);
     });

@@ -67,8 +67,35 @@
 
 namespace
 {
-	// [S24] true if `identifier` is a whole word in `text`. A comment counts too, which costs one
-	// unused #define; no ## or # macro use exists in the shader tree.
+	// [S24] the text with // and /* */ comments blanked, so a setting named only in a comment does
+	// not key that shader on it. The tree has no string literal holding either marker.
+	std::string withoutComments(const std::string& text)
+	{
+		std::string out = text;
+		const size_t len = out.size();
+		for (size_t i = 0; i + 1 < len; ++i)
+		{
+			if (out[i] != '/')
+			{
+				continue;
+			}
+			if (out[i + 1] == '/')
+			{
+				for (; i < len && out[i] != '\n'; ++i) { out[i] = ' '; }
+			}
+			else if (out[i + 1] == '*')
+			{
+				size_t end = out.find("*/", i + 2);
+				end = end == std::string::npos ? len : end + 2;
+				for (; i < end; ++i) { if (out[i] != '\n') { out[i] = ' '; } }
+				--i;
+			}
+		}
+		return out;
+	}
+
+	// [S24] true if `identifier` is a whole word in `text`; no ## or # macro use exists in the
+	// shader tree.
 	bool referencesIdentifier(const std::string& text, const std::string& identifier)
 	{
 		size_t pos = 0;
@@ -98,9 +125,11 @@ namespace
 		out += "#define GBUFFER_FLAG_HAS_HDRI 1.0\n";
 		out += "#define GET_GBUFFER_FLAG(data, flag) (abs(data-flag)< 0.1)\n";
 
+		const std::string code = withoutComments(body);
+
 		for (auto& d : defines)
 		{
-			if (referencesIdentifier(body, d.first))
+			if (referencesIdentifier(code, d.first))
 			{
 				out += "#define " + d.first + " " + d.second + "\n";
 			}
@@ -108,7 +137,7 @@ namespace
 
 		for (auto& d : DXShaderProgram::sGlobalDefines)
 		{
-			if (defines.find(d.first) == defines.end() && referencesIdentifier(body, d.first))
+			if (defines.find(d.first) == defines.end() && referencesIdentifier(code, d.first))
 			{
 				out += "#define " + d.first + " " + d.second + "\n";
 			}

@@ -84,6 +84,10 @@ public:
     static const char* AUTO_PLAY_MEDIA_SETTING;
     static const char* SHOW_MEDIA_ON_OTHERS_SETTING;
     static const char* SHOW_MEDIA_WITHIN_PARCEL_SETTING;
+
+    // S24 : may an address supplied by a parcel or object be opened? Which types, the user
+    // chooses under Preferences, Privacy. Logs and tells the user when the answer is no.
+    static bool allowMediaAddress(const std::string& url);
     static const char* SHOW_MEDIA_OUTSIDE_PARCEL_SETTING;
 
     typedef std::list<LLViewerMediaImpl*> impl_list;
@@ -157,9 +161,6 @@ public:
     void proxyWindowOpened(const std::string &target, const std::string &uuid);
     void proxyWindowClosed(const std::string &uuid);
 
-    void createSpareBrowserMediaSource();
-    LLPluginClassMedia* getSpareBrowserMediaSource();
-
     void setOnlyAudibleMediaTextureID(const LLUUID& texture_id);
 
     LLSD getHeaders();
@@ -181,7 +182,6 @@ private:
     S32 mMaxIntances = 8;
     LLURL mOpenIDURL;
     std::string mOpenIDCookie;
-    LLPluginClassMedia* mSpareBrowserMediaSource;
     boost::signals2::connection mTeleportFinishConnection;
     boost::signals2::connection mMaxInstancesConnection;
 };
@@ -389,9 +389,6 @@ public:
     LLVOVolume *getSomeObject();
     void setUpdated(bool updated) ;
     bool isUpdated() ;
-
-    // updates the javascript object in the embedded browser with viewer values
-    void updateJavascriptObject();
 
     // Updates the "interest" value in this object
     void calculateInterest();

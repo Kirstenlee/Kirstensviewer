@@ -887,17 +887,6 @@
     <key>Value</key>
     <real>1.0</real>
   </map>
-  <key>BrowserEnableJSObject</key>
-  <map>
-    <key>Comment</key>
-    <string>(WARNING: Advanced feature. Use if you are aware of the implications). Enable or disable the viewer to Javascript bridge object.</string>
-    <key>Persist</key>
-    <integer>0</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>0</integer>
-  </map>
   <key>BrowserFileAccessFromFileUrls</key>
   <map>
     <key>Comment</key>
@@ -3741,7 +3730,7 @@
   <key>KVGreenScreenBackdrop</key>
   <map>
     <key>Comment</key>
-    <string>Green screen backdrop: 0 green, 1 blue, 2 own colour, 3 login scene</string>
+    <string>Green screen backdrop: 0 green, 1 blue, 2 own colour, 3 login scene, 4 space station, 5 inside the computer, 6 code fall</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -4229,13 +4218,13 @@
   <key>GLTFEnabled</key>
   <map>
     <key>Comment</key>
-    <string>Enable GLTF support.  Set to true by simulator if the simulator you are connected to supports GLTF Asset upload.  WARNING: Manually setting this to true will enable buttons that can drain your L$ balance by implicitly uploading textures without asking.</string>
+    <string>Enable GLTF support. On by default. A region that supports GLTF turns it back on. WARNING: GLTF upload buttons can spend L$ by uploading textures without asking.</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
     <string>Boolean</string>
     <key>Value</key>
-    <integer>0</integer>
+    <integer>1</integer>
   </map>
   <key>GameControl</key>
   <map>
@@ -5736,7 +5725,7 @@
   <key>KVUISoundTheme</key>
   <map>
     <key>Comment</key>
-    <string>S24 interface sounds: 0 the standard grid sounds, 1 Pure, 2 Pure Deep (files in app_settings/ui_sounds)</string>
+    <string>S24 interface sounds: 0 the standard grid sounds, 1 Pure, 2 Pure Deep, 3 Musical (files in app_settings/ui_sounds)</string>
     <key>Persist</key>
     <integer>1</integer>
     <key>Type</key>
@@ -14632,6 +14621,17 @@
     <key>Value</key>
     <real>0.5</real>
   </map>
+  <key>S24MediaMipmaps</key>
+  <map>
+    <key>Comment</key>
+    <string>Experimental: build mipmaps for web and video media textures, so distant or tiled media does not shimmer.</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
   <key>KVGrassHeightOffset</key>
   <map>
     <key>Comment</key>
@@ -15169,7 +15169,7 @@
     <key>Type</key>
     <string>String</string>
     <key>Value</key>
-    <string>https://feedback.secondlife.com/</string>
+    <string>https://sourceforge.net/p/kirstensviewers/tickets/</string>
   </map>
   <key>RequestFullRegionCache</key>
   <map>
@@ -20014,5 +20014,49 @@
       <key>Value</key>
       <integer>1</integer>
     </map>
+  <key>S24MediaAllowStreams</key>
+  <map>
+    <key>Comment</key>
+    <string>S24: parcels and objects may open live stream addresses (rtsp, rtmp, mms)</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>1</integer>
+  </map>
+  <key>S24MediaAllowFileServers</key>
+  <map>
+    <key>Comment</key>
+    <string>S24: parcels and objects may open file server addresses (ftp, sftp, nfs)</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>S24MediaAllowFiles</key>
+  <map>
+    <key>Comment</key>
+    <string>S24: parcels and objects may open local files and network shares</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
+  <key>S24MediaAllowOther</key>
+  <map>
+    <key>Comment</key>
+    <string>S24: parcels and objects may open capture devices and any other address type</string>
+    <key>Persist</key>
+    <integer>1</integer>
+    <key>Type</key>
+    <string>Boolean</string>
+    <key>Value</key>
+    <integer>0</integer>
+  </map>
 </map>
 </llsd>

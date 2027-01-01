@@ -31,6 +31,7 @@
 #include "llviewerprecompiledheaders.h"
 
 #include "llpaneldirbrowser.h"
+#include "kvdirectory.h"
 
 // linden library includes
 #include "lldir.h"
@@ -106,10 +107,8 @@ LLPanelDirBrowser::~LLPanelDirBrowser()
 // virtual
 void LLPanelDirBrowser::draw()
 {
-    // HACK: If the results panel has data, we want to select the first
-    // item.  Unfortunately, we don't know when the find is actually done,
-    // so only do this if it's been some time since the last packet of
-    // results was received.
+    // S24 WONTFIX (by design) : select the first result once no packet has arrived for 0.5 s, as the server
+    // does not say when a search is complete.
     if (mLastResultTimer.getElapsedTimeF32() > 0.5)
     {
         if (!mDidAutoSelect &&
@@ -189,7 +188,7 @@ void LLPanelDirBrowser::updateResultCount()
         // add none found response
         if (list->getItemCount() == 0)
         {
-            list->setCommentText(std::string("None found.")); // *TODO: Translate
+            list->setCommentText(LLTrans::getString("NoneFound")); // S24 FIX : was fixed English, the string already existed
             list->operateOnAll(LLCtrlListInterface::OP_DESELECT);
         }
     }
@@ -330,7 +329,16 @@ void LLPanelDirBrowser::showDetailPanel(S32 type, LLSD id)
         }
         break;
     case GROUP_CODE:
-        LLGroupActions::show(id.asUUID());
+        // S24 : shown beside the results; the card opens the full profile
+        if (mFloaterDirectory && mFloaterDirectory->mPanelCardp)
+        {
+            mFloaterDirectory->mPanelCardp->setVisible(true);
+            mFloaterDirectory->mPanelCardp->showGroup(id.asUUID());
+        }
+        else
+        {
+            LLGroupActions::show(id.asUUID());
+        }
         break;
     case PLACE_CODE:
     case FOR_SALE_CODE:
@@ -345,7 +353,15 @@ void LLPanelDirBrowser::showDetailPanel(S32 type, LLSD id)
         }
         break;
     case CLASSIFIED_CODE:
-        LLFloaterKVClassified::showAd(LLUUID::null, id, true, false);
+        if (mFloaterDirectory && mFloaterDirectory->mPanelCardp)
+        {
+            mFloaterDirectory->mPanelCardp->setVisible(true);
+            mFloaterDirectory->mPanelCardp->showClassified(id.asUUID());
+        }
+        else
+        {
+            LLFloaterKVClassified::showAd(LLUUID::null, id, true, false);
+        }
         break;
     case EVENT_CODE:
         {
@@ -1112,23 +1128,12 @@ void LLPanelDirBrowser::onVisibilityChange(bool new_visibility)
 
 S32 LLPanelDirBrowser::showNextButton(S32 rows)
 {
-    // HACK: This hack doesn't work for llpaneldirfind (ALL)
-    // because other data is being returned as well.
-    if ( getName() != "find_all_old_panel")
+    // S24 FIX : every panel pages the same way. The (mResultsPerPage)+1th entry only signals that there are more.
+    bool show_next = (mResultsReceived > mResultsPerPage);
+    mNextPageBtn->setVisible(show_next);
+    if (show_next)
     {
-        // HACK: The (mResultsPerPage)+1th entry indicates there are 'more'
-        bool show_next = (mResultsReceived > mResultsPerPage);
-        mNextPageBtn->setVisible(show_next);
-        if (show_next)
-        {
-            rows -= (mResultsReceived - mResultsPerPage);
-        }
-    }
-    else
-    {
-        // Hide page buttons
-        mNextPageBtn->setVisible(false);
-        mPrevPageBtn->setVisible(false);
+        rows -= (mResultsReceived - mResultsPerPage);
     }
     return rows;
 }

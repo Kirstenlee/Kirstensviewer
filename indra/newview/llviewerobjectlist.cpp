@@ -230,9 +230,6 @@ void LLViewerObjectList::setUUIDAndLocal(const LLUUID& id,
     //  << ", local ID " << local_id << ", ip " << ip << ":" << port << LL_ENDL;
 }
 
-S32 gFullObjectUpdates = 0;
-S32 gTerseObjectUpdates = 0;
-
 // +-------------------------------------------------------------------------+
 // | OBJECT UPDATES                                                          |
 // +-------------------------------------------------------------------------+
@@ -420,42 +417,6 @@ void LLViewerObjectList::processObjectUpdate(LLMessageSystem* mesgsys,
     // Until we get region-locality working on viewer we
     // have to transform to absolute coordinates.
     num_objects = mesgsys->getNumberOfBlocksFast(_PREHASH_ObjectData);
-
-    // I don't think this case is ever hit.  TODO* Test this.
-    if (!compressed && update_type != OUT_FULL)
-    {
-        //LL_INFOS() << "TEST: !cached && !compressed && update_type != OUT_FULL" << LL_ENDL;
-        gTerseObjectUpdates += num_objects;
-        /*
-        S32 size;
-        if (mesgsys->getReceiveCompressedSize())
-        {
-            size = mesgsys->getReceiveCompressedSize();
-        }
-        else
-        {
-            size = mesgsys->getReceiveSize();
-        }
-        LL_INFOS() << "Received terse " << num_objects << " in " << size << " byte (" << size/num_objects << ")" << LL_ENDL;
-        */
-    }
-    else
-    {
-        /*
-        S32 size;
-        if (mesgsys->getReceiveCompressedSize())
-        {
-            size = mesgsys->getReceiveCompressedSize();
-        }
-        else
-        {
-            size = mesgsys->getReceiveSize();
-        }
-
-        LL_INFOS() << "Received " << num_objects << " in " << size << " byte (" << size/num_objects << ")" << LL_ENDL;
-        */
-        gFullObjectUpdates += num_objects;
-    }
 
     U64 region_handle;
 	mesgsys->getU64Fast(_PREHASH_RegionData, _PREHASH_RegionHandle, region_handle);
@@ -701,7 +662,6 @@ void LLViewerObjectList::processCachedObjectUpdate(LLMessageSystem* mesgsys,
     //processObjectUpdate(mesgsys, user_data, update_type, true, false);
 
     S32 num_objects = mesgsys->getNumberOfBlocksFast(_PREHASH_ObjectData);
-	gFullObjectUpdates += num_objects;
 
 	U64 region_handle;
 	mesgsys->getU64Fast(_PREHASH_RegionData, _PREHASH_RegionHandle, region_handle);
@@ -1308,7 +1268,7 @@ void LLViewerObjectList::fetchObjectCosts()
 /*static*/
 void LLViewerObjectList::reportObjectCostFailure(LLSD& objectList)
 {
-	// TODO*: No more hard coding
+	// S24 WONTFIX (no benefit) : releases each requested id from the pending set so it can be requested again.
 	for (LLSD::array_iterator it = objectList.beginArray(); it != objectList.endArray(); ++it)
 	{
 		gObjectList.onObjectCostFetchFailure(it->asUUID());
@@ -1415,7 +1375,7 @@ void LLViewerObjectList::fetchObjectCostsCoro(std::string url)
 		}
 		else
 		{
-			// TODO*: Give user feedback about the missing data?
+			// S24 WONTFIX (no benefit) : the user could not act on a message; the id is released so it can be requested again.
 			gObjectList.onObjectCostFetchFailure(objectId);
 		}
 	}
@@ -1450,7 +1410,7 @@ void LLViewerObjectList::fetchPhysicsFlags()
 /*static*/
 void LLViewerObjectList::reportPhysicsFlagFailure(LLSD& objectList)
 {
-	// TODO*: No more hard coding
+	// S24 WONTFIX (no benefit) : releases each requested id from the pending set so it can be requested again.
 	for (LLSD::array_iterator it = objectList.beginArray(); it != objectList.endArray(); ++it)
 	{
 		gObjectList.onPhysicsFlagsFetchFailure(it->asUUID());
@@ -1509,8 +1469,8 @@ void LLViewerObjectList::fetchPhisicsFlagsCoro(std::string url)
 				<< ", identifier: " << result["error"]["identifier"].asString()
 				<< LL_ENDL;
 
-			// TODO*: Adaptively adjust request size if the
-			// service says we've requested too many and retry
+			// S24 NOTE : batches are capped at MAX_CONCURRENT_PHYSICS_REQUESTS (256) and a failed one is cleared
+			// from the pending set, so no adaptive sizing is done.
 		}
 		reportPhysicsFlagFailure(idList);
 
@@ -1545,7 +1505,7 @@ void LLViewerObjectList::fetchPhisicsFlagsCoro(std::string url)
 		}
 		else
 		{
-			// TODO*: Give user feedback about the missing data?
+			// S24 WONTFIX (no benefit) : the user could not act on a message; the id is released so it can be requested again.
 			gObjectList.onPhysicsFlagsFetchFailure(objectId);
 		}
 	}

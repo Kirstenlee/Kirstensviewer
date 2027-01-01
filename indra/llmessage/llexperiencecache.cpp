@@ -39,20 +39,15 @@
 //=========================================================================
 namespace LLExperienceCacheImpl
 {
-	void mapKeys(const LLSD& legacyKeys);
     F64 getErrorRetryDeltaTime(S32 status, LLSD headers);
     bool maxAgeFromCacheControl(const std::string& cache_control, S32 *max_age);
-
-    static const std::string PRIVATE_KEY    = "private_id";
-    static const std::string EXPERIENCE_ID  = "public_id";
 
     static const std::string MAX_AGE("max-age");
     static const boost::char_separator<char> EQUALS_SEPARATOR("=");
     static const boost::char_separator<char> COMMA_SEPARATOR(",");
 
-    // *TODO$: this seems to be tied to mapKeys which is used by bootstrap.... but I don't think that bootstrap is used.
-    typedef std::map<LLUUID, LLUUID> KeyMap;
-    KeyMap privateToPublicKeyMap;
+    // S24 FIX : removed the private-to-public key map, mapKeys() and getExperienceId(); the map was only filled by
+    // the uncalled bootstrap(), and nothing read it through getExperienceId().
 }
 
 //=========================================================================
@@ -167,48 +162,7 @@ void LLExperienceCache::exportFile(std::ostream& ostr) const
     LLSDSerialize::toPrettyXML(data, ostr);
 }
 
-// *TODO$: Rider: This method does not seem to be used... it may be useful in testing.
-void LLExperienceCache::bootstrap(const LLSD& legacyKeys, int initialExpiration)
-{
-	LLExperienceCacheImpl::mapKeys(legacyKeys);
-    LLSD::array_const_iterator it = legacyKeys.beginArray();
-    for (/**/; it != legacyKeys.endArray(); ++it)
-    {
-        LLSD experience = *it;
-        if (experience.has(EXPERIENCE_ID))
-        {
-            if (!experience.has(EXPIRES))
-            {
-                experience[EXPIRES] = initialExpiration;
-            }
-            processExperience(experience[EXPERIENCE_ID].asUUID(), experience);
-        }
-        else
-        {
-            LL_WARNS("ExperienceCache")
-                << "Skipping bootstrap entry which is missing " << EXPERIENCE_ID
-                << LL_ENDL;
-        }
-    }
-}
-
-LLUUID LLExperienceCache::getExperienceId(const LLUUID& private_key, bool null_if_not_found)
-{
-    if (private_key.isNull())
-        return LLUUID::null;
-
-    LLExperienceCacheImpl::KeyMap::const_iterator it = LLExperienceCacheImpl::privateToPublicKeyMap.find(private_key);
-    if (it == LLExperienceCacheImpl::privateToPublicKeyMap.end())
-    {
-        if (null_if_not_found)
-        {
-            return LLUUID::null;
-        }
-        return private_key;
-    }
-    LL_WARNS("LLExperience") << "converted private key " << private_key << " to experience_id " << it->second << LL_ENDL;
-    return it->second;
-}
+// S24 FIX : removed bootstrap(); nothing called it.
 
 //=========================================================================
 void LLExperienceCache::processExperience(const LLUUID& public_key, const LLSD& experience)
@@ -913,20 +867,6 @@ void LLExperienceCache::updateExperienceCoro(LLCoreHttpUtil::HttpCoroutineAdapte
     fn(result);
 }
 
-//=========================================================================
-void LLExperienceCacheImpl::mapKeys(const LLSD& legacyKeys)
-{
-	LLSD::array_const_iterator exp = legacyKeys.beginArray();
-	for (/**/; exp != legacyKeys.endArray(); ++exp)
-	{
-        if (exp->has(LLExperienceCacheImpl::EXPERIENCE_ID) && exp->has(LLExperienceCacheImpl::PRIVATE_KEY))
-		{
-            LLExperienceCacheImpl::privateToPublicKeyMap[(*exp)[LLExperienceCacheImpl::PRIVATE_KEY].asUUID()] = 
-                (*exp)[LLExperienceCacheImpl::EXPERIENCE_ID].asUUID();
-		}
-	}
-}
-
 // Return time to retry a request that generated an error, based on
 // error type and headers.  Return value is seconds-since-epoch.
 F64 LLExperienceCacheImpl::getErrorRetryDeltaTime(S32 status, LLSD headers)
@@ -1018,7 +958,7 @@ bool LLExperienceCacheImpl::maxAgeFromCacheControl(const std::string& cache_cont
             // Must be a valid integer
             // *NOTE: atoi() returns 0 for invalid values, so we have to
             // check the string first.
-            // *TODO: Do servers ever send "0000" for zero?  We don't handle it
+            // S24 WONTFIX (no benefit) : "0000" is not recognised and falls back to the default expiry.
             LLStringUtil::trim(subtoken);
             if (subtoken == "0")
             {

@@ -105,9 +105,7 @@ private:
 
 
 //=========================================================================
-// *TODO:  Currently converts only from XML content.  A mode
-// to convert using fromBinary() might be useful as well.  Mesh
-// headers could use it.
+// S24 WONTFIX (no benefit) : converts XML content only; no caller needs a fromBinary() mode here.
 bool responseToLLSD(HttpResponse * response, bool log, LLSD & out_llsd)
 {
     // Convert response to LLSD
@@ -236,7 +234,7 @@ std::string responseToString(LLCore::HttpResponse * response)
     }
     else
     {
-        // *TODO:  More elaborate forms based on Content-Type as needed.
+        // S24 WONTFIX (no benefit) : the first 1 KiB of the raw body is enough for reporting other content types.
         char content[1024];
 
         size_t len(body->read(0, content, sizeof(content)));
@@ -253,7 +251,9 @@ std::string responseToString(LLCore::HttpResponse * response)
 //========================================================================
 
 HttpCoroHandler::HttpCoroHandler(LLEventStream &reply) :
-    mReplyPump(reply)
+    mReplyPump(reply),
+    mReplyPumpAlive(reply.listen(LLEventPump::inventName("HttpCoroHandler"),
+                                 [](const LLSD&) { return false; }))
 {
 }
 
@@ -394,6 +394,14 @@ void HttpCoroHandler::buildStatusEntry(LLCore::HttpResponse *response, LLCore::H
 
 void HttpCoroHandler::replyPost(LLCore::HttpResponse* response, LLCore::HttpStatus &status, LLSD& result)
 {
+    if (!mReplyPumpAlive.connected())
+    {
+        // The coroutine that was waiting for this reply, and its pump, are gone
+        LL_WARNS("CoreHTTP") << "Dropping reply for " << response->getRequestURL()
+                             << ": the coroutine waiting for it has ended" << LL_ENDL;
+        return;
+    }
+
     buildStatusEntry(response, status, result);
 
     if (!status)
@@ -494,7 +502,7 @@ LLSD HttpCoroLLSDHandler::handleSuccess(LLCore::HttpResponse * response, LLCore:
     else if (!result.isMap())
     {   // The results are not themselves a map.  Move them down so that
         // this method can return a map to the caller.
-        // *TODO: Should it always do this?
+        // S24 WONTFIX (by design) : always wrap, as callers expect a map.
         LLSD newResult = LLSD::emptyMap();
         newResult[HttpCoroutineAdapter::HTTP_RESULTS_CONTENT] = result;
         result = newResult;
@@ -758,8 +766,7 @@ LLSD HttpCoroutineAdapter::postRawAndSuspend(LLCore::HttpRequest::ptr_t request,
     return postAndSuspend_(request, url, rawbody, options, headers, httpHandler);
 }
 
-// *TODO: This functionality could be moved into the LLCore::Http library itself
-// by having the CURL layer read the file directly.
+// S24 WONTFIX (no benefit) : reading the file here works; a CURL layer file reader would add code for nothing visible.
 LLSD HttpCoroutineAdapter::postFileAndSuspend(LLCore::HttpRequest::ptr_t request,
     const std::string & url, std::string fileName,
     LLCore::HttpOptions::ptr_t options, LLCore::HttpHeaders::ptr_t headers)
@@ -786,8 +793,7 @@ LLSD HttpCoroutineAdapter::postFileAndSuspend(LLCore::HttpRequest::ptr_t request
     return postAndSuspend(request, url, fileData, options, headers);
 }
 
-// *TODO: This functionality could be moved into the LLCore::Http library itself
-// by having the CURL layer read the file directly.
+// S24 WONTFIX (no benefit) : reading the cached asset here works; moving it into llcorehttp gains nothing.
 LLSD HttpCoroutineAdapter::postFileAndSuspend(LLCore::HttpRequest::ptr_t request,
     const std::string & url, LLUUID assetId, LLAssetType::EType assetType,
     LLCore::HttpOptions::ptr_t options, LLCore::HttpHeaders::ptr_t headers)

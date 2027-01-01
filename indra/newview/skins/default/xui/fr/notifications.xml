@@ -3419,4 +3419,15 @@ Cliquez sur Connexion quand vous êtes prêt.
 <notification name="RenameGesture" label="Renommer le geste">Nouveau nom du geste :<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification><notification name="RenameLandmark" label="Renommer le repère">Choisissez un nouveau nom pour [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification><notification name="RenameItem" label="Renommer l'objet sélectionné">
 Choisissez un nouveau nom pour :
 [NAME]
-<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification></notifications>
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annuler" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="Avec textures"
+     notext="Formes seules"
+     canceltext="Annuler"/>
+  </notification>
+</notifications>

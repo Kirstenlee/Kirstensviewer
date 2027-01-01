@@ -199,8 +199,6 @@ public:
 
 	const LLBBoxLocal& getPelvisBBox();
 
-	static void flushKeyframeCache();
-
 protected:
 	//-------------------------------------------------------------------------
 	// JointConstraintSharedData
@@ -416,8 +414,7 @@ public:
 		constraint_list_t		mConstraints;
 		LLBBoxLocal				mPelvisBBox;
 		// mEmoteName is a facial motion, but it's necessary to appear here so that it's cached.
-		// TODO: LLKeyframeDataCache::getKeyframeData should probably return a class containing 
-		// JointMotionList and mEmoteName, see LLKeyframeMotion::onInitialize.
+		// S24 WONTFIX (no benefit) : the emote name is cached here alongside the joint motions, see LLKeyframeMotion::onInitialize.
 		std::string				mEmoteName; 
         LLUUID                  mEmoteID;
 

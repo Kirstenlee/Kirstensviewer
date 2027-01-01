@@ -325,7 +325,7 @@ float3 _t_normal_post_1(float3 vNt0, float sign_or_zero)
 float3 _t_normal_post_x(float3 vNt0, float tangent_sign, float3 vary_vertex_normal)
 {
     float3 vNt_x = _t_normal_post_1(vNt0, sign(vary_vertex_normal.x));
-    // *HACK: Transform normals according to orientation of the UVs
+    // S24 WONTFIX (by design) : the normal is rotated to match the UV orientation of this triplanar projection.
     vNt_x.xy = float2(-vNt_x.y, vNt_x.x);
     vNt_x.xy *= tangent_sign;
     return vNt_x;
@@ -333,7 +333,7 @@ float3 _t_normal_post_x(float3 vNt0, float tangent_sign, float3 vary_vertex_norm
 float3 _t_normal_post_y(float3 vNt0, float3 vary_vertex_normal)
 {
     float3 vNt_y = _t_normal_post_1(vNt0, sign(vary_vertex_normal.y));
-    // *HACK: Transform normals according to orientation of the UVs
+    // S24 WONTFIX (by design) : the normal is rotated to match the UV orientation of this triplanar projection.
     vNt_y.xy = -vNt_y.xy;
     return vNt_y;
 }

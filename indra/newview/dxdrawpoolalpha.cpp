@@ -96,6 +96,9 @@ namespace
 
     const F32 MINIMUM_ALPHA = 0.004f; // ~ 1/255
     const F32 MINIMUM_IMPOSTOR_ALPHA = 0.1f;
+    const F32 MINIMUM_DOF_ALPHA = 0.33f; // fainter scenery keeps the depth of what is behind it
+    F32 sDoFCutoff = 0.f;                // above zero while drawing a depth of field layer
+    LLStaticHashedString sDoFMinAlpha("dof_min_alpha"); // materialF / pbralphaF copy of the cutoff
 
     // Filters renderAlpha()'s draw loop by avatar-attachment status. Used by
     // renderPostDeferred()'s POST_WATER 3-pass split (see there) to avoid a
@@ -142,6 +145,7 @@ namespace
         {
             shader->setMinimumAlpha(MINIMUM_ALPHA);
         }
+        shader->uniform1f(sDoFMinAlpha, 0.f);
 
         if (shader->mRiggedVariant && shader->mRiggedVariant != shader)
         {
@@ -839,6 +843,11 @@ struct AlphaDrawCarry
             return false;
         }
 
+        if (sDoFCutoff > 0.f && DXShaderProgram::sCurBoundShaderPtr)
+        {
+            DXShaderProgram::sCurBoundShaderPtr->uniform1f(sDoFMinAlpha, sDoFCutoff);
+        }
+
         prep.cull_off = gltf_mat && gltf_mat->mDoubleSided;
         prep.tex_setup = texSetup(&params, (mat != nullptr));
         return true;
@@ -852,7 +861,7 @@ struct AlphaDrawCarry
         gDX.blendFunc((DXRender::eBlendFactor)params.mBlendFuncSrc, (DXRender::eBlendFactor)params.mBlendFuncDst, mAlphaSFactor, mAlphaDFactor);
 
         bool reset_minimum_alpha = false;
-        if (!DXPipeline::sImpostorRender &&
+        if (!DXPipeline::sImpostorRender && sDoFCutoff == 0.f &&
             params.mBlendFuncDst != DXRender::BF_SOURCE_ALPHA &&
             params.mBlendFuncSrc != DXRender::BF_SOURCE_ALPHA)
         {
@@ -878,7 +887,15 @@ struct AlphaDrawCarry
                 params.mVertexBuffer->drawRange(DXRender::TRIANGLES, params.mStart, params.mEnd, params.mCount, params.mOffset);
             }
         };
-        if (e.depth_write)
+        if (sDoFCutoff > 0.f)
+        {
+            // glows and other additive blends cover nothing; depth writes follow the pass
+            if (params.mBlendFuncDst == DXRender::BF_ONE_MINUS_SOURCE_ALPHA)
+            {
+                drawGeometry();
+            }
+        }
+        else if (e.depth_write)
         {
             DXDepthTest depth_test(true, true);
             drawGeometry();
@@ -1384,6 +1401,17 @@ void DXDrawPoolAlpha::renderPostDeferred(DXAlphaDrawPool& pool, S32 pass)
 
     llassert(DXPipeline::sRenderDeferred);
 
+    // +--------------------------------------------------------------------------+
+    // | S24 FIX : DEPTH OF FIELD DEPTH                                           |
+    // +--------------------------------------------------------------------------+
+    // Blended alpha writes depth down to MINIMUM_ALPHA for sorting, which held the
+    // background behind faint hair in focus. Depth of field takes a copy of the
+    // depth before that alpha draws, then records below how opaque the alpha is,
+    // and mixes the two focus values by it.
+    const bool dof_depth = !DXPipeline::sImpostorRender && DXPipeline::RenderDepthOfField && !gCubeSnapshot
+        && !DXPipeline::sRenderingHUDs && pool.getType() == LLDrawPool::POOL_ALPHA_POST_WATER
+        && DXPipeline::copyDoFDepth(gPipeline);
+
     emissive_shader = &gDeferredEmissiveProgram;
     prepare_alpha_shader(emissive_shader, false, water_sign);
 
@@ -1461,8 +1489,11 @@ void DXDrawPoolAlpha::renderPostDeferred(DXAlphaDrawPool& pool, S32 pass)
         forwardRender(pool, false);
     }
 
-    if (!DXPipeline::sImpostorRender && DXPipeline::RenderDepthOfField && !gCubeSnapshot && !DXPipeline::sRenderingHUDs && pool.getType() == LLDrawPool::POOL_ALPHA_POST_WATER)
+    if (dof_depth)
     {
+        const U32 mask = pool.getVertexDataMask() | DXVertexBuffer::MAP_TEXTURE_INDEX | DXVertexBuffer::MAP_TANGENT | DXVertexBuffer::MAP_TEXCOORD1 | DXVertexBuffer::MAP_TEXCOORD2;
+
+        // non-rigged alpha writes no depth in its colour pass, so its solid pixels add theirs here
         simple_shader = fullbright_shader = &gDeferredFullbrightAlphaMaskProgram;
 
         simple_shader->bind();
@@ -1470,9 +1501,39 @@ void DXDrawPoolAlpha::renderPostDeferred(DXAlphaDrawPool& pool, S32 pass)
 
         gDX.setColorWriteMask(false, false);
 
-        renderAlpha(pool, pool.getVertexDataMask() | DXVertexBuffer::MAP_TEXTURE_INDEX | DXVertexBuffer::MAP_TANGENT | DXVertexBuffer::MAP_TEXCOORD1 | DXVertexBuffer::MAP_TEXCOORD2,
-            true, false);
+        renderAlpha(pool, mask, true, false);
 
+        gPipeline.mDoFDepth.bindTarget();
+
+        // behind: the copy gains the solid pixels of the scenery's alpha, so it keeps its own focus
+        {
+            DXDepthTest depth(true, true);
+
+            sDoFCutoff = MINIMUM_DOF_ALPHA;
+            renderAlpha(pool, mask, true, false, ATTACHMENT_NONE);
+        }
+
+        // coverage: the alpha channel builds up to the opacity of the worn alpha over each pixel.
+        // Scenery stays out, or leaves behind a clear part of a hair card would count as hair.
+        simple_shader = fullbright_shader = &gDeferredFullbrightAlphaMaskAlphaProgram;
+
+        gDX.setColorWriteMask(false, true);
+        gPipeline.mDoFDepth.clear(true, false);
+
+        {
+            DXPipelineAlphaState blend_state;
+            DXDepthTest depth(true, false);
+
+            mAlphaSFactor = DXRender::BF_ONE;
+            mAlphaDFactor = DXRender::BF_ONE_MINUS_SOURCE_ALPHA;
+
+            sDoFCutoff = MINIMUM_ALPHA;
+            renderAlpha(pool, mask, true, false, ATTACHMENT_ONLY);
+            renderAlpha(pool, mask, true, true); // rigged: hair and clothing
+            sDoFCutoff = 0.f;
+        }
+
+        gPipeline.mDoFDepth.flush();
         gDX.setColorWriteMask(true, false);
     }
 }

@@ -69,8 +69,6 @@ private:
     S32 m_sound_upload_cost;
     S32 m_texture_upload_cost;
     std::vector<S32> m_2k_texture_upload_cost;
-
-    bool m_initalized;
 };
 
 class LLAgentBenefitsMgr: public LLSingleton<LLAgentBenefitsMgr>

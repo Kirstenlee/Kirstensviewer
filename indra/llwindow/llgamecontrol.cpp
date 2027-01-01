@@ -237,38 +237,10 @@ std::ostream& operator<<(std::ostream& out, SDL_Gamepad* controller)
     return out << std::to_string(controller);
 }
 
-std::string LLGameControl::InputChannel::getLocalName() const
-{
-    // HACK: we hard-code English channel names, but
-    // they should be loaded from localized XML config files.
-
-    if (isAxis() && mIndex < NUM_AXES)
-    {
-        return "AXIS_" + std::to_string((U32)mIndex);
-    }
-
-    if (isButton() && mIndex < NUM_BUTTONS)
-    {
-        return "BUTTON_" + std::to_string((U32)mIndex);
-    }
-
-    return "NONE";
-}
-
-std::string LLGameControl::InputChannel::getSignedLocalName() const
-{
-    std::string name = getLocalName();
-    if (isAxis() && mIndex < NUM_AXES)
-    {
-        name.append(mSign < 0 ? "-" : mSign > 0 ? "+" : "");
-    }
-    return name;
-}
-
 std::string LLGameControl::InputChannel::getRemoteName() const
 {
-    // HACK: we hard-code English channel names, but
-    // they should be loaded from localized XML config files.
+    // S24 WONTFIX (invalid) : these are identifiers stored in settings and parsed back by channelFromInputName(),
+    // not display text, so they must not be localised.
     std::string name = " ";
     // AXIS_LEFTX, BUTTON_SOUTH, etc
     if (isAxis())
@@ -754,8 +726,6 @@ namespace
         avatar_buttons["Jump"]                   = "BUTTON_SOUTH";
         avatar_buttons["Crouch"]                 = "BUTTON_EAST";
         avatar_buttons["Toggle sit"]             = "BUTTON_WEST";
-        // TODO: implement Interact feature
-        //avatar_buttons["Interact"]               = "BUTTON_NORTH";
         avatar_buttons["Toggle mouse cursor"]    = "BUTTON_SELECT";
         avatar_buttons["Toggle speak"]           = "BUTTON_HOME";
         avatar_buttons["Toggle mouselook"]       = "BUTTON_START";
@@ -1979,7 +1949,7 @@ namespace
     // avatarButtonBridge(), except the one-shot commands in avatarMiscButtonBridge()
     // (below), which are non-flag actions carried via AgentActions::mMiscActionBits
     // and processed by LLAgent::applyExternalActions.
-    // TODO: implement "Interact" action.
+    // S24 WONTFIX (no benefit) : there is no "Interact" action; world interaction uses "Toggle mouse cursor".
     struct AxisActionEffect { U32 posFlag; U32 negFlag; };
 
     const std::map<std::string, AxisActionEffect>& avatarAxisBridge()
@@ -2011,9 +1981,7 @@ namespace
             { "Turn right",      AGENT_CONTROL_YAW_NEG },
             { "Look up",         AGENT_CONTROL_PITCH_POS },
             { "Look down",       AGENT_CONTROL_PITCH_NEG },
-            // HACK bits consumed by LLAgent::applyExternalActions for toggles.
-            //{ "Toggle fly",      AGENT_CONTROL_FLY },          // HACK
-            //{ "Toggle flycam",   AGENT_CONTROL_NUDGE_AT_NEG }, // HACK
+            // S24 NOTE : "Toggle fly" and "Toggle flycam" are one-shot actions in avatarMiscButtonBridge(), not held control bits.
             /*
             // Real protocol bits: LLAgent::applyExternalActions gates these on
             // avatar state (only sits down when standing on the ground, only stands
@@ -3066,8 +3034,7 @@ void LLGameControllerManager::getFlycamInputs(std::vector<F32>& inputs, U32& mis
         dof[it->second.channel] += it->second.polarity * signed_value;
     }
 
-    // TODO: avoid repetitive button_bridge.find() by building
-    // the index translation once and then just iterating over the indicies.
+    // S24 WONTFIX (no benefit) : only pressed buttons are looked up, in a very small map.
 
     // Button-driven flycam motion: each pressed button contributes full
     // deflection to its channel, every frame it's held (flycamButtonBridge()).
@@ -3522,7 +3489,7 @@ std::string LLGameControl::stringFromAction(const ActionType actionType, const U
 
 std::string LLGameControl::controllerInputStringFromAction(const ActionType actionType, const U8 action)
 {
-    //TODO map to recent controller
+    //S24 WONTFIX (no benefit) : the names are generic (button_south, axis_left) and apply to any controller.
     return stringFromAction(actionType, action);
 }
 
@@ -4515,8 +4482,8 @@ void LLGameControl::setDeviceOptions(const std::string& guid, const Options& opt
 
 static bool mapLocalStringToTypeAndIndex(const std::string control, LLGameControl::InputChannel::Type& cType, U8& cIndex)
 {
-    // HACK: needs proper method to map strings to Input Types and Indexes
-    for(U8 i = 0;i < 8;i++)
+    // S24 FIX : limits come from the channel enums, the axis loop accepted 8 where there are 6.
+    for(U8 i = 0;i < LLGameControl::NUM_AXES;i++)
     {
         if(control == ("AXIS_" + std::to_string((U32)i)))
         {
@@ -4526,7 +4493,7 @@ static bool mapLocalStringToTypeAndIndex(const std::string control, LLGameContro
         }
     }
 
-    for(U8 i = 0;i < 32;i++)
+    for(U8 i = 0;i < LLGameControl::NUM_BUTTONS;i++)
     {
         if(control == ("BUTTON_" + std::to_string((U32)i)))
         {
@@ -4535,7 +4502,6 @@ static bool mapLocalStringToTypeAndIndex(const std::string control, LLGameContro
             return true;
         }
     }
-    // /HACK
     return false;
 }
 

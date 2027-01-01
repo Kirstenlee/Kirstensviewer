@@ -81,8 +81,7 @@ public:
 
     virtual void draw();
 
-    //*TODO REMOVE, why a dup of getFromID?
-    const LLUUID&   messageID() const { return mFromID;}
+    // S24 FIX : removed messageID(), a second name for getFromID().
 private:
     LLUUID          mFromID;    // agent id or object id
     std::string     mFromName;

@@ -93,7 +93,6 @@ set(llui_SOURCE_FILES
     llresizebar.cpp
     llresizehandle.cpp
     llresmgr.cpp
-    llrngwriter.cpp
     llscrollbar.cpp
     llscrollcontainer.cpp
     llscrollingpanellist.cpp
@@ -130,7 +129,6 @@ set(llui_SOURCE_FILES
     lluictrlfactory.cpp
     lluistring.cpp
     lluiusage.cpp
-    llundo.cpp
     llurlaction.cpp
     llurlentry.cpp
     llurlmatch.cpp
@@ -217,7 +215,6 @@ set(llui_HEADER_FILES
     llresizebar.h
     llresizehandle.h
     llresmgr.h
-    llrngwriter.h
     llsearchablecontrol.h
     llsearcheditor.h 
     llscrollbar.h
@@ -258,7 +255,6 @@ set(llui_HEADER_FILES
     lluicolor.h
     lluistring.h
     lluiusage.h
-    llundo.h
     llurlaction.h
     llurlentry.h
     llurlmatch.h

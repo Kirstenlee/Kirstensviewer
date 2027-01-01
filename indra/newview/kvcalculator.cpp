@@ -910,8 +910,10 @@ private:
     LLRect mConvArea;
     LLRect mTapeArea;
     S32 mConvScroll = 0;
+    S32 mConvScrollMax = 0;
     S32 mConvContentW = 0;
     S32 mTapeScroll = 0;
+    S32 mTapeScrollMax = 0;
     S32 mHiddenRowsH = 0;
     bool mRowsShown = true;
     S32 mTapeRowsH = 0;
@@ -1137,7 +1139,8 @@ void KVCalcView::draw()
             total += w + 6;
         }
         mConvContentW = total - 6;
-        mConvScroll = std::clamp(mConvScroll, 0, std::max(0, mConvContentW - mConvArea.getWidth()));
+        mConvScrollMax = std::max(0, mConvContentW - mConvArea.getWidth());
+        mConvScroll = std::clamp(mConvScroll, 0, mConvScrollMax);
         if (mConvContentW > mConvArea.getWidth())
         {
             addText(mText, kvtr("scroll for more"), sm, W - kPad - 2, y - 1, kMute, DXFont::RIGHT);
@@ -1248,7 +1251,8 @@ void KVCalcView::draw()
         const std::vector<KVFloaterCalculator::TapeLine>& tape = calc->tape();
         const S32 row_h = lh + 8;
         const S32 content_h = (S32)tape.size() * row_h;
-        mTapeScroll = std::clamp(mTapeScroll, 0, std::max(0, content_h - mTapeArea.getHeight()));
+        mTapeScrollMax = std::max(0, content_h - mTapeArea.getHeight());
+        mTapeScroll = std::clamp(mTapeScroll, 0, mTapeScrollMax);
 
         LLLocalClipRect tape_clip(mTapeArea);
         if (tape.empty())
@@ -1349,12 +1353,12 @@ bool KVCalcView::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
     if (mConvArea.getWidth() > 0 && mConvArea.pointInRect(x, y))
     {
-        mConvScroll = std::max(0, mConvScroll + clicks * 48);
+        mConvScroll = std::clamp(mConvScroll + clicks * 48, 0, mConvScrollMax);
         return true;
     }
     if (mTapeArea.getWidth() > 0 && mTapeArea.pointInRect(x, y))
     {
-        mTapeScroll = std::max(0, mTapeScroll + clicks * 32);
+        mTapeScroll = std::clamp(mTapeScroll + clicks * 32, 0, mTapeScrollMax);
         return true;
     }
     return false;

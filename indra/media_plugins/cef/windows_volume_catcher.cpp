@@ -39,17 +39,13 @@ class VolumeCatcherImpl : public LLSingleton<VolumeCatcherImpl>
 public:
 
 	void setVolume(F32 volume);
-	void setPan(F32 pan);
 	
 private:
 	F32 	mVolume;
-	F32 	mPan;
-	bool mSystemIsVistaOrHigher;
 };
 
 VolumeCatcherImpl::VolumeCatcherImpl()
-:	mVolume(1.0f),			// default volume is max
-	mPan(0.f)				// default pan is centered
+:	mVolume(1.0f)			// default volume is max
 {
 }
 
@@ -61,17 +57,11 @@ void VolumeCatcherImpl::setVolume(F32 volume)
 {
 	mVolume = volume;
 
-	// set both left/right to same volume
-	// TODO: use pan value to set independently
+	// S24 FIX : both channels take the same volume; the unused pan setter is removed.
 	DWORD left_channel = (DWORD)(mVolume * 65535.0f);
 	DWORD right_channel = (DWORD)(mVolume * 65535.0f);
 	DWORD hw_volume = left_channel << 16 | right_channel;
 	::waveOutSetVolume(NULL, hw_volume);
-}
-
-void VolumeCatcherImpl::setPan(F32 pan)
-{	// remember pan for calculating individual channel levels later
-	mPan = pan;
 }
 
 /////////////////////////////////////////////////////
@@ -89,11 +79,6 @@ VolumeCatcher::~VolumeCatcher()
 void VolumeCatcher::setVolume(F32 volume)
 {
 	pimpl->setVolume(volume);
-}
-
-void VolumeCatcher::setPan(F32 pan)
-{
-	pimpl->setPan(pan);
 }
 
 void VolumeCatcher::pump()

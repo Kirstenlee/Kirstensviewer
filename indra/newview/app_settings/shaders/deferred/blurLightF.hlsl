@@ -59,6 +59,15 @@ uniform float4x4 inv_proj;
 uniform float3 kern[4];
 uniform float kern_scale;
 
+// S24 : temporal resolve, second (vertical) pass only. calcAmbientOcclusion()'s noise is screen
+// locked, so last frame's value is blended into the AO channel (green); shadows pass through.
+// The history is held to the range of this frame's accepted samples, or it trails behind movers.
+Texture2D historyMap : register(t8);
+SamplerState historyMapSampler : register(s8);
+uniform float temporal_weight; // history share; 0 in the first pass
+uniform float4x4 inv_modelview_delta;
+uniform float4x4 last_projection_matrix;
+
 float4 getPosition(float2 pos_screen);
 float4 getNorm(float2 pos_screen);
 
@@ -77,6 +86,8 @@ float4 main(PSInput IN) : SV_Target
 
     float2 defined_weight = kern[0].xy;
     float4 col = float4(defined_weight.xyxx * ccol);
+    float ao_min = ccol.g;
+    float ao_max = ccol.g;
 
     float pointplanedist_tolerance_pow2 = pos.z * pos.z * 0.00005;
 
@@ -109,8 +120,11 @@ float4 main(PSInput IN) : SV_Target
         float3 sampnorm = getNorm(samptc).xyz;
         if (d * d <= pointplanedist_tolerance_pow2 && dot(norm.xyz, sampnorm) > 0.0)
         {
-            col += lightMap.Sample(lightMapSampler, float2(samptc.x, 1.0 - samptc.y)) * k[i].xyxx;
+            float4 s = lightMap.Sample(lightMapSampler, float2(samptc.x, 1.0 - samptc.y));
+            col += s * k[i].xyxx;
             defined_weight += k[i].xy;
+            ao_min = min(ao_min, s.g);
+            ao_max = max(ao_max, s.g);
         }
     }
 
@@ -127,11 +141,30 @@ float4 main(PSInput IN) : SV_Target
         float3 sampnorm = getNorm(samptc).xyz;
         if (d * d <= pointplanedist_tolerance_pow2 && dot(norm.xyz, sampnorm) > 0.0)
         {
-            col += lightMap.Sample(lightMapSampler, float2(samptc.x, 1.0 - samptc.y)) * k[j].xyxx;
+            float4 s = lightMap.Sample(lightMapSampler, float2(samptc.x, 1.0 - samptc.y));
+            col += s * k[j].xyxx;
             defined_weight += k[j].xy;
+            ao_min = min(ao_min, s.g);
+            ao_max = max(ao_max, s.g);
         }
     }
 
     col /= float4(defined_weight.xyxx);
+
+    if (temporal_weight > 0.0)
+    {
+        // where this surface was on screen last frame
+        float4 clip_last = mul(last_projection_matrix, mul(inv_modelview_delta, float4(pos, 1.0)));
+        if (clip_last.w > 0.0)
+        {
+            float2 uv_last = (clip_last.xy / clip_last.w) * 0.5 + 0.5;
+            if (all(uv_last >= 0.0) && all(uv_last <= 1.0))
+            {
+                float history = historyMap.SampleLevel(historyMapSampler, float2(uv_last.x, 1.0 - uv_last.y), 0).g;
+                col.g = lerp(col.g, clamp(history, ao_min, ao_max), temporal_weight);
+            }
+        }
+    }
+
     return max(col, float4(0, 0, 0, 0));
 }

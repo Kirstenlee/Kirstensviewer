@@ -687,8 +687,7 @@ void LLScreenChannel::showToastsBottom()
 
 		if( !toast->getVisible() )
 		{
-			// HACK
-			// EXT-2653: it is necessary to prevent overlapping for secondary showed toasts
+			// S24 WONTFIX (by design) : show a hidden toast here, or secondary toasts overlap (EXT-2653).
             toast->setVisible(true);
 		}		
 		if(!toast->hasFocus())
@@ -834,8 +833,7 @@ void LLScreenChannel::showToastsTop()
 
 		if (!toast->getVisible())
 		{
-			// HACK
-			// EXT-2653: it is necessary to prevent overlapping for secondary showed toasts
+			// S24 WONTFIX (by design) : show a hidden toast here, or secondary toasts overlap (EXT-2653).
             toast->setVisible(true);
 		}		
 		if (!toast->hasFocus())
@@ -922,12 +920,6 @@ F32 LLScreenChannel::getHeightRatio()
 		ratio = 1.0f;
 	}
 	return ratio;
-}
-
-//--------------------------------------------------------------------------
-void LLScreenChannel::updateStartUpString(S32 num)
-{
-	// *TODO: update string if notifications are arriving while the StartUp toast is on a screen
 }
 
 //--------------------------------------------------------------------------

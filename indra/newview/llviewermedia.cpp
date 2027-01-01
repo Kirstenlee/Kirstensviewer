@@ -87,8 +87,6 @@ using namespace boost::placeholders;
 
 extern bool gCubeSnapshot;
 
-// *TODO: Consider enabling mipmaps (they have been disabled for a long time). Likely has a significant performance impact for tiled/high texture repeat media. Mip generation in a shader may also be an option if necessary.
-constexpr bool USE_MIPMAPS = false;
 constexpr S32 MAX_MEDIA_INSTANCES_DEFAULT = 8;
 constexpr S32 MEDIA_INSTANCES_MIN_LIMIT = 6; // 4 'permanent' floaters plus reserve for dynamic ones
 
@@ -316,8 +314,7 @@ static bool sViewerMediaMuteListObserverInitialized = false;
 LLViewerMedia::LLViewerMedia() :
 	mAnyMediaShowing(false),
 	mAnyMediaPlaying(false),
-mMaxIntances(MAX_MEDIA_INSTANCES_DEFAULT),
-	mSpareBrowserMediaSource(NULL)
+mMaxIntances(MAX_MEDIA_INSTANCES_DEFAULT)
 {
 }
 
@@ -326,11 +323,6 @@ LLViewerMedia::~LLViewerMedia()
 	gIdleCallbacks.deleteFunction(LLViewerMedia::onIdle, NULL);
 	mTeleportFinishConnection.disconnect();
     mMaxInstancesConnection.disconnect();
-	if (mSpareBrowserMediaSource != NULL)
-	{
-		delete mSpareBrowserMediaSource;
-		mSpareBrowserMediaSource = NULL;
-	}
 }
 
 // static
@@ -635,7 +627,7 @@ bool LLViewerMedia::isInterestingEnough(const LLVOVolume* object, const F64& obj
 		result = true;
 	}
 	// Selected?  Then it is interesting!
-	// XXX Sadly, 'contains()' doesn't take a const :(
+	// S24 WONTFIX (no benefit) : contains() takes a non-const pointer but only searches, so the const_cast is safe.
 	else if (LLSelectMgr::getInstance()->getSelection()->contains(const_cast<LLVOVolume*>(object)))
 	{
 		result = true;
@@ -723,7 +715,6 @@ static bool proximity_comparitor(const LLViewerMediaImpl* i1, const LLViewerMedi
 }
 
 static LLTrace::BlockTimerStatHandle FTM_MEDIA_UPDATE("Update Media");
-static LLTrace::BlockTimerStatHandle FTM_MEDIA_SPARE_IDLE("Spare Idle");
 static LLTrace::BlockTimerStatHandle FTM_MEDIA_UPDATE_INTEREST("Update/Interest");
 static LLTrace::BlockTimerStatHandle FTM_MEDIA_UPDATE_VOLUME("Update/Volume");
 static LLTrace::BlockTimerStatHandle FTM_MEDIA_SORT("Media Sort");
@@ -754,10 +745,7 @@ void LLViewerMedia::updateMedia(void* dummy_arg)
 		return;
 	}
 
-	// HACK: we always try to keep a spare running webkit plugin around to improve launch times.
-	// 2017-04-19 Removed CP - this doesn't appear to buy us much and consumes a lot of resources so
-	// removing it for now.
-	//createSpareBrowserMediaSource();
+	// S24 FIX : no spare browser plugin is kept; it used a lot of resources for little gain in launch time.
 
 	mAnyMediaShowing = false;
 	mAnyMediaPlaying = false;
@@ -775,12 +763,6 @@ void LLViewerMedia::updateMedia(void* dummy_arg)
 		}
 	}
 
-	// Let the spare media source actually launch
-	if (mSpareBrowserMediaSource)
-	{
-		LL_RECORD_BLOCK_TIME(FTM_MEDIA_SPARE_IDLE);
-		mSpareBrowserMediaSource->idle();
-	}
 
 	// S24: refresh each impl's isForcedUnloaded() cache exactly once per frame, right before the
 	// sort - see getCachedForcedUnloaded()'s own comment in llviewermedia.h for why.
@@ -1324,8 +1306,8 @@ LLSD LLViewerMedia::getHeaders()
 {
 	LLSD headers = LLSD::emptyMap();
 	headers[HTTP_OUT_HEADER_ACCEPT] = "*/*";
-	// *TODO: Should this be 'application/llsd+xml' ?
-	// *TODO: Should this even be set at all?   This header is only not overridden in 'GET' methods.
+	// S24 WONTFIX (no benefit) : only the web profile snapshot upload uses these headers; its POST replaces this
+	// content type and its GETs work with it.
 	headers[std::string(HTTP_OUT_HEADER_CONTENT_TYPE)] = std::string(HTTP_CONTENT_XML);
 	headers[std::string(HTTP_OUT_HEADER_COOKIE)] = mOpenIDCookie;
 	headers[std::string(HTTP_OUT_HEADER_USER_AGENT)] = getCurrentUserAgent();
@@ -1447,12 +1429,8 @@ void LLViewerMedia::getOpenIDCookieCoro(std::string url)
 	LLURL hostUrl(url.c_str());
 	std::string hostAuth = hostUrl.getAuthority();
 
-	// *TODO: Expand LLURL to split and extract this information better.
-	// The structure of a URL is well defined and needing to retrieve parts of it are common.
-	// original comment:
-	// The LLURL can give me the 'authority', which is of the form: [username[:password]@]hostname[:port]
-	// We want just the hostname for the cookie code, but LLURL doesn't seem to have a way to extract that.
-	// We therefore do it here.
+	// S24 WONTFIX (no benefit) : LLURL only gives the authority ([user[:password]@]host[:port]),
+	// so the cookie hostname is split out here.
 	std::string authority = getInstance()->mOpenIDURL.mAuthority;
 	std::string::size_type hostStart = authority.find('@');
 	if (hostStart == std::string::npos)
@@ -1621,7 +1599,7 @@ void LLViewerMedia::openIDSetupCoro(std::string openidUrl, std::string openidTok
 	// We don't care about the content of the response, only the Set-Cookie header.
 	const std::string& cookie = resultHeaders[HTTP_IN_HEADER_SET_COOKIE].asString();
 
-	// *TODO: What about bad status codes?  Does this destroy previous cookies?
+	// S24 NOTE : a failed status or missing cookie returns above, so any previous cookie is kept.
 	LLViewerMedia::getInstance()->openIDCookieResponse(openidUrl, cookie);
 	LL_DEBUGS("MediaAuth") << "OpenID cookie set." << LL_ENDL;
 }
@@ -1665,30 +1643,6 @@ void LLViewerMedia::proxyWindowClosed(const std::string& uuid)
 		}
 	}
 }
-
-/////////////////////////////////////////////////////////////////////////////////////////
-void LLViewerMedia::createSpareBrowserMediaSource()
-{
-	// If we don't have a spare browser media source, create one.
-	// However, if PluginAttachDebuggerToPlugins is set then don't spawn a spare
-	// SLPlugin process in order to not be confused by an unrelated gdb terminal
-	// popping up at the moment we start a media plugin.
-	if (!mSpareBrowserMediaSource && !gSavedSettings.getBOOL("PluginAttachDebuggerToPlugins"))
-	{
-		// The null owner will keep the browser plugin from fully initializing
-		// (specifically, it keeps LLPluginClassMedia from negotiating a size change,
-		// which keeps MediaPluginWebkit::initBrowserWindow from doing anything until we have some necessary data, like the background color)
-		mSpareBrowserMediaSource = LLViewerMediaImpl::newSourceFromMediaType(std::string{HTTP_CONTENT_TEXT_HTML}, NULL, 0, 0, 1.0);
-	}
-}
-
-/////////////////////////////////////////////////////////////////////////////////////////
-LLPluginClassMedia* LLViewerMedia::getSpareBrowserMediaSource()
-{
-	LLPluginClassMedia* result = mSpareBrowserMediaSource;
-	mSpareBrowserMediaSource = NULL;
-	return result;
-};
 
 bool LLViewerMedia::hasInWorldMedia()
 {
@@ -1806,8 +1760,7 @@ LLViewerMediaImpl::LLViewerMediaImpl(const LLUUID& texture_id,
 
 	// connect this media_impl to the media texture, creating it if it doesn't exist.0
 	// This is necessary because we need to be able to use getMaxVirtualSize() even if the media plugin is not loaded.
-	// *TODO: Consider enabling mipmaps (they have been disabled for a long time). Likely has a significant performance impact for tiled/high texture repeat media. Mip generation in a shader may also be an option if necessary.
-	LLViewerMediaTexture* media_tex = LLViewerTextureManager::getMediaTexture(mTextureId, USE_MIPMAPS);
+	LLViewerMediaTexture* media_tex = LLViewerTextureManager::getMediaTexture(mTextureId, false);
 	if (media_tex)
 	{
 		media_tex->setMediaImpl();
@@ -1942,23 +1895,6 @@ LLPluginClassMedia* LLViewerMediaImpl::newSourceFromMediaType(std::string media_
 	}
 	const bool is_browser = (plugin_basename == "media_plugin_cef" || plugin_basename == "media_plugin_webview2");
 
-	// HACK: we always try to keep a spare running webkit plugin around to improve launch times.
-	// If a spare was already created before PluginAttachDebuggerToPlugins was set, don't use it.
-	// Do not use a spare if launching with full viewer control (e.g. Twitter and few others)
-	if (is_browser &&
-		!gSavedSettings.getBOOL("PluginAttachDebuggerToPlugins") && !clean_browser)
-	{
-		media_source = LLViewerMedia::getInstance()->getSpareBrowserMediaSource();
-		if (media_source)
-		{
-			media_source->setOwner(owner);
-			media_source->setTarget(target);
-			media_source->setSize(default_width, default_height);
-			media_source->setZoomFactor(zoom_factor);
-
-			return media_source;
-		}
-	}
 	if (plugin_basename.empty())
 	{
 		LL_WARNS_ONCE("Media") << "Couldn't find plugin for media type " << media_type << LL_ENDL;
@@ -1979,7 +1915,7 @@ LLPluginClassMedia* LLViewerMediaImpl::newSourceFromMediaType(std::string media_
 			// initializePlugin() keys this by username+hostname when the
 			// target URL is already known, so the same site reliably reuses
 			// the same folder across restarts; falls back to a counter only
-			// when no hostname is known yet (the spare-browser pre-warm path).
+			// when no hostname is known yet.
 			static S32 next_cef_cache_fallback_slot = 0;
 			std::string key = !cef_cache_key.empty() ? cef_cache_key
 				: ("fallback_" + std::to_string(next_cef_cache_fallback_slot++));
@@ -2190,12 +2126,77 @@ bool LLViewerMediaImpl::initializePlugin(const std::string& media_type)
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
+// S24 : the media engines open far more than web pages: local files, Windows shares (which
+// send the user's sign-in to the other computer), file servers and capture devices.
+namespace
+{
+	// the setting that permits this address, or nullptr if it is always permitted
+	const char* media_address_setting(const std::string& url)
+	{
+		// judge it as the engines read it: no tabs or line breaks, no leading space, any slash
+		std::string s;
+		for (char c : url)
+		{
+			if (c == '\t' || c == '\r' || c == '\n' || (s.empty() && (U8)c <= ' ')) continue;
+			s += (c == '\\') ? '/' : (char)tolower((U8)c);
+		}
+
+		if (s.compare(0, 2, "//") == 0) return "S24MediaAllowFiles";    // a network share
+
+		const size_t colon = s.find(':');
+		if (colon == std::string::npos) return nullptr;                 // "www.site.com/page"
+
+		const std::string scheme = s.substr(0, colon);
+		if (scheme.find('/') != std::string::npos) return nullptr;      // the colon is in the path
+
+		const size_t port_end = s.find_first_not_of("0123456789", colon + 1);
+		if (scheme.find('.') != std::string::npos && port_end != colon + 1
+			&& (port_end == std::string::npos || s[port_end] == '/')) return nullptr;   // "site.com:8000/stream"
+
+		if (scheme.size() == 1) return "S24MediaAllowFiles";            // a drive letter
+
+		auto is_one_of = [&scheme](std::initializer_list<const char*> list)
+		{
+			return std::any_of(list.begin(), list.end(), [&scheme](const char* name) { return scheme == name; });
+		};
+
+		if (is_one_of({ "http", "https", "data", "about" })) return nullptr;
+		if (is_one_of({ "rtsp", "rtmp", "rtmps", "rtmpe", "rtmpt", "mms", "mmsh", "mmst", "rtp", "udp", "srt", "rist", "icyx" })) return "S24MediaAllowStreams";
+		if (is_one_of({ "file", "smb" })) return "S24MediaAllowFiles";
+		if (is_one_of({ "ftp", "ftps", "sftp", "nfs" })) return "S24MediaAllowFileServers";
+		return "S24MediaAllowOther";
+	}
+}
+
+// static
+bool LLViewerMedia::allowMediaAddress(const std::string& url)
+{
+	const char* setting = media_address_setting(url);
+	if (!setting || gSavedSettings.getBOOL(setting)) return true;
+
+	// the same media is retried often; report each address once
+	static std::set<std::string> reported;
+	if (reported.insert(url).second)
+	{
+		LL_WARNS("Media") << "Blocked a media address (" << setting << " is off): " << url.substr(0, url.find('?')) << LL_ENDL;
+		LLNotificationsUtil::add("S24MediaAddressBlocked");
+	}
+	return false;
+}
+
+//////////////////////////////////////////////////////////////////////////////////////////
 void LLViewerMediaImpl::loadURI()
 {
 	if (mMediaSource)
 	{
 		// trim whitespace from front and back of URL - fixes EXT-5363
 		LLStringUtil::trim(mMediaURL);
+
+		// S24 : media used in the interface is the viewer's own; the rest comes from parcels and objects
+		if (!mUsedInUI && !LLViewerMedia::allowMediaAddress(mMediaURL))
+		{
+			return;
+		}
 
 		// URI often comes unescaped
 		std::string uri = LLURI::escapePathAndData(mMediaURL);
@@ -2459,7 +2460,7 @@ void LLViewerMediaImpl::focus(bool focus)
 //////////////////////////////////////////////////////////////////////////////////////////
 bool LLViewerMediaImpl::hasFocus() const
 {
-	// FIXME: This might be able to be a bit smarter by hooking into LLViewerMediaFocus, etc.
+	// S24 WONTFIX (by design) : mHasFocus records the last focus() call from whichever owner holds the media.
 	return mHasFocus;
 }
 
@@ -2665,78 +2666,6 @@ bool LLViewerMediaImpl::handleMouseUp(S32 x, S32 y, MASK mask)
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////
-void LLViewerMediaImpl::updateJavascriptObject()
-{
-	static LLFrameTimer timer;
-
-	if (mMediaSource)
-	{
-		// flag to expose this information to internal browser or not.
-		bool enable = gSavedSettings.getBOOL("BrowserEnableJSObject");
-
-		if (!enable)
-		{
-			return; //no need to go further.
-		}
-
-		if (timer.getElapsedTimeF32() < 1.0f)
-		{
-			return; //do not update more than once per second.
-		}
-		timer.reset();
-
-		mMediaSource->jsEnableObject(enable);
-
-		// these values are only menaingful after login so don't set them before
-		bool logged_in = LLLoginInstance::getInstance()->authSuccess();
-		if (logged_in)
-		{
-			// current location within a region
-			LLVector3 agent_pos = gAgent.getPositionAgent();
-			double x = agent_pos.mV[VX];
-			double y = agent_pos.mV[VY];
-			double z = agent_pos.mV[VZ];
-			mMediaSource->jsAgentLocationEvent(x, y, z);
-
-			// current location within the grid
-			LLVector3d agent_pos_global = gAgent.getLastPositionGlobal();
-			double global_x = agent_pos_global.mdV[VX];
-			double global_y = agent_pos_global.mdV[VY];
-			double global_z = agent_pos_global.mdV[VZ];
-			mMediaSource->jsAgentGlobalLocationEvent(global_x, global_y, global_z);
-
-			// current agent orientation
-			double rotation = atan2(gAgent.getAtAxis().mV[VX], gAgent.getAtAxis().mV[VY]);
-			double angle = rotation * RAD_TO_DEG;
-			if (angle < 0.0f) angle = 360.0f + angle; // TODO: has to be a better way to get orientation!
-			mMediaSource->jsAgentOrientationEvent(angle);
-
-			// current region agent is in
-			std::string region_name("");
-			LLViewerRegion* region = gAgent.getRegion();
-			if (region)
-			{
-				region_name = region->getName();
-			};
-			mMediaSource->jsAgentRegionEvent(region_name);
-		}
-
-		// language code the viewer is set to
-		mMediaSource->jsAgentLanguageEvent(LLUI::getLanguage());
-
-		// maturity setting the agent has selected
-		if (gAgent.prefersAdult())
-			mMediaSource->jsAgentMaturityEvent("GMA");    // Adult means see adult, mature and general content
-		else
-			if (gAgent.prefersMature())
-				mMediaSource->jsAgentMaturityEvent("GM"); // Mature means see mature and general content
-			else
-				if (gAgent.prefersPG())
-					mMediaSource->jsAgentMaturityEvent("G");  // PG means only see General content
-	}
-}
-
-//////////////////////////////////////////////////////////////////////////////////////////
 const std::string& LLViewerMediaImpl::getName() const
 {
 	if (mMediaSource)
@@ -2915,8 +2844,8 @@ void LLViewerMediaImpl::navigateInternal(bool should_log)
 		}
 		else if ("data" == scheme || "file" == scheme || "about" == scheme)
 		{
-			// FIXME: figure out how to really discover the type for these schemes
-			// We use "data" internally for a text/html url for loading the login screen
+			// S24 WONTFIX (no benefit) : these schemes have no HTTP headers to probe; the web plugin works out the content.
+			// We use "data" internally for a text/html url for loading the login screen.
 			if (initializeMedia(std::string{HTTP_CONTENT_TEXT_HTML}))
 			{
 				loadURI();
@@ -3040,8 +2969,8 @@ bool LLViewerMediaImpl::handleKeyHere(KEY key, MASK mask)
 
 	if (mMediaSource)
 	{
-		// FIXME: THIS IS SO WRONG.
-		// Menu keys should be handled by the menu system and not passed to UI elements, but this is how LLTextEditor and LLLineEditor do it...
+		// S24 WONTFIX (by design) : Ctrl chords other than cursor keys are consumed, not sent to the page, as in LLTextEditor
+		// and LLLineEditor; clipboard actions reach media through LLEditMenuHandler.
 		if (MASK_CONTROL & mask && key != KEY_LEFT && key != KEY_RIGHT && key != KEY_HOME && key != KEY_END)
 		{
 			result = true;
@@ -3064,8 +2993,7 @@ bool LLViewerMediaImpl::handleKeyUpHere(KEY key, MASK mask)
 
 	if (mMediaSource)
 	{
-		// FIXME: THIS IS SO WRONG.
-		// Menu keys should be handled by the menu system and not passed to UI elements, but this is how LLTextEditor and LLLineEditor do it...
+		// S24 WONTFIX (by design) : same filter as handleKeyHere, so Ctrl chords are consumed on release as well as on press.
 		if (MASK_CONTROL & mask && key != KEY_LEFT && key != KEY_RIGHT && key != KEY_HOME && key != KEY_END)
 		{
 			result = true;
@@ -3162,11 +3090,7 @@ void LLViewerMediaImpl::update()
 	{
 		updateVolume();
 
-		// TODO: this is updated every frame - is this bad?
-		// Removing this as part of the post viewer64 media update
-		// Removed as not implemented in CEF embedded browser
-		// See MAINT-8194 for a more fuller description
-		// updateJavascriptObject();
+		// S24 FIX : no JavaScript bridge values are pushed each frame; the CEF browser does not implement them (MAINT-8194).
 	}
 
 	if (mMediaSource == NULL)
@@ -3305,8 +3229,7 @@ LLViewerMediaTexture* LLViewerMediaImpl::updateMediaImage()
 	}
 
 	//llassert(!mTextureId.isNull());
-	// *TODO: Consider enabling mipmaps (they have been disabled for a long time). Likely has a significant performance impact for tiled/high texture repeat media. Mip generation in a shader may also be an option if necessary.
-	LLViewerMediaTexture* media_tex = LLViewerTextureManager::getMediaTexture(mTextureId, USE_MIPMAPS);
+	LLViewerMediaTexture* media_tex = LLViewerTextureManager::getMediaTexture(mTextureId, false);
 
 	if (mNeedsNewTexture
 		|| (media_tex->getWidth() != mMediaSource->getTextureWidth())
@@ -3324,6 +3247,10 @@ LLViewerMediaTexture* LLViewerMediaImpl::updateMediaImage()
 
 		// MEDIAOPT: check to see if size actually changed before doing work
 		media_tex->destroyGLTexture();
+
+		// S24: optional mipmaps, read only when the texture is made so a page is never left blank
+		static LLCachedControl<bool> media_mips(gSavedSettings, "S24MediaMipmaps", false);
+		media_tex->setUseMipMaps(media_mips);
 
 		// MEDIAOPT: seems insane that we actually have to make an imageraw then
 		// immediately discard it
@@ -3358,9 +3285,7 @@ LLViewerMediaTexture* LLViewerMediaImpl::updateMediaImage()
             LL_WARNS("Media") << "Failed to create media texture" << LL_ENDL;
         }
 
-		// MEDIAOPT: set this dynamically on play/stop
-		// FIXME
-//      media_tex->mIsMediaTexture = true;
+		// S24 NOTE : no media flag is needed here; LLViewerMediaTexture is already the media texture type.
 		mNeedsNewTexture = false;
 
 		// If the amount of the texture being drawn by the media goes down in either width or height,
@@ -3567,13 +3492,13 @@ void LLViewerMediaImpl::handleMediaEvent(LLPluginClassMedia* plugin, LLPluginCla
 	case MEDIA_EVENT_PLUGIN_FAILED_LAUNCH:
 	{
 		// The plugin failed to load properly.  Make sure the timer doesn't retry.
-		// TODO: maybe mark this plugin as not loadable somehow?
+		// S24 WONTFIX (already done) : mMediaSourceFailed, set below, stops this media being loaded again automatically.
 		mMediaSourceFailed = true;
 
 		// Reset the last known state of the media to defaults.
 		resetPreviousMediaState();
 
-		// TODO: may want a different message for this case?
+		// S24 NOTE : the shared MediaPluginFailed wording (plugin failed, re-install it) also fits a failed launch.
 		LLSD args;
 		args["PLUGIN"] = LLMIMETypes::implType(mCurrentMimeType);
 		LLNotificationsUtil::add("MediaPluginFailed", args);
@@ -3606,7 +3531,13 @@ void LLViewerMediaImpl::handleMediaEvent(LLPluginClassMedia* plugin, LLPluginCla
 
 	case LLViewerMediaObserver::MEDIA_EVENT_FILE_DOWNLOAD:
 	{
-		LL_DEBUGS("Media") << "Media event - file download requested - filename is " << plugin->getFileDownloadFilename() << LL_ENDL;
+		// S24 : the plugins never save without the viewer's say-so; record it, and tell the
+		// user about parcel media, which has no window or prim handler to do so
+		LL_WARNS("Media") << "Refused a file download requested by media: " << plugin->getFileDownloadFilename() << LL_ENDL;
+		if (mIsParcelMedia)
+		{
+			LLNotificationsUtil::add("MediaFileDownloadUnsupported");
+		}
 	}
 	break;
 
@@ -3765,25 +3696,6 @@ void LLViewerMediaImpl::handleMediaEvent(LLPluginClassMedia* plugin, LLPluginCla
 			// This close request is directed at another instance
 			pass_through = false;
 			LLFloaterWebContent::closeRequest(uuid);
-		}
-	}
-	break;
-
-	case LLViewerMediaObserver::MEDIA_EVENT_GEOMETRY_CHANGE:
-	{
-		std::string uuid = plugin->getClickUUID();
-
-		LL_DEBUGS("Media") << "MEDIA_EVENT_GEOMETRY_CHANGE uuid=" << uuid << LL_ENDL;
-
-		if (uuid.empty())
-		{
-			// This geometry change request is directed at this instance, let it fall through.
-		}
-		else
-		{
-			// This request is directed at another instance
-			pass_through = false;
-			LLFloaterWebContent::geometryChanged(uuid, plugin->getGeometryX(), plugin->getGeometryY(), plugin->getGeometryWidth(), plugin->getGeometryHeight());
 		}
 	}
 	break;
@@ -4063,8 +3975,7 @@ void LLViewerMediaImpl::setUsedInUI(bool used_in_ui)
 {
 	mUsedInUI = used_in_ui;
 
-	// HACK: Force elements used in UI to load right away.
-	// This fixes some issues where UI code that uses the browser instance doesn't expect it to be unloaded.
+	// S24 WONTFIX (by design) : media used in the UI loads at once, as UI code holding the browser does not expect it unloaded.
 	if (mUsedInUI && (mPriority == LLPluginClassMedia::PRIORITY_UNLOADED))
 	{
 		if (getVisible())

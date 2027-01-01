@@ -75,8 +75,7 @@ public:
 
     virtual void            onMouseCaptureLost();
 
-    bool            hasGrabOffset()  { return true; }   // HACK
-    LLVector3       getGrabOffset(S32 x, S32 y);        // HACK
+    // S24 FIX : removed hasGrabOffset() and getGrabOffset(); neither was called and the latter had no definition.
 
     // Capture the mouse and start grabbing.
     bool            handleObjectHit(const LLPickInfo& info);

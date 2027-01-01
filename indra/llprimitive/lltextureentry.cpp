@@ -762,20 +762,7 @@ void LLTextureEntry::mergeIntoMediaData(const LLSD& media_fields)
     mMediaEntry->mergeFromLLSD(media_fields);
 }
 
-//static
-std::string LLTextureEntry::touchMediaVersionString(const std::string &in_version, const LLUUID &agent_id)
-{
-    // XXX TODO: make media version string binary (base64-encoded?)
-    // Media "URL" is a representation of a version and the last-touched agent
-    // x-mv:nnnnn/agent-id
-    // where "nnnnn" is version number
-    // *NOTE: not the most efficient code in the world...
-    U32 current_version = getVersionFromMediaVersionString(in_version) + 1;
-    const size_t MAX_VERSION_LEN = 10; // 2^32 fits in 10 decimal digits
-    char buf[MAX_VERSION_LEN+1];
-    snprintf(buf, (int)MAX_VERSION_LEN+1, "%0*u", (int)MAX_VERSION_LEN, current_version);  // added int cast to fix warning/breakage on mac.
-    return MEDIA_VERSION_STRING_PREFIX + buf + "/" + agent_id.asString();
-}
+// S24 FIX : removed touchMediaVersionString(), which had no callers.
 
 //static
 U32 LLTextureEntry::getVersionFromMediaVersionString(const std::string &version_string)

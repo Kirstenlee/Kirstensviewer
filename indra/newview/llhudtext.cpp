@@ -150,28 +150,9 @@ void LLHUDText::renderText()
 
     mOffsetY = lltrunc(mHeight * ((mVertAlignment == ALIGN_VERT_CENTER) ? 0.5f : 1.f));
 
-    // *TODO: make this a per-text setting
-    static LLCachedControl<F32> bubble_opacity(gSavedSettings, "ChatBubbleOpacity");
-    static LLUIColor nametag_bg_color = LLUIColorTable::instance().getColor("ObjectBubbleColor");
-    LLColor4 bg_color = nametag_bg_color;
-    bg_color.setAlpha(bubble_opacity * alpha_factor);
+    // S24 FIX : removed an unused bubble background colour.
 
-    const S32 border_height = 16;
-    const S32 border_width = 16;
-
-    // *TODO move this into helper function
-    F32 border_scale = 1.f;
-
-    if (border_height * 2 > mHeight)
-    {
-        border_scale = (F32)mHeight / ((F32)border_height * 2.f);
-    }
-    if (border_width * 2 > mWidth)
-    {
-        border_scale = llmin(border_scale, (F32)mWidth / ((F32)border_width * 2.f));
-    }
-
-    // scale screen size of borders down
+    // S24 FIX : removed an unused border scale calculation.
     //RN: for now, text on hud objects is never occluded
 
     LLVector3 x_pixel_vec;
@@ -545,10 +526,9 @@ void LLHUDText::updateSize()
     width += HORIZONTAL_PADDING;
     height += VERTICAL_PADDING;
 
-    // *TODO: Could do some sort of timer-based resize logic here
-    F32 u = 1.f;
-    mWidth = llmax(width, lerp(mWidth, (F32)width, u));
-    mHeight = llmax(height, lerp(mHeight, (F32)height, u));
+    // S24 FIX : removed a lerp with a factor of 1; the text takes its new size at once.
+    mWidth = width;
+    mHeight = height;
 }
 
 void LLHUDText::updateAll()

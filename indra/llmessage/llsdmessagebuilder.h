@@ -84,8 +84,7 @@ public:
 
     virtual void clearMessage();
 
-    // TODO: babbage: remove this horror.
-    virtual void setBuilt(bool b);
+    // S24 FIX : removed the unused setBuilt() override.
 
     virtual S32 getMessageSize();
     virtual const char* getMessageName() const;

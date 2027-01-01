@@ -30,4 +30,5 @@
 	<menu_item_call label="Kup" name="Buy..." />
 	<menu_item_call label="Skasuj" name="Delete" />
 	<menu_item_call label="Blokuj właściciela cząsteczek" name="Mute Particle" />
-<menu_item_call name="Dump XML" label="Zrzuć XML" /><menu_item_call name="EditGLTFMaterial" label="Edytuj materiał PBR" /><menu_item_call name="Take combined" label="Weź jako jeden przedmiot" /><menu_item_call name="Take Copy combined" label="Weź kopię jako jeden przedmiot" /><menu_item_call name="Take Separate" label="Weź jako osobne przedmioty" /><menu_item_call name="Take Copy Separate" label="Weź kopie jako osobne przedmioty" /><menu_item_call name="Reset Skeleton" label="Zresetuj szkielet" /></context_menu>
+<menu_item_call name="Dump XML" label="Zrzuć XML" /><menu_item_call name="EditGLTFMaterial" label="Edytuj materiał PBR" /><menu_item_call name="Take combined" label="Weź jako jeden przedmiot" /><menu_item_call name="Take Copy combined" label="Weź kopię jako jeden przedmiot" /><menu_item_call name="Take Separate" label="Weź jako osobne przedmioty" /><menu_item_call name="Take Copy Separate" label="Weź kopie jako osobne przedmioty" /><menu_item_call name="Reset Skeleton" label="Zresetuj szkielet" />	<menu_item_call label="Zapisz jako plik mesh..." name="Object Save Mesh" />
+</context_menu>

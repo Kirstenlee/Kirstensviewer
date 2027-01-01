@@ -1,14 +1,6 @@
 <panel
- border="true"
- top="30"
- follows="left|top|right|bottom"
- height="533"
  label="Classifieds"
- left="1"
- left_delta="68"
- mouse_opaque="false"
- name="panel_dir_classified"
- width="778">
+ name="panel_dir_classified" border="false" mouse_opaque="false" follows="all" layout="topleft" left="0" top="0" width="944" height="600">
     <string name="searching_text">
         Searching...
     </string>
@@ -18,31 +10,21 @@
     <text
      bg_visible="false"
      border_visible="false"
-     top="8"
-     layout="topleft"
-     follows="left|top"
      font="SansSerif"
      h_pad="0"
      halign="left"
-     height="16"
-     left="5"
      mouse_opaque="true"
      name="find"
-     v_pad="0"
-     width="150">
+     v_pad="0" visible="false"
+     layout="topleft" left="8" top="8" width="150" height="16" follows="left|top">
         Enter search terms:
     </text>
     <combo_box
      allow_text_entry="false"
-     top_delta="0"
-     left="525"
-     layout="topleft"
-     follows="right|top"
-     height="18"
      max_chars="20"
      mouse_opaque="true"
      name="Category"
-     width="128">
+     layout="topleft" left="8" top="36" width="170" height="22" follows="left|top">
         <combo_item name="AnyCategory" value="0" label="Any Category"/>
         <combo_item name="Shopping" value="1" label="Shopping"/>
         <combo_item name="LandRental" value="2" label="Land Rental"/>
@@ -55,114 +37,70 @@
         <combo_item name="Personal" value="9" label="Personal"/>
      </combo_box>
     <check_box
-     left_pad="5"
      control_name="ShowPGClassifieds"
-     follows="right|top"
-     layout="topleft"
      font="SansSerifSmall"
-     height="16"
      initial_value="true"
      label=""
      mouse_opaque="true"
      name="incpg"
-     width="15" />
+     layout="topleft" left="188" top="39" width="15" height="16" follows="left|top" />
     <icon
-     follows="right|top"
-     height="16"
-     top_delta="-1"
      image_name="Parcel_PG_Dark"
      tool_tip="General"
-     layout="topleft"
-     left_pad="2"
      name="rating_icon_general"
-     width="16"/>
+     layout="topleft" left="206" top="39" width="16" height="16" follows="left|top" />
     <check_box
-     left_pad="4"
-     top_delta="1"
-     layout="topleft"
      control_name="ShowMatureClassifieds"
-     follows="right|top"
      font="SansSerifSmall"
-     height="16"
      initial_value="true"
      label=""
      mouse_opaque="true"
      name="incmature"
-     width="15" />
+     layout="topleft" left="232" top="39" width="15" height="16" follows="left|top" />
     <icon
-     follows="right|top"
-     height="16"
-     top_delta="-1"
      image_name="Parcel_M_Dark"
      tool_tip="Moderate"
-     layout="topleft"
-     left_pad="2"
      name="rating_icon_moderate"
-     width="16"/>
+     layout="topleft" left="250" top="39" width="16" height="16" follows="left|top" />
     <check_box
-     left_pad="4"
-     top_delta="1"
-     layout="topleft"
      control_name="ShowAdultClassifieds"
-     follows="right|top"
      font="SansSerifSmall"
-     height="16"
      initial_value="false"
      label=""
      mouse_opaque="true"
      name="incadult"
-     width="15" />
+     layout="topleft" left="276" top="39" width="15" height="16" follows="left|top" />
     <icon
-     follows="right|top"
-     height="16"
-     top_delta="-1"
      image_name="Parcel_R_Dark"
      tool_tip="Adult"
-     layout="topleft"
-     left_pad="2"
      name="rating_icon_adult"
-     width="16"/>
+     layout="topleft" left="294" top="39" width="16" height="16" follows="left|top" />
     <line_editor
      bevel_style="in"
      border_style="line"
      border_thickness="1"
-     top_pad="3"
-     follows="left|right|top"
-     layout="topleft"
      font="SansSerif"
-     height="18"
-     left="5"
      max_length="63"
      mouse_opaque="true"
      name="name"
-     width="650" />
+     layout="topleft" left="8" top="8" width="376" height="22" follows="left|top|right" />
     <button
-     follows="right|top"
-     layout="topleft"
      font="SansSerif"
      halign="center"
-     height="20"
      label="Search"
-     top_delta="0"
-     left_pad="5"
      mouse_opaque="true"
      name="Search"
-     width="105" />
+     layout="topleft" left="390" top="8" width="92" height="22" follows="top|right" />
     <scroll_list
      background_visible="true"
-     layout="topleft"
-     top_pad="3"
      column_padding="0"
      draw_border="true"
      draw_heading="true"
-     follows="left|top|right|bottom"
-     height="450"
-     left="5"
      mouse_opaque="true"
      multi_select="false"
      name="results"
      search_column="2"
-     width="336">
+     layout="topleft" left="8" top="64" width="474" height="506" follows="left|top|right|bottom">
         <column label="" name="icon" width="24" />
         <column label="" name="type" width="-1" />
         <column label="Name" name="name" width="225" />
@@ -171,45 +109,19 @@
     <text
      bg_visible="false"
      border_visible="false"
-     bottom_delta="-20"
-     follows="left|bottom"
      font="SansSerifSmall"
      h_pad="0"
      halign="left"
-     height="16"
-     left="4"
      mouse_opaque="true"
      name="result_text"
      v_pad="0"
-     width="80" />
+     layout="topleft" left="8" top="578" width="300" height="16" follows="left|bottom" />
     <button
-     image_overlay="Arrow_Left_Off"
-     image_disabled="PushButton_Disabled"
-     image_disabled_selected="PushButton_Disabled"
-     image_selected="PushButton_Selected"
-     image_unselected="PushButton_Off"
-     chrome="true"
-     hover_glow_amount="0.15"
      tool_tip="Previous page"
-     follows="right|bottom"
-     height="22"
-     right="305"
-     bottom="-533"
-     name="prev_btn"
-     width="32" />
+     name="prev_btn"  label="&lt;"
+     layout="topleft" left="414" top="574" width="32" height="22" follows="right|bottom" />
     <button
-     image_overlay="Arrow_Right_Off"
-     image_disabled="PushButton_Disabled"
-     image_disabled_selected="PushButton_Disabled"
-     image_selected="PushButton_Selected"
-     image_unselected="PushButton_Off"
-     chrome="true"
      tool_tip="Next page"
-     follows="right|bottom"
-     height="22"
-     layout="topleft"
-     left_pad="5"
-     name="next_btn"
-     top_delta="0"
-     width="32"/>
+     name="next_btn" label="&gt;"
+     layout="topleft" left="450" top="574" width="32" height="22" follows="right|bottom" />
 </panel>

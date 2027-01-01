@@ -970,11 +970,7 @@ LLTexLayer::~LLTexLayer()
 
 }
 
-void LLTexLayer::asLLSD(LLSD& sd) const
-{
-    // *TODO: Finish
-    sd["id"] = getUUID();
-}
+// S24 FIX : removed asLLSD(), an unfinished serialiser with no callers.
 
 //-----------------------------------------------------------------------------
 // setInfo
@@ -1022,8 +1018,7 @@ void LLTexLayer::calculateTexLayerColor(const param_color_list_t &param_list, LL
 
 bool LLTexLayer::render(S32 x, S32 y, S32 width, S32 height, DXRenderTarget* bound_target)
 {
-    // *TODO: Is this correct?
-    //gPipeline.disableLights();
+    // S24 NOTE : no lighting state to clear here; D3D11 has no fixed-function lighting and layers are composited in 2D.
 
     LLColor4 net_color;
     bool color_specified = findNetColor(&net_color);
@@ -1480,7 +1475,8 @@ void LLTexLayer::addAlphaMask(U8 *data, S32 originX, S32 originY, S32 width, S32
     {
         LLColor4 net_color;
         findNetColor( &net_color );
-        // TODO: eliminate need for layer morph mask valid flag
+        // S24 WONTFIX (no benefit) : the flag also drives isMorphValid() for avatar morph updates; removing it means
+        // restructuring mask updates for no visible gain.
         invalidateMorphMasks();
         const bool force_render = false;
         renderMorphMasks(originX, originY, width, height, net_color, bound_target, force_render);

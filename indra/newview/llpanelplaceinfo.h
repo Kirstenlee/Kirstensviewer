@@ -45,6 +45,10 @@ class LLTextureCtrl;
 class LLViewerRegion;
 class LLViewerInventoryCategory;
 
+// parcel info reply flags
+constexpr U8 PARCEL_INFO_MATURE = 0x1;
+constexpr U8 PARCEL_INFO_ADULT  = 0x2;
+
 class LLPanelPlaceInfo : public LLPanel, LLRemoteParcelInfoObserver
 {
 public:

@@ -13348,5 +13348,24 @@ Press Log In when you are ready.
      yestext="OK"/>
   </notification>
 
+  <notification
+   icon="notifytip.tga"
+   name="S24MediaAddressBlocked"
+   type="notifytip">
+A parcel or object asked to open a kind of address you have not allowed, so it was blocked. You can change this in Preferences, Privacy, Media addresses.
+   <unique/>
+  </notification>
+
+  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="With textures"
+     notext="Shapes only"
+     canceltext="Cancel"/>
+  </notification>
 </notifications>
 

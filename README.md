@@ -1,15 +1,15 @@
 
-# Kirstens Viewer S24(9): a third-party Second Life viewer for Windows with native DirectX 11
+# Kirstens Viewer S24.9: a third-party Second Life viewer for Windows with native DirectX 11
 
-**Kirstens Viewer S24(9), codename Eldr, SVN Snapshot Build 5166, is an independent, open-source Second Life viewer for Windows, developed by Kirstenlee Cinquetti, with a native DirectX 11 renderer, a redesigned interface in 12 additional languages and optional RLVa support. It is not affiliated with or endorsed by Linden Lab.**
+**Kirstens Viewer S24.9, codename Eldr, Beta Build 5374, is an independent, open-source Second Life viewer for Windows, developed by Kirstenlee Cinquetti, with a native DirectX 11 renderer, a redesigned interface in 12 additional languages and optional RLVa support. It is not affiliated with or endorsed by Linden Lab.**
 
-> **This is a development snapshot, not a release.** It is work in progress on the way to S24(9). The latest release is S24(8) Hradr, Build 5001.
+> 🧪 **S24.9 Beta is the current release** (version 27.1). It is feature rich, but as a Beta rough edges may remain. Bugs? Use **Help, Report Bug** in the viewer.
 
 ---
 
 <p align="center">
-     <img src="https://img.shields.io/badge/snapshot-S24(9)-blueviolet.svg" alt="S24(9) Snapshot">
-     <img src="https://img.shields.io/badge/build-5166-green.svg" alt="Build 5166">
+     <img src="https://img.shields.io/badge/beta-S24.9-blueviolet.svg" alt="S24.9 Beta">
+     <img src="https://img.shields.io/badge/build-5374-green.svg" alt="Build 5374">
      <img src="https://img.shields.io/badge/platform-Windows-blue.svg" alt="Platform">
      <img src="https://img.shields.io/badge/standard-C%2B%2B23-orange.svg" alt="C++23">
      <img src="https://img.shields.io/badge/renderer-DirectX%2011-9cf.svg" alt="DirectX 11">
@@ -23,7 +23,21 @@ Kirstens Viewer is a maintained fork of the official Second Life Viewer. It prio
 
 ---
 
-## 🆕 New in S24(9): Build 5001 to 5166
+## 🆕 New in S24.9 Beta: Build 5001 to 5374
+
+#### 🎬 Film and machinima (new)
+
+- **Lip sync for mesh heads**, driven by voice, microphone or computer sound, with vowel and consonant shapes and its own settings window.
+- **Green screen mode** with green, blue, own colour, login scene and three animated backdrops: space station, inside the computer and code fall.
+- **Timecode overlay** with slate and clapper, and **OBS Studio recording control** with timecode follow and take file names.
+- **Smooth Animation**, animation speed and slow motion controls, even in long sessions.
+
+#### 📸 Snapshots
+
+- **True high resolution snapshots**, with reflections kept and large shots cropped, not stretched.
+- **3D snapshots** as anaglyph or side by side.
+- **EXR + PNG** saving, Lanczos downscaling, a **Raw pixels** switch and a faster preview for large shots.
+- **360 snapshots** save to your snapshot folder or Pictures.
 
 #### 🎨 A native DirectX 11 renderer
 
@@ -32,6 +46,11 @@ Kirstens Viewer is a maintained fork of the official Second Life Viewer. It prio
 - **Experimental GPU JPEG 2000 texture decode** (OpenCL), off by default, in KVTweaks, feeding BC7 straight from graphics memory.
 - **Automatic alpha masking** analyses textures and draws cut-outs as masks, and clicks pass through transparent parts of textures.
 - A restructured DirectX layer: render code split, renamed and cleared of OpenGL leftovers.
+- **Steadier sun shadows** while the camera moves or turns.
+- Better **ambient occlusion**, depth of field through see-through hair, and an SSAO strength slider that now works.
+- Projector and local lights no longer vanish with shadows off or the camera outside their reach.
+- Your head shows in mirrors while in mouselook, and fewer shader recompiles when settings change.
+- Many **sky, water and environment** fixes: altitude skies, experiences, parcels and saved personal environments.
 
 #### 🪟 A rebuilt interface
 
@@ -42,6 +61,9 @@ Kirstens Viewer is a maintained fork of the official Second Life Viewer. It prio
 - **Top bar islands:** the 3D world runs behind a see-through menu strip.
 - **One Environment window** for sky and water editing, quick lighting, the day cycle timeline and applying to parcel or region, with import, export and pop-out.
 - A new Eldr login screen with an ember grid and new music. **Dutch** added.
+- Themes **Aero24** (default), **Marine**, **Dazzle** and **Midnight**, with themed window buttons.
+- Redesigned **Search** and **About Land** windows.
+- A fourth interface sound theme, **Musical**, made from violin and marimba notes.
 
 #### ⚡ Performance
 
@@ -49,14 +71,37 @@ Kirstens Viewer is a maintained fork of the official Second Life Viewer. It prio
 - A better **BC7 compression queue:** superseded jobs are cancelled, the largest textures go first, memory is capped and quitting no longer waits on the backlog.
 - Objects no longer pop in and out while the camera moves, and terrain no longer flickers while zooming.
 - Fixed a crash in transparent object sorting, linksets lost from the object cache, and many smaller faults across water, sky, terrain, grass, trees, particles, sound and networking.
+- **Text is drawn in batches** instead of one letter at a time.
+- Chat spam no longer drops the frame rate.
 
 #### 🧰 Tools and personal touches
 
-- **360 snapshots** save to your snapshot folder or Pictures.
+- **Save as mesh file:** export your own prim linksets as a Collada mesh for upload, with texture alignment and lower detail files.
+- **Reload Avatar**, and missing attachments in crowds are asked for again.
+- **Auto height** in hover height keeps footwear on the floor.
+- Optional **mipmaps for web and video media**; music streams no longer start with a burst at full volume.
+- Per-axis **game controller response curves** and many controller fixes.
 - Adjustable grass height in S24 Engine.
 - Texture console shows GPU-decoded and RAM-cached textures.
 - Your own lighting, sky and water are kept after a relog.
 - Avatar limit sliders keep their saved values.
+
+#### 🛠️ Stability and safety
+
+- A thorough hardening pass over **login, quitting, crash reporting and caches**, and thread safety fixes for avatars and animation.
+- Stricter checks on meshes, materials, animations and object data from the network.
+- Web media can no longer start downloads or other outside actions, and you choose which address types parcel and object media may open.
+- **Voice** retries, logouts and dropped calls reworked.
+- A second viewer leaves your shared cache alone.
+
+#### 🔄 Fixes from Linden Lab
+
+- A large set of **upstream fixes** backported and adapted for DirectX 11: crashes, inventory, voice, groups, materials, terrain, mirrors, ground sit and GLB uploads.
+
+#### 📦 Under the hood
+
+- **FMOD Studio 2.04.01**, freshly rebuilt libraries and shader pack.
+- Plenty of dead code and unused files retired.
 
 ---
 
@@ -106,7 +151,7 @@ the public RLVa API specification, with thanks to Marine Kelley and Kitty Barnet
 - **Off by default.** Nothing a scripted object sends has any effect until you turn KRLV on.
 - **KRLV 1.3.0:** only your own objects, whitelisted objects and a nominated owner's objects are heard by default; a permission request that includes money (debit) is never accepted automatically; one `@` command syntax.
 - **163 commands in 17 categories**, with a few documented scope limits.
-- **KRLV Control**, redesigned for S24(8): opens only when your maturity preference is Adult, is PIN-locked (a deterrent on shared computers, not strong security) and re-locks automatically.
+- **KRLV Control**, redesigned for S24.8: opens only when your maturity preference is Adult, is PIN-locked (a deterrent on shared computers, not strong security) and re-locks automatically.
 - Owner notices, a safeword that clears every restriction, object whitelist and blacklist, signed state files with tamper warnings (tamper-evident, not tamper-proof), and auto-reply.
 
 ---
@@ -115,6 +160,7 @@ the public RLVa API specification, with thanks to Marine Kelley and Kitty Barnet
 ## ⬆️ Upgrading from an Earlier Version
 
 - **The old skins are gone.** Looks are now chosen as themes, in Preferences or Theme Studio.
+- **GLTF support is on by default**, and regions no longer change it.
 - The old Advanced Graphics window and the old environment editors have been removed.
 
 - New starting settings apply to new installations and factory resets, and are listed in the in-viewer guide. Settings you have saved are not changed.
@@ -173,10 +219,10 @@ false in Debug Settings.
 | 3075  | VETR     | S24.5   |
 | 3322  | LYSI     | S24.6   |
 | 3500  | MAGN     | S24.7   |
-| **5001** | **HRADR** | **S24(8) (current release)** |
-| 5166  | ELDR     | S24(9) SVN Snapshot |
+| 5001  | HRADR    | S24.8  |
+| **5374** | **ELDR** | **S24.9 Beta (current release)** |
 
-**Forked from Viewer Develop / 2026.5**
+**Forked from Second Life Viewer 26.5, with fixes up to 26.5.2 and Linden's December 2026 develop**
 
 ---
 

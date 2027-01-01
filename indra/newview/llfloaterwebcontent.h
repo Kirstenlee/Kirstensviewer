@@ -60,7 +60,6 @@ public:
                                 show_page_title,
                                 clean_browser,
                                 dev_mode;
-        Optional<LLRect>        preferred_media_size;
 
         _Params();
     };
@@ -74,8 +73,6 @@ public:
     static LLFloater* create(Params);
 
     static void closeRequest(const std::string &uuid);
-    static void geometryChanged(const std::string &uuid, S32 x, S32 y, S32 width, S32 height);
-    void geometryChanged(S32 x, S32 y, S32 width, S32 height);
 
     /* virtual */ bool postBuild();
     /* virtual */ void onOpen(const LLSD& key);

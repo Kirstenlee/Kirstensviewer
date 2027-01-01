@@ -137,6 +137,7 @@ private:
     S32 mLh = 12;
     S32 mBh = 14;
     S32 mScroll = 0;
+    S32 mScrollMax = 0;
     S32 mContentH = 0;
     S32 mListH = 0;
     LLRect mTrack;
@@ -318,7 +319,8 @@ void KVPopupsView::draw()
         for (S32 i : vis) { total += rowHeight(mEntries[i]); }
         mContentH = total + 8;
         mListH = list_rect.getHeight();
-        mScroll = std::clamp(mScroll, 0, std::max(0, mContentH - mListH));
+        mScrollMax = std::max(0, mContentH - mListH);
+        mScroll = std::clamp(mScroll, 0, mScrollMax);
         S32 y = list_rect.mTop + mScroll - 8;
         if (vis.empty())
         {
@@ -472,6 +474,6 @@ void KVPopupsView::onMouseLeave(S32 x, S32 y, MASK mask)
 
 bool KVPopupsView::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
-    mScroll = std::max(0, mScroll + clicks * 54);
+    mScroll = std::clamp(mScroll + clicks * 54, 0, mScrollMax);
     return true;
 }

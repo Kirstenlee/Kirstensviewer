@@ -327,9 +327,7 @@ void LLHUDRenderNotifier::updateNotificationHUD(hud_complexity_list_t complexity
         return;
     }
 
-    // TODO:
-    // Find a way to show message with list of issues, but without making it too large
-    // and intrusive.
+    // S24 NOTE : one warning is shown at a time (the worst object, else the total) rather than a long list of issues.
 
     LLHUDComplexity new_total_complexity;
     LLHUDComplexity report_complexity;
@@ -453,7 +451,7 @@ LLHUDRenderNotifier::EWarnLevel LLHUDRenderNotifier::getWarningType(const LLHUDC
         LL_DEBUGS("HUDdetail") << "HUD " << object_complexity.objectName << " contains too many textures: "
             << object_complexity.texturesCount << LL_ENDL;
 
-        return WARN_CRAMPED;
+        return WARN_TEXTURES;
     }
     else if (cmp_complexity.objectsCount < object_complexity.objectsCount
         && object_complexity.objectsCount > max_objects_count)
@@ -461,7 +459,7 @@ LLHUDRenderNotifier::EWarnLevel LLHUDRenderNotifier::getWarningType(const LLHUDC
         LL_DEBUGS("HUDdetail") << "HUD " << object_complexity.objectName << " contains too many objects: "
             << object_complexity.objectsCount << LL_ENDL;
 
-        return WARN_TEXTURES;
+        return WARN_CRAMPED;
     }
     return WARN_NONE;
 }

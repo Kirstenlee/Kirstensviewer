@@ -92,10 +92,7 @@ LLGestureMgr::~LLGestureMgr()
 }
 
 
-void LLGestureMgr::init()
-{
-    // TODO
-}
+// S24 FIX : no init step is needed; gestures are loaded when they are activated.
 
 void LLGestureMgr::changed(U32 mask)
 {
@@ -921,7 +918,7 @@ void LLGestureMgr::stepGesture(LLMultiGesture* gesture)
 
         // If we're waiting at the end, wait for all gestures to stop
         // playing.
-        // TODO: Wait for all sounds to complete as well.
+        // S24 WONTFIX (no benefit) : sounds are only triggered; there is no end event here to wait on.
         if (gesture->mWaitingAtEnd)
         {
             // Neither do we have any pending requests, nor are they

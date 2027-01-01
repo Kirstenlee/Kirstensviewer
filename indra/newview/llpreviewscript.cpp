@@ -98,8 +98,7 @@ const std::string HELP_LSL_PORTAL_TOPIC = "LSL_Portal";
 const std::string HELP_LUA_PORTAL_URL = "https://wiki.secondlife.com/wiki/Lua_Alpha";
 const std::string HELP_LUA_LIBRARY_URL = "https://luau.org/library";
 
-const std::string DEFAULT_SCRIPT_NAME = "New Script"; // *TODO:Translate?
-const std::string DEFAULT_SCRIPT_DESC = "(No Description)"; // *TODO:Translate?
+const std::string DEFAULT_SCRIPT_NAME = "New Script"; // S24 WONTFIX (no benefit) : fallback title only; matches the default script name
 
 // Description and header information
 const S32 MAX_HISTORY_COUNT = 10;
@@ -639,7 +638,7 @@ void LLScriptEdCore::processKeywords(bool luau_language)
 
 void LLScriptEdCore::initMenu()
 {
-    // *TODO: Skinning - make these callbacks data driven
+    // S24 WONTFIX (no benefit) : callbacks are bound in code; moving them into XML would change nothing for users.
     LLMenuItemCallGL* menuItem;
 
     menuItem = getChild<LLMenuItemCallGL>("Save");
@@ -1765,18 +1764,12 @@ void LLPreviewLSL::callbackLSLCompileFailed(const LLSD& compile_errors)
 
 void LLPreviewLSL::loadAsset()
 {
-    // *HACK: we poke into inventory to see if it's there, and if so,
-    // then it might be part of the inventory library. If it's in the
-    // library, then you can see the script, but not modify it.
+    // S24 FIX : removed a getItem() call whose result was discarded.
+    // An item outside the agent's own inventory tree is from the library: it can be viewed but not modified.
     const LLInventoryItem* item = gInventory.getItem(mItemUUID);
     bool is_library = item
         && !gInventory.isObjectDescendentOf(mItemUUID,
                                             gInventory.getRootFolderID());
-    if(!item)
-    {
-        // do the more generic search.
-        getItem();
-    }
     if(item)
     {
         bool is_copyable = gAgent.allowOperation(PERM_COPY,
@@ -2104,7 +2097,7 @@ void LLLiveLSLEditor::callbackLSLCompileFailed(const LLSD& compile_errors)
         std::string error_message = line->asString();
         LLStringUtil::stripNonprintable(error_message);
         row["columns"][0]["value"] = error_message;
-        // *TODO: change to "MONOSPACE" and change llfontgl.cpp?
+        // S24 WONTFIX (already done) : DXFont maps "OCRA" to the monospace font.
         row["columns"][0]["font"] = "OCRA";
         mScriptEd->mErrorList->addElement(row);
     }
@@ -2341,8 +2334,7 @@ void LLLiveLSLEditor::draw()
     }
     else if (!object)
     {
-        // HACK: Display this information in the title bar.
-        // Really ought to put in main window.
+        // S24 WONTFIX (no benefit) : the title bar is enough to report that the object is out of range.
         setTitle(LLTrans::getString("ObjectOutOfRange"));
         mRunningCheckbox->setEnabled(false);
         mScriptEd->mCompileTarget->setEnabled(false);

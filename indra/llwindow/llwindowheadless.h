@@ -41,12 +41,6 @@ public:
     /*virtual*/ bool maximize() override {return false;}
 	/*virtual*/ void minimize() override {}
 	/*virtual*/ void restore() override {}
-	// TODO: LLWindow::getFullscreen() is (intentionally?) NOT virtual.
-	// Apparently the coder of LLWindowHeadless didn't realize that. Is it a
-	// mistake to shadow the base-class method with an LLWindowHeadless
-	// override when called on the subclass, yet call the base-class method
-	// when indirecting through a polymorphic pointer or reference?
-    bool getFullscreen() {return false;}
     /*virtual*/ bool getPosition(LLCoordScreen *position) override {return false;}
     /*virtual*/ bool getSize(LLCoordScreen *size) override {return false;}
     /*virtual*/ bool getSize(LLCoordWindow *size) override {return false;}

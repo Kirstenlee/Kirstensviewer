@@ -419,7 +419,7 @@ void LLMaterialMgr::onGetResponse(bool success, const LLSD& content, const LLUUI
 {
 	if (!success)
 	{
-		// *TODO: is there any kind of error handling we can do here?
+		// S24 WONTFIX (no benefit) : the HTTP handler logs the cause; the pending mark lapses, so a later get() asks again.
 		LL_WARNS("Materials")<< "failed"<<LL_ENDL;
 		return;
 	}
@@ -543,7 +543,7 @@ void LLMaterialMgr::onPutResponse(bool success, const LLSD& content)
 {
 	if (!success)
 	{
-		// *TODO: is there any kind of error handling we can do here?
+		// S24 WONTFIX (no benefit) : the HTTP handler logs the cause; there is no retry, a later edit sends the material again.
 		LL_WARNS("Materials")<< "failed"<<LL_ENDL;
 		return;
 	}
@@ -565,27 +565,7 @@ void LLMaterialMgr::onPutResponse(bool success, const LLSD& content)
 	{
 		llassert(response_data.isArray());
 		LL_DEBUGS("Materials") << "response has "<< response_data.size() << " materials" << LL_ENDL;
-		for (LLSD::array_const_iterator faceIter = response_data.beginArray(); faceIter != response_data.endArray(); ++faceIter)
-		{
-#           ifdef SHOW_ASSERT                  // same condition that controls llassert()
-			const LLSD& face_data = *faceIter; // conditional to avoid unused variable warning
-#           endif
-			llassert(face_data.isMap());
-
-			llassert(face_data.has(MATERIALS_CAP_OBJECT_ID_FIELD));
-			llassert(face_data[MATERIALS_CAP_OBJECT_ID_FIELD].isInteger());
-			// U32 local_id = face_data[MATERIALS_CAP_OBJECT_ID_FIELD].asInteger();
-
-			llassert(face_data.has(MATERIALS_CAP_FACE_FIELD));
-			llassert(face_data[MATERIALS_CAP_FACE_FIELD].isInteger());
-			// S32 te = face_data[MATERIALS_CAP_FACE_FIELD].asInteger();
-
-			llassert(face_data.has(MATERIALS_CAP_MATERIAL_ID_FIELD));
-			llassert(face_data[MATERIALS_CAP_MATERIAL_ID_FIELD].isBinary());
-			// LLMaterialID material_id(face_data[MATERIALS_CAP_MATERIAL_ID_FIELD].asBinary());
-
-			// *TODO: do we really still need to process this?
-		}
+		// S24 FIX : removed a per face loop that only asserted on the reply; a put response needs no further processing.
 	}
 }
 
@@ -626,7 +606,7 @@ void LLMaterialMgr::processGetQueue()
     get_queue_t::iterator loopRegionQueue = mGetQueue.begin();
     while (mGetQueue.end() != loopRegionQueue)
     {
-        //* $TODO: This block is screaming to be turned into a coroutine.
+        // S24 WONTFIX (no benefit) : a coroutine rewrite of this idle-driven queue would change no behaviour.
         get_queue_t::iterator itRegionQueue = loopRegionQueue++;
 
         LLUUID region_id = itRegionQueue->first;
@@ -677,7 +657,7 @@ void LLMaterialMgr::processGetQueue()
 		if (materials.empty())
 		{
 			mGetQueue.erase(itRegionQueue);
-            // $TODO*: We may be able to issue a continue here.  Research.
+            // S24 WONTFIX (invalid) : materialsData already holds the dequeued ids and must still be posted below.
 		}
 		
 		std::string materialString = zip_llsd(materialsData);
@@ -762,11 +742,6 @@ void LLMaterialMgr::processGetAllQueueCoro(LLUUID regionId)
             LL_WARNS("Materials") << "Region with ID " << regionId << " is no longer valid." << LL_ENDL;
             return;
         }
-    }
-    else if (regionp->materialsCapThrottled())
-    {
-        // TODO:
-        // Figure out how to handle the throttle.
     }
 
     std::string capURL = regionp->getCapability(MATERIALS_CAPABILITY_NAME);

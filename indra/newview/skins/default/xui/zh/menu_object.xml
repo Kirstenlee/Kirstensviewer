@@ -30,4 +30,5 @@
 	<menu_item_call label="封鎖粒子所有人" name="Mute Particle" />
 	<menu_item_call label="傾印 XML" name="Dump XML" />
 	<menu_item_call label="重設骨架" name="Reset Skeleton" />
-<menu_item_call name="EditGLTFMaterial" label="編輯 PBR 材料" /><menu_item_call name="Take combined" label="取得為組合物件" /><menu_item_call name="Take Copy combined" label="取得副本為組合物件" /><menu_item_call name="Take Separate" label="分別取得各物件" /><menu_item_call name="Take Copy Separate" label="分別取得各物件副本" /></context_menu>
+<menu_item_call name="EditGLTFMaterial" label="編輯 PBR 材料" /><menu_item_call name="Take combined" label="取得為組合物件" /><menu_item_call name="Take Copy combined" label="取得副本為組合物件" /><menu_item_call name="Take Separate" label="分別取得各物件" /><menu_item_call name="Take Copy Separate" label="分別取得各物件副本" />	<menu_item_call label="另存為網格檔案..." name="Object Save Mesh" />
+</context_menu>

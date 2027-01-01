@@ -223,14 +223,13 @@ void LLPanelLandmarkInfo::processParcelInfo(const LLParcelData& parcel_data)
 {
     LLPanelPlaceInfo::processParcelInfo(parcel_data);
 
-    // HACK: Flag 0x2 == adult region,
-    // Flag 0x1 == mature region, otherwise assume PG
-    if (parcel_data.flags & 0x2)
+    // S24 FIX : named flags for the literal 0x2 and 0x1, otherwise assume PG
+    if (parcel_data.flags & PARCEL_INFO_ADULT)
     {
         mMaturityRatingIcon->setValue(icon_r);
         mMaturityRatingText->setText(LLViewerRegion::accessToString(SIM_ACCESS_ADULT));
     }
-    else if (parcel_data.flags & 0x1)
+    else if (parcel_data.flags & PARCEL_INFO_MATURE)
     {
         mMaturityRatingIcon->setValue(icon_m);
         mMaturityRatingText->setText(LLViewerRegion::accessToString(SIM_ACCESS_MATURE));
@@ -364,8 +363,8 @@ void LLPanelLandmarkInfo::toggleLandmarkEditMode(bool enabled)
         getChild<LLTextBox>("folder_label")->setVisible(enabled);
         getChild<LLButton>("edit_btn")->setVisible(!enabled);
 
-        // HACK: To change the text color in a text editor
-        // when it was enabled/disabled we set the text once again.
+        // S24 WONTFIX (no benefit) : text colour now follows getReadOnly() at draw time; re-setting the text is cheap
+        // and also returns the view to the top.
         mNotesEditor->setText(mNotesEditor->getText());
     }
 

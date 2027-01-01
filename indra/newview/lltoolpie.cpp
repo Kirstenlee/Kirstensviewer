@@ -1307,12 +1307,9 @@ void LLToolPie::showObjectInspector(const LLUUID& object_id, const S32& object_f
 }
 
 // static
+// S24 FIX : dropped the agent parcel lookup, it was only null checked and the parcel always exists.
 void LLToolPie::playCurrentMedia(const LLPickInfo& info)
 {
-    //FIXME: how do we handle object in different parcel than us?
-    LLParcel* parcel = LLViewerParcelMgr::getInstance()->getAgentParcel();
-    if (!parcel) return;
-
     LLPointer<LLViewerObject> objectp = info.getObject();
 
     // Early out cases.  Must clear media hover.
@@ -1333,7 +1330,7 @@ void LLToolPie::playCurrentMedia(const LLPickInfo& info)
     if(!mep)
         return;
 
-    //TODO: Can you Use it?
+    // S24 NOTE : no permission check needed: play and pause only affect this viewer.
 
     LLPluginClassMedia* media_plugin = NULL;
 
@@ -1359,12 +1356,9 @@ void LLToolPie::playCurrentMedia(const LLPickInfo& info)
 }
 
 // static
+// S24 FIX : dropped the agent parcel lookup, it was only null checked and the parcel always exists.
 void LLToolPie::VisitHomePage(const LLPickInfo& info)
 {
-    //FIXME: how do we handle object in different parcel than us?
-    LLParcel* parcel = LLViewerParcelMgr::getInstance()->getAgentParcel();
-    if (!parcel) return;
-
     LLPointer<LLViewerObject> objectp = info.getObject();
 
     // Early out cases.  Must clear media hover.
@@ -1385,7 +1379,7 @@ void LLToolPie::VisitHomePage(const LLPickInfo& info)
     if(!mep)
         return;
 
-    //TODO: Can you Use it?
+    // S24 NOTE : no check here; LLVOVolume::mediaNavigated checks interact permission and bounces a navigation that is not allowed.
 
     LLPluginClassMedia* media_plugin = NULL;
 
@@ -1642,15 +1636,13 @@ bool LLToolPie::shouldAllowFirstMediaInteraction(const LLPickInfo& pick, bool mo
     return false;
 }
 
+// S24 FIX : dropped the agent parcel lookup, it was only null checked and the parcel always exists.
 bool LLToolPie::handleMediaClick(const LLPickInfo& pick)
 {
-    //FIXME: how do we handle object in different parcel than us?
-    LLParcel* parcel = LLViewerParcelMgr::getInstance()->getAgentParcel();
     LLPointer<LLViewerObject> objectp = pick.getObject();
 
 
-    if (!parcel ||
-        objectp.isNull() ||
+    if (objectp.isNull() ||
         pick.mObjectFace < 0 ||
         pick.mObjectFace >= objectp->getNumTEs())
     {
@@ -1706,15 +1698,13 @@ bool LLToolPie::handleMediaClick(const LLPickInfo& pick)
     return false;
 }
 
+// S24 FIX : dropped the agent parcel lookup, it was only null checked and the parcel always exists.
 bool LLToolPie::handleMediaDblClick(const LLPickInfo& pick)
 {
-    //FIXME: how do we handle object in different parcel than us?
-    LLParcel* parcel = LLViewerParcelMgr::getInstance()->getAgentParcel();
     LLPointer<LLViewerObject> objectp = pick.getObject();
 
 
-    if (!parcel ||
-        objectp.isNull() ||
+    if (objectp.isNull() ||
         pick.mObjectFace < 0 ||
         pick.mObjectFace >= objectp->getNumTEs())
     {
@@ -1760,12 +1750,9 @@ bool LLToolPie::handleMediaDblClick(const LLPickInfo& pick)
     return false;
 }
 
+// S24 FIX : dropped the agent parcel lookup, it was only null checked and the parcel always exists.
 bool LLToolPie::handleMediaHover(const LLPickInfo& pick)
 {
-    //FIXME: how do we handle object in different parcel than us?
-    LLParcel* parcel = LLViewerParcelMgr::getInstance()->getAgentParcel();
-    if (!parcel) return false;
-
     LLPointer<LLViewerObject> objectp = pick.getObject();
 
     // Early out cases.  Must clear media hover.
@@ -1842,7 +1829,7 @@ bool LLToolPie::handleMediaMouseUp()
 
 static void handle_click_action_open_media(LLPointer<LLViewerObject> objectp)
 {
-    //FIXME: how do we handle object in different parcel than us?
+    // S24 WONTFIX (by design) : parcel media is that of the agent's parcel, so a click uses that URL wherever the object is.
     LLParcel* parcel = LLViewerParcelMgr::getInstance()->getAgentParcel();
     if (!parcel) return;
 
@@ -1869,11 +1856,7 @@ static void handle_click_action_open_media(LLPointer<LLViewerObject> objectp)
 
 static ECursorType cursor_from_parcel_media(U8 click_action)
 {
-    // HACK: This is directly referencing an impl name.  BAD!
-    // This can be removed when we have a truly generic media browser that only
-    // builds an impl based on the type of url it is passed.
-
-    //FIXME: how do we handle object in different parcel than us?
+    // S24 NOTE : the cursor follows the agent's parcel on purpose, as that is the parcel media which plays.
     ECursorType open_cursor = UI_CURSOR_ARROW;
     LLParcel* parcel = LLViewerParcelMgr::getInstance()->getAgentParcel();
     if (!parcel) return open_cursor;

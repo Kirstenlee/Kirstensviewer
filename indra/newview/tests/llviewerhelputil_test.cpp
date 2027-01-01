@@ -139,22 +139,22 @@ namespace tut
         subresult = LLViewerHelpUtil::buildHelpURL(topic);
         ensure_equals("simple substitution with url", subresult, "http://secondlife.com/Gaelic");
 
-        gHelpURL = "[XXX]";
+        gHelpURL = "[UNKNOWN]";
         subresult = LLViewerHelpUtil::buildHelpURL(topic);
-        ensure_equals("unknown substitution", subresult, "[XXX]");
+        ensure_equals("unknown substitution", subresult, "[UNKNOWN]");
 
         gHelpURL = "[LANGUAGE]/[LANGUAGE]";
         gLanguage = "Esperanto";
         subresult = LLViewerHelpUtil::buildHelpURL(topic);
         ensure_equals("multiple substitution", subresult, "Esperanto/Esperanto");
 
-        gHelpURL = "http://[CHANNEL]/[VERSION]/[LANGUAGE]/[OS]/[GRID]/[XXX]";
+        gHelpURL = "http://[CHANNEL]/[VERSION]/[LANGUAGE]/[OS]/[GRID]/[UNKNOWN]";
         gChannel = "Second Life Test";
         gVersion = "2.0";
         gLanguage = "gaelic";
         gOS = "AmigaOS 2.1";
         gGrid = "mysim";
         subresult = LLViewerHelpUtil::buildHelpURL(topic);
-        ensure_equals("complex substitution", subresult, "http://Second Life Test/2.0/gaelic/AmigaOS 2.1/mysim/[XXX]");
+        ensure_equals("complex substitution", subresult, "http://Second Life Test/2.0/gaelic/AmigaOS 2.1/mysim/[UNKNOWN]");
     }
 }

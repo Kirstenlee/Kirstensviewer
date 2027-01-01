@@ -3408,4 +3408,15 @@ Clique em Entrar quando quiser.
 <notification name="RenameGesture" label="Renomear gesto">Novo nome do gesto:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameLandmark" label="Renomear marco">Escolha um novo nome para [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameItem" label="Renomear item selecionado">
 Escolha um novo nome para:
 [NAME]
-<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification></notifications>
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Cancelar" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="Com texturas"
+     notext="Só formas"
+     canceltext="Cancelar"/>
+  </notification>
+</notifications>

@@ -79,8 +79,6 @@ class LLNameListCtrl
 :   public LLScrollListCtrl, public LLInstanceTracker<LLNameListCtrl>
 {
 public:
-    typedef boost::signals2::signal<void(bool)> namelist_complete_signal_t;
-
     typedef enum e_name_type
     {
         INDIVIDUAL,
@@ -201,8 +199,6 @@ private:
     avatar_name_cache_connection_map_t mAvatarNameCacheConnections;
     avatar_name_cache_connection_map_t mGroupNameCacheConnections;
 
-    S32 mPendingLookupsRemaining;
-    namelist_complete_signal_t mNameListCompleteSignal;
 
     std::string     mHoverIconName;
     e_name_type     mNameListType;
@@ -210,11 +206,6 @@ private:
     boost::signals2::signal<void(const LLUUID &)> mIconClickedSignal;
 
 public:
-    boost::signals2::connection setOnNameListCompleteCallback(std::function<void(bool)> onNameListCompleteCallback)
-    {
-        return mNameListCompleteSignal.connect(onNameListCompleteCallback);
-    }
-
     boost::signals2::connection setIconClickedCallback(std::function<void(const LLUUID&)> cb)
     {
         return mIconClickedSignal.connect(cb);

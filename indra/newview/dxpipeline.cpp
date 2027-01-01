@@ -1952,10 +1952,45 @@ void DXPipeline::applyGreenScreen(LLPipeline& pipeline, DXRenderTarget* src, DXR
     const bool scene = backdrop == 3 && gLoginBackdropProgram.isComplete();
     const LLColor3 color = backdrop == 1 ? LLColor3(0.f, 0.f, 1.f) : backdrop == 2 ? (LLColor3)own_color : LLColor3(0.f, 1.f, 0.f);
 
+    // 4 to 6 are the traced scenes: station, computer, code fall
+    const bool room = backdrop >= 4 && backdrop <= 6 && gGreenBackdropProgram.isComplete();
+
     dst->bindTarget();
     DXDepthTest depth(false, false);
 
-    if (scene)
+    if (room)
+    {
+        const LLViewerCamera& camera = *LLViewerCamera::getInstance();
+        const LLVector3 at = camera.getAtAxis();
+        const F32 yaw = atan2f(at.mV[VY], at.mV[VX]);
+
+        // the scene faces whichever way the camera looked when it was chosen
+        static F32 front = 0.f;
+        static U32 last_frame = 0;
+        static S32 last_backdrop = -1;
+        const U32 frame = LLFrameTimer::getFrameCount();
+        if (frame - last_frame > 1 || last_backdrop != backdrop) { front = yaw; }
+        last_frame = frame;
+        last_backdrop = backdrop;
+
+        F32 turn = front - yaw;
+        if (backdrop != 5) { turn = 0.6f * sinf(turn); }    // only the computer is built all the way round
+
+        static LLStaticHashedString view_param("view_param");
+        static LLStaticHashedString scene_param("scene_param");
+        const F32 focal = 1.25f * tanf(0.5236f) / tanf(camera.getView() * 0.5f);    // as designed at the default zoom, and follows it
+        gGreenBackdropProgram.bind();
+        gGreenBackdropProgram.uniform4f(view_param, turn, llclamp(asinf(llclamp(at.mV[VZ], -1.f, 1.f)), -0.35f, 0.25f),
+            focal, (F32)dst->getWidth() / (F32)llmax((S32)dst->getHeight(), 1));
+        gGreenBackdropProgram.uniform4f(scene_param, 40.f + (F32)fmod(LLTimer::getElapsedSeconds(), 3600.0), (F32)(backdrop - 4), 0.f, 0.f);
+        {
+            DXStateDisable blend(DX_BLEND);
+            pipeline.mScreenTriangleVB->setBuffer();
+            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
+        }
+        gGreenBackdropProgram.unbind();
+    }
+    else if (scene)
     {   // the login scene goes down first, as a full-screen UI quad, and the avatars are blended over it
         DXStateDisable blend(DX_BLEND);
         DXStateDisable cull(DX_CULL_FACE);
@@ -1994,10 +2029,10 @@ void DXPipeline::applyGreenScreen(LLPipeline& pipeline, DXRenderTarget* src, DXR
     gGreenScreenProgram.bindTexture(DXShaderLibrary::ALTERNATE_DIFFUSE_MAP, &pipeline.mRT->screen);
 
     static LLStaticHashedString key_color("key_color");
-    gGreenScreenProgram.uniform4f(key_color, color.mV[0], color.mV[1], color.mV[2], scene ? 0.f : 1.f);
+    gGreenScreenProgram.uniform4f(key_color, color.mV[0], color.mV[1], color.mV[2], scene || room ? 0.f : 1.f);
 
     pipeline.mScreenTriangleVB->setBuffer();
-    if (scene)
+    if (scene || room)
     {
         DXStateEnable blend(DX_BLEND);
         gDX.blendFunc(DXRender::BF_ONE, DXRender::BF_SOURCE_ALPHA);
@@ -2210,7 +2245,7 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
 
     // S24 : was a full-screen copy draw (bind+shader+setBuffer+drawArrays+flush)
     // of deferred_light_target into mSSAOHistory every frame, purely to
-    // preserve last frame's resolved lightmap for the temporal blend below -
+    // preserve last frame's resolved lightmap for the temporal blend in the blur -
     // a plain pointer swap does the same job with no GPU work at all.
     // Preconditions verified directly against the current code, not assumed:
     // neither target is in the RT bind stack here; both are allocated
@@ -2284,7 +2319,8 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
     // Purely additive; the underlying SSAO computation is untouched.
     if (DXPipeline::RenderDeferredSSAO && !gCubeSnapshot)
     {
-        screen_target->bindTarget();
+        // no depth attachment: the shader reads this same depth, and D3D11 will not bind it as both
+        screen_target->bindTarget(false);
         screen_target->clearColor(1.0f, 1.0f, 1.0f, 1.0f);
 
         DXPipeline::bindDeferredShader(pipeline, gDeferredBlurLightProgram);
@@ -2310,8 +2346,10 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
         static LLStaticHashedString sBlurDistFactor("dist_factor");
         static LLStaticHashedString sBlurKern("kern");
         static LLStaticHashedString sBlurKernScale("kern_scale");
+        static LLStaticHashedString sBlurTemporalWeight("temporal_weight");
 
         gDeferredBlurLightProgram.uniform2f(sBlurDelta, 1.f, 0.f);
+        gDeferredBlurLightProgram.uniform1f(sBlurTemporalWeight, 0.f);
         gDeferredBlurLightProgram.uniform1f(sBlurDistFactor, dist_factor);
         gDeferredBlurLightProgram.uniform3fv(sBlurKern, kern_length, gauss[0].mV);
         gDeferredBlurLightProgram.uniform1f(sBlurKernScale, blur_size * (kern_length / 2.f - 0.5f));
@@ -2328,12 +2366,27 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
 
         // Second (vertical) pass: read the horizontally-blurred result back
         // from screen_target, write the final blurred lightmap into
-        // deferred_light_target - matches GL's own ping-pong exactly.
+        // deferred_light_target, blending last frame's AO in on the way.
         DXPipeline::bindDeferredShader(pipeline, gDeferredBlurLightProgram, screen_target);
 
         deferred_light_target.bindTarget();
 
         gDeferredBlurLightProgram.uniform2f(sBlurDelta, 0.f, 1.f);
+
+        // a fixed share per frame, not time based: more history per second at low frame rates would flicker less
+        // but lag more
+        gDeferredBlurLightProgram.uniform1f(sBlurTemporalWeight, 0.85f);
+
+        S32 history_channel = gDeferredBlurLightProgram.enableTexture(DXShaderLibrary::DEFERRED_SSAO_HISTORY_MAP);
+        if (history_channel > -1)
+        {
+            gDX.getTexUnit(history_channel)->bind(&pipeline.mSSAOHistory);
+        }
+
+        const glm::mat4 inv_modelview_delta = glm::inverse(get_current_modelview() * glm::inverse(get_last_modelview()));
+        const glm::mat4 last_projection = get_last_projection();
+        gDeferredBlurLightProgram.uniformMatrix4fv(DXShaderLibrary::INVERSE_MODELVIEW_DELTA_MATRIX, 1, false, glm::value_ptr(inv_modelview_delta));
+        gDeferredBlurLightProgram.uniformMatrix4fv(DXShaderLibrary::LAST_PROJECTION_MATRIX, 1, false, glm::value_ptr(last_projection));
 
         {
             DXStateDisable   blend(DX_BLEND);
@@ -2343,64 +2396,6 @@ void DXPipeline::renderDeferredLighting(LLPipeline& pipeline)
         }
         deferred_light_target.flush();
         DXPipeline::unbindDeferredShader(pipeline, gDeferredBlurLightProgram);
-    }
-
-    // Temporal-resolve pass: reprojects mSSAOHistory (last frame's value)
-    // into this frame's screen space and blends it with the just-blurred
-    // deferred_light_target, then blits the result back so the soften pass
-    // below sees the final value. Reads depth as an SRV (getPosition() in
-    // temporalResolveSSAOF.hlsl), so - like the soften pass below -
-    // screen_target must be bound WITHOUT its shared depth attached
-    // (bindTarget(false)); binding it with depth hits the D3D11 OM/SRV
-    // hazard described in that pass's comment.
-    if (DXPipeline::RenderDeferredSSAO && !gCubeSnapshot)
-    {
-        screen_target->bindTarget(false);
-        screen_target->clear(true, false);
-
-        DXPipeline::bindDeferredShader(pipeline, gDeferredTemporalResolveSSAOProgram, &deferred_light_target);
-
-        S32 history_channel = gDeferredTemporalResolveSSAOProgram.enableTexture(DXShaderLibrary::DEFERRED_SSAO_HISTORY_MAP);
-        if (history_channel > -1)
-        {
-            gDX.getTexUnit(history_channel)->bind(&pipeline.mSSAOHistory);
-        }
-
-        // Uploaded manually rather than relying on bindDeferredShader()'s
-        // bindReflectionProbes() call for inv_modelview_delta -
-        // bindReflectionProbes() early-returns entirely when
-        // sReflectionProbesEnabled is false, which would leave this
-        // shader's inv_modelview_delta uninitialized whenever reflection
-        // probes are off. Same formula, computed independently so this
-        // pass never depends on that unrelated toggle.
-        {
-            glm::mat4 cur_modelview = get_current_modelview();
-            glm::mat4 last_modelview = get_last_modelview();
-            glm::mat4 inv_modelview_delta = glm::inverse(cur_modelview * glm::inverse(last_modelview));
-            glm::mat4 last_projection = get_last_projection();
-            gDeferredTemporalResolveSSAOProgram.uniformMatrix4fv(DXShaderLibrary::INVERSE_MODELVIEW_DELTA_MATRIX, 1, false, glm::value_ptr(inv_modelview_delta));
-            gDeferredTemporalResolveSSAOProgram.uniformMatrix4fv(DXShaderLibrary::LAST_PROJECTION_MATRIX, 1, false, glm::value_ptr(last_projection));
-        }
-
-        {
-            DXStateDisable   blend(DX_BLEND);
-            DXDepthTest depth(true, false, DX_ALWAYS);
-            DXStateDisable   cullface(DX_CULL_FACE);
-            pipeline.mScreenTriangleVB->setBuffer();
-            pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
-        }
-
-        screen_target->flush();
-        DXPipeline::unbindDeferredShader(pipeline, gDeferredTemporalResolveSSAOProgram);
-
-        // Blit the resolved result back into deferred_light_target so the
-        // soften pass below needs no changes.
-        deferred_light_target.bindTarget();
-        gCopyProgram.bind();
-        gDX.getTexUnit(0)->bind(screen_target);
-        pipeline.mScreenTriangleVB->setBuffer();
-        pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
-        deferred_light_target.flush();
     }
 
     // screen_target shares its depth buffer with deferredScreen, and this
@@ -8284,7 +8279,7 @@ bool DXPipeline::hasRenderType(const LLPipeline& pipeline, const U32 type)
 {
     // STORM-365 : LLViewerJointAttachment::setAttachmentVisibility() is setting type to 0 to actually mean "do not render"
     // We then need to test that value here and return false to prevent attachment to render (in mouselook for instance)
-    // TODO: reintroduce RENDER_TYPE_NONE in LLRenderTypeMask and initialize its mRenderTypeEnabled[RENDER_TYPE_NONE] to false explicitely
+    // S24 WONTFIX (no benefit) : type 0 is rejected explicitly below, so a RENDER_TYPE_NONE enum entry would change nothing.
     return (type == 0 ? false : pipeline.getRenderTypeEnabled()[type]);
 }
 
@@ -13043,7 +13038,6 @@ void DXPipeline::updateCull(LLPipeline& pipeline, LLCamera& camera, LLCullResult
     {
         gSky.mVOSkyp->mDrawable->setVisible(camera);
         sCull->pushDrawable(gSky.mVOSkyp->mDrawable);
-        gSky.updateCull();
     }
 
     if (!avatars_only && DXPipeline::hasRenderType(pipeline, LLPipeline::RENDER_TYPE_WL_SKY) &&
@@ -13443,6 +13437,26 @@ bool DXPipeline::updateSpotShadowResolution(LLPipeline& pipeline)
     return true; // caller must force this frame's spot-shadow render - the fresh map has no contents
 }
 
+bool DXPipeline::copyDoFDepth(LLPipeline& pipeline)
+{
+    DXRenderTarget& scene = pipeline.mRT->deferredScreen;
+    DXRenderTarget& copy = pipeline.mDoFDepth;
+
+    if (copy.getWidth() != scene.getWidth() || copy.getHeight() != scene.getHeight() || !copy.getDepthTexture() || !copy.getNumColorAttachments())
+    {
+        if (!copy.allocate(scene.getWidth(), scene.getHeight(), DXGI_FORMAT_R8G8B8A8_UNORM, true))
+        {
+            return false;
+        }
+    }
+
+    gDX.flush();
+    gDXDevice.getContext()->CopyResource(copy.getDepthTexture(), scene.getDepthTexture());
+    pipeline.mDoFDepthFrame = gFrameCount;
+    return true;
+}
+
+// static
 bool DXPipeline::allocateShadowBuffer(LLPipeline& pipeline, U32 resX, U32 resY)
 {
     S32 shadow_detail = DXPipeline::RenderShadowDetail;
@@ -13567,6 +13581,7 @@ void DXPipeline::releaseDXBuffers(LLPipeline& pipeline)
     pipeline.mStereoEyeL.release();
     pipeline.mStereoEyeR.release();
     pipeline.mSSAOHistory.release();
+    pipeline.mDoFDepth.release();
 
     // Same reasoning as mPostPingMap/mPostPongMap above: releasing it only in
     // releaseScreenBuffers() (resize path) and not here (full teardown) leaves it holding live
@@ -14666,13 +14681,28 @@ void DXPipeline::renderDoF(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
             blur_constant = blur_constant_f;
             magnification = magnification_f;
 
+            // S24 FIX : depth of field scratch must not be deferredLight - next frame swaps that
+            // into mSSAOHistory, feeding scene colour into the AO blend. mWaterDis is per-frame scratch.
+            DXRenderTarget& dof_scratch = pipeline.mWaterDis;
+
             { // build diffuse+bloom+CoF
-                pipeline.mRT->deferredLight.bindTarget();
+                dof_scratch.bindTarget(false);
 
                 gDeferredCoFProgram.bind();
 
                 gDeferredCoFProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, DXTexUnit::TFO_POINT);
                 gDeferredCoFProgram.bindTexture(DXShaderLibrary::DEFERRED_DEPTH, &pipeline.mRT->deferredScreen, true);
+
+                // without alpha drawn above water this frame there is no copy or coverage to read
+                const bool coverage = pipeline.mDoFDepthFrame == gFrameCount;
+                DXRenderTarget& behind = coverage ? pipeline.mDoFDepth : pipeline.mRT->deferredScreen;
+                gDeferredCoFProgram.bindTexture(DXShaderLibrary::DEFERRED_SPECULAR, &behind, true);
+                if (coverage)
+                {
+                    gDeferredCoFProgram.bindTexture(DXShaderLibrary::DEFERRED_LIGHT, &pipeline.mDoFDepth, false, DXTexUnit::TFO_POINT);
+                }
+                static LLStaticHashedString dof_coverage("dof_coverage");
+                gDeferredCoFProgram.uniform1f(dof_coverage, coverage ? 1.f : 0.f);
 
                 gDeferredCoFProgram.uniform1f(DXShaderLibrary::DEFERRED_DEPTH_CUTOFF, DXPipeline::RenderEdgeDepthCutoff);
                 gDeferredCoFProgram.uniform1f(DXShaderLibrary::DEFERRED_NORM_CUTOFF, DXPipeline::RenderEdgeNormCutoff);
@@ -14687,7 +14717,7 @@ void DXPipeline::renderDoF(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
                 pipeline.mScreenTriangleVB->setBuffer();
                 pipeline.mScreenTriangleVB->drawArrays(DXRender::TRIANGLES, 0, 3);
                 gDeferredCoFProgram.unbind();
-                pipeline.mRT->deferredLight.flush();
+                dof_scratch.flush();
             }
 
             U32 dof_width = (U32)(pipeline.mRT->screen.getWidth() * DXPipeline::CameraDoFResScale);
@@ -14707,7 +14737,7 @@ void DXPipeline::renderDoF(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
                 gDX.setColorWriteMask(true, false);
 
                 gDeferredPostProgram.bind();
-                gDeferredPostProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, &pipeline.mRT->deferredLight, DXTexUnit::TFO_POINT);
+                gDeferredPostProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, &dof_scratch, DXTexUnit::TFO_POINT);
 
                 gDeferredPostProgram.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES, (F32)dst->getWidth(), (F32)dst->getHeight());
                 gDeferredPostProgram.uniform1f(DXShaderLibrary::DOF_MAX_COF, DXPipeline::CameraMaxCoF);
@@ -14729,7 +14759,7 @@ void DXPipeline::renderDoF(LLPipeline& pipeline, DXRenderTarget* src, DXRenderTa
                 // half-res DoF-sampling viewport above, which genuinely differs from the default).
                 gDeferredDoFCombineProgram.bind();
                 gDeferredDoFCombineProgram.bindTexture(DXShaderLibrary::DEFERRED_DIFFUSE, src, DXTexUnit::TFO_POINT);
-                gDeferredDoFCombineProgram.bindTexture(DXShaderLibrary::DEFERRED_LIGHT, &pipeline.mRT->deferredLight, DXTexUnit::TFO_POINT);
+                gDeferredDoFCombineProgram.bindTexture(DXShaderLibrary::DEFERRED_LIGHT, &dof_scratch, DXTexUnit::TFO_POINT);
 
                 gDeferredDoFCombineProgram.uniform2f(DXShaderLibrary::DEFERRED_SCREEN_RES, (F32)dst->getWidth(), (F32)dst->getHeight());
                 gDeferredDoFCombineProgram.uniform1f(DXShaderLibrary::DOF_MAX_COF, DXPipeline::CameraMaxCoF);

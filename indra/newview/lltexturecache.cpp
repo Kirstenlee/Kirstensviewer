@@ -898,17 +898,6 @@ size_t LLTextureCache::update(F32 max_time_ms)
     return res;
 }
 
-//////////////////////////////////////////////////////////////////////////////
-// search for local copy of UUID-based image file
-std::string LLTextureCache::getLocalFileName(const LLUUID& id)
-{
-    // Does not include extension
-    std::string idstr = id.asString();
-    // TODO: should we be storing cached textures in skin directory?
-    std::string filename = gDirUtilp->getExpandedFilename(LL_PATH_LOCAL_ASSETS, idstr);
-    return filename;
-}
-
 std::string LLTextureCache::getTextureFileName(const LLUUID& id)
 {
     std::string idstr = id.asString();
@@ -926,45 +915,6 @@ bool LLTextureCache::isInCache(const LLUUID& id)
     return (iter != mHeaderIDMap.end()) ;
 }
 
-//debug
-bool LLTextureCache::isInLocal(const LLUUID& id)
-{
-    S32 local_size = 0;
-    std::string local_filename;
-
-    std::string filename = getLocalFileName(id);
-    // Is it a JPEG2000 file?
-    {
-        local_filename = filename + ".j2c";
-        local_size = LLAPRFile::size(local_filename, getLocalAPRFilePool());
-        if (local_size > 0)
-        {
-            return true ;
-        }
-    }
-
-    // If not, is it a jpeg file?
-    {
-        local_filename = filename + ".jpg";
-        local_size = LLAPRFile::size(local_filename, getLocalAPRFilePool());
-        if (local_size > 0)
-        {
-            return true ;
-        }
-    }
-
-    // Hmm... What about a targa file? (used for UI texture mostly)
-    {
-        local_filename = filename + ".tga";
-        local_size = LLAPRFile::size(local_filename, getLocalAPRFilePool());
-        if (local_size > 0)
-        {
-            return true ;
-        }
-    }
-
-    return false ;
-}
 //////////////////////////////////////////////////////////////////////////////
 
 //static

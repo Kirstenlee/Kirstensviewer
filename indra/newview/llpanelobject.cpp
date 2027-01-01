@@ -167,20 +167,16 @@ bool    LLPanelObject::postBuild()
     mLabelCut = getChild<LLTextBox>("text cut");
     mSpinCutBegin = getChild<LLSpinCtrl>("cut begin");
     childSetCommitCallback("cut begin",onCommitParametric,this);
-    mSpinCutBegin->setValidateBeforeCommit( precommitValidate );
     mSpinCutEnd = getChild<LLSpinCtrl>("cut end");
     childSetCommitCallback("cut end",onCommitParametric,this);
-    mSpinCutEnd->setValidateBeforeCommit( &precommitValidate );
 
     // Hollow / Skew
     mLabelHollow = getChild<LLTextBox>("text hollow");
     mLabelSkew = getChild<LLTextBox>("text skew");
     mSpinHollow = getChild<LLSpinCtrl>("Scale 1");
     childSetCommitCallback("Scale 1",onCommitParametric,this);
-    mSpinHollow->setValidateBeforeCommit( &precommitValidate );
     mSpinSkew = getChild<LLSpinCtrl>("Skew");
     childSetCommitCallback("Skew",onCommitParametric,this);
-    mSpinSkew->setValidateBeforeCommit( &precommitValidate );
     mLabelHoleType = getChild<LLTextBox>("Hollow Shape");
 
     // Hole Type
@@ -191,54 +187,42 @@ bool    LLPanelObject::postBuild()
     mLabelTwist = getChild<LLTextBox>("text twist");
     mSpinTwistBegin = getChild<LLSpinCtrl>("Twist Begin");
     childSetCommitCallback("Twist Begin",onCommitParametric,this);
-    mSpinTwistBegin->setValidateBeforeCommit( precommitValidate );
     mSpinTwist = getChild<LLSpinCtrl>("Twist End");
     childSetCommitCallback("Twist End",onCommitParametric,this);
-    mSpinTwist->setValidateBeforeCommit( &precommitValidate );
 
     // Scale
     mSpinScaleX = getChild<LLSpinCtrl>("Taper Scale X");
     childSetCommitCallback("Taper Scale X",onCommitParametric,this);
-    mSpinScaleX->setValidateBeforeCommit( &precommitValidate );
     mSpinScaleY = getChild<LLSpinCtrl>("Taper Scale Y");
     childSetCommitCallback("Taper Scale Y",onCommitParametric,this);
-    mSpinScaleY->setValidateBeforeCommit( &precommitValidate );
 
     // Shear
     mLabelShear = getChild<LLTextBox>("text topshear");
     mSpinShearX = getChild<LLSpinCtrl>("Shear X");
     childSetCommitCallback("Shear X",onCommitParametric,this);
-    mSpinShearX->setValidateBeforeCommit( &precommitValidate );
     mSpinShearY = getChild<LLSpinCtrl>("Shear Y");
     childSetCommitCallback("Shear Y",onCommitParametric,this);
-    mSpinShearY->setValidateBeforeCommit( &precommitValidate );
 
     // Path / Profile
     mCtrlPathBegin = getChild<LLSpinCtrl>("Path Limit Begin");
     childSetCommitCallback("Path Limit Begin",onCommitParametric,this);
-    mCtrlPathBegin->setValidateBeforeCommit( &precommitValidate );
     mCtrlPathEnd = getChild<LLSpinCtrl>("Path Limit End");
     childSetCommitCallback("Path Limit End",onCommitParametric,this);
-    mCtrlPathEnd->setValidateBeforeCommit( &precommitValidate );
 
     // Taper
     mLabelTaper = getChild<LLTextBox>("text taper2");
     mSpinTaperX = getChild<LLSpinCtrl>("Taper X");
     childSetCommitCallback("Taper X",onCommitParametric,this);
-    mSpinTaperX->setValidateBeforeCommit( precommitValidate );
     mSpinTaperY = getChild<LLSpinCtrl>("Taper Y");
     childSetCommitCallback("Taper Y",onCommitParametric,this);
-    mSpinTaperY->setValidateBeforeCommit( precommitValidate );
 
     // Radius Offset / Revolutions
     mLabelRadiusOffset = getChild<LLTextBox>("text radius delta");
     mLabelRevolutions = getChild<LLTextBox>("text revolutions");
     mSpinRadiusOffset = getChild<LLSpinCtrl>("Radius Offset");
     childSetCommitCallback("Radius Offset",onCommitParametric,this);
-    mSpinRadiusOffset->setValidateBeforeCommit( &precommitValidate );
     mSpinRevolutions = getChild<LLSpinCtrl>("Revolutions");
     childSetCommitCallback("Revolutions",onCommitParametric,this);
-    mSpinRevolutions->setValidateBeforeCommit( &precommitValidate );
 
     // Sculpt
     mCtrlSculptTexture = getChild<LLTextureCtrl>("sculpt texture control");
@@ -1157,12 +1141,7 @@ void LLPanelObject::getState( )
     mRootObject = root_objectp;
 }
 
-// static
-bool LLPanelObject::precommitValidate( const LLSD& data )
-{
-    // TODO: Richard will fill this in later.
-    return true; // false means that validation failed and new value should not be commited.
-}
+// S24 FIX : removed a precommit validator that always returned true, with the calls that attached it.
 
 void LLPanelObject::sendIsPhysical()
 {

@@ -869,6 +869,86 @@ void DXShader::uploadConstants()
     }
 }
 
+// [S24] plain scans for injectSkinningInputs(); std::regex cost several ms per shader there
+namespace
+{
+    bool isWordChar(char c) { return isalnum((unsigned char)c) || c == '_'; }
+    bool isSpaceChar(char c) { return isspace((unsigned char)c) != 0; }
+
+    // matches "<type> <name> : " ending at `end`
+    bool readFieldBefore(const std::string& s, size_t end, std::string& type, std::string& name)
+    {
+        size_t i = end;
+        while (i > 0 && isSpaceChar(s[i - 1])) { --i; }
+        if (i == 0 || s[i - 1] != ':') { return false; }
+        --i;
+        while (i > 0 && isSpaceChar(s[i - 1])) { --i; }
+        const size_t name_end = i;
+        while (i > 0 && isWordChar(s[i - 1])) { --i; }
+        const size_t name_begin = i;
+        while (i > 0 && isSpaceChar(s[i - 1])) { --i; }
+        const size_t type_end = i;
+        while (i > 0 && isWordChar(s[i - 1])) { --i; }
+        if (name_begin == name_end || type_end == name_begin || i == type_end) { return false; }
+        type = s.substr(i, type_end - i);
+        name = s.substr(name_begin, name_end - name_begin);
+        return true;
+    }
+
+    // position and macro of the last "#ifdef MACRO" starting before `limit`
+    size_t lastIfdefBefore(const std::string& s, size_t limit, std::string& macro)
+    {
+        for (size_t pos = limit; pos > 0 && (pos = s.rfind("#ifdef", pos - 1)) != std::string::npos; )
+        {
+            size_t i = pos + 6;
+            if (i < limit && isSpaceChar(s[i]))
+            {
+                while (i < limit && isSpaceChar(s[i])) { ++i; }
+                const size_t begin = i;
+                while (i < limit && isWordChar(s[i])) { ++i; }
+                if (i > begin)
+                {
+                    macro = s.substr(begin, i - begin);
+                    return pos;
+                }
+            }
+        }
+        return std::string::npos;
+    }
+
+    // position of the last "#endif" word ending at or before `limit`
+    size_t lastEndifBefore(const std::string& s, size_t limit)
+    {
+        for (size_t pos = limit; pos > 0 && (pos = s.rfind("#endif", pos - 1)) != std::string::npos; )
+        {
+            const size_t end = pos + 6;
+            if (end == limit || (end < limit && !isWordChar(s[end]))) { return pos; }
+        }
+        return std::string::npos;
+    }
+
+    // offset just past the "{" of "VSOutput main(VSInput IN) {", or npos
+    size_t findVertexEntry(const std::string& s)
+    {
+        for (size_t pos = s.find("VSOutput"); pos != std::string::npos; pos = s.find("VSOutput", pos + 1))
+        {
+            size_t i = pos + 8;
+            auto space = [&]() { const size_t from = i; while (i < s.size() && isSpaceChar(s[i])) { ++i; } return i > from; };
+            auto token = [&](const char* t) { const size_t n = strlen(t); if (s.compare(i, n, t) != 0) { return false; } i += n; return true; };
+            if (!space() || !token("main")) { continue; }
+            space();
+            if (!token("(")) { continue; }
+            space();
+            if (!token("VSInput") || !space() || !token("IN")) { continue; }
+            space();
+            if (!token(")")) { continue; }
+            space();
+            if (token("{")) { return i; }
+        }
+        return std::string::npos;
+    }
+}
+
 // static
 void DXShader::injectSkinningInputs(std::string& vertex_source)
 {
@@ -885,10 +965,6 @@ void DXShader::injectSkinningInputs(std::string& vertex_source)
     // independently and its own declaration/assignment pair injected -
     // stopping at the first match (as an earlier version of this function
     // did) silently leaves every field after the first undeclared.
-    static const std::regex field_pattern(R"((\w+)\s+(\w+)\s*:\s*BLENDWEIGHT)");
-    static const std::regex ifdef_pattern(R"(#ifdef\s+(\w+))");
-    static const std::regex endif_pattern(R"(#endif\b)");
-
     struct SkinField
     {
         std::string type;
@@ -897,33 +973,22 @@ void DXShader::injectSkinningInputs(std::string& vertex_source)
     };
     std::vector<SkinField> fields;
 
-    for (auto it = std::sregex_iterator(vertex_source.begin(), vertex_source.end(), field_pattern);
-         it != std::sregex_iterator(); ++it)
+    for (size_t match_pos = vertex_source.find("BLENDWEIGHT"); match_pos != std::string::npos;
+         match_pos = vertex_source.find("BLENDWEIGHT", match_pos + 1))
     {
-        const std::string type = (*it)[1];
-        const std::string name = (*it)[2];
-        const size_t match_pos = static_cast<size_t>(it->position(0));
+        std::string type;
+        std::string name;
+        if (!readFieldBefore(vertex_source, match_pos, type, name))
+        {
+            continue;
+        }
 
-        // Guard detection: find the last #ifdef and last #endif appearing
-        // anywhere before this match - if the last #ifdef is more recent
-        // than the last #endif, this field sits inside that still-open
-        // block. Doesn't model nested #ifdefs precisely, but matches every
-        // real case in this codebase (single-level guards only).
-        const std::string prefix = vertex_source.substr(0, match_pos);
-        size_t last_ifdef_pos = std::string::npos;
+        // Guard detection: if the last #ifdef before this field is more recent than the last
+        // #endif, the field sits inside that still-open block. Nested #ifdefs are not modelled;
+        // every guard in this tree is single level.
         std::string last_ifdef_macro;
-        for (auto iit = std::sregex_iterator(prefix.begin(), prefix.end(), ifdef_pattern);
-             iit != std::sregex_iterator(); ++iit)
-        {
-            last_ifdef_pos = static_cast<size_t>(iit->position(0));
-            last_ifdef_macro = (*iit)[1];
-        }
-        size_t last_endif_pos = std::string::npos;
-        for (auto iit = std::sregex_iterator(prefix.begin(), prefix.end(), endif_pattern);
-             iit != std::sregex_iterator(); ++iit)
-        {
-            last_endif_pos = static_cast<size_t>(iit->position(0));
-        }
+        const size_t last_ifdef_pos = lastIfdefBefore(vertex_source, match_pos, last_ifdef_macro);
+        const size_t last_endif_pos = lastEndifBefore(vertex_source, match_pos);
         const bool guarded = last_ifdef_pos != std::string::npos &&
             (last_endif_pos == std::string::npos || last_ifdef_pos > last_endif_pos);
 
@@ -938,9 +1003,8 @@ void DXShader::injectSkinningInputs(std::string& vertex_source)
         return;
     }
 
-    static const std::regex entry_pattern(R"(VSOutput\s+main\s*\(\s*VSInput\s+IN\s*\)\s*\{)");
-    std::smatch entry_match;
-    if (!std::regex_search(vertex_source, entry_match, entry_pattern))
+    const size_t insert_pos = findVertexEntry(vertex_source);
+    if (insert_pos == std::string::npos)
     {
         LL_WARNS("ShaderLoading") << "DXShader::injectSkinningInputs: found a BLENDWEIGHT VSInput field but no matching 'VSOutput main(VSInput IN) {' entry point" << LL_ENDL;
         return;
@@ -958,7 +1022,6 @@ void DXShader::injectSkinningInputs(std::string& vertex_source)
     // valid value to compile against even when never actually called at
     // runtime. Only the assignment is conditionally gated, and only when
     // the field itself was found to be gated.
-    const size_t insert_pos = static_cast<size_t>(entry_match.position(0)) + entry_match.length(0);
     std::string assignments;
     std::string declarations;
     for (const auto& f : fields)

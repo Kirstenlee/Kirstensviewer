@@ -1572,7 +1572,7 @@
   <word en="Voice chat" to="Sesli sohbet" />
   <word en="Mute when the window is minimized" to="Pencere simge durumundayken sustur" />
   <word en="Sound theme" to="Ses teması" />
-  <word en="The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets." to="Arayüzün çıkardığı sesler: Second Life’ın standart sesleri veya iki S24 setinden biri." />
+  <word en="The sounds the interface makes: the standard Second Life ones, or one of the three S24 sets." to="Arayüzün çıkardığı sesler: Second Life’ın standart sesleri veya üç S24 setinden biri." />
   <word en="Hear media and sounds from" to="Medya ve sesleri duyma yeri" />
   <word en="Auto-play media" to="Medyayı otomatik oynat" />
   <word en="First click on media" to="Medyaya ilk tıklama" />
@@ -3078,6 +3078,9 @@
   <word en="Particle Glow" to="Parçacık ışıması" />
   <word en="Use DXVK (Vulkan)" to="DXVK kullan (Vulkan)" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="D3D11/DXGI arka ucunu DXVK ile gelen Vulkan çeviri katmanıyla değiştirir. Varsayılan olarak kapalı." />
+  <word en="Media Textures" to="Medya Dokuları" />
+  <word en="Smooth distant media (mipmaps)" to="Uzaktaki medyayı yumuşat (mipmap)" />
+  <word en="EXPERIMENTAL: builds mipmaps for web and video media so distant or tiled screens do not shimmer. Costs some speed and video memory while media plays. Applies to media started after the change." to="DENEYSEL: web ve video medyası için mipmap oluşturur, böylece uzaktaki veya döşenmiş ekranlar titremez. Medya oynarken biraz hız ve video belleği harcar. Değişiklikten sonra başlatılan medyaya uygulanır." />
   <word en="Grass Height Offset (m)" to="Çim yüksekliği kayması (m)" />
   <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="Tüm çimi zemine göre yükseltir veya alçaltır. Küçük bir eksi değer çimlerin altındaki boşluğu kapatır. Değişikliği yalnızca siz görürsünüz." />
   <word en="Decode textures on the GPU" to="Dokuları GPU'da çöz" />
@@ -3568,4 +3571,48 @@
   <word en="Minimal" to="Sade" />
   <word en="[COUNT] year" to="[COUNT] yıl" />
   <word en="[COUNT] years" to="[COUNT] yıl" />
+  <word en="Ownership" to="Mülkiyet" />
+  <word en="Sale" to="Satış" />
+  <word en="Capacity" to="Kapasite" />
+  <word en="On this parcel" to="Bu parselde" />
+  <word en="Listing and privacy" to="Listeleme ve gizlilik" />
+  <word en="Arrival" to="Varış" />
+  <word en="Parcel media" to="Parsel medyası" />
+  <word en="Music and sounds" to="Müzik ve sesler" />
+  <word en="Voice and media" to="Ses ve medya" />
+  <word en="Who can visit" to="Kimler ziyaret edebilir" />
+  <word en="Media addresses" to="Medya adresleri" />
+  <word en="Live streams (rtsp, rtmp, mms)" to="Canlı yayınlar (rtsp, rtmp, mms)" />
+  <word en="Lets parcels and objects play live video and audio streams. Web addresses always work." to="Parsellerin ve nesnelerin canlı video ve ses oynatmasına izin verir. Web adresleri her zaman çalışır." />
+  <word en="File servers (ftp, sftp, nfs)" to="Dosya sunucuları (ftp, sftp, nfs)" />
+  <word en="Lets parcels and objects fetch media from a file server, which sees your network address. Rarely needed." to="Parsellerin ve nesnelerin bir dosya sunucusundan medya almasına izin verir; sunucu ağ adresinizi görür. Nadiren gerekir." />
+  <word en="Local files and network shares" to="Yerel dosyalar ve ağ paylaşımları" />
+  <word en="Risky: opening a share on another computer can send it your Windows user name and password hash." to="Riskli: başka bir bilgisayardaki paylaşımı açmak, Windows kullanıcı adınızı ve parola özetinizi ona gönderebilir." />
+  <word en="Devices and other types" to="Aygıtlar ve diğer türler" />
+  <word en="Risky: lets parcels and objects open anything else, including your camera, microphone and screen." to="Riskli: parsellerin ve nesnelerin kameranız, mikrofonunuz ve ekranınız dahil her şeyi açmasına izin verir." />
+  <word en="SEARCH" to="ARA" />
+  <word en="Join group" to="Gruba katıl" />
+  <word en="Group profile" to="Grup profili" />
+  <word en="Full advert" to="İlanın tamamı" />
+  <word en="Members: [N]" to="Üyeler: [N]" />
+  <word en="Open to anyone" to="Herkese açık" />
+  <word en="Join fee: L$[N]" to="Katılım ücreti: L$[N]" />
+  <word en="Listing price: L$[N]" to="İlan ücreti: L$[N]" />
+  <word en="Location: [PLACE]" to="Konum: [PLACE]" />
+  <word en="Select a result to see its details" to="Ayrıntıları görmek için bir sonuç seçin" />
+  <word en="Musical" to="Müzikal" />
+  <word en="Station" to="İstasyon" />
+  <word en="Computer" to="Bilgisayar" />
+  <word en="Code fall" to="Kod yağmuru" />
+  <word en="An animated scene that turns with your camera. For presentations, not for keying." to="Kamerayla birlikte dönen hareketli bir sahne. Sunumlar içindir, renk anahtarlama için değil." />
+  <word en="The object's details are still arriving. Try again in a moment." to="Nesnenin ayrıntıları hâlâ geliyor. Birazdan yeniden deneyin." />
+  <word en="Select one object or linkset at a time." to="Bir seferde tek bir nesne veya bağlı küme seçin." />
+  <word en="Only ordinary prims can be saved. This selection has a sculpt, mesh or plant in it." to="Yalnızca sıradan primler kaydedilebilir. Seçimde sculpt, mesh veya bitki var." />
+  <word en="You can only save objects you created and own. [NAME] is not one of them." to="Yalnızca sizin oluşturduğunuz ve sahibi olduğunuz nesneler kaydedilebilir. [NAME] bunlardan değil." />
+  <word en="There is nothing to save: every face is fully transparent." to="Kaydedilecek bir şey yok: tüm yüzler tamamen saydam." />
+  <word en="Saved [PRIMS] prims as [TRIANGLES] triangles. Load the file with Upload Model to check it and see the cost." to="[PRIMS] prim, [TRIANGLES] üçgen olarak kaydedildi. Dosyayı kontrol etmek ve ücreti görmek için Model Yükle ile açın." />
+  <word en="Save the textures too? [N] can be saved with the mesh. Uploading them with it creates new copies, and each may cost an upload fee." to="Dokular da kaydedilsin mi? [N] doku mesh ile kaydedilebilir. Yüklendiklerinde yeni kopyalar oluşur ve her biri ücretli olabilir." />
+  <word en="Textures saved with it: [N]. Turn on Textures in the uploader to send them." to="Birlikte kaydedilen doku: [N]. Göndermek için yükleyicide Dokular seçeneğini açın." />
+  <word en="Textures left out: [N]. Only local textures, and textures you created, can be saved." to="Dışarıda bırakılan doku: [N]. Yalnızca yerel ve sizin oluşturduğunuz dokular kaydedilebilir." />
+  <word en="Lower detail files saved beside it: [MEDIUM], [LOW] and [LOWEST] triangles. The uploader loads them by itself." to="Daha az ayrıntılı dosyalar yanına kaydedildi: [MEDIUM], [LOW] ve [LOWEST] üçgen. Yükleyici bunları kendisi yükler." />
 </words>

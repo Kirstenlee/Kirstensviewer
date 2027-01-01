@@ -140,9 +140,7 @@ public:
     LLCheckBoxCtrl* mCheckStretchUniform;
     LLCheckBoxCtrl* mCheckStretchTexture;
 
-    // !HACK! Replacement of mCheckStretchUniform label because LLCheckBoxCtrl
-    //  doesn't support word_wrap of its label. Need to fix truncation bug EXT-6658
-    LLTextBox*      mCheckStretchUniformLabel;
+    // S24 FIX : removed the never-assigned stretch label member; the check box wraps its own label.
 
     LLButton    *mBtnRotateLeft;
     LLButton    *mBtnRotateReset;

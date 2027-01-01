@@ -63,39 +63,7 @@ bool is_addr_in_use(apr_status_t status)
 #endif
 }
 
-#if ! LL_WINDOWS
-// Define this to see the actual file descriptors being tossed around.
-#define LL_DEBUG_SOCKET_FILE_DESCRIPTORS 1
-#if LL_DEBUG_SOCKET_FILE_DESCRIPTORS
-#include "apr_portable.h"
-#endif
-#endif
-
-
-// Quick function
-void ll_debug_socket(const char* msg, apr_socket_t* apr_sock)
-{
-#if LL_DEBUG_SOCKET_FILE_DESCRIPTORS
-    if(!apr_sock)
-    {
-        LL_DEBUGS("Socket") << "Socket -- " << (msg?msg:"") << ": no socket." << LL_ENDL;
-        return;
-    }
-    // *TODO: Why doesn't this work?
-    //apr_os_sock_t os_sock;
-    int os_sock;
-    if(APR_SUCCESS == apr_os_sock_get(&os_sock, apr_sock))
-    {
-        LL_DEBUGS("Socket") << "Socket -- " << (msg?msg:"") << " on fd " << os_sock
-            << " at " << apr_sock << LL_ENDL;
-    }
-    else
-    {
-        LL_DEBUGS("Socket") << "Socket -- " << (msg?msg:"") << " no fd "
-            << " at " << apr_sock << LL_ENDL;
-    }
-#endif
-}
+// S24 FIX : removed ll_debug_socket(), a socket descriptor trace that was compiled out on Windows.
 
 ///
 /// LLSocket
@@ -233,7 +201,6 @@ bool LLSocket::blockingConnect(const LLHost& host)
         return false;
     }
     setBlocking(1000);
-    ll_debug_socket("Blocking connect", mSocket);
     if(ll_apr_warn_status(apr_socket_connect(mSocket, sa))) return false;
     setNonBlocking();
     return true;
@@ -244,7 +211,6 @@ LLSocket::LLSocket(apr_socket_t* socket, apr_pool_t* pool) :
     mPool(pool),
     mPort(PORT_INVALID)
 {
-    ll_debug_socket("Constructing wholely formed socket", mSocket);
 }
 
 LLSocket::~LLSocket()
@@ -252,7 +218,6 @@ LLSocket::~LLSocket()
     // *FIX: clean up memory we are holding.
     if(mSocket)
     {
-        ll_debug_socket("Destroying socket", mSocket);
         apr_socket_close(mSocket);
         mSocket = NULL;
     }

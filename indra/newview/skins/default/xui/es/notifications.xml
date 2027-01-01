@@ -3418,4 +3418,15 @@ Pulse Iniciar sesión cuando quiera.
 <notification name="RenameGesture" label="Renombrar gesto">Nuevo nombre del gesto:<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameLandmark" label="Renombrar hito">Elige un nuevo nombre para [NAME]<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification><notification name="RenameItem" label="Renombrar el objeto seleccionado">
 Elige un nuevo nombre para:
 [NAME]
-<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification></notifications>
+<form name="form"><button name="OK" text="Aceptar" /><button name="Cancel" text="Cancelar" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="Con texturas"
+     notext="Solo formas"
+     canceltext="Cancelar"/>
+  </notification>
+</notifications>

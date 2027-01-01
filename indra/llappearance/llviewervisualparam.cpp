@@ -110,15 +110,6 @@ bool LLViewerVisualParamInfo::parseXml(LLXmlTreeNode *node)
     return true;
 }
 
-/*virtual*/ void LLViewerVisualParamInfo::toStream(std::ostream &out)
-{
-    LLVisualParamInfo::toStream(out);
-
-    out << mWearableType << "\t";
-    out << mEditGroup << "\t";
-    out << mEditGroupDisplayOrder << "\t";
-}
-
 //-----------------------------------------------------------------------------
 // LLViewerVisualParam()
 //-----------------------------------------------------------------------------

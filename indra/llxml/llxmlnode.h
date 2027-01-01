@@ -281,7 +281,6 @@ public:
 	void scrubToTree(LLXMLNode *tree);
 
     bool deleteChildren(const std::string& name);
-    bool deleteChildren(LLStringTableEntry* name);
 	void setAttributes(ValueType type, U32 precision, Encoding encoding, U32 length);
 // 	void appendValue(const std::string& value); // Unused
 

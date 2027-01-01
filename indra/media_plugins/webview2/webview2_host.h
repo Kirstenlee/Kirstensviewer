@@ -38,6 +38,8 @@ struct Callbacks
     std::function<void(const std::string& uri, const std::string& target)> onNewWindow;
     std::function<void(const std::string& cursorName)> onCursor;
     std::function<void(const std::string& text)> onStatusText;
+    // S24 : a download was refused; nothing was written to disk
+    std::function<void(const std::string& uri, const std::string& filename)> onDownloadBlocked;
     std::function<void(const std::string& message)> onLog;
 };
 

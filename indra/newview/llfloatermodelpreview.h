@@ -183,10 +183,7 @@ protected:
 
     void initDecompControls();
 
-    // FIXME - this function and mStatusMessage have no visible effect, and the
-    // actual status messages are managed by directly manipulation of
-    // the UI element.
-    void setStatusMessage(const std::string& msg);
+    // S24 FIX : removed the floater's setStatusMessage(), the stored text was never shown.
     void addStringToLogTab(const std::string& str, bool flash);
 
     void setCtrlLoadFromFile(S32 lod);
@@ -202,7 +199,6 @@ protected:
     static S32      sUploadAmount;
 
     std::set<LLPointer<DecompRequest> > mCurRequest;
-    std::string mStatusMessage;
 
     //use "disabled" as false by default
     std::map<std::string, bool> mViewOptionDisabled;
@@ -210,8 +206,6 @@ protected:
     //store which lod mode each LOD is using
     // See eLoDMode
     S32 mLODMode[4];
-
-    LLMutex* mStatusLock;
 
     LLSD mModelPhysicsFee;
 

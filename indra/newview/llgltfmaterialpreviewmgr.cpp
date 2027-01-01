@@ -495,16 +495,10 @@ bool LLGLTFPreviewTexture::render()
 
     DXRenderTarget& screen = gPipeline.mAuxillaryRT.screen;
 
-    // *HACK: Force reset of the model matrix
+    // S24 WONTFIX (by design) : forces the preview draw to load its own model matrix.
     gDXLastMatrix = nullptr;
 
-#if 0
-    if (mGLTFMaterial->mAlphaMode == LLGLTFMaterial::ALPHA_MODE_OPAQUE || mGLTFMaterial->mAlphaMode == LLGLTFMaterial::ALPHA_MODE_MASK)
-    {
-        // *TODO: Opaque/alpha mask rendering
-    }
-    else
-#endif
+    // S24 FIX : removed an empty disabled opaque branch; every alpha mode is drawn by the pass below.
     {
         // Alpha blend rendering
 
@@ -527,7 +521,7 @@ bool LLGLTFPreviewTexture::render()
         screen.flush();
     }
 
-    // *HACK: Hide mExposureMap from generateExposure
+    // S24 WONTFIX (by design) : swapped out so the preview's exposure pass does not overwrite the world's exposure.
     gPipeline.mExposureMap.swapTargets(gPipeline.mLastExposure);
 
     DXPipeline::copyScreenSpaceReflections(gPipeline, &screen, &gPipeline.mSceneMap);
@@ -562,7 +556,7 @@ bool LLGLTFPreviewTexture::render()
         final_src = &gPipeline.mPostPingMap;
     }
 
-    // *HACK: Restore mExposureMap (it will be consumed by generateExposure next frame)
+    // S24 WONTFIX (by design) : swaps the world's mExposureMap back; generateExposure() uses it next frame.
     gPipeline.mExposureMap.swapTargets(gPipeline.mLastExposure);
 
     // Final render

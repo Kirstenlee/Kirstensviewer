@@ -4770,4 +4770,15 @@ BRDF LUT запечена и записана в app_settings/luts/brdflut_512.b
 <notification name="RenameGesture" label="Переименовать жест">Новое имя жеста:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Отмена" /></form></notification><notification name="RenameLandmark" label="Переименовать закладку">Введите новое имя для [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Отмена" /></form></notification><notification name="RenameItem" label="Переименовать выбранную вещь">
 Введите новое имя для:
 [NAME]
-<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Отмена" /></form></notification></notifications>
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Отмена" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="С текстурами"
+     notext="Только форму"
+     canceltext="Отмена"/>
+  </notification>
+</notifications>

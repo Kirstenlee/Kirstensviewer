@@ -8,10 +8,10 @@
  help_topic="floaterland"
  save_rect="true"
  title="ABOUT LAND"
- height="480"
- width="634"
- min_height="505"
- min_width="634">
+ height="580"
+ width="700"
+ min_height="580"
+ min_width="700">
     <floater.string
       name="maturity_icon_general">
       "Parcel_PG_Dark"
@@ -57,8 +57,8 @@
      layout="topleft"
      left="0"
      top="0"
-     width="634"
-     height="480"
+     width="700"
+     height="580"
      mouse_opaque="false"
      name="land_view" />
     <kv_land_tabs
@@ -66,31 +66,29 @@
      layout="topleft"
      left="0"
      top="29"
-     width="634"
-     height="451"
+     width="700"
+     height="551"
      mouse_opaque="false"
      name="land_tabs" />
     <tab_container
      follows="all"
-     halign="left"
-     height="418"
+     halign="center"
+     height="522"
      layout="topleft"
      left="0"
      name="landtab"
-     tab_position="left"
-     tab_width="140"
-     tab_padding_right="3"
+     tab_position="top"
+     tab_height="24"
+     tab_min_width="56"
+     tab_max_width="104"
      top="56"
-     width="633">
-        <panel
+     width="699">
+        <panel follows="all" left="0" top="0" width="696" height="494"
          border="true"
-         follows="all"
          label="GENERAL"
          layout="topleft"
-         left="0"
          help_topic="land_general_tab"
-         name="land_general_panel"
-         top="0">
+         name="land_general_panel">
             <panel.string
              name="new users only">
                 New Residents only
@@ -149,437 +147,249 @@
             <panel.string name="time_stamp_template">
               [wkday,datetime,slt] [mth,datetime,slt] [day,datetime,slt] [hour,datetime,slt]:[min,datetime,slt]:[second,datetime,slt] [year,datetime,slt]
             </panel.string>
-            <text
+            <text left="14" top="14" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Name:"
-             top="10"
-             width="100">
+             name="Name:">
                 Name:
             </text>
-            <line_editor
-             follows="left|top"
-             height="23"
+            <line_editor left="140" top="10" width="542" height="23" follows="left|top|right"
              layout="topleft"
-             left_pad="2"
              max_length_bytes="63"
-             name="Name"
-             top_delta="0"
-             width="365" />
-            <text
+             name="Name" />
+            <text left="14" top="42" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Description:"
-             width="100">
+             name="Description:">
                 Description:
             </text>
-            <text_editor
-             follows="left|top"
-             height="52"
+            <text_editor left="140" top="40" width="542" height="52" follows="left|top|right"
              layout="topleft"
-             left_pad="2"
              name="Description"
              spellcheck="true"
              parse_urls="true"
-             top_delta="0"
-             width="365"
              word_wrap="true" />
-            <text
+            <text left="14" top="120" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="LandType"
-             top_pad="5"
-             width="100">
+             name="LandType">
                 Type:
             </text>
-            <text
+            <text left="140" top="120" width="416" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="2"
-             name="LandTypeText"
-             top_delta="0"
-             width="250">
+             name="LandTypeText">
                 Mainland / Homestead
             </text>
-            <text
+            <text left="14" top="140" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="ContentRating"
-             width="100">
+             name="ContentRating">
                 Rating:
             </text>
-            <text
+            <text left="140" top="138" width="416" height="18" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="18"
              layout="topleft"
-             left_pad="2"
              valign="center" 
-             name="ContentRatingText"
-             top_delta="-2"
-             width="250">
+             name="ContentRatingText">
                 Adult
             </text>
-            <text
+            <text left="14" top="162" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Owner:"
-             top_pad="3"
-             width="100">
+             name="Owner:">
                 Owner:
             </text>
-            <text
+            <text left="140" top="162" width="416" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="2"
              name="OwnerText"
              translate="false"
-             use_ellipses="true" 
-             width="360">
+             use_ellipses="true">
                 TestString PleaseIgnore
             </text>
-            <text
+            <text left="14" top="186" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Group:"
-             top_pad="13"
-             width="100">
+             name="Group:">
                 Group:
             </text>
-            <text
-             follows="left|top"
-             height="16"
-             left_pad="2"
+            <text left="140" top="186" width="416" height="16" follows="left|top"
              layout="topleft"
              name="GroupText"
-             translate="false"
-             width="240">
+             translate="false">
                 TestString PleaseIgnore
             </text>
-            <button
-             follows="left|top"
-             height="23"
+            <button left="564" top="182" width="120" height="23" follows="right|top"
              label="Set"
              layout="topleft"
-             left_pad="4"
-             right="-154"
-             name="Set..."
-             width="90"
-             top_delta="-5"/>
-            <check_box
+             name="Set..."/>
+            <check_box left="140" top="210" width="250" height="16" follows="left|top"
              enabled="false"
-             height="16"
              label="Allow Deed to Group"
              layout="topleft"
-             left="108"
              name="check deed"
-             tool_tip="A group officer can deed this land to the group, so it will be supported by the group&apos;s land allocation."
-             top_pad="3"
-             width="146" />
-            <button
+             tool_tip="A group officer can deed this land to the group, so it will be supported by the group&apos;s land allocation." />
+            <button left="564" top="208" width="120" height="23" follows="right|top"
              enabled="false"
-             follows="left|top"
-             height="23"
              label="Deed"
              layout="topleft"
-             left_pad="2"
-             right="-154"
              name="Deed..." role="danger"
-             tool_tip="You may only deed land if you are an officer in the selected group."
-             top_delta="-2"
-             width="90" />
-            <check_box
+             tool_tip="You may only deed land if you are an officer in the selected group." />
+            <check_box left="140" top="234" width="400" height="16" follows="left|top"
              enabled="false"
-             height="16"
              label="Owner Makes Contribution With Deed"
              layout="topleft"
-             left="108"
              name="check contrib"
-             tool_tip="When the land is deeded to the group, the former owner contributes enough land allocation to support it."
-             width="199"
-             top_pad="0"/>
-            <text
+             tool_tip="When the land is deeded to the group, the former owner contributes enough land allocation to support it."/>
+            <text left="14" top="346" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="For Sale:"
-             width="100">
+             name="For Sale:">
                 For Sale:
             </text>
-            <text
+            <text left="140" top="346" width="200" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="2"
-             name="Not for sale."
-             width="186">
+             name="Not for sale.">
                 Not for sale
             </text>
-            <text
+            <text left="140" top="346" width="250" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_delta="0"
-             name="For Sale: Price L$[PRICE]."
-             width="226">
+             name="For Sale: Price L$[PRICE].">
                 Price: L$[PRICE] (L$[PRICE_PER_SQM]/m²)
             </text>
-            <text
+            <text left="396" top="346" width="160" height="16" follows="left|top"
              enabled="false"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_delta="0"
-             name="SalePending"
-             top_pad="5"
-             width="324" />
-            <button
-             follows="left|top"
-             height="23"
+             name="SalePending" />
+            <button left="564" top="342" width="120" height="23" follows="right|top"
              label="Sell Land"
              layout="topleft"
-             left_pad="5"
-             right="-154"
-             name="Sell Land..."
-             width="145"
-             top_delta="-25"/>
-            <text
+             name="Sell Land..."/>
+            <text left="140" top="368" width="416" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_delta="-199"
              name="For sale to"
-             top_delta="20"
-             use_ellipses="true" 
-             width="340">
+             use_ellipses="true">
                 For sale to: [BUYER]
             </text>
-            <text
+            <text left="140" top="388" width="416" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_delta="0"
-             name="Sell with landowners objects in parcel."
-             top_pad="-2"
-             width="186">
+             name="Sell with landowners objects in parcel.">
                 Objects included in sale
             </text>
-            <text
+            <text left="140" top="388" width="416" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_delta="0"
-             name="Selling with no objects in parcel."
-             top_delta="0"
-             width="186">
+             name="Selling with no objects in parcel.">
                 Objects not included in sale
             </text>
-            <button
-             follows="left|top"
-             height="23"
+            <button left="564" top="342" width="120" height="23" follows="right|top"
              label="Cancel Land Sale"
              label_selected="Cancel Land Sale"
              layout="topleft"
-             right="-154"
-             name="Cancel Land Sale"
-             left_pad="5"
-             top_pad="7"
-             width="180" />
-            <text
+             name="Cancel Land Sale" />
+            <text left="14" top="280" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Claimed:"
-             top="268"
-             width="100">
+             name="Claimed:">
                 Claimed:
             </text>
-            <text
+            <text left="140" top="280" width="416" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="2"
-             name="DateClaimText"
-             top_delta="0"
-             width="186">
+             name="DateClaimText">
                 Tue Aug 15 13:47:25 2006
             </text>
-            <text
+            <text left="14" top="300" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="PriceLabel"
-             top_pad="5"
-             width="100">
+             name="PriceLabel">
                 Area:
             </text>
-            <text
+            <text left="140" top="300" width="416" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="2"
-             name="PriceText"
-             top_delta="0"
-             width="186">
+             name="PriceText">
                 4048 m²
             </text>
-            <text
+            <text left="14" top="320" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Traffic:"
-             top="308"
-             width="100">
+             name="Traffic:">
                 Traffic:
             </text>
-            <text
+            <text left="140" top="320" width="416" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="2"
-             name="DwellText"
-             top_delta="0"
-             width="186">
+             name="DwellText">
                 Loading...
             </text>
 
-            <button
+            <button left="12" top="452" width="110" height="23" follows="left|bottom"
              enabled="false"
-             follows="left|top"
-             height="23"
              label="Buy Land"
              layout="topleft"
-             left_delta="52"
-			 top_pad="5"
-             name="Buy Land..." role="caution"
-             width="130" />
-			<button
+             name="Buy Land..." role="caution" />
+			<button left="564" top="276" width="120" height="23" follows="right|top"
              enabled="false"
-             follows="left|top"
-             height="23"
              label="Linden Sale"
              layout="topleft"
-             left="10"
              name="Linden Sale..."
-             tool_tip="Land must be owned, set content, and not already for auction."
-             top_pad="-23"
-             width="150" />
-            <button
+             tool_tip="Land must be owned, set content, and not already for auction." />
+            <button left="390" top="452" width="120" height="23" follows="left|bottom"
              enabled="true"
-             follows="left|top"
-             height="23"
              label="Script Info"
              layout="topleft"
-             left="10"
-             name="Scripts..."
-             top_pad="1"
-             width="150" />
-            <button
+             name="Scripts..." />
+            <button left="128" top="452" width="140" height="23" follows="left|bottom"
              enabled="false"
-             follows="left|top"
-             height="23"
              label="Buy For Group"
              layout="topleft"
-             right="-154"
-             name="Buy For Group..." role="caution"
-             top_delta="0"
-             width="180" />
-            <button
+             name="Buy For Group..." role="caution" />
+            <button left="274" top="452" width="110" height="23" follows="left|bottom"
              enabled="false"
-             follows="left|top"
-             height="23"
              label="Buy Pass"
              layout="topleft"
-             left_delta="-135"
              name="Buy Pass..." role="caution"
-             tool_tip="A pass gives you temporary access to this land."
-             top_delta="0"
-             width="130" />
-            <button
-             follows="left|top"
-             height="23"
+             tool_tip="A pass gives you temporary access to this land." />
+            <button left="534" top="452" width="150" height="23" follows="right|bottom"
              label="Abandon Land"
              layout="topleft"
-             right="-154"
-             name="Abandon Land..." role="danger"
-             top_pad="-47"
-             width="180" />
-            <button
-             follows="left|top"
-             height="23"
+             name="Abandon Land..." role="danger" />
+            <button left="534" top="452" width="150" height="23" follows="right|bottom"
              label="Reclaim Land"
              layout="topleft"
-             left_delta="0"
-             name="Reclaim Land..." role="danger"
-             top_delta="-25"
-             width="180" />
+             name="Reclaim Land..." role="danger" />
         </panel>
-        <panel
+        <panel follows="all" left="0" top="0" width="696" height="494"
          border="true"
-         follows="all"
          label="COVENANT"
          layout="topleft"
-         left="0"
-         top="0"
          help_topic="land_covenant_tab"
          name="land_covenant_panel">
             <panel.string
@@ -602,218 +412,145 @@
              word_wrap="true">
                 Purchased land in this region may not be joined or subdivided.
             </panel.string>
-            <text
+            <text left="14" top="14" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
              mouse_opaque="false"
-             name="estate_section_lbl"
-             top="10"
-             width="100">
+             name="estate_section_lbl">
                 Estate:
             </text>
-            <text
+            <text left="140" top="14" width="540" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="0"
              mouse_opaque="false"
-             name="estate_name_text"
-             top_delta="0"
-             width="260">
+             name="estate_name_text">
                 mainland
             </text>
-            <text
+            <text left="14" top="36" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
              mouse_opaque="false"
-             name="estate_owner_lbl"
-             width="100">
+             name="estate_owner_lbl">
                 Owner:
             </text>
-            <text
+            <text left="140" top="35" width="540" height="20" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="0"
              mouse_opaque="false"
-             name="estate_owner_text"
-             width="300">
+             name="estate_owner_text">
                 (none)
             </text>
-            <text_editor
+            <text_editor left="14" top="86" width="668" height="244" follows="all"
              type="string"
              length="1"
              enabled="false"
-             follows="top|left|right"
-             height="175"
              layout="topleft"
-             left="10"
-             right="-10"
              max_length="65535"
              name="covenant_editor"
-             width="470"
              word_wrap="true">
                 There is no Covenant provided for this Estate.
             </text_editor>
-            <text
+            <text left="14" top="336" width="668" height="16" follows="right|bottom"
              type="string"
              length="1"
-             follows="right|top"
-             height="16"
              halign="right"
              layout="topleft"
-             right="-10"
-             top_pad="25"
              mouse_opaque="false"
-             name="covenant_timestamp_text"
-             width="460">
+             name="covenant_timestamp_text">
                 Last Modified Wed Dec 31 16:00:00 1969
             </text>
-            <text
+            <text left="14" top="376" width="120" height="16" follows="left|bottom"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
              mouse_opaque="false"
-             name="region_section_lbl"
-             width="100">
+             name="region_section_lbl">
                 Region:
             </text>
-            <text
+            <text left="140" top="376" width="540" height="16" follows="left|bottom"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="10"
              mouse_opaque="false"
-             name="region_name_text"
-             width="150">
+             name="region_name_text">
                 EricaVille
             </text>
-            <text
+            <text left="14" top="394" width="120" height="16" follows="left|bottom"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
              mouse_opaque="false"
-             name="region_landtype_lbl"
-             width="100">
+             name="region_landtype_lbl">
                 Type:
             </text>
-            <text
+            <text left="140" top="394" width="540" height="16" follows="left|bottom"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="10"
              mouse_opaque="false"
-             name="region_landtype_text"
-             width="150">
+             name="region_landtype_text">
                 Mainland / Homestead
             </text>
-            <text
+            <text left="14" top="412" width="120" height="16" follows="left|bottom"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
              mouse_opaque="false"
-             name="region_maturity_lbl"
-             width="100">
+             name="region_maturity_lbl">
                 Rating:
             </text>
-            <text
+            <text left="140" top="411" width="540" height="18" follows="left|bottom"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
-             layout="topleft"
-             left_pad="10"
-             top_delta="-1" 
+             layout="topleft" 
              mouse_opaque="false"
              name="region_maturity_text"
-             valign="center" 
-             width="150">
+             valign="center">
                 Adult
             </text>
-            <text
+            <text left="14" top="432" width="120" height="16" follows="left|bottom"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
              mouse_opaque="false"
-             name="resellable_lbl"
-             top_pad="9" 
-             width="100">
+             name="resellable_lbl">
                 Resale:
             </text>
-            <text
+            <text left="140" top="432" width="540" height="16" follows="left|bottom"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="10"
              mouse_opaque="false"
              name="resellable_clause"
-             word_wrap="true"
-             width="360">
+             word_wrap="true">
                 Land in this region may not be resold.
             </text>
-            <text
+            <text left="14" top="452" width="120" height="30" follows="left|bottom"
              type="string"
              length="1"
-             follows="left|top"
-             height="30"
              layout="topleft"
-             left="10"
              mouse_opaque="false"
-             name="changeable_lbl"
-             width="100">
+             name="changeable_lbl">
                 Subdivide:
             </text>
-            <text
+            <text left="140" top="452" width="540" height="30" follows="left|bottom"
              type="string"
              length="1"
-             follows="left|top"
-             height="30"
              layout="topleft"
-             left_pad="10"
              mouse_opaque="false"
              name="changeable_clause"
-             word_wrap="true"
-             width="330">
+             word_wrap="true">
                 Land in this region may not be joined/subdivided.
             </text>
         </panel>
-        <panel
+        <panel follows="all" left="0" top="0" width="696" height="494"
          border="true"
-         follows="all"
          label="OBJECTS"
          layout="topleft"
-         left="0"
-         top="0"
          help_topic="land_objects_tab"
          name="land_objects_panel">
             <panel.string
@@ -824,328 +561,185 @@
              name="objects_deleted_text">
                 [COUNT] out of [MAX] ([DELETED] will be deleted)
             </panel.string>
-            <text
+            <text left="450" top="28" width="234" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
              name="parcel_object_bonus"
-             top="4"
-             visible="false"
-             width="364">
+             visible="false">
                 Region Object Bonus Factor: [BONUS]
             </text>
-            <text
+            <text left="14" top="28" width="130" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_delta="0"
-             name="Simulator primitive usage:"
-             top_pad="4"
-             width="364">
+             name="Simulator primitive usage:">
                Region capacity:
             </text>
-            <text
+            <text left="150" top="28" width="290" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_delta="190"
-             name="objects_available"
-             top_delta="0"
-             width="260">
+             name="objects_available">
                 [COUNT] out of [MAX] ([AVAILABLE] available)
             </text>
-            <text
+            <text left="14" top="46" width="130" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Primitives parcel supports:"
-             top="44"
-             width="152">
+             name="Primitives parcel supports:">
                 Parcel land capacity:
             </text>
-            <text
+            <text left="150" top="46" width="290" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_delta="190"
-             name="object_contrib_text"
-             top_delta="0"
-             width="212">
+             name="object_contrib_text">
                 [COUNT]
             </text>
-            <text
+            <text left="14" top="64" width="130" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Primitives on parcel:"
-             top="64"
-             width="152">
+             name="Primitives on parcel:">
                 Parcel land impact:
             </text>
-            <text
+            <text left="150" top="64" width="290" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_delta="190"
-             name="total_objects_text"
-             top_delta="0"
-             width="48">
+             name="total_objects_text">
                 [COUNT]
             </text>
-            <text
+            <text left="14" top="112" width="300" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left="28"
-             name="Owned by parcel owner:"
-             top="84"
-             width="176">
+             name="Owned by parcel owner:">
                 Owned by parcel owner:
             </text>
-            <text
+            <text left="430" top="112" width="60" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left_delta="172"
-             name="owner_objects_text"
-             top_delta="0"
-             width="48">
+             name="owner_objects_text">
                 [COUNT]
             </text>
-            <button
-             bottom="100"
+            <button left="498" top="108" width="60" height="23" follows="right|top"
              enabled="false"
-             follows="left|top"
-             height="23"
              label="Show"
              label_selected="Show"
              layout="topleft"
-             name="ShowOwner"
-             right="-284"
-             width="60"
-             top_delta="-6"/>
-            <button
-             bottom="100"
+             name="ShowOwner"/>
+            <button left="564" top="108" width="120" height="23" follows="right|top"
              enabled="false"
-             follows="left|top"
-             height="23"
              label="Return"
              layout="topleft"
              name="ReturnOwner..." role="danger"
-             right="-154"
-             tool_tip="Return objects to their owners."
-             width="119"
-             top_delta="0"/>
-            <text
+             tool_tip="Return objects to their owners."/>
+            <text left="14" top="139" width="300" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left="28"
-             name="Set to group:"
-             top_pad="9"
-             width="176">
+             name="Set to group:">
                 Set to group:
             </text>
-            <text
+            <text left="430" top="139" width="60" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left_delta="172"
-             name="group_objects_text"
-             top_delta="0"
-             width="48">
+             name="group_objects_text">
                 [COUNT]
             </text>
-            <button
-             bottom="120"
+            <button left="498" top="135" width="60" height="23" follows="right|top"
              enabled="false"
-             follows="left|top"
              label="Show"
-             height="23"
              label_selected="Show"
              layout="topleft"
-             name="ShowGroup"
-             right="-284"
-             width="60"
-             top_delta="-6"/>
-            <button
-             bottom="120"
+             name="ShowGroup"/>
+            <button left="564" top="135" width="120" height="23" follows="right|top"
              enabled="false"
-             follows="left|top"
-             height="23"
              label="Return"
              layout="topleft"
              name="ReturnGroup..." role="danger"
-             right="-154"
-             tool_tip="Return objects to their owners."
-             width="119"
-             top_delta="0"/>
-            <text
+             tool_tip="Return objects to their owners."/>
+            <text left="14" top="166" width="300" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left="28"
-             name="Owned by others:"
-             top_pad="9"
-             width="176">
+             name="Owned by others:">
                 Owned by others:
             </text>
-            <text
+            <text left="430" top="166" width="60" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left_delta="172"
-             name="other_objects_text"
-             top_delta="0"
-             width="48">
+             name="other_objects_text">
                 [COUNT]
             </text>
-            <button
-             bottom="140"
+            <button left="498" top="162" width="60" height="23" follows="right|top"
              enabled="false"
-             follows="left|top"
-             height="23"
              label="Show"
              label_selected="Show"
              layout="topleft"
-             name="ShowOther"
-             right="-284"
-             width="60"
-             top_delta="-6"/>
-            <button
-             bottom="140"
+             name="ShowOther"/>
+            <button left="564" top="162" width="120" height="23" follows="right|top"
              enabled="false"
-             follows="left|top"
-             height="23"
              label="Return"
              layout="topleft"
              name="ReturnOther..." role="danger"
-             right="-154"
-             tool_tip="Return objects to their owners."
-             width="119"
-             top_delta="0"/>
-            <text
+             tool_tip="Return objects to their owners."/>
+            <text left="14" top="191" width="300" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left="28"
-             name="Selected / sat upon:"
-             top_pad="5"
-             width="230">
+             name="Selected / sat upon:">
                 Selected / sat upon:
             </text>
-            <text
+            <text left="430" top="191" width="60" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left_delta="220"
-             name="selected_objects_text"
-             top_delta="0"
-             width="48">
+             name="selected_objects_text">
                 [COUNT]
             </text>
-            <text
+            <text left="14" top="214" width="410" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left="10"
              name="Autoreturn"
-             top_pad="0"
-             width="412"
              word_wrap="true">
                 Auto return other Residents&apos; objects (minutes, 0 for off):
             </text>
-            <line_editor
+            <line_editor left="430" top="210" width="50" height="23" follows="left|top"
              border_style="line"
              border_thickness="1"
-             bottom="180"
-             follows="left|top"
-             height="23"
              layout="topleft"
              max_length_bytes="6"
-             name="clean other time"
-             left_pad="0"
-             width="46"
-             top_delta="-2"/>
-            <text
+             name="clean other time"/>
+            <text left="14" top="252" width="200" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left="10"
-             name="Object Owners:"
-             top_pad="10"
-             width="104">
+             name="Object Owners:">
                 Object Owners:
             </text>
-             <button
-     follows="top|right"
-     height="23"
+             <button left="490" top="248" width="26" height="23" follows="right|top"
      image_overlay="Refresh_Off"
      layout="topleft"
      name="Refresh List"
-     left_pad="5"
-     right="-183"
-     tool_tip="Refresh Object List"
-     width="20"
-  top_delta="-6"/>
-            <button
+     tool_tip="Refresh Object List"/>
+            <button left="524" top="248" width="160" height="23" follows="right|top"
              enabled="false"
-             follows="top|right"
-             height="23"
              label="Return Objects"
              layout="topleft"
-             left_pad="6"
-             name="Return objects..." role="danger"
-             top_delta="0"
-             right="-10"
-             width="164" />
-            <name_list
+             name="Return objects..." role="danger" />
+            <name_list left="14" top="278" width="670" height="204" follows="all"
              column_padding="0"
              draw_heading="true"
-             follows="all"
-             height="150"
              layout="topleft"
-             left="10"
              name="owner list"
-             name_column="name"
-             right="-10">
+             name_column="name">
                 <name_list.columns
                  label="Type"
                  name="type"
@@ -1168,15 +762,12 @@
                  width="163" />
             </name_list>
         </panel>
-        <panel
+        <panel follows="all" left="0" top="0" width="696" height="494"
          border="true"
-         follows="all"
          label="OPTIONS"
          layout="topleft"
          help_topic="land_options_tab"
-         name="land_options_panel"
-         left="0"
-         top="0">
+         name="land_options_panel">
             <panel.string
              name="search_enabled_tooltip">
                 Let people see this parcel in search results
@@ -1218,169 +809,98 @@ Only large parcels can be listed in search.
              name="push_restrict_region_text">
                 No Pushing (Region Override)
             </panel.string>
-            <text
+            <text left="14" top="12" width="300" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
              text_color="UiTextBright"
-             height="16"
              layout="topleft"
-             left="10"
-             name="allow_label"
-             top="10"
-             width="278">
+             name="allow_label">
                 Allow other Residents to:
             </text>
-          <text
+          <text left="24" top="36" width="140" height="16" follows="left|top"
            type="string"
            length="1"
-           follows="left|top"
-           height="16"
            layout="topleft"
-           left="20"
-           name="allow_label0"
-           width="150">
+           name="allow_label0">
             Fly:
           </text>
 
-          <check_box
-             height="16"
+          <check_box left="170" top="36" width="120" height="16" follows="left|top"
              label="Everyone"
              layout="topleft"
              name="check fly"
-             tool_tip="If checked, Residents can fly on your land. If unchecked, they can only fly into and over your land."
-             left_pad="2"
-             width="130" />
-            <text
+             tool_tip="If checked, Residents can fly on your land. If unchecked, they can only fly into and over your land." />
+            <text left="24" top="58" width="140" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="20"
-             name="allow_label2"
-             width="150">
+             name="allow_label2">
                 Build:
             </text>
-            <check_box
-             height="16"
+            <check_box left="170" top="58" width="120" height="16" follows="left|top"
              label="Everyone"
              layout="topleft"
-             left_pad="2"
              name="edit objects check"
-             tool_tip="If checked, Residents can create and rez objects on your land."
-             width="130" />
-            <check_box
-             height="16"
+             tool_tip="If checked, Residents can create and rez objects on your land." />
+            <check_box left="300" top="58" width="100" height="16" follows="left|top"
              label="Group"
              layout="topleft"
-             left_pad="2"
              name="edit group objects check"
-             tool_tip="If checked, parcel group members can create and rez objects on your land."
-             width="70" />
-            <text
+             tool_tip="If checked, parcel group members can create and rez objects on your land." />
+            <text left="24" top="80" width="140" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="20"
-             name="allow_label3"
-             width="150">
+             name="allow_label3">
                 Object Entry:
             </text>
-            <check_box
-             height="16"
+            <check_box left="170" top="80" width="120" height="16" follows="left|top"
              label="Everyone"
              layout="topleft"
-             left_pad="2"
              name="all object entry check"
-             tool_tip="If checked, Residents can move existing objects from other parcels onto this parcel."
-             top_delta="0"
-             width="130" />
-            <check_box
-             height="16"
+             tool_tip="If checked, Residents can move existing objects from other parcels onto this parcel." />
+            <check_box left="300" top="80" width="100" height="16" follows="left|top"
              label="Group"
              layout="topleft"
-             left_pad="2"
              name="group object entry check"
-             tool_tip="If checked, parcel group members can move existing objects from other parcels onto this parcel."
-             top_delta="0"
-             width="70" />
-            <text
+             tool_tip="If checked, parcel group members can move existing objects from other parcels onto this parcel." />
+            <text left="24" top="102" width="140" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="20"
-             name="allow_label4"
-             width="150">
+             name="allow_label4">
                 Run Scripts:
             </text>
-            <check_box
-             height="16"
+            <check_box left="170" top="102" width="120" height="16" follows="left|top"
              label="Everyone"
              layout="topleft"
-             left_pad="2"
              name="check other scripts"
-             tool_tip="If checked, Residents can run scripts on your parcel, including attachments."
-             top_delta="0"
-             width="130" />
-            <check_box
-             height="16"
+             tool_tip="If checked, Residents can run scripts on your parcel, including attachments." />
+            <check_box left="300" top="102" width="100" height="16" follows="left|top"
              label="Group"
              layout="topleft"
-             left_pad="2"
              name="check group scripts"
-             tool_tip="If checked, parcel group members can run scripts on your parcel, including attachments."
-             top_delta="0"
-             width="70" />
-          <panel
-            bevel_style="none"
-            border="true"
-            top="116"
-            bottom="116"
-            follows="left|top|right"
-            left="20"
-            right="-20"/>
-          <check_box
-             height="16"
+             tool_tip="If checked, parcel group members can run scripts on your parcel, including attachments." />
+          <check_box left="24" top="128" width="170" height="16" follows="left|top"
              label="Safe (no damage)"
              layout="topleft"
-             left="18"
              name="check safe"
-             tool_tip="If checked, sets the land to Safe, disabling damage combat. If cleared, damage combat is enabled."
-             top="130"
-             width="200" />
-            <check_box
-             height="16"
+             tool_tip="If checked, sets the land to Safe, disabling damage combat. If cleared, damage combat is enabled." />
+            <check_box left="200" top="128" width="220" height="16" follows="left|top"
              label="No Pushing"
              layout="topleft"
-             left_pad="35"
              name="PushRestrictCheck"
-             tool_tip="Prevents scripts from pushing. Checking this option may be useful for preventing disruptive behaviour on your land."
-             top="130"
-             width="119" />
-            <check_box
-             height="16"
+             tool_tip="Prevents scripts from pushing. Checking this option may be useful for preventing disruptive behaviour on your land." />
+            <check_box left="24" top="184" width="390" height="16" follows="left|top"
              label="Show Place in Search (L$30/week)"
              layout="topleft"
-             left="18"
              name="ShowDirectoryCheck"
-             tool_tip="Let people see this parcel in search results"
-             top="150"
-             width="430" />
-            <combo_box
+             tool_tip="Let people see this parcel in search results" />
+            <combo_box left="24" top="206" width="220" height="23" follows="left|top"
              enabled="true"
-             height="23"
              layout="topleft"
-             left="18"
-             top="194"
              name="land category"
-             follows="left|top"
-             visible="true"
-             width="140">
+             visible="true">
                 <combo_box.item
                  label="Any Category"
                  name="item0"
@@ -1434,121 +954,73 @@ Only large parcels can be listed in search.
                  name="item12"
                  value="other" />
             </combo_box>
-            <check_box
-             height="16"
+            <check_box left="24" top="236" width="300" height="16" follows="left|top"
              label="Moderate Content"
              layout="topleft"
-             left="18"
              name="MatureCheck"
-             top="170"
              label_text.valign="center" 
              label_text.v_pad="-1" 
-             tool_tip=" "
-             width="200" />
-            <text
+             tool_tip=" " />
+            <text left="440" top="12" width="240" height="16" follows="right|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="20"
              name="Snapshot:"
-             text_color="UiTextBright"
-             top="225"
-             width="200">
+             text_color="UiTextBright">
                 Snapshot:
             </text>
-            <texture_picker
-             follows="left|top"
-             top_pad="0"
-             height="150"
+            <texture_picker left="440" top="32" width="244" height="170" follows="right|top"
              layout="topleft"
-             left="20"
              name="snapshot_ctrl"
              fallback_image="default_land_picture.j2c" 
-             tool_tip="Click to choose a picture"
-             width="195" />
-            <text
+             tool_tip="Click to choose a picture" />
+            <text left="46" top="260" width="370" height="32" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
              text_color="UiText"
              text_readonly_color="LabelDisabledColor"
-             height="32"
              layout="topleft"
-             left="274"
-             top="150"
              name="allow_see_label"
-             width="205"
              word_wrap="true">
               Avatars on other parcels can see and chat with avatars on this parcel
             </text>
-            <check_box
-             height="16"
-             follows="top"
+            <check_box left="24" top="260" width="16" height="16" follows="left|top"
              layout="topleft"
-             left="253"
-             top="150"
              name="SeeAvatarsCheck"
-             tool_tip="Allows avatars on other parcels to see and chat with avatars on this parcel, and you to see and chat with them."
-             width="10" />
-            <text
+             tool_tip="Allows avatars on other parcels to see and chat with avatars on this parcel, and you to see and chat with them." />
+            <text left="440" top="238" width="244" height="32" follows="right|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="255"
-             top="282"
              text_color="UiTextBright"
              name="landing_point"
-             word_wrap="true"
-             width="200">
+             word_wrap="true">
                 Landing Point: [LANDING]
             </text>
-            <button
-             follows="left|top"
-             top_pad="0"
-             height="23"
+            <button left="440" top="274" width="118" height="23" follows="right|top"
              label="Set"
              label_selected="Set"
              layout="topleft"
              name="Set"
-             left_delta="0"
-             tool_tip="Sets the landing point where visitors arrive. Sets to your avatar&apos;s location inside this parcel."
-             width="50" />
-            <button
-             follows="left|top"
-             height="23"
+             tool_tip="Sets the landing point where visitors arrive. Sets to your avatar&apos;s location inside this parcel." />
+            <button left="566" top="274" width="118" height="23" follows="right|top"
              label="Clear"
              label_selected="Clear"
              layout="topleft"
-             left_pad="5"
              name="Clear"
-             tool_tip="Clear the landing point"
-             width="55" />
-            <text
+             tool_tip="Clear the landing point" />
+            <text left="440" top="306" width="244" height="16" follows="right|top"
              type="string"
              length="1"
              text_color="UiTextBright"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="255"
-             top_pad="10"
-             name="Teleport Routing: "
-             width="200">
+             name="Teleport Routing: ">
                 Teleport Routing:
             </text>
-            <combo_box
-             height="23"
+            <combo_box left="440" top="324" width="244" height="23" follows="right|top"
              layout="topleft"
              name="landing type"
-             top_pad="0"
-             left_delta="0"
-             follows="left|top"
-             tool_tip="Teleport Routing -- select how to handle teleports onto your land"
-             width="120">
+             tool_tip="Teleport Routing -- select how to handle teleports onto your land">
                 <combo_box.item
                  enabled="true"
                  label="Blocked"
@@ -1566,364 +1038,214 @@ Only large parcels can be listed in search.
                  value="Anywhere" />
             </combo_box>
         </panel>
-        <panel
+        <panel follows="all" left="0" top="0" width="696" height="494"
          border="true"
-         follows="all"
          label="MEDIA"
          layout="topleft"
-         left="0"
-         top="0"
          help_topic="land_media_tab"
          name="land_media_panel">
-            <text
+            <text left="14" top="32" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="20"
              layout="topleft"
-             left="10"
-             name="with media:"
-             top="10"
-             width="110">
+             name="with media:">
                 Type:
             </text>
-            <combo_box
-             height="23"
+            <combo_box left="140" top="28" width="200" height="23" follows="left|top"
              layout="topleft"
-             left_pad="0"
-             follows="left|top"
              name="media type"
-             tool_tip="Specify if the URL is a movie, web page, or other media"
-             width="120"
-             top_delta="0"/>
-            <text
-             follows="left|top"
-             height="16"
+             tool_tip="Specify if the URL is a movie, web page, or other media"/>
+            <text left="348" top="32" width="330" height="16" follows="left|top"
              layout="topleft"
-             left_pad="6"
-             name="mime_type"
-             width="200" />
-            <text
+             name="mime_type" />
+            <text left="14" top="60" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="20"
              layout="topleft"
-             left="10"
-             name="at URL:"
-             width="110"
-             top_pad="10">
+             name="at URL:">
                 Home Page:
             </text>
-            <line_editor
-             follows="left|top"
-             height="23"
+            <line_editor left="140" top="56" width="416" height="23" follows="left|top|right"
              layout="topleft"
-             left_pad="0"
              max_length_bytes="255"
              name="media_url"
-             select_on_focus="true"
-             width="290"
-             top_delta="0"/>
-            <button
-             follows="left|top"
-             height="23"
+             select_on_focus="true"/>
+            <button left="564" top="56" width="120" height="23" follows="right|top"
              label="Set"
              layout="topleft"
-             left_pad="3"
-             name="set_media_url"
-             width="70"
-             top_delta="0"/>
-            <text
+             name="set_media_url"/>
+            <text left="14" top="88" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="23"
              layout="topleft"
-             left="10"
-             name="Description:"
-             width="364"
-             top_pad="10">
+             name="Description:">
                 Description:
             </text>
-            <line_editor
-             follows="left|top"
-             height="20"
+            <line_editor left="140" top="84" width="544" height="23" follows="left|top|right"
              layout="topleft"
-             left="120"
              max_length_bytes="255"
              name="url_description"
              select_on_focus="true"
-             tool_tip="Text displayed next to play/load button"
-             top_delta="0"
-             width="290" />
-            <text
+             tool_tip="Text displayed next to play/load button" />
+            <text left="14" top="140" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
              name="Media texture:"
-             top_pad="10"
-             width="364"
              word_wrap="true">
                 Replace Texture:
             </text>
-            <texture_picker
+            <texture_picker left="140" top="140" width="64" height="80" follows="left|top"
              allow_no_texture="true"
              default_image_name="Default"
-             follows="left|top"
-             height="80"
              layout="topleft"
-             left="120"
              name="media texture"
-             tool_tip="Click to choose a picture"
-             top_delta="0"
-             width="64" />
-            <text
+             tool_tip="Click to choose a picture" />
+            <text left="216" top="140" width="468" height="80" follows="left|top|right"
              type="string"
              length="1"
-             follows="left|top"
-             height="80"
              layout="topleft"
-             left_pad="8"
              name="replace_texture_help"
-             width="290"
-             word_wrap="true"
-             top_delta="0">
+             word_wrap="true">
              Objects using this texture will show the movie or web page after you click the play arrow.  Select the thumbnail to choose a different texture.
             </text>
-            <check_box
-             height="16"
+            <check_box left="140" top="224" width="300" height="16" follows="left|top"
              label="Auto scale"
              layout="topleft"
-             left="117"
              name="media_auto_scale"
-             top_pad="-10"
-             tool_tip="Checking this option will scale the content for this parcel automatically. It may be slightly slower and lower quality visually but no other texture scaling or alignment will be required."
-             width="200" />
-            <text
+             tool_tip="Checking this option will scale the content for this parcel automatically. It may be slightly slower and lower quality visually but no other texture scaling or alignment will be required." />
+            <text left="14" top="252" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="20"
              layout="topleft"
-             left="10"
              name="media_size"
-             tool_tip="Size to render Web media, leave 0 for default."
-             width="110"
-             top_pad="10">
+             tool_tip="Size to render Web media, leave 0 for default.">
                 Size:
             </text>
-            <spinner
+            <spinner left="140" top="248" width="64" height="23" follows="left|top"
              decimal_digits="0"
              enabled="false"
-             follows="left|top"
              halign="right"
-             height="23"
              increment="1"
              initial_value="0"
              layout="topleft"
-             left_pad="0"
              max_val="1024"
              name="media_size_width"
-             tool_tip="Size to render Web media, leave 0 for default."
-             top_delta="0"
-             width="64" />
-            <spinner
+             tool_tip="Size to render Web media, leave 0 for default." />
+            <spinner left="220" top="248" width="64" height="23" follows="left|top"
              decimal_digits="0"
              enabled="false"
-             follows="left|top"
              halign="right"
-             height="23"
              increment="1"
              initial_value="0"
              layout="topleft"
-             left_pad="16"
              max_val="1024"
              name="media_size_height"
-             tool_tip="Size to render Web media, leave 0 for default."
-             top_delta="0"
-             width="64" />
-            <text
+             tool_tip="Size to render Web media, leave 0 for default." />
+            <text left="292" top="252" width="120" height="16" follows="left|top"
              type="string"
              length="1"
              bottom_delta="0"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left_pad="5"
-             name="pixels"
-             right="-10">
+             name="pixels">
                 pixels
             </text>
-            <text
+            <text left="14" top="280" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Options:"
-             top_pad="10"
-             width="110">
+             name="Options:">
                 Options:
             </text>
-            <check_box
-             height="16"
+            <check_box left="140" top="280" width="300" height="16" follows="left|top"
              label="Loop"
              layout="topleft"
-             left_pad="-3"
              name="media_loop"
-             tool_tip="Play media in a loop.  When the media has finished playing, it will restart from the beginning."
-             top_delta="1"
-             width="200" />
+             tool_tip="Play media in a loop.  When the media has finished playing, it will restart from the beginning." />
         </panel>
-        <panel
+        <panel follows="all" left="0" top="0" width="696" height="494"
          border="true"
-         follows="all"
          label="SOUND"
          layout="topleft"
-         left="0"
-         top="0"
          help_topic="land_audio_tab"
          name="land_audio_panel">
-            <text
+            <text left="14" top="32" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             top="10"
-             name="MusicURL:"
-             width="364">
+             name="MusicURL:">
                 Music URL:
             </text>
-            <line_editor
-             follows="left|top|right"
-             height="23"
+            <line_editor left="140" top="28" width="544" height="23" follows="left|top|right"
              layout="topleft"
-             left="100"
              max_length_bytes="255"
              name="music_url"
-             top_delta="0"
-             right="-15"
              select_on_focus="true" />
-            <text
+            <text left="14" top="60" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Sound:"
-             top_pad="10"
-             width="100">
+             name="Sound:">
                 Sound:
             </text>
-            <check_box
-             height="16"
+            <check_box left="140" top="60" width="500" height="16" follows="left|top"
              label="Restrict gesture and object sounds to this parcel"
              layout="topleft"
-             name="check sound local"
-             left_pad="0"
-             width="292" />
-          <text
+             name="check sound local" />
+          <text left="14" top="84" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
-             name="Avatar Sounds:"
-             top_pad="10"
-             width="100">
+             name="Avatar Sounds:">
                Avatar Sounds:
           </text>
-          <check_box
-             height="16"
+          <check_box left="140" top="84" width="130" height="16" follows="left|top"
              label="Everyone"
              layout="topleft"
-             left_pad="0"
-             name="all av sound check"
-             top_delta="0"
-             width="130" />
-          <check_box
-             height="16"
+             name="all av sound check" />
+          <check_box left="280" top="84" width="110" height="16" follows="left|top"
              label="Group"
              layout="topleft"
-             left_pad="0"
-             name="group av sound check"
-             top_delta="0"
-             width="70" />
-            <text
+             name="group av sound check" />
+            <text left="14" top="136" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
              mouse_opaque="false"
-             name="Voice settings:"
-             top_pad="10"
-             width="100">
+             name="Voice settings:">
                 Voice:
             </text>
-            <check_box
-             height="16"
+            <check_box left="140" top="136" width="400" height="16" follows="left|top"
              label="Enable Voice"
              layout="topleft"
-             left_pad="0"
-             name="parcel_enable_voice_channel"
-             width="300" />
-            <check_box
+             name="parcel_enable_voice_channel" />
+            <check_box left="140" top="136" width="400" height="16" follows="left|top"
              enabled="false"
-             height="16"
              label="Enable Voice (established by the Estate)"
              layout="topleft"
-             left="110"
-             name="parcel_enable_voice_channel_is_estate_disabled"
-             top_delta="0"
-             width="300" />
-            <check_box
-             height="16"
+             name="parcel_enable_voice_channel_is_estate_disabled" />
+            <check_box left="140" top="158" width="400" height="16" follows="left|top"
              label="Restrict Voice to this parcel"
              layout="topleft"
-             left="110"
-             name="parcel_enable_voice_channel_local"
-             width="300" />
-            <text
+             name="parcel_enable_voice_channel_local" />
+            <text left="14" top="184" width="120" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="left|top"
-             height="16"
              layout="topleft"
-             left="10"
              mouse_opaque="false"
-             name="media"
-             top_pad="10"
-             width="100">
+             name="media">
                 Media:
             </text>
-            <check_box
-             height="16"
+            <check_box left="140" top="184" width="400" height="16" follows="left|top"
              label="Restrict MOAP to this parcel"
              layout="topleft"
-             left="110"
-             left_pad="0"
              name="obscure_moap"
-             tool_tip="Media on a prim located outside the parcel should not play automatically for an agent within this parcel and vice versa."
-             width="300" />
+             tool_tip="Media on a prim located outside the parcel should not play automatically for an agent within this parcel and vice versa." />
             </panel>
-        <panel
+        <panel follows="all" left="0" top="0" width="696" height="494"
          border="true"
-         follows="all"
          label="ACCESS"
          layout="topleft"
-         left="0"
-         top="0"
          help_topic="land_access_tab"
          name="land_access_panel">
 			<panel.string
@@ -1934,63 +1256,35 @@ Only large parcels can be listed in search.
              name="estate_override">
                 One or more of these options is set at the estate level
             </panel.string>
-            <check_box
-             follows="top|left"
-             height="16"
+            <check_box left="14" top="30" width="660" height="16" follows="left|top"
              layout="topleft"
-             left="8"
              name="public_access"
              tool_tip=""
-             label="Anyone can visit (Unchecking this will create ban lines)"
-             top_pad="10" 
-             width="278" />
-            <check_box
-             follows="top|left"
-             height="16"
+             label="Anyone can visit (Unchecking this will create ban lines)" />
+            <check_box left="36" top="52" width="640" height="16" follows="left|top"
              label="Must be 18+ [ESTATE_AGE_LIMIT]"
              layout="topleft"
-             left_delta="20"
              name="limit_age_verified"
-             tool_tip="Residents must be age 18 or older to access this parcel. See the [SUPPORT_SITE] for more information."
-             top_pad="4"
-             width="278" />
-            <check_box
-             follows="top|left"
-             height="16"
+             tool_tip="Residents must be age 18 or older to access this parcel. See the [SUPPORT_SITE] for more information." />
+            <check_box left="36" top="72" width="640" height="16" follows="left|top"
              label="Must have payment info on file [ESTATE_PAYMENT_LIMIT]"
              layout="topleft"
-             left_delta="0"
              name="limit_payment"
-             tool_tip="Residents must have payment information on file to access this parcel.  See the [SUPPORT_SITE] for more information."
-             top_pad="4"
-             width="278" />
-            <check_box
-             height="16"
+             tool_tip="Residents must have payment information on file to access this parcel.  See the [SUPPORT_SITE] for more information." />
+            <check_box left="14" top="94" width="660" height="16" follows="left|top"
              label="Allow group [GROUP] with no restrictions"
              layout="topleft"
-             left="8"
              name="GroupCheck"
-             tool_tip="Set group in the General tab."
-             top="73"
-             width="278" />
-            <check_box
+             tool_tip="Set group in the General tab." />
+            <check_box left="14" top="120" width="150" height="16" follows="left|top"
              enabled="false"
-             height="16"
              label="Sell passes to:"
              layout="topleft"
-             left_delta="0"
              name="PassCheck"
-             tool_tip="Allows temporary access to this parcel"
-             top_pad="4"
-             width="120" />
-            <combo_box
-             height="23"
+             tool_tip="Allows temporary access to this parcel" />
+            <combo_box left="170" top="116" width="120" height="23" follows="left|top"
              layout="topleft"
-             follows="left|top"
-             left_pad="22"
-             name="pass_combo"
-             top_delta="0"
-             width="100">
+             name="pass_combo">
                 <combo_box.item
                  label="Anyone"
                  name="Anyone"
@@ -2000,55 +1294,35 @@ Only large parcels can be listed in search.
                  name="Group"
                  value="group" />
             </combo_box>
-            <spinner
+            <spinner left="304" top="116" width="180" height="23" follows="left|top"
              enabled="false"
-             follows="left|top"
-             height="23"
              increment="1"
              initial_value="10"
              label="Price in L$:"
              label_width="120"
              layout="topleft"
-             left="28"
              max_val="500"
              min_val="1"
-             name="PriceSpin"
-             top_pad="5"
-             width="200" />
-            <spinner
+             name="PriceSpin" />
+            <spinner left="500" top="116" width="184" height="23" follows="left|top"
              enabled="false"
-             follows="left|top"
-             height="23"
              increment="0.25"
              initial_value="1"
              label="Hours of access:"
              label_width="120"
              layout="topleft"
-             left_delta="0"
              max_val="24"
              min_val="0.01"
-             name="HoursSpin"
-             top_pad="5"
-             width="200" />
-            <text
+             name="HoursSpin" />
+            <text left="14" top="144" width="660" height="16" follows="left|top"
              type="string"
              length="1"
-             follows="top|left"
-             height="16"
              layout="topleft"
-             left="8"
-             name="OwnerLimited"
-             top_pad="5"
-             width="400">
+             name="OwnerLimited">
                 (The estate owner may have limited these choices)
             </text>            
-            <layout_stack name="access_stack"
-              height="170"
-              follows="all"
+            <layout_stack left="14" top="174" width="668" height="308" follows="all" name="access_stack"
               animate="false"
-            left="10"
-              right="-10"
-             top_pad="8"
               orientation="horizontal">
             <layout_panel
               auto_resize="true"

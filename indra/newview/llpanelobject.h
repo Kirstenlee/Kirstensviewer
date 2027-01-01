@@ -57,8 +57,6 @@ public:
 
     void            refresh();
 
-    static bool     precommitValidate(const LLSD& data);
-
     static void     onCommitLock(LLUICtrl *ctrl, void *data);
     static void     onCommitPosition(       LLUICtrl* ctrl, void* userdata);
     static void     onCommitScale(          LLUICtrl* ctrl, void* userdata);

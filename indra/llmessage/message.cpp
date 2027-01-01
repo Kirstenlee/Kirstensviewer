@@ -1027,7 +1027,7 @@ LLSD LLMessageSystem::getBuiltMessageLLSD() const
     }
     else
     {
-        // TODO: implement as below?
+        // S24 WONTFIX (not applicable) : the only caller, wrapBuiltTemplateData(), checks for the LLSD builder first.
         LL_ERRS() << "Message not built as LLSD." << LL_ENDL;
     }
     return result;
@@ -1556,50 +1556,7 @@ void LLMessageSystem::noteReceivedMessage()
     }
 }
 
-void LLMessageSystem::sanityCheck()
-{
-// TODO: babbage: reinstate
-
-//  if (!mCurrentRMessageData)
-//  {
-//      LL_ERRS("Messaging") << "mCurrentRMessageData is NULL" << LL_ENDL;
-//  }
-
-//  if (!mCurrentRMessageTemplate)
-//  {
-//      LL_ERRS("Messaging") << "mCurrentRMessageTemplate is NULL" << LL_ENDL;
-//  }
-
-//  if (!mCurrentRTemplateBlock)
-//  {
-//      LL_ERRS("Messaging") << "mCurrentRTemplateBlock is NULL" << LL_ENDL;
-//  }
-
-//  if (!mCurrentRDataBlock)
-//  {
-//      LL_ERRS("Messaging") << "mCurrentRDataBlock is NULL" << LL_ENDL;
-//  }
-
-//  if (!mCurrentSMessageData)
-//  {
-//      LL_ERRS("Messaging") << "mCurrentSMessageData is NULL" << LL_ENDL;
-//  }
-
-//  if (!mCurrentSMessageTemplate)
-//  {
-//      LL_ERRS("Messaging") << "mCurrentSMessageTemplate is NULL" << LL_ENDL;
-//  }
-
-//  if (!mCurrentSTemplateBlock)
-//  {
-//      LL_ERRS("Messaging") << "mCurrentSTemplateBlock is NULL" << LL_ENDL;
-//  }
-
-//  if (!mCurrentSDataBlock)
-//  {
-//      LL_ERRS("Messaging") << "mCurrentSDataBlock is NULL" << LL_ENDL;
-//  }
-}
+// S24 FIX : removed sanityCheck(); its body was entirely commented out and nothing called it.
 
 // [S24] showCircuitInfo() removed: it only fed LL_INFOS, which is compiled out.
 
@@ -2041,7 +1998,7 @@ void LLMessageSystem::processUseCircuitCode(LLMessageSystem* msg,
         if (!had_circuit_already)
         {
             //
-            // HACK HACK HACK HACK HACK!
+            // S24 WONTFIX (by design) : workaround for the first message on a new circuit.
             //
             // This would NORMALLY happen inside logValidMsg, but at the point that this happens
             // inside logValidMsg, there's no circuit for this message yet.  So the awful thing that
@@ -2400,13 +2357,8 @@ void process_deny_trusted_circuit(LLMessageSystem *msg, void **)
     }
 
 
-    // Assume that we require trust to proceed, so resend.
-    // This catches the case where a circuit that was trusted
-    // times out, and allows us to re-establish it, but does
-    // mean that if our shared_secret or clock is wrong, we'll
-    // spin.
-    // *TODO: probably should keep a count of number of resends
-    // per circuit, and stop resending after a while.
+    // S24 WONTFIX (not applicable) : the viewer sets no shared_secret, so this handler returns at the top and never resends.
+    // With a secret it resends to re-establish a timed out trusted circuit, without limit.
     LL_INFOS("Messaging") << "Got DenyTrustedCircuit. Sending CreateTrustedCircuit to "
             << msg->getSender() << LL_ENDL;
     msg->sendCreateTrustedCircuit(msg->getSender(), local_id, remote_id);
@@ -2788,9 +2740,8 @@ void LLMessageSystem::setHandlerFuncFast(const char *name, void (*handler_func)(
 
 void LLMessageSystem::setHandlerFuncThrdFast(const char* name, void (*handler_func)(LLMessageSystem* msgsystem, void** user_data), void** user_data)
 {
-    // Unresolved concerns/TODO:
-    // mCircuitInfo will require thread protection, without that
-    // getSenderID() is not safe to call from tryDispatchDecodedOnThread().
+    // S24 WONTFIX (by design) : mCircuitInfo is not safe off the main thread, so threaded handlers must not call
+    // getSenderID(); it asserts on_main_thread().
 
     LLMessageTemplate* msgtemplate = get_ptr_in_map(mMessageTemplates, name);
     if (msgtemplate)

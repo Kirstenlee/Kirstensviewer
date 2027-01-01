@@ -60,7 +60,6 @@ public:
     typedef std::map<LLUUID, gesture_loaded_callback_t> callback_map_t;
 
 
-    void init();
 
     // Call once per frame to manage gestures
     void update();

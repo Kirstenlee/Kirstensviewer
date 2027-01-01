@@ -41,10 +41,6 @@ class VolumeCatcher
 
 	void setVolume(F32 volume); // 0.0 - 1.0
 	
-	// Set the left-right pan of audio sources
-	// where -1.0 = left, 0 = center, and 1.0 = right
-	void setPan(F32 pan); 
-
 	void pump(); // call this at least a few times a second if you can - it affects how quickly we can 'catch' a new audio source and adjust its volume
 	
  private:

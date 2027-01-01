@@ -83,7 +83,7 @@ Vai al menu Mondo &gt; Informazioni sul terreno oppure seleziona un altro appezz
 				Tipo:
 			</text>
 			<text name="LandTypeText">Continente / Homestead</text>
-			<text name="ContentRating" width="115">
+			<text name="ContentRating">
 				Categoria di accesso:
 			</text>
 			<text name="ContentRatingText">
@@ -92,11 +92,11 @@ Vai al menu Mondo &gt; Informazioni sul terreno oppure seleziona un altro appezz
 			<text name="Owner:">
 				Proprietario:
 			</text>
-			<text name="OwnerText" width="227" />
+			<text name="OwnerText" />
 			<text name="Group:">
 				Gruppo:
 			</text>
-			<text name="GroupText" width="227" />
+			<text name="GroupText" />
 			<button label="Imposta" name="Set..." />
 			<check_box label="Permetti cessione al gruppo" name="check deed" tool_tip="Un funzionario del gruppo può cedere questa terra al gruppo stesso cosicchè essa sarà  supportata  dalle terre del gruppo." />
 			<button label="Cedi" name="Deed..." tool_tip="Puoi solo offrire terra se sei un funzionario del gruppo selezionato." />
@@ -110,8 +110,8 @@ Vai al menu Mondo &gt; Informazioni sul terreno oppure seleziona un altro appezz
 			<text name="For Sale: Price L$[PRICE].">
 				Prezzo: [PRICE]L$ ([PRICE_PER_SQM]L$/m²).
 			</text>
-			<text name="SalePending" width="321" />
-			<button bottom="-242" label="Vendi la terra..." label_selected="Vendi la terra..." name="Sell Land..." />
+			<text name="SalePending" />
+			<button label="Vendi la terra..." label_selected="Vendi la terra..." name="Sell Land..." />
 			<text name="For sale to">
 				In vendita a: [BUYER]
 			</text>
@@ -122,27 +122,27 @@ Vai al menu Mondo &gt; Informazioni sul terreno oppure seleziona un altro appezz
 				Gli oggetti non sono inclusi nella vendita.
 			</text>
 			<button font="SansSerifSmall" label="Annulla la vendita del terreno" label_selected="Annulla la vendita del terreno" name="Cancel Land Sale" />
-			<text name="Claimed:" width="115">
+			<text name="Claimed:">
 				Presa in possesso il:
 			</text>
 			<text name="DateClaimText">
 				Tue Aug 15 13:47:25 2006
 			</text>
 			<text name="PriceLabel">Zona:</text>
-			<text name="PriceText" width="140">
+			<text name="PriceText">
 				4048 m²
 			</text>
 			<text name="Traffic:">
 				Traffico:
 			</text>
-			<text name="DwellText" width="140">
+			<text name="DwellText">
 				Caricamento in corso...
 			</text>
-			<button label="Acquista il terreno..." label_selected="Acquista il terreno..." left="130" name="Buy Land..." width="125" />
+			<button label="Acquista il terreno..." label_selected="Acquista il terreno..." name="Buy Land..." />
 			<button label="Vendita Linden" name="Linden Sale..." tool_tip="La terra deve essere di proprietà, con contenuto impostato, e non già messa all'asta." />
 			<button label="Informazioni script" name="Scripts..." />
 			<button label="Acquista per il gruppo" name="Buy For Group..." />
-			<button label="Compra Pass..." label_selected="Compra Pass..." left="130" name="Buy Pass..." tool_tip="Un pass ti da un accesso temporaneo in questo territorio." width="125" />
+			<button label="Compra Pass..." label_selected="Compra Pass..." name="Buy Pass..." tool_tip="Un pass ti da un accesso temporaneo in questo territorio." />
 			<button label="Abbandona la terra" name="Abandon Land..." />
 			<button label="Reclama la terra" name="Reclaim Land..." />
 		</panel>
@@ -182,17 +182,17 @@ o suddivisa.
 			<text name="region_section_lbl">
 				Regione:
 			</text>
-			<text left="125" name="region_name_text">
+			<text name="region_name_text">
 				leyla
 			</text>
 			<text name="region_landtype_lbl">
 				Tipo:
 			</text>
-			<text left="125" name="region_landtype_text">Continente / Homestead</text>
-			<text name="region_maturity_lbl" width="115">
+			<text name="region_landtype_text">Continente / Homestead</text>
+			<text name="region_maturity_lbl">
 				Categoria di accesso:
 			</text>
-			<text left="125" name="region_maturity_text">
+			<text name="region_maturity_text">
 				Adulti
 			</text>
 			<text name="resellable_lbl">
@@ -359,49 +359,49 @@ Solamente terreni più grandi possono essere abilitati nella ricerca.
 				Fotografia:
 			</text>
 			<texture_picker label="" name="snapshot_ctrl" tool_tip="Clicca per scegliere una immagine" />
-			<text name="allow_see_label" top="170">
+			<text name="allow_see_label">
 				Gli avatar di altri lotti possono vedere gli avatar che si trovano in questo lotto e chattare con loro
 			</text>
-			<check_box label="Vedi avatar" top="170" name="SeeAvatarsCheck" tool_tip="Consente ad avatar in altri lotti di vedere e chattare con avatar in questo lotto e viceversa." />
-			<text name="landing_point" width="225">
+			<check_box label="Vedi avatar" name="SeeAvatarsCheck" tool_tip="Consente ad avatar in altri lotti di vedere e chattare con avatar in questo lotto e viceversa." />
+			<text name="landing_point">
 				Punto di atterraggio: [LANDING]
 			</text>
-			<button label="Imposta" label_selected="Imposta" name="Set" tool_tip="Imposta il punto di atterraggio dove arrivano i visitatori. Impostalo nel punto dove si trova il tuo avatar in questo terreno." width="60" />
-			<button label="Elimina" label_selected="Elimina" left="301" name="Clear" tool_tip="Elimina punto di atterraggio." width="60" />
+			<button label="Imposta" label_selected="Imposta" name="Set" tool_tip="Imposta il punto di atterraggio dove arrivano i visitatori. Impostalo nel punto dove si trova il tuo avatar in questo terreno." />
+			<button label="Elimina" label_selected="Elimina" name="Clear" tool_tip="Elimina punto di atterraggio." />
 			<text name="Teleport Routing: ">
 				Rotte dei teleport:
 			</text>
-			<combo_box name="landing type" tool_tip="Rotte dei teleport -- seleziona come vuoi organizzare i teleport nella tua terra." width="140">
+			<combo_box name="landing type" tool_tip="Rotte dei teleport -- seleziona come vuoi organizzare i teleport nella tua terra.">
 				<combo_box.item label="Bloccati" name="Blocked" />
 				<combo_box.item label="Punto di atterraggio" name="LandingPoint" />
 				<combo_box.item label="Ovunque" name="Anywhere" />
 			</combo_box>
 		</panel>
 		<panel label="MEDIA" name="land_media_panel">
-			<text name="with media:" width="85">
+			<text name="with media:">
 				Tipo di Media:
 			</text>
-			<combo_box left="97" name="media type" tool_tip="Specifica se l'Url è un video, una pagina web, o un altro tipo di media" />
-			<text name="at URL:" width="85">Home page:</text>
-			<line_editor left="97" name="media_url" />
+			<combo_box name="media type" tool_tip="Specifica se l'Url è un video, una pagina web, o un altro tipo di media" />
+			<text name="at URL:">Home page:</text>
+			<line_editor name="media_url" />
 			<button label="Imposta" name="set_media_url" />
 			<text name="Description:">
 				Descrizione:
 			</text>
-			<line_editor left="97" name="url_description" tool_tip="Testo che appare vicino al bottone play/carica" />
+			<line_editor name="url_description" tool_tip="Testo che appare vicino al bottone play/carica" />
 			<text name="Media texture:">
 				Cambia
 Texture:
 			</text>
-			<texture_picker label="" left="97" name="media texture" tool_tip="Clicca per scegliere un'immagine" />
-			<text name="replace_texture_help" width="285">
+			<texture_picker label="" name="media texture" tool_tip="Clicca per scegliere un'immagine" />
+			<text name="replace_texture_help">
 				Gli oggetti che utilizzano questa texture mostreranno il video o la pagina web dopo aver cliccato sulla freccia di riproduzione.  Seleziona la miniatura per scegliere una texture diversa.
 			</text>
-			<check_box label="Auto ridimensiona" left="94" name="media_auto_scale" tool_tip="Spuntando questa opzione, nell'appezzamento il contenuto media si ridimensionerà automaticamente. Potrebbe darsi che appaia un po' più lento e che diminuisca la qualità visiva ma nessun altro riadattamento o allineamento della texture sarà necessario." />
-			<text left="99" name="media_size" tool_tip="Aumenta grandezza per far vedere meglio i media web, lascia a 0 per impostare il default." width="120">
+			<check_box label="Auto ridimensiona" name="media_auto_scale" tool_tip="Spuntando questa opzione, nell'appezzamento il contenuto media si ridimensionerà automaticamente. Potrebbe darsi che appaia un po' più lento e che diminuisca la qualità visiva ma nessun altro riadattamento o allineamento della texture sarà necessario." />
+			<text name="media_size" tool_tip="Aumenta grandezza per far vedere meglio i media web, lascia a 0 per impostare il default.">
 				Grandezza Media:
 			</text>
-			<spinner left_delta="104" name="media_size_width" tool_tip="Aumenta larghezza per far vedere meglio i media web, lascia a 0 per impostare il default." />
+			<spinner name="media_size_width" tool_tip="Aumenta larghezza per far vedere meglio i media web, lascia a 0 per impostare il default." />
 			<spinner name="media_size_height" tool_tip="Aumenta altezza per far vedere meglio i media web, lascia a 0 per impostare il default." />
 			<text name="pixels">
 				pixel
@@ -410,7 +410,7 @@ Texture:
 				Opzioni
 Media:
 			</text>
-			<check_box label="Fai ripetere il video" left="265" name="media_loop" tool_tip="Fai ripetere il video continuamente. Quando il video è finito, reinizierà dal principio." />
+			<check_box label="Fai ripetere il video" name="media_loop" tool_tip="Fai ripetere il video continuamente. Quando il video è finito, reinizierà dal principio." />
 		</panel>
 		<panel label="SUONO" name="land_audio_panel">
 			<text name="MusicURL:">

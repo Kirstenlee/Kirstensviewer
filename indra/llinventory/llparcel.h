@@ -118,11 +118,6 @@ constexpr U64 GROUP_USEC_CONVERSION_TIMEOUT = U64L(5184000000000);
 // ***** TESTING is 10 minutes
 //const U64 GROUP_USEC_CONVERSION_TIMEOUT = U64L(600000000);
 
-// default sale timeout is 2 days -> 172800000000
-constexpr U64 DEFAULT_USEC_SALE_TIMEOUT = U64L(172800000000);
-// ***** TESTING is 10 minutes
-//const U64 DEFAULT_USEC_SALE_TIMEOUT = U64L(600000000);
-
 // more grace period extensions.
 constexpr U64 SEVEN_DAYS_IN_USEC = U64L(604800000000);
 
@@ -234,13 +229,8 @@ public:
 		F32 parcel_object_bonus,
         bool is_group_owned = false);
 
-	// TODO: make an actual copy constructor for this
+	// S24 FIX : removed the unused overrideOwner() and overrideSaleTimerExpires(); nothing needs a copy constructor.
 	void overrideParcelFlags(U32 flags);
-	// if you specify an agent id here, the group id will be zeroed
-	void overrideOwner(
-		const LLUUID& owner_id,
-        bool is_group_owned = false);
-	void overrideSaleTimerExpires(F32 secs_left) { mSaleTimerExpires.setTimerExpirySec(secs_left); }
 
 	// MANIPULATORS
 	void generateNewID() { mID.generate(); }
@@ -430,15 +420,6 @@ public:
 	// should the parcel join on complete?
 	//U32 getJoinNeighbors() const { return mJoinNeighbors; }
 
-	// need to record a few things with the parcel when a sale
-	// starts.
-    void startSale(const LLUUID& buyer_id, bool is_buyer_group);
-
-	// do the expiration logic, which needs to return values usable in
-	// a L$ transaction.
-	void expireSale(U32& type, U8& flags, LLUUID& from_id, LLUUID& to_id);
-	void completeSale(U32& type, U8& flags, LLUUID& to_id);
-	void clearSale();
 
 
     bool isMediaResetTimerExpired(const U64& time);
@@ -648,7 +629,7 @@ protected:
     bool                mIsDefaultDayCycle;
 
 public:
-	// HACK, make private
+	// S24 WONTFIX (too costly) : public members are read and written directly by viewer code; hiding them gains nothing.
 	S32					mLocalID;
 	LLUUID			    mBanListTransactionID;
 	LLUUID			    mAccessListTransactionID;

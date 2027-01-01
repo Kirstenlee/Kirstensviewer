@@ -88,8 +88,7 @@ public:
         /**< Return built message size */
     virtual void clearMessage() = 0;
 
-    // TODO: babbage: remove this horror
-    virtual void setBuilt(bool b) = 0;
+    // S24 FIX : removed the setBuilt() virtual, which had no callers.
 
     virtual const char* getMessageName() const = 0;
 

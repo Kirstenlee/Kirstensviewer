@@ -131,11 +131,11 @@ Vaya al menú Mundo &gt; Acerca del terreno o seleccione otra parcela para ver s
 			<text name="DwellText">
 				Cargando...
 			</text>
-			<button label="Comprar terreno" left="130" name="Buy Land..." width="125" />
+			<button label="Comprar terreno" name="Buy Land..." />
 			<button label="Venta Linden" name="Linden Sale..." tool_tip="El terreno debe estar en propiedad, con contenido, y no estar en subasta." />
 			<button label="Información de scripts" name="Scripts..." />
 			<button label="Comprar para el grupo" name="Buy For Group..." />
-			<button label="Comprar un pase" left="130" name="Buy Pass..." tool_tip="Un pase le da acceso temporal a este terreno." width="125" />
+			<button label="Comprar un pase" name="Buy Pass..." tool_tip="Un pase le da acceso temporal a este terreno." />
 			<button label="Abandonar el terreno" name="Abandon Land..." />
 			<button label="Reclamar el terreno" name="Reclaim Land..." />
 		</panel>
@@ -348,10 +348,10 @@ Sólo las parcelas más grandes pueden listarse en la búsqueda.
 				Foto:
 			</text>
 			<texture_picker label="" name="snapshot_ctrl" tool_tip="Pulse para elegir una imagen" />
-			<text name="allow_see_label" top="170">
+			<text name="allow_see_label">
 				Los avatares de otras parcelas pueden ver a los avatares de esta parcela y chatear con ellos
 			</text>
-			<check_box label="Ver los avatares" name="SeeAvatarsCheck" tool_tip="Permite que los avatares de otras parcelas vean a los avatares de ésta y chateen con ellos, y también que tú puedas verles y chatear con ellos." top="170" />
+			<check_box label="Ver los avatares" name="SeeAvatarsCheck" tool_tip="Permite que los avatares de otras parcelas vean a los avatares de ésta y chateen con ellos, y también que tú puedas verles y chatear con ellos." />
 			<text name="landing_point">
 				Punto de llegada: [LANDING]
 			</text>
@@ -367,32 +367,32 @@ Sólo las parcelas más grandes pueden listarse en la búsqueda.
 			</combo_box>
 		</panel>
 		<panel label="MEDIA" name="land_media_panel">
-			<text name="with media:" width="85">
+			<text name="with media:">
 				Tipo de media:
 			</text>
-			<combo_box left="97" name="media type" tool_tip="Especifique si la URL es una película, una web, u otro media" />
-			<text name="at URL:" width="85">
+			<combo_box name="media type" tool_tip="Especifique si la URL es una película, una web, u otro media" />
+			<text name="at URL:">
 				Página inicial:
 			</text>
-			<line_editor left="97" name="media_url" />
+			<line_editor name="media_url" />
 			<button label="Definir" name="set_media_url" />
 			<text name="Description:">
 				Descripción:
 			</text>
-			<line_editor left="97" name="url_description" tool_tip="Texto a mostrar cerca del botón play/cargar" />
+			<line_editor name="url_description" tool_tip="Texto a mostrar cerca del botón play/cargar" />
 			<text name="Media texture:">
 				Cambiar
 la textura:
 			</text>
-			<texture_picker label="" left="97" name="media texture" tool_tip="Pulse para elegir una imagen" />
-			<text name="replace_texture_help" width="285">
+			<texture_picker label="" name="media texture" tool_tip="Pulse para elegir una imagen" />
+			<text name="replace_texture_help">
 				Cuando pulses la flecha 'play', los objetos que usen esta textura mostrarán la película o la página web.  Selecciona la miniatura para elegir una textura distinta.
 			</text>
-			<check_box label="Escala automática" left="97" name="media_auto_scale" tool_tip="Marcando esta opción, se ajustará el tamaño del contenido automáticamente. Puede ser ligeramente más lento y con menor calidad visual, pero no tendrá que ajustar ni alinear ninguna textura." />
-			<text left="102" name="media_size" tool_tip="Tamaño en el que mostrar las web (marque 0 para por defecto)." width="120">
+			<check_box label="Escala automática" name="media_auto_scale" tool_tip="Marcando esta opción, se ajustará el tamaño del contenido automáticamente. Puede ser ligeramente más lento y con menor calidad visual, pero no tendrá que ajustar ni alinear ninguna textura." />
+			<text name="media_size" tool_tip="Tamaño en el que mostrar las web (marque 0 para por defecto).">
 				Tamaño del media:
 			</text>
-			<spinner left_delta="104" name="media_size_width" tool_tip="Tamaño en el que mostrar las web (marque 0 para por defecto)." />
+			<spinner name="media_size_width" tool_tip="Tamaño en el que mostrar las web (marque 0 para por defecto)." />
 			<spinner name="media_size_height" tool_tip="Tamaño en el que mostrar las web (marque 0 para por defecto)." />
 			<text name="pixels">
 				píxeles

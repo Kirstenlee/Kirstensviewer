@@ -1572,7 +1572,7 @@
   <word en="Voice chat" to="Голосовой чат" />
   <word en="Mute when the window is minimized" to="Без звука, когда окно свернуто" />
   <word en="Sound theme" to="Звуковая тема" />
-  <word en="The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets." to="Звуки интерфейса: стандартные из Second Life или один из двух наборов S24." />
+  <word en="The sounds the interface makes: the standard Second Life ones, or one of the three S24 sets." to="Звуки интерфейса: стандартные из Second Life или один из трёх наборов S24." />
   <word en="Hear media and sounds from" to="Откуда слышать медиа и звуки" />
   <word en="Auto-play media" to="Автозапуск медиа" />
   <word en="First click on media" to="Первый щелчок по медиа" />
@@ -3078,6 +3078,9 @@
   <word en="Particle Glow" to="Свечение частиц" />
   <word en="Use DXVK (Vulkan)" to="Использовать DXVK (Vulkan)" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="Заменяет бэкенд D3D11/DXGI на встроенный в DXVK слой трансляции в Vulkan. Выключено по умолчанию." />
+  <word en="Media Textures" to="Текстуры медиа" />
+  <word en="Smooth distant media (mipmaps)" to="Сглаживать дальние медиа (мипмапы)" />
+  <word en="EXPERIMENTAL: builds mipmaps for web and video media so distant or tiled screens do not shimmer. Costs some speed and video memory while media plays. Applies to media started after the change." to="ЭКСПЕРИМЕНТАЛЬНО: создаёт мипмапы для веб- и видеомедиа, чтобы дальние или повторяющиеся экраны не мерцали. Немного снижает производительность и занимает видеопамять во время воспроизведения. Действует для медиа, запущенных после изменения." />
   <word en="Grass Height Offset (m)" to="Смещение высоты травы (м)" />
   <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="Поднимает или опускает всю траву относительно земли. Небольшое отрицательное значение убирает зазор под травинками. Изменение видите только вы." />
   <word en="Decode textures on the GPU" to="Декодировать текстуры на GPU" />
@@ -3568,4 +3571,48 @@
   <word en="Minimal" to="Минимальные" />
   <word en="[COUNT] year" to="[COUNT] год" />
   <word en="[COUNT] years" to="лет: [COUNT]" />
+  <word en="Ownership" to="Владение" />
+  <word en="Sale" to="Продажа" />
+  <word en="Capacity" to="Вместимость" />
+  <word en="On this parcel" to="На этом участке" />
+  <word en="Listing and privacy" to="Поиск и приватность" />
+  <word en="Arrival" to="Прибытие" />
+  <word en="Parcel media" to="Медиа участка" />
+  <word en="Music and sounds" to="Музыка и звуки" />
+  <word en="Voice and media" to="Голос и медиа" />
+  <word en="Who can visit" to="Кто может посещать" />
+  <word en="Media addresses" to="Адреса медиа" />
+  <word en="Live streams (rtsp, rtmp, mms)" to="Прямые трансляции (rtsp, rtmp, mms)" />
+  <word en="Lets parcels and objects play live video and audio streams. Web addresses always work." to="Разрешает участкам и объектам воспроизводить видео и звук в прямом эфире. Веб-адреса работают всегда." />
+  <word en="File servers (ftp, sftp, nfs)" to="Файловые серверы (ftp, sftp, nfs)" />
+  <word en="Lets parcels and objects fetch media from a file server, which sees your network address. Rarely needed." to="Разрешает участкам и объектам загружать медиа с файлового сервера, который видит ваш сетевой адрес. Нужно редко." />
+  <word en="Local files and network shares" to="Локальные файлы и сетевые папки" />
+  <word en="Risky: opening a share on another computer can send it your Windows user name and password hash." to="Опасно: открытие общей папки на другом компьютере может передать ему имя пользователя Windows и хеш пароля." />
+  <word en="Devices and other types" to="Устройства и прочие типы" />
+  <word en="Risky: lets parcels and objects open anything else, including your camera, microphone and screen." to="Опасно: разрешает участкам и объектам открывать всё остальное, включая камеру, микрофон и экран." />
+  <word en="SEARCH" to="ПОИСК" />
+  <word en="Join group" to="Вступить в группу" />
+  <word en="Group profile" to="Профиль группы" />
+  <word en="Full advert" to="Всё объявление" />
+  <word en="Members: [N]" to="Участников: [N]" />
+  <word en="Open to anyone" to="Открыта для всех" />
+  <word en="Join fee: L$[N]" to="Вступительный взнос: L$[N]" />
+  <word en="Listing price: L$[N]" to="Цена объявления: L$[N]" />
+  <word en="Location: [PLACE]" to="Место: [PLACE]" />
+  <word en="Select a result to see its details" to="Выберите результат, чтобы увидеть подробности" />
+  <word en="Musical" to="Музыкальная" />
+  <word en="Station" to="Станция" />
+  <word en="Computer" to="Компьютер" />
+  <word en="Code fall" to="Водопад" />
+  <word en="An animated scene that turns with your camera. For presentations, not for keying." to="Анимированная сцена, поворачивающаяся вместе с камерой. Для презентаций, не для кеинга." />
+  <word en="The object's details are still arriving. Try again in a moment." to="Сведения об объекте ещё загружаются. Повторите чуть позже." />
+  <word en="Select one object or linkset at a time." to="Выбирайте по одному объекту или связке за раз." />
+  <word en="Only ordinary prims can be saved. This selection has a sculpt, mesh or plant in it." to="Сохранить можно только обычные примы. В выделении есть скульпт, меш или растение." />
+  <word en="You can only save objects you created and own. [NAME] is not one of them." to="Сохранять можно только созданные вами и принадлежащие вам объекты. [NAME] к ним не относится." />
+  <word en="There is nothing to save: every face is fully transparent." to="Нечего сохранять: все грани полностью прозрачны." />
+  <word en="Saved [PRIMS] prims as [TRIANGLES] triangles. Load the file with Upload Model to check it and see the cost." to="Сохранено примов: [PRIMS], треугольников: [TRIANGLES]. Откройте файл через «Загрузить модель», чтобы проверить его и узнать стоимость." />
+  <word en="Save the textures too? [N] can be saved with the mesh. Uploading them with it creates new copies, and each may cost an upload fee." to="Сохранить и текстуры? С мешем можно сохранить: [N]. При загрузке создаются новые копии, и за каждую может взиматься плата." />
+  <word en="Textures saved with it: [N]. Turn on Textures in the uploader to send them." to="Сохранено текстур: [N]. Включите «Текстуры» в окне загрузки, чтобы отправить их." />
+  <word en="Textures left out: [N]. Only local textures, and textures you created, can be saved." to="Пропущено текстур: [N]. Сохранять можно только локальные и созданные вами." />
+  <word en="Lower detail files saved beside it: [MEDIUM], [LOW] and [LOWEST] triangles. The uploader loads them by itself." to="Рядом сохранены файлы с меньшей детализацией: [MEDIUM], [LOW] и [LOWEST] треугольников. Загрузчик подхватит их сам." />
 </words>

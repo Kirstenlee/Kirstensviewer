@@ -99,21 +99,13 @@ bool    LLPanelVolume::postBuild()
         childSetCommitCallback("Animated Mesh Checkbox Ctrl", boost::bind(&LLPanelVolume::onCommitAnimatedMeshCheckbox, this, _1, _2), NULL);
         childSetCommitCallback("Flexible1D Checkbox Ctrl", boost::bind(&LLPanelVolume::onCommitIsFlexible, this, _1, _2), NULL);
         childSetCommitCallback("FlexNumSections",onCommitFlexible,this);
-        getChild<LLUICtrl>("FlexNumSections")->setValidateBeforeCommit(precommitValidate);
         childSetCommitCallback("FlexGravity",onCommitFlexible,this);
-        getChild<LLUICtrl>("FlexGravity")->setValidateBeforeCommit(precommitValidate);
         childSetCommitCallback("FlexFriction",onCommitFlexible,this);
-        getChild<LLUICtrl>("FlexFriction")->setValidateBeforeCommit(precommitValidate);
         childSetCommitCallback("FlexWind",onCommitFlexible,this);
-        getChild<LLUICtrl>("FlexWind")->setValidateBeforeCommit(precommitValidate);
         childSetCommitCallback("FlexTension",onCommitFlexible,this);
-        getChild<LLUICtrl>("FlexTension")->setValidateBeforeCommit(precommitValidate);
         childSetCommitCallback("FlexForceX",onCommitFlexible,this);
-        getChild<LLUICtrl>("FlexForceX")->setValidateBeforeCommit(precommitValidate);
         childSetCommitCallback("FlexForceY",onCommitFlexible,this);
-        getChild<LLUICtrl>("FlexForceY")->setValidateBeforeCommit(precommitValidate);
         childSetCommitCallback("FlexForceZ",onCommitFlexible,this);
-        getChild<LLUICtrl>("FlexForceZ")->setValidateBeforeCommit(precommitValidate);
     }
 
     // LIGHT Parameters
@@ -135,18 +127,12 @@ bool    LLPanelVolume::postBuild()
         }
 
         childSetCommitCallback("Light Intensity",onCommitLight,this);
-        getChild<LLUICtrl>("Light Intensity")->setValidateBeforeCommit(precommitValidate);
         childSetCommitCallback("Light Radius",onCommitLight,this);
-        getChild<LLUICtrl>("Light Radius")->setValidateBeforeCommit(precommitValidate);
         childSetCommitCallback("Light Falloff",onCommitLight,this);
-        getChild<LLUICtrl>("Light Falloff")->setValidateBeforeCommit(precommitValidate);
 
         childSetCommitCallback("Light FOV", onCommitLight, this);
-        getChild<LLUICtrl>("Light FOV")->setValidateBeforeCommit( precommitValidate);
         childSetCommitCallback("Light Focus", onCommitLight, this);
-        getChild<LLUICtrl>("Light Focus")->setValidateBeforeCommit( precommitValidate);
         childSetCommitCallback("Light Ambiance", onCommitLight, this);
-        getChild<LLUICtrl>("Light Ambiance")->setValidateBeforeCommit( precommitValidate);
     }
 
     // REFLECTION PROBE Parameters
@@ -670,13 +656,7 @@ void LLPanelVolume::getState( )
     mMenuClipboardLight->setEnabled(editable && single_volume && volobjp);
 }
 
-// static
-bool LLPanelVolume::precommitValidate( const LLSD& data )
-{
-    // TODO: Richard will fill this in later.
-    return true; // false means that validation failed and new value should not be commited.
-}
-
+// S24 FIX : removed a precommit validator that always returned true, with the calls that attached it.
 
 void LLPanelVolume::refresh()
 {
@@ -708,7 +688,7 @@ void LLPanelVolume::refresh()
     getChildView("Physics Density")->setVisible(enable_mesh);
     getChildView("Physics Restitution")->setVisible(enable_mesh);
 
-    /* TODO: add/remove individual physics shape types as per the PhysicsShapeTypes simulator features */
+    // S24 WONTFIX (no benefit) : only the presence of PhysicsShapeTypes is tested; the combo offers the standard shape types.
 }
 
 

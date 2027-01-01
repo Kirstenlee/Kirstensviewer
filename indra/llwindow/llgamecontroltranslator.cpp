@@ -37,6 +37,9 @@
 
 using ActionToMaskMap = LLGameControlTranslator::ActionToMaskMap;
 
+// S24 FIX : one ON/OFF threshold for an axis, it was declared separately in both users.
+static constexpr S32 AXIS_THRESHOLD = 32768 / 8;
+
 LLGameControlTranslator::LLGameControlTranslator()
 {
 }
@@ -48,8 +51,6 @@ const S32 LLGameControlTranslator::calculateTranslatedButtons(
     const LLGameControl::State state
 )
 {
-    // HACK: supply hard-coded threshold for ON/OFF zones
-    constexpr S32 AXIS_THRESHOLD = 32768 / 8;
 
     S32 result = 0;
 
@@ -208,9 +209,7 @@ void LLGameControlTranslator::updateMap(const std::string& action, const LLGameC
             // with the same type and index but with the opposite sign
             LLGameControl::InputChannel other_channel(channel.mType, channel.mIndex, -channel.mSign);
 
-            // TIED TRIGGER HACK: this works for XBox and similar controllers,
-            // and those are pretty much the only supported devices right now
-            // however TODO: figure out how to do this better.
+            // S24 WONTFIX (by design) : tied triggers suit XBox and similar controllers, which are the ones supported.
             //
             // AXIS_LEFT_TRIGGER and AXIS_RIGHT_TRIGGER are separate axes and most devices
             // only allow them to read positive, not negative. When used for motion control
@@ -291,8 +290,6 @@ const LLGameControl::State& LLGameControlTranslator::computeStateFromFlags(U32 a
 // compute corresponding action flags (e.g. for moving the avatar around)
 U32 LLGameControlTranslator::computeFlagsFromState(const std::vector<S32>& axes, U32 buttons)
 {
-    // HACK: supply hard-coded threshold for ON/OFF zones
-    constexpr S32 AXIS_THRESHOLD = 32768 / 8;
     U32 action_flags = 0;
     for (const auto& [mask, channel] : mMaskToChannel)
     {

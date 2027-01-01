@@ -119,6 +119,7 @@ private:
     std::vector<std::pair<LLRect, size_t>> mLogRows;
     LLFrameTimer mLogAge;
     S32 mLogScroll = 0;
+    S32 mLogScrollMax = 0;
     S32 mLogContent = 0;
     void drawLog(LLFloaterIMContainer* im, S32 width, S32 height, bool slim, const std::string& wanted);
     std::vector<LLUUID> mOrder;
@@ -127,6 +128,7 @@ private:
     bool mNoLogView = false;
     LLRect mSpeakRect;
     S32 mScroll = 0;
+    S32 mScrollMax = 0;
     S32 mContent = 0;
     bool mSpeaking = false;
 };

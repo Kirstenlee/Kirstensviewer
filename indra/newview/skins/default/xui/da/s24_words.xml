@@ -1572,7 +1572,7 @@
   <word en="Voice chat" to="Stemmechat" />
   <word en="Mute when the window is minimized" to="Sluk lyden, når vinduet er minimeret" />
   <word en="Sound theme" to="Lydtema" />
-  <word en="The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets." to="De lyde, brugerfladen laver: standardlydene fra Second Life eller et af de to S24-sæt." />
+  <word en="The sounds the interface makes: the standard Second Life ones, or one of the three S24 sets." to="De lyde, brugerfladen laver: standardlydene fra Second Life eller et af de tre S24-sæt." />
   <word en="Hear media and sounds from" to="Hør medier og lyde fra" />
   <word en="Auto-play media" to="Autoafspil medier" />
   <word en="First click on media" to="Første klik på medie" />
@@ -3078,6 +3078,9 @@
   <word en="Particle Glow" to="Partikelglød" />
   <word en="Use DXVK (Vulkan)" to="Brug DXVK (Vulkan)" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="Udskifter D3D11/DXGI-backenden med DXVK's medfølgende Vulkan-oversættelseslag. Slået fra som standard." />
+  <word en="Media Textures" to="Medieteksturer" />
+  <word en="Smooth distant media (mipmaps)" to="Udjævn fjerne medier (mipmaps)" />
+  <word en="EXPERIMENTAL: builds mipmaps for web and video media so distant or tiled screens do not shimmer. Costs some speed and video memory while media plays. Applies to media started after the change." to="EKSPERIMENTEL: opbygger mipmaps til web- og videomedier, så fjerne eller fliselagte skærme ikke flimrer. Koster lidt hastighed og videohukommelse, mens medier afspilles. Gælder for medier, der startes efter ændringen." />
   <word en="Grass Height Offset (m)" to="Græshøjde-forskydning (m)" />
   <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="Hæver eller sænker alt græs i forhold til jorden. En lille negativ værdi lukker hullet under stråene. Kun du ser ændringen." />
   <word en="Decode textures on the GPU" to="Afkod teksturer på GPU'en" />
@@ -3568,4 +3571,48 @@
   <word en="Minimal" to="Minimal" />
   <word en="[COUNT] year" to="[COUNT] år" />
   <word en="[COUNT] years" to="[COUNT] år" />
+  <word en="Ownership" to="Ejerskab" />
+  <word en="Sale" to="Salg" />
+  <word en="Capacity" to="Kapacitet" />
+  <word en="On this parcel" to="På denne parcel" />
+  <word en="Listing and privacy" to="Visning og privatliv" />
+  <word en="Arrival" to="Ankomst" />
+  <word en="Parcel media" to="Parcelmedier" />
+  <word en="Music and sounds" to="Musik og lyde" />
+  <word en="Voice and media" to="Stemme og medier" />
+  <word en="Who can visit" to="Hvem kan besøge" />
+  <word en="Media addresses" to="Medieadresser" />
+  <word en="Live streams (rtsp, rtmp, mms)" to="Livestreams (rtsp, rtmp, mms)" />
+  <word en="Lets parcels and objects play live video and audio streams. Web addresses always work." to="Lader parceller og objekter afspille direkte video- og lydstreams. Webadresser virker altid." />
+  <word en="File servers (ftp, sftp, nfs)" to="Filservere (ftp, sftp, nfs)" />
+  <word en="Lets parcels and objects fetch media from a file server, which sees your network address. Rarely needed." to="Lader parceller og objekter hente medier fra en filserver, som ser din netværksadresse. Sjældent nødvendigt." />
+  <word en="Local files and network shares" to="Lokale filer og netværksdrev" />
+  <word en="Risky: opening a share on another computer can send it your Windows user name and password hash." to="Risikabelt: at åbne et delt drev på en anden computer kan sende den dit Windows-brugernavn og din adgangskode-hash." />
+  <word en="Devices and other types" to="Enheder og andre typer" />
+  <word en="Risky: lets parcels and objects open anything else, including your camera, microphone and screen." to="Risikabelt: lader parceller og objekter åbne alt andet, også dit kamera, din mikrofon og din skærm." />
+  <word en="SEARCH" to="SØG" />
+  <word en="Join group" to="Meld ind i gruppe" />
+  <word en="Group profile" to="Gruppeprofil" />
+  <word en="Full advert" to="Hele annoncen" />
+  <word en="Members: [N]" to="Medlemmer: [N]" />
+  <word en="Open to anyone" to="Åben for alle" />
+  <word en="Join fee: L$[N]" to="Indmeldelsesgebyr: L$[N]" />
+  <word en="Listing price: L$[N]" to="Annoncepris: L$[N]" />
+  <word en="Location: [PLACE]" to="Sted: [PLACE]" />
+  <word en="Select a result to see its details" to="Vælg et resultat for at se detaljer" />
+  <word en="Musical" to="Musikalsk" />
+  <word en="Station" to="Station" />
+  <word en="Computer" to="Computer" />
+  <word en="Code fall" to="Kodefald" />
+  <word en="An animated scene that turns with your camera. For presentations, not for keying." to="En animeret scene, der drejer med kameraet. Til præsentationer, ikke til keying." />
+  <word en="The object's details are still arriving. Try again in a moment." to="Objektets oplysninger er stadig på vej. Prøv igen om lidt." />
+  <word en="Select one object or linkset at a time." to="Vælg ét objekt eller linksæt ad gangen." />
+  <word en="Only ordinary prims can be saved. This selection has a sculpt, mesh or plant in it." to="Kun almindelige prims kan gemmes. Markeringen indeholder en sculpt, mesh eller plante." />
+  <word en="You can only save objects you created and own. [NAME] is not one of them." to="Du kan kun gemme objekter, du selv har skabt og ejer. [NAME] er ikke et af dem." />
+  <word en="There is nothing to save: every face is fully transparent." to="Der er intet at gemme: alle flader er helt gennemsigtige." />
+  <word en="Saved [PRIMS] prims as [TRIANGLES] triangles. Load the file with Upload Model to check it and see the cost." to="Gemte [PRIMS] prims som [TRIANGLES] trekanter. Åbn filen med Upload model for at tjekke den og se prisen." />
+  <word en="Save the textures too? [N] can be saved with the mesh. Uploading them with it creates new copies, and each may cost an upload fee." to="Gem teksturerne også? [N] kan gemmes med meshen. Når de uploades med den, oprettes nye kopier, og hver kan koste et uploadgebyr." />
+  <word en="Textures saved with it: [N]. Turn on Textures in the uploader to send them." to="Teksturer gemt sammen med den: [N]. Slå Teksturer til i uploaderen for at sende dem." />
+  <word en="Textures left out: [N]. Only local textures, and textures you created, can be saved." to="Udeladte teksturer: [N]. Kun lokale teksturer og teksturer, du selv har skabt, kan gemmes." />
+  <word en="Lower detail files saved beside it: [MEDIUM], [LOW] and [LOWEST] triangles. The uploader loads them by itself." to="Filer med lavere detaljer gemt ved siden af: [MEDIUM], [LOW] og [LOWEST] trekanter. Uploaderen indlæser dem selv." />
 </words>

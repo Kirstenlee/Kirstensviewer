@@ -149,7 +149,6 @@ public:
     U32 getEntries() { return mHeaderEntriesInfo.mEntries; }
     U32 getMaxEntries() { return sCacheMaxEntries; };
     bool isInCache(const LLUUID& id) ;
-    bool isInLocal(const LLUUID& id) ; //not thread safe at the moment
     LLMutex* getFastCacheMutex() { return &mFastCacheMutex; }
 
     // S24: cheap, atomic-only flood signal for doWrite()'s INIT-state-check-failed
@@ -175,7 +174,6 @@ public:
 
 protected:
     // Accessed by LLTextureCacheWorker
-    std::string getLocalFileName(const LLUUID& id);
     std::string getTextureFileName(const LLUUID& id);
     void addCompleted(Responder* responder, bool success);
 

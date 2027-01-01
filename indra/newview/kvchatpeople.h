@@ -64,6 +64,7 @@ private:
     std::map<LLUUID, F32> mDistances;
     LLFrameTimer mDistanceAge;
     S32 mScroll = 0;
+    S32 mScrollMax = 0;
     S32 mContent = 0;
 };
 

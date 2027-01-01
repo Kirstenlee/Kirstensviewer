@@ -61,9 +61,6 @@
 #include <llexception.h> //SEH
 #endif
 
-#define DEBUG_SILHOUETTE_BINORMALS 0
-#define DEBUG_SILHOUETTE_NORMALS 0 // TomY: Use this to display normals using the silhouette
-#define DEBUG_SILHOUETTE_EDGE_MAP 0 // DaveP: Use this to display edge map using the silhouette
 
 constexpr F32 MIN_CUT_DELTA = 0.02f;
 
@@ -800,7 +797,7 @@ bool LLProfile::generate(const LLProfileParams& params, bool path_open, F32 deta
 				addHole(params, true, 3, -0.375f, hollow, 1.f, split);
 				break;
 			case LL_PCODE_HOLE_CIRCLE:
-				// TODO: Compute actual detail levels for cubes
+				// S24 WONTFIX (already done) : the hole face count already scales with detail.
 				addHole(params, false, MIN_DETAIL_FACES * detail, -0.375f, hollow, 1.f);
 				break;
 			case LL_PCODE_HOLE_SAME:
@@ -847,7 +844,7 @@ bool LLProfile::generate(const LLProfileParams& params, bool path_open, F32 deta
 			switch (params.getCurveType() & LL_PCODE_HOLE_MASK)
 			{
 			case LL_PCODE_HOLE_CIRCLE:
-				// TODO: Actually generate level of detail for triangles
+				// S24 WONTFIX (already done) : the hole face count already scales with detail.
 				addHole(params, false, MIN_DETAIL_FACES * detail, 0, triangle_hollow, 1.f);
 				break;
 			case LL_PCODE_HOLE_SQUARE:
@@ -4103,12 +4100,8 @@ void LLVolume::generateSilhouetteVertices(std::vector<LLVector3>& vertices,
 	}
 
 	S32 cur_index = 0;
-	// Scratch array for per-face silhouette edge information. This also has a
-	// lot of dev-only debug information that we might not care about anymore.
-	// (see DEBUG_SILHOUETTE_EDGE_MAP)
-	// *TODO: Consider removing the debug associated with
-	// DEBUG_SILHOUETTE_EDGE_MAP, and remove its associated computational
-	// overhead in generateSilhouetteEdge.
+	// Scratch array for per-face silhouette edge information.
+	// S24 FIX : removed the disabled silhouette debug paths; the edge data itself finds the silhouette.
 	std::vector<S32> edge;
 	//for each face
 	for (face_list_t::iterator iter = mVolumeFaces.begin();
@@ -4170,87 +4163,6 @@ void LLVolume::generateSilhouetteVertices(std::vector<LLVector3>& vertices,
 		}
 		else
 		{
-			//==============================================
-			//DEBUG draw edge map instead of silhouette edge
-			//==============================================
-
-#if DEBUG_SILHOUETTE_EDGE_MAP
-
-			//for each triangle
-			U32 tri_count = face.mNumIndices / 3;
-			for (U32 j = 0; j < tri_count; j++) {
-				//get vertices
-				S32 v1 = face.mIndices[j * 3 + 0];
-				S32 v2 = face.mIndices[j * 3 + 1];
-				S32 v3 = face.mIndices[j * 3 + 2];
-
-				//get current face center
-				LLVector3 cCenter = (face.mVertices[v1].getPosition() +
-					face.mVertices[v2].getPosition() +
-					face.mVertices[v3].getPosition()) / 3.0f;
-
-				//for each edge
-				for (S32 k = 0; k < 3; k++) {
-					S32 nIndex = edge[j * 3 + k];
-					if (nIndex <= -1) {
-						continue;
-					}
-
-					if (nIndex >= (S32)tri_count) {
-						continue;
-					}
-					//get neighbor vertices
-					v1 = face.mIndices[nIndex * 3 + 0];
-					v2 = face.mIndices[nIndex * 3 + 1];
-					v3 = face.mIndices[nIndex * 3 + 2];
-
-					//get neighbor face center
-					LLVector3 nCenter = (face.mVertices[v1].getPosition() +
-						face.mVertices[v2].getPosition() +
-						face.mVertices[v3].getPosition()) / 3.0f;
-
-					//draw line
-					vertices.push_back(cCenter);
-					vertices.push_back(nCenter);
-					normals.push_back(LLVector3(1, 1, 1));
-					normals.push_back(LLVector3(1, 1, 1));
-					segments.push_back(vertices.size());
-				}
-			}
-
-			continue;
-
-			//==============================================
-			//DEBUG
-			//==============================================
-
-			//==============================================
-			//DEBUG draw normals instead of silhouette edge
-			//==============================================
-#elif DEBUG_SILHOUETTE_NORMALS
-
-			//for each vertex
-			for (U32 j = 0; j < face.mNumVertices; j++) {
-				vertices.push_back(face.mVertices[j].getPosition());
-				vertices.push_back(face.mVertices[j].getPosition() + face.mVertices[j].getNormal() * 0.1f);
-				normals.push_back(LLVector3(0, 0, 1));
-				normals.push_back(LLVector3(0, 0, 1));
-				segments.push_back(vertices.size());
-#if DEBUG_SILHOUETTE_BINORMALS
-				vertices.push_back(face.mVertices[j].getPosition());
-				vertices.push_back(face.mVertices[j].getPosition() + face.mVertices[j].mTangent * 0.1f);
-				normals.push_back(LLVector3(0, 0, 1));
-				normals.push_back(LLVector3(0, 0, 1));
-				segments.push_back(vertices.size());
-#endif
-			}
-
-			continue;
-#else
-			//==============================================
-			//DEBUG
-			//==============================================
-
 			constexpr U8 AWAY = 0x01,
 				TOWARDS = 0x02;
 
@@ -4348,7 +4260,6 @@ void LLVolume::generateSilhouetteVertices(std::vector<LLVector3>& vertices,
 					}
 				}
 			}
-#endif
 		}
 	}
 }
@@ -4932,14 +4843,7 @@ bool LLVolume::isFaceMaskValid(LLFaceID face_mask)
 	return test_mask == face_mask;
 }
 
-bool LLVolume::isConvex() const
-{
-	// mParams.isConvex() may return false even though the final
-	// geometry is actually convex due to LOD approximations.
-	// TODO -- provide LLPath and LLProfile with isConvex() methods
-	// that correctly determine convexity. -- Leviathan
-	return mParams.isConvex();
-}
+// S24 FIX : removed the unused LLVolume::isConvex(); callers use LLVolumeParams::isConvex().
 
 std::ostream& operator<<(std::ostream& s, const LLProfileParams& profile_params)
 {
@@ -5001,15 +4905,6 @@ std::ostream& operator<<(std::ostream& s, const LLVolume& volume)
 	s << "{params = " << volume.getParams();
 	s << ", path = " << *volume.mPathp;
 	s << ", profile = " << *volume.mProfilep;
-	s << "}";
-	return s;
-}
-
-std::ostream& operator<<(std::ostream& s, const LLVolume* volumep)
-{
-	s << "{params = " << volumep->getParams();
-	s << ", path = " << *(volumep->mPathp);
-	s << ", profile = " << *(volumep->mProfilep);
 	s << "}";
 	return s;
 }

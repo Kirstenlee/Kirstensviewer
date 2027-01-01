@@ -173,7 +173,6 @@ DXShaderProgram            gDeferredSunProbeProgram;
 DXShaderProgram            gHazeProgram;
 DXShaderProgram            gHazeWaterProgram;
 DXShaderProgram            gDeferredBlurLightProgram;
-DXShaderProgram            gDeferredTemporalResolveSSAOProgram;
 DXShaderProgram            gDeferredSoftenProgram;
 DXShaderProgram            gDeferredShadowProgram;
 DXShaderProgram            gDeferredSkinnedShadowProgram;
@@ -230,6 +229,7 @@ DXShaderProgram            gKrlvCamDrawFogProgram; // KRLV_TOUCHPOINT: @camdrawm
 DXShaderProgram            gDeferredPostNoDoFNoiseProgram;
 DXShaderProgram            gStereoAnaglyphProgram;
 DXShaderProgram            gGreenScreenProgram; // [S24]
+DXShaderProgram            gGreenBackdropProgram; // [S24]
 DXShaderProgram            gDeferredWLSkyProgram;
 DXShaderProgram            gEnvironmentMapProgram;
 DXShaderProgram            gDeferredWLCloudProgram;
@@ -1211,7 +1211,6 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         gDeferredMultiSpotLightProgram.unload();
         gDeferredSunProgram.unload();
         gDeferredBlurLightProgram.unload();
-        gDeferredTemporalResolveSSAOProgram.unload();
         gDeferredSoftenProgram.unload();
         gDeferredShadowProgram.unload();
         gDeferredSkinnedShadowProgram.unload();
@@ -1263,6 +1262,7 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         }
         gCASProgram.unload();
         gGreenScreenProgram.unload();
+        gGreenBackdropProgram.unload();
         gFSR1RcasProgram.unload();
         gFSR1EasuProgram.unload();
         for (int i = 0; i < KVFX_COUNT; ++i)
@@ -1974,25 +1974,6 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         add_common_permutations(&gDeferredBlurLightProgram);
 
         success = gDeferredBlurLightProgram.createShader();
-        llassert(success);
-    }
-
-    if (success)
-    {
-        // Temporal AO: reprojects and blends last frame's AO history with this frame's
-        // spatially-blurred AO to remove screen-locked-noise flicker during camera movement.
-        // Reuses blurLightV.hlsl unchanged; see dxpipeline.cpp's renderDeferredLighting().
-        gDeferredTemporalResolveSSAOProgram.mName = "Deferred Temporal Resolve SSAO Shader";
-        gDeferredTemporalResolveSSAOProgram.mFeatures.isDeferred = true;
-
-        gDeferredTemporalResolveSSAOProgram.mShaderFiles.clear();
-        gDeferredTemporalResolveSSAOProgram.mShaderFiles.push_back(make_pair("deferred/blurLightV.hlsl", DXShaderStage::Vertex));
-        gDeferredTemporalResolveSSAOProgram.mShaderFiles.push_back(make_pair("deferred/temporalResolveSSAOF.hlsl", DXShaderStage::Pixel));
-        gDeferredTemporalResolveSSAOProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
-
-        add_common_permutations(&gDeferredTemporalResolveSSAOProgram);
-
-        success = gDeferredTemporalResolveSSAOProgram.createShader();
         llassert(success);
     }
 
@@ -3190,6 +3171,20 @@ bool LLViewerShaderMgr::loadShadersDeferred()
         if (!gGreenScreenProgram.createShader())
         {
             LL_WARNS() << "Failed to create shader '" << gGreenScreenProgram.mName << "'" << LL_ENDL;
+        }
+    }
+
+    if (success)
+    {   // [S24] as above: without it the animated scenes fall back to flat green
+        gGreenBackdropProgram.mName = "Green Screen Backdrop Shader";
+        gGreenBackdropProgram.mShaderFiles.clear();
+        gGreenBackdropProgram.mShaderFiles.push_back(make_pair("deferred/stereoAnaglyphV.hlsl", DXShaderStage::Vertex));
+        gGreenBackdropProgram.mShaderFiles.push_back(make_pair("deferred/greenBackdropF.hlsl", DXShaderStage::Pixel));
+        gGreenBackdropProgram.clearPermutations();
+        gGreenBackdropProgram.mShaderLevel = mShaderLevel[SHADER_DEFERRED];
+        if (!gGreenBackdropProgram.createShader())
+        {
+            LL_WARNS() << "Failed to create shader '" << gGreenBackdropProgram.mName << "'" << LL_ENDL;
         }
     }
 

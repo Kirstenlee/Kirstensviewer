@@ -345,7 +345,6 @@ LLFloaterTools::LLFloaterTools(const LLSD& key)
     mComboGridMode(NULL),
     mCheckStretchUniform(NULL),
     mCheckStretchTexture(NULL),
-    mCheckStretchUniformLabel(NULL),
 
     mBtnRotateLeft(NULL),
     mBtnRotateReset(NULL),
@@ -621,8 +620,8 @@ void LLFloaterTools::updatePopup(LLCoordYUp center, MASK mask)
 {
     LLTool *tool = LLToolMgr::getInstance()->getCurrentTool();
 
-    // HACK to allow seeing the buttons when you have the app in a window.
-    // Keep the visibility the same as it
+    // S24 WONTFIX (by design) : with the null tool, button visibility is left as it was,
+    // so the buttons can still be seen when the app is in a window.
     if (tool == gToolNull)
     {
         return;
@@ -673,7 +672,7 @@ void LLFloaterTools::updatePopup(LLCoordYUp center, MASK mask)
 
     if (mBtnMove) mBtnMove  ->setToggleState( move_visible );
 
-    // HACK - highlight buttons for next click
+    // S24 WONTFIX (by design) : the move radios show what the next drag will do with the held modifier keys.
     mRadioGroupMove->setVisible(move_visible);
     if (!(gGrabBtnSpin ||
         gGrabBtnVertical ||
@@ -770,7 +769,6 @@ void LLFloaterTools::updatePopup(LLCoordYUp center, MASK mask)
     //mCheckSelectLinked    ->setVisible( edit_visible );
     if (mCheckStretchUniform) mCheckStretchUniform->setVisible( edit_visible );
     if (mCheckStretchTexture) mCheckStretchTexture->setVisible( edit_visible );
-    if (mCheckStretchUniformLabel) mCheckStretchUniformLabel->setVisible( edit_visible );
 
     // Create buttons
     bool create_visible = (tool == LLToolCompCreate::getInstance());

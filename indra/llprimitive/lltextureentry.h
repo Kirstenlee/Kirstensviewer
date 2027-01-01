@@ -180,9 +180,6 @@ public:
     // the LLSD is undefined, this is a no-op.
     void mergeIntoMediaData(const LLSD& media_fields);
 
-    // Takes a media version string (an empty string or a previously-returned string)
-    // and returns a "touched" string, touched by agent_id
-    static std::string touchMediaVersionString(const std::string &in_version, const LLUUID &agent_id);
     // Given a media version string, return the version
     static U32 getVersionFromMediaVersionString(const std::string &version_string);
     // Given a media version string, return the UUID of the agent

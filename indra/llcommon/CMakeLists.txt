@@ -112,7 +112,6 @@ set(llcommon_SOURCE_FILES
     u64.cpp
     threadpool.cpp
     workqueue.cpp
-    StackWalker.cpp
     )
     
 set(llcommon_HEADER_FILES
@@ -250,7 +249,6 @@ set(llcommon_HEADER_FILES
     tuple.h
     u64.h
     workqueue.h
-    StackWalker.h
     )
 
 set_source_files_properties(${llcommon_HEADER_FILES}

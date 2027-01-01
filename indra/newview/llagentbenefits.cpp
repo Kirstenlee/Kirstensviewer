@@ -28,7 +28,6 @@
 #include "llviewertexture.h"
 
 LLAgentBenefits::LLAgentBenefits():
-    m_initalized(false),
     m_animated_object_limit(-1),
     m_animation_upload_cost(-1),
     m_attachment_limit(-1),
@@ -117,8 +116,7 @@ bool LLAgentBenefits::init(const LLSD& benefits_sd)
         m_2k_texture_upload_cost.push_back(m_texture_upload_cost);
     }
 
-    // FIXME PREMIUM - either use this field or get rid of it
-    m_initalized = true;
+    // S24 FIX : removed m_initalized, it was set here and never read.
     return true;
 }
 

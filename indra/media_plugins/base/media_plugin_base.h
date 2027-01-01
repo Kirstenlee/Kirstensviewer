@@ -87,10 +87,9 @@ protected:
 	void *mHostUserData;
    /** Flag to delete plugin instance (self). */
 	bool mDeleteMe;
-   /** Pixel array to display. TODO:DOC are pixels always 24-bit RGB format, aligned on 32-bit boundary? Also: calling this a pixel array may be misleading since 1 pixel > 1 char. */
+   /** S24 NOTE : pixel buffer in the current shared memory segment; mDepth bytes per pixel (4, BGRA, in the cef, libvlc and webview2 plugins). */
 	unsigned char* mPixels;
-   /** TODO:DOC what's this for -- does a texture have its own piece of shared memory? updated on size_change_request, cleared on shm_remove */
-	std::string mTextureSegmentName;
+   /** S24 FIX : no segment name is kept; mPixels alone identifies the segment in use. */
    /** Width of plugin display in pixels. */
 	int mWidth;
    /** Height of plugin display in pixels. */

@@ -1572,7 +1572,7 @@
   <word en="Voice chat" to="Chat vocal" />
   <word en="Mute when the window is minimized" to="Couper le son quand la fenêtre est réduite" />
   <word en="Sound theme" to="Thème sonore" />
-  <word en="The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets." to="Les sons de l’interface : ceux habituels de Second Life ou l’un des deux ensembles S24." />
+  <word en="The sounds the interface makes: the standard Second Life ones, or one of the three S24 sets." to="Les sons de l’interface : ceux habituels de Second Life ou l’un des trois ensembles S24." />
   <word en="Hear media and sounds from" to="Entendre médias et sons depuis" />
   <word en="Auto-play media" to="Lecture auto des médias" />
   <word en="First click on media" to="Premier clic sur les médias" />
@@ -3078,6 +3078,9 @@
   <word en="Particle Glow" to="Lueur de particules" />
   <word en="Use DXVK (Vulkan)" to="Utiliser DXVK (Vulkan)" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="Remplace le backend D3D11/DXGI par la couche de traduction Vulkan fournie avec DXVK. Désactivé par défaut." />
+  <word en="Media Textures" to="Textures multimédias" />
+  <word en="Smooth distant media (mipmaps)" to="Lisser les médias éloignés (mipmaps)" />
+  <word en="EXPERIMENTAL: builds mipmaps for web and video media so distant or tiled screens do not shimmer. Costs some speed and video memory while media plays. Applies to media started after the change." to="EXPÉRIMENTAL : génère des mipmaps pour les médias web et vidéo afin que les écrans éloignés ou répétés ne scintillent pas. Coûte un peu de vitesse et de mémoire vidéo pendant la lecture. S’applique aux médias lancés après le changement." />
   <word en="Grass Height Offset (m)" to="Décalage hauteur herbe (m)" />
   <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="Relève ou abaisse toute l'herbe par rapport au sol. Une petite valeur négative comble l'écart sous les brins. Vous seul voyez le changement." />
   <word en="Decode textures on the GPU" to="Décoder les textures sur le GPU" />
@@ -3568,4 +3571,48 @@
   <word en="Minimal" to="Minimal" />
   <word en="[COUNT] year" to="[COUNT] an" />
   <word en="[COUNT] years" to="[COUNT] ans" />
+  <word en="Ownership" to="Propriété" />
+  <word en="Sale" to="Vente" />
+  <word en="Capacity" to="Capacité" />
+  <word en="On this parcel" to="Sur cette parcelle" />
+  <word en="Listing and privacy" to="Référencement et confidentialité" />
+  <word en="Arrival" to="Arrivée" />
+  <word en="Parcel media" to="Média de la parcelle" />
+  <word en="Music and sounds" to="Musique et sons" />
+  <word en="Voice and media" to="Voix et média" />
+  <word en="Who can visit" to="Qui peut visiter" />
+  <word en="Media addresses" to="Adresses des médias" />
+  <word en="Live streams (rtsp, rtmp, mms)" to="Flux en direct (rtsp, rtmp, mms)" />
+  <word en="Lets parcels and objects play live video and audio streams. Web addresses always work." to="Permet aux parcelles et aux objets de lire des flux vidéo et audio en direct. Les adresses web fonctionnent toujours." />
+  <word en="File servers (ftp, sftp, nfs)" to="Serveurs de fichiers (ftp, sftp, nfs)" />
+  <word en="Lets parcels and objects fetch media from a file server, which sees your network address. Rarely needed." to="Permet aux parcelles et aux objets de charger des médias depuis un serveur de fichiers, qui voit votre adresse réseau. Rarement nécessaire." />
+  <word en="Local files and network shares" to="Fichiers locaux et partages réseau" />
+  <word en="Risky: opening a share on another computer can send it your Windows user name and password hash." to="Risqué : ouvrir un partage sur un autre ordinateur peut lui envoyer votre nom d'utilisateur Windows et l'empreinte de votre mot de passe." />
+  <word en="Devices and other types" to="Périphériques et autres types" />
+  <word en="Risky: lets parcels and objects open anything else, including your camera, microphone and screen." to="Risqué : permet aux parcelles et aux objets d'ouvrir tout le reste, y compris caméra, micro et écran." />
+  <word en="SEARCH" to="RECHERCHE" />
+  <word en="Join group" to="Rejoindre le groupe" />
+  <word en="Group profile" to="Profil du groupe" />
+  <word en="Full advert" to="Annonce complète" />
+  <word en="Members: [N]" to="Membres : [N]" />
+  <word en="Open to anyone" to="Ouvert à tous" />
+  <word en="Join fee: L$[N]" to="Frais d'adhésion : L$[N]" />
+  <word en="Listing price: L$[N]" to="Prix de l'annonce : L$[N]" />
+  <word en="Location: [PLACE]" to="Lieu : [PLACE]" />
+  <word en="Select a result to see its details" to="Sélectionnez un résultat pour voir ses détails" />
+  <word en="Musical" to="Musical" />
+  <word en="Station" to="Station" />
+  <word en="Computer" to="Ordinateur" />
+  <word en="Code fall" to="Cascade" />
+  <word en="An animated scene that turns with your camera. For presentations, not for keying." to="Une scène animée qui tourne avec la caméra. Pour les présentations, pas pour l’incrustation." />
+  <word en="The object's details are still arriving. Try again in a moment." to="Les détails de l’objet arrivent encore. Réessayez dans un instant." />
+  <word en="Select one object or linkset at a time." to="Sélectionnez un seul objet ou ensemble lié à la fois." />
+  <word en="Only ordinary prims can be saved. This selection has a sculpt, mesh or plant in it." to="Seuls les prims ordinaires peuvent être enregistrés. La sélection contient un sculpt, un mesh ou une plante." />
+  <word en="You can only save objects you created and own. [NAME] is not one of them." to="Vous ne pouvez enregistrer que les objets que vous avez créés et possédez. [NAME] n’en fait pas partie." />
+  <word en="There is nothing to save: every face is fully transparent." to="Rien à enregistrer : toutes les faces sont entièrement transparentes." />
+  <word en="Saved [PRIMS] prims as [TRIANGLES] triangles. Load the file with Upload Model to check it and see the cost." to="[PRIMS] prims enregistrés en [TRIANGLES] triangles. Chargez le fichier avec Importer un modèle pour le vérifier et voir le coût." />
+  <word en="Save the textures too? [N] can be saved with the mesh. Uploading them with it creates new copies, and each may cost an upload fee." to="Enregistrer aussi les textures ? [N] peuvent accompagner le mesh. Leur envoi crée de nouvelles copies, chacune pouvant être payante." />
+  <word en="Textures saved with it: [N]. Turn on Textures in the uploader to send them." to="Textures enregistrées avec : [N]. Activez Textures dans l’importateur pour les envoyer." />
+  <word en="Textures left out: [N]. Only local textures, and textures you created, can be saved." to="Textures ignorées : [N]. Seules les textures locales et celles que vous avez créées peuvent être enregistrées." />
+  <word en="Lower detail files saved beside it: [MEDIUM], [LOW] and [LOWEST] triangles. The uploader loads them by itself." to="Fichiers moins détaillés enregistrés à côté : [MEDIUM], [LOW] et [LOWEST] triangles. L’importateur les charge tout seul." />
 </words>

@@ -157,15 +157,11 @@ private:
     void getExperienceAdminCoro(LLCoreHttpUtil::HttpCoroutineAdapter::ptr_t &httpAdapter, LLUUID experienceId, ExperienceGetFn_t fn);
     void updateExperienceCoro(LLCoreHttpUtil::HttpCoroutineAdapter::ptr_t &httpAdapter, LLSD updateData, ExperienceGetFn_t fn);
 
-    void bootstrap(const LLSD& legacyKeys, int initialExpiration);
     void exportFile(std::ostream& ostr) const;
     void importFile(std::istream& istr);
 
     // 
 	const cache_t& getCached();
-
-	// maps an experience private key to the experience id
-	LLUUID getExperienceId(const LLUUID& private_key, bool null_if_not_found=false);
 
     //=====================================================================
     inline friend std::ostream &operator << (std::ostream &os, const LLExperienceCache &cache)

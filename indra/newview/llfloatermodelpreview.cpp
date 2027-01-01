@@ -149,7 +149,6 @@ mAvatarTabIndex(0)
     sInstance = this;
     mLastMouseX = 0;
     mLastMouseY = 0;
-    mStatusLock = new LLMutex();
     mModelPreview = NULL;
 
     mLODMode[LLModel::LOD_HIGH] = LLModelPreview::LOD_FROM_FILE;
@@ -448,9 +447,6 @@ LLFloaterModelPreview::~LLFloaterModelPreview()
     {
         delete mModelPreview;
     }
-
-    delete mStatusLock;
-    mStatusLock = NULL;
 }
 
 void LLFloaterModelPreview::initModelPreview()
@@ -1177,20 +1173,17 @@ void LLFloaterModelPreview::onPhysicsStageExecute(LLUICtrl* ctrl, void* data)
         if (sInstance->mCurRequest.empty()) { return; }
         if (stage == "Analyze")
         {
-            sInstance->setStatusMessage(sInstance->getString("decomposing"));
             sInstance->childSetVisible("Analyze", false);
             sInstance->childSetVisible("analyze_cancel", true);
         }
         else if (stage == "Decompose")
         {
-            sInstance->setStatusMessage(sInstance->getString("decomposing"));
             sInstance->childSetVisible("Decompose", false);
             sInstance->childSetVisible("decompose_cancel", true);
             sInstance->childDisable("Simplify");
         }
         else if (stage == "Simplify")
         {
-            sInstance->setStatusMessage(sInstance->getString("simplifying"));
             sInstance->childSetVisible("Simplify", false);
             sInstance->childSetVisible("simplify_cancel", true);
             sInstance->childDisable("Decompose");
@@ -1924,12 +1917,6 @@ void LLFloaterModelPreview::setCtrlLoadFromFile(S32 lod)
 }
 }
 
-void LLFloaterModelPreview::setStatusMessage(const std::string& msg)
-{
-    LLMutexLock lock(mStatusLock);
-    mStatusMessage = msg;
-}
-
 void LLFloaterModelPreview::toggleCalculateButton()
 {
     toggleCalculateButton(true);
@@ -2140,10 +2127,6 @@ S32 LLFloaterModelPreview::DecompRequest::statusCallback(const char* status, S32
     if (mContinue)
     {
         setStatusMessage(llformat("%s: %d/%d", status, p1, p2));
-        if (LLFloaterModelPreview::sInstance)
-        {
-            LLFloaterModelPreview::sInstance->setStatusMessage(mStatusMessage);
-        }
     }
 
     return mContinue;
@@ -2181,7 +2164,7 @@ void LLFloaterModelPreview::onPermissionsReceived(const LLSD& result)
 {
     dump_llsd_to_file(result,"perm_received.xml");
     std::string upload_status = result["mesh_upload_status"].asString();
-    // BAP HACK: handle "" for case that  MeshUploadFlag cap is broken.
+    // S24 WONTFIX (by design) : an empty status is allowed, so a broken MeshUploadFlag cap does not block uploads.
     mHasUploadPerm = (("" == upload_status) || ("valid" == upload_status));
 
     if (!mHasUploadPerm)

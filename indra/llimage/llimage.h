@@ -38,8 +38,7 @@
 constexpr S32 MIN_IMAGE_MIP =  2; // 4x4, only used for expand/contract power of 2
 constexpr S32 MAX_IMAGE_MIP = 12; // 4096x4096
 
-// *TODO : Use MAX_IMAGE_MIP as max discard level and modify j2c management so that the number 
-// of levels is read from the header's file, not inferred from its size.
+// S24 WONTFIX (by design) : SL J2C assets use five decomposition levels, hence the maximum discard of 5.
 constexpr S32 MAX_DISCARD_LEVEL = 5;
 
 // JPEG2000 size constraints
@@ -62,10 +61,9 @@ constexpr S32 MAX_IMAGE_COMPONENTS = 8;
 constexpr S32 MAX_IMAGE_DATA_SIZE = MAX_IMAGE_AREA * MAX_IMAGE_COMPONENTS; //4096 * 4096 * 8 = 128 MB
 
 // Note!  These CANNOT be changed without modifying simulator code
-// *TODO: change both to 1024 when SIM texture fetching is deprecated
+// S24 FIX : removed the unused MAX_IMG_PACKET_SIZE and HTTP_PACKET_SIZE; the first packet size
+// is also the texture cache header size.
 constexpr S32 FIRST_PACKET_SIZE = 600;
-constexpr S32 MAX_IMG_PACKET_SIZE = 1000;
-constexpr S32 HTTP_PACKET_SIZE = 1496;
 
 // Base classes for images.
 // There are two major parts for the image:
@@ -297,12 +295,7 @@ public:
     // Src and dst can be any size.  Src and dst can each have 3 or 4 components.
     void composite( const LLImageRaw* src );
 
-    // Emissive operations used by minimap
-    // Roughly emulates GLTF emissive texture, but is not GLTF-compliant
-    // *TODO: Remove in favor of shader
-    void addEmissive(LLImageRaw* src);
-    void addEmissiveScaled(LLImageRaw* src);
-    void addEmissiveUnscaled(LLImageRaw* src);
+    // S24 FIX : removed the unused addEmissive() family.
 protected:
     // Src and dst can be any size.  Src has 4 components.  Dst has 3 components.
     void compositeScaled4onto3( const LLImageRaw* src );

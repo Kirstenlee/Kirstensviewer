@@ -2919,4 +2919,15 @@ Tryk på Log på, når du er klar.
 <notification name="RenameGesture" label="Omdøb bevægelse">Nyt navn til bevægelsen:<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annullér" /></form></notification><notification name="RenameLandmark" label="Omdøb landemærke">Vælg et nyt navn til [NAME]<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annullér" /></form></notification><notification name="RenameItem" label="Omdøb valgte genstand">
 Vælg et nyt navn til:
 [NAME]
-<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annullér" /></form></notification></notifications>
+<form name="form"><button name="OK" text="OK" /><button name="Cancel" text="Annullér" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="Med teksturer"
+     notext="Kun former"
+     canceltext="Annuller"/>
+  </notification>
+</notifications>

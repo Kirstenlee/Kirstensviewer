@@ -38,9 +38,10 @@
 namespace
 {
     constexpr S32 PAD = 14;
-    constexpr S32 BACKDROPS = 4;
+    constexpr S32 BACKDROPS = 7;
+    constexpr S32 TOP_ROW = 3;          // flat colours above, scenes below
     constexpr S32 CUSTOM = 2;
-    constexpr S32 SCENE = 3;
+    constexpr S32 SCENE = 3;            // this and everything after it is a scene
     constexpr S32 LABEL_W = 70;
     constexpr S32 VALUE_W = 40;
     const kvtheme::Themed kBg(0.016f, 0.027f, 0.047f, 1.f);
@@ -108,11 +109,16 @@ void KVGreenScreenView::draw()
 
     // what stands behind
     const S32 backdrop = gSavedSettings.getS32("KVGreenScreenBackdrop");
-    const std::string names[BACKDROPS] = { kvtr("Green"), kvtr("Blue"), kvtr("Custom"), "S24 Logo" };
-    const S32 width = (R - L - 18) / BACKDROPS;
+    const std::string names[BACKDROPS] = { kvtr("Green"), kvtr("Blue"), kvtr("Custom"), "S24 Logo", kvtr("Station"), kvtr("Computer"), kvtr("Code fall") };
     for (S32 i = 0; i < BACKDROPS; ++i)
     {
-        mBackdrops[i] = LLRect(L + i * (width + 6), y, i == BACKDROPS - 1 ? R : L + i * (width + 6) + width, y - 24);
+        const bool top = i < TOP_ROW;
+        const S32 columns = top ? TOP_ROW : BACKDROPS - TOP_ROW;
+        const S32 column = top ? i : i - TOP_ROW;
+        const S32 width = (R - L - 6 * (columns - 1)) / columns;
+        const S32 left = L + column * (width + 6);
+        const S32 row = top ? y : y - 30;
+        mBackdrops[i] = LLRect(left, row, column == columns - 1 ? R : left + width, row - 24);
         const bool over = mBackdrops[i].pointInRect(mMouseX, mMouseY);
         gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         if (!kvui::plate(mBackdrops[i], accent, true, over, false, backdrop == i))
@@ -123,11 +129,11 @@ void KVGreenScreenView::draw()
         kvui::addText(mText, kvui::fitText(sm, names[i], mBackdrops[i].getWidth() - 8), sm,
                       mBackdrops[i].getCenterX(), mBackdrops[i].getCenterY(), ink, DXFont::HCENTER, DXFont::VCENTER);
     }
-    y -= 34;
+    y -= 64;
 
     // a sample of the colour, and the mix when it is your own
     for (LLRect& mix : mMix) { mix = LLRect(); }
-    if (backdrop != SCENE)
+    if (backdrop < SCENE)
     {
         const LLColor3 own = gSavedSettings.getColor3("KVGreenScreenColor");
         const LLColor4 shown = backdrop == 0 ? LLColor4(0.f, 1.f, 0.f, 1.f)
@@ -160,6 +166,7 @@ void KVGreenScreenView::draw()
     }
 
     const std::string about = backdrop == SCENE ? kvtr("The moving scene from the login screen. For presentations, not for keying.")
+        : backdrop > SCENE ? kvtr("An animated scene that turns with your camera. For presentations, not for keying.")
         : kvtr("One flat colour, for keying in video software.");
     for (const std::string& line : kvui::wrapUtf8(sm, about, R - L))
     {

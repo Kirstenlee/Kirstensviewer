@@ -174,7 +174,7 @@ public:
     friend class LLCircuit;
     friend class LLMessageSystem;
     friend class LLEncodedDatagramService;
-    friend void crash_on_spaceserver_timeout (const LLHost &host, void *); // HACK, so it has access to setAlive() so it can send a final shutdown message.
+    // S24 FIX : removed a friend declaration for a function that does not exist.
 protected:
     TPACKETID       nextPacketOutID();
     void                setPacketInID(TPACKETID id);
@@ -337,7 +337,7 @@ public:
     typedef std::map<LLHost, LLCircuitData*> circuit_data_map;
 
     // Lists that optimize how many circuits we need to traverse a frame
-    // HACK - this should become protected eventually, but stupid !@$@# message system/circuit classes are jumbling things up.
+    // S24 WONTFIX (no benefit) : message.cpp uses these maps directly; protecting them would only add friends or accessors.
     circuit_data_map mUnackedCircuitMap; // Map of circuits with unacked data
     circuit_data_map mSendAckMap; // Map of circuits which need to send acks
 

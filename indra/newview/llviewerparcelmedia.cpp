@@ -445,28 +445,7 @@ void LLViewerParcelMedia::processParcelMediaUpdate( LLMessageSystem *msg)
         }
     }
 }
-// Static
-/////////////////////////////////////////////////////////////////////////////////////////
-// *TODO: I can not find any active code where this method is called...
-void LLViewerParcelMedia::sendMediaNavigateMessage(const std::string& url)
-{
-    std::string region_url = gAgent.getRegionCapability("ParcelNavigateMedia");
-    if (!region_url.empty())
-    {
-        // send navigate event to sim for link sharing
-        LLSD body;
-        body["agent-id"] = gAgent.getID();
-        body["local-id"] = LLViewerParcelMgr::getInstance()->getAgentParcel()->getLocalID();
-        body["url"] = url;
-
-        LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(region_url, body);
-    }
-    else
-    {
-        LL_WARNS() << "can't get ParcelNavigateMedia capability" << LL_ENDL;
-    }
-
-}
+// S24 FIX : removed sendMediaNavigateMessage() and its commented-out observer, nothing called them.
 
 /////////////////////////////////////////////////////////////////////////////////////////
 // inherited from LLViewerMediaObserver
@@ -615,20 +594,3 @@ void LLViewerParcelMedia::handleMediaEvent(LLPluginClassMedia* self, EMediaEvent
         break;
     };
 }
-
-// TODO: observer
-/*
-void LLViewerParcelMediaNavigationObserver::onNavigateComplete( const EventType& event_in )
-{
-    std::string url = event_in.getStringValue();
-
-    if (mCurrentURL != url && ! mFromMessage)
-    {
-        LLViewerParcelMedia::sendMediaNavigateMessage(url);
-    }
-
-    mCurrentURL = url;
-    mFromMessage = false;
-
-}
-*/

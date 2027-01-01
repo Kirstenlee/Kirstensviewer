@@ -335,6 +335,7 @@ const Item kItems[] =
     { "KVGpuJ2KDecode", KVTR_NOOP("Decode textures on the GPU"), KVTR_NOOP("EXPERIMENTAL: decodes JPEG 2000 textures of 512x512 and larger on the GPU (OpenCL) instead of the CPU, which frees CPU cores while textures load. Falls back to the CPU on any problem. Takes effect at once."), 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 0 },
     { "KVGpuJ2KMinSize", KVTR_NOOP("Smallest texture on the GPU"), KVTR_NOOP("Textures at least this big (width x height) are decoded on the GPU; smaller ones stay on the CPU, where they are as fast. 1024 is the balance point."), 2, 0, 0, 48, 3, 0.0f, 0.0f, "KVGpuJ2KDecode", 0 },
     { "KVGpuJ2KInFlight", KVTR_NOOP("GPU decodes at once"), KVTR_NOOP("How many textures the GPU decodes at the same time. Any big texture that arrives while the GPU is full is decoded on the CPU, so a lower number leans on the CPU and a higher one on the GPU. 2 keeps the GPU busy."), 1, 0, 0, 0, 0, 1.0f, 4.0f, "KVGpuJ2KDecode", 0 },
+    { "S24MediaMipmaps", KVTR_NOOP("Smooth distant media (mipmaps)"), KVTR_NOOP("EXPERIMENTAL: builds mipmaps for web and video media so distant or tiled screens do not shimmer. Costs some speed and video memory while media plays. Applies to media started after the change."), 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 0 },
     { "", KVTR_NOOP("Reset S24 Engine to defaults"), KVTR_NOOP("Reset every S24 Engine setting to its default. Takes effect at once."), 3, 0, 0, 0, 0, 0.0f, 0.0f, "", 8 },
     { "", KVTR_NOOP("Purge Texture Cache"), KVTR_NOOP("Clear all cached textures (restart recommended)"), 3, 0, 0, 0, 0, 0.0f, 0.0f, "", 1 },
     { "", KVTR_NOOP("Purge Browser Data"), KVTR_NOOP("Clear the saved web browser data (restart recommended)"), 3, 0, 0, 0, 0, 0.0f, 0.0f, "", 3 },
@@ -426,10 +427,11 @@ const Card kCards[] =
     { KVTR_NOOP("DXVK (Vulkan Backend)"), 0, 1, 234, 1 },
     { KVTR_NOOP("Grass"), 0, 1, 235, 1 },
     { KVTR_NOOP("GPU Texture Decode"), 0, 1, 236, 3 },
-    { KVTR_NOOP("Settings"), 0, 1, 239, 1 },
-    { KVTR_NOOP("Caches"), 0, 1, 240, 3 },
-    { KVTR_NOOP("Shaders and Logs"), 0, 1, 243, 2 },
-    { KVTR_NOOP("Danger Zone"), 0, 1, 245, 1 },
+    { KVTR_NOOP("Media Textures"), 0, 1, 239, 1 },
+    { KVTR_NOOP("Settings"), 0, 1, 240, 1 },
+    { KVTR_NOOP("Caches"), 0, 1, 241, 3 },
+    { KVTR_NOOP("Shaders and Logs"), 0, 1, 244, 2 },
+    { KVTR_NOOP("Danger Zone"), 0, 1, 246, 1 },
 };
 
 const Section kSections[] =
@@ -451,8 +453,8 @@ const Section kSections[] =
     { KVTR_NOOP("Equalizer"), 66, 3 },
     { KVTR_NOOP("Colours"), 69, 1 },
     { KVTR_NOOP("Movement"), 70, 3 },
-    { KVTR_NOOP("Experimental"), 73, 7 },
-    { KVTR_NOOP("Maintenance"), 80, 4 },
+    { KVTR_NOOP("Experimental"), 73, 8 },
+    { KVTR_NOOP("Maintenance"), 81, 4 },
 };
 
 const Group kGroups[] =

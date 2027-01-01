@@ -53,24 +53,8 @@ bool LLTerrainPaintMap::bakeHeightNoiseIntoPBRPaintMapRGB(const LLViewerRegion& 
     const LLSurface& surface = region.getLand();
     const U32 patch_count = surface.getPatchesPerEdge();
 
-    // *TODO: mHeightsGenerated isn't guaranteed to be true. Assume terrain is
-    // loaded for now. Would be nice to fix the loading issue or find a better
-    // heuristic to determine that the terrain is sufficiently loaded.
-#if 0
-    // Don't proceed if the region heightmap isn't loaded
-    for (U32 rj = 0; rj < patch_count; ++rj)
-    {
-        for (U32 ri = 0; ri < patch_count; ++ri)
-        {
-            const LLSurfacePatch* patch = surface.getPatch(ri, rj);
-            if (!patch->isHeightsGenerated())
-            {
-                LL_WARNS() << "Region heightmap not fully loaded" << LL_ENDL;
-                return false;
-            }
-        }
-    }
-#endif
+    // S24 FIX : removed a disabled heights-generated check; that flag is not reliably set, so the bake
+    // assumes the terrain is loaded.
 
     // Bind the debug shader and render terrain to tex
     // Use a scratch render target because its dimensions may exceed the standard bake target, and this is a one-off bake
@@ -172,7 +156,7 @@ bool LLTerrainPaintMap::bakeHeightNoiseIntoPBRPaintMapRGB(const LLViewerRegion& 
     }
     LLPointer<DXVertexBuffer> buf = new DXVertexBuffer(DXVertexBuffer::MAP_VERTEX | DXVertexBuffer::MAP_TEXCOORD1);
     {
-        buf->allocateBuffer(region_vertices, region_indices*2); // hack double index count... TODO: find a better way to indicate 32-bit indices will be used
+        buf->allocateBuffer(region_vertices, region_indices*2); // S24 WONTFIX (by design) : doubled for 32-bit indices; setIndexData halves it.
         buf->setBuffer();
         U32 vertex_total = 0;
         std::vector<U32> index_array(region_indices);

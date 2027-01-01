@@ -80,7 +80,6 @@
 #include "llsdserialize.h"
 
 LLPanelLogin *LLPanelLogin::sInstance = NULL;
-bool LLPanelLogin::sCapslockDidNotification = false;
 bool LLPanelLogin::sCredentialSet = false;
 
 // Helper functions
@@ -702,7 +701,7 @@ void LLPanelLogin::getFields(LLPointer<LLCredential>& credential,
         {
             // ...on Linden grids, single username users as considered to have
             // last name "Resident"
-            // *TODO: Make login.cgi support "account_name" like above
+            // S24 WONTFIX (server side) : login.cgi needs a last name here, so single-name accounts are sent as "Resident".
             last = "Resident";
         }
 
@@ -1217,11 +1216,6 @@ void LLPanelLogin::onPassKey(LLLineEditor* caller, void* user_data)
 {
     LLPanelLogin *self = (LLPanelLogin *)user_data;
     self->mPasswordModified = true;
-    if (gKeyboard->getKeyDown(KEY_CAPSLOCK) && !sCapslockDidNotification)
-    {
-        // *TODO: use another way to notify user about enabled caps lock, see EXT-6858
-        sCapslockDidNotification = true;
-    }
 
     LLLineEditor* password_edit(self->getChild<LLLineEditor>("password_edit"));
     self->mPasswordLength = static_cast<unsigned int>(password_edit->getText().length());

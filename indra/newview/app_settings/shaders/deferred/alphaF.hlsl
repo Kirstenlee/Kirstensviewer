@@ -238,7 +238,7 @@ float4 main(PSInput IN) : SV_Target
 
     float4 diffuse_linear = float4(srgb_to_linear(diffuse_srgb.rgb), diffuse_srgb.a);
 
-    float3 light_dir = (sun_up_factor == 1) ? sun_dir : moon_dir; // TODO -- factor out "sun_up_factor" and just send in the appropriate light vector
+    float3 light_dir = (sun_up_factor == 1) ? sun_dir : moon_dir; // S24 WONTFIX (no benefit) : selecting the light here costs one branch; passing a single light vector means new uniform plumbing for no visible or speed gain.
 
     float final_alpha = diffuse_linear.a;
 
@@ -253,8 +253,8 @@ float4 main(PSInput IN) : SV_Target
     final_alpha *= IN.vertex_color.a;
 
     if (final_alpha < minimum_alpha)
-    { // TODO: figure out how to get invisible faces out of
-        // render batches without breaking glow
+    { // S24 WONTFIX (too costly) : invisible faces are discarded here; removing them from render
+        // batches means splitting them so that glow still works.
         discard;
     }
 

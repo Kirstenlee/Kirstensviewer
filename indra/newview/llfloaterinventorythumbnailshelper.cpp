@@ -330,17 +330,7 @@ void LLFloaterInventoryThumbnailsHelper::updateDisplayList()
     }
 }
 
-#if 1
-// *TODO$: LLInventoryCallback should be deprecated to conform to the new boost::bind/coroutine model.
-// temp code in transition
-void inventoryThumbnailsHelperCb(LLPointer<LLInventoryCallback> cb, LLUUID id)
-{
-    if (cb.notNull())
-    {
-        cb->fire(id);
-    }
-}
-#endif
+// S24 FIX : removed a completion callback that only ever received a null LLInventoryCallback.
 
 // Makes calls to the AIS v3 API to record the local changes made to the thumbnails.
 // If this is not called, the operations (e.g. set thumbnail or clear thumbnail)
@@ -353,10 +343,7 @@ bool writeInventoryThumbnailID(LLUUID item_id, LLUUID thumbnail_asset_id)
         LLSD updates;
         updates["thumbnail"] = LLSD().with("asset_id", thumbnail_asset_id.asString());
 
-        LLPointer<LLInventoryCallback> cb;
-
-        AISAPI::completion_t cr = boost::bind(&inventoryThumbnailsHelperCb, cb, _1);
-        AISAPI::UpdateItem(item_id, updates, cr);
+        AISAPI::UpdateItem(item_id, updates);
 
         return true;
     }

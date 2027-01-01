@@ -1052,7 +1052,7 @@ std::vector<RRow> KVGroupView::buildRoles()
         RRow r;
         r.id = pr.first;
         if (!g->getRoleData(pr.first, r.data)) { continue; }
-        r.count = pr.second ? pr.second->getTotalMembersInRole() : 0;
+        r.count = pr.first.isNull() ? g->mMemberCount : (pr.second ? pr.second->getTotalMembersInRole() : 0);
         out.push_back(r);
     }
     for (const auto& ch : g->mRoleChanges)

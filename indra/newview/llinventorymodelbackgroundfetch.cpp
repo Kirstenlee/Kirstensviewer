@@ -463,11 +463,8 @@ bool LLInventoryModelBackgroundFetch::applyDeferredCache(const LLUUID& cat_id)
     // loop) so observers/listeners waiting on these specific items get
     // notified.
     //
-    // TODO: Potentially we can load a limited amount from mChildItemIds,
-    // reschedule the folderand leave the rest for the next. Set version
-    // only after all children are done. But before doing so need to verify
-    // it won't cause problems for callbacks. AIS doesn't do it either, it's
-    // better to do both cache and AIS at the same time.
+    // S24 WONTFIX (too costly) : loading in slices would mean holding back the folder version and re-checking
+    // callbacks, on both the cache and AIS paths.
     S32 added_items = 0;
     S32 skipped_items = 0;
     S32 missing_items = 0;
@@ -1001,7 +998,7 @@ void LLInventoryModelBackgroundFetch::incrFetchFolderCount(S32 fetching)
 {
     incrFetchCount(fetching);
     mFetchFolderCount += fetching;
-    if (mFetchCount < 0)
+    if (mFetchFolderCount < 0)
     {
         LL_WARNS_ONCE(LOG_INV) << "Inventory fetch count fell below zero (0)." << LL_ENDL;
         mFetchFolderCount = 0;
@@ -1601,10 +1598,7 @@ void LLInventoryModelBackgroundFetch::bulkFetch()
         return;
     }
 
-    // *TODO:  These values could be tweaked at runtime to effect
-    // a fast/slow fetch throttle.  Once login is complete and the scene
-    // is mostly loaded, we could turn up the throttle and fill missing
-    // inventory more quickly.
+    // S24 WONTFIX (no benefit) : fixed batch and concurrency limits; no measured case for changing them at run time.
     static const U32 max_batch_size(10);
     static const S32 max_concurrent_fetches(12);        // Outstanding requests, not connections
 
@@ -1632,8 +1626,7 @@ void LLInventoryModelBackgroundFetch::bulkFetch()
 
     const U32 sort_order(gSavedSettings.getU32(LLInventoryPanel::DEFAULT_SORT_ORDER) & 0x1);
 
-    // *TODO:  Think I'd like to get a shared pointer to this and share it
-    // among all the folder requests.
+    // S24 WONTFIX (no benefit) : each handler copies at most one small batch of ids; sharing it would save nothing noticeable.
     uuid_vec_t recursive_cats;
     uuid_vec_t all_cats; // duplicate avoidance
 
@@ -2044,7 +2037,7 @@ void BGFolderHttpHandler::processData(LLSD& content, LLCore::HttpResponse* respo
              folder_it != bad_folders.endArray();
              ++folder_it)
         {
-            // *TODO: Stop copying data [ed:  this isn't copying data]
+            // S24 NOTE : copying an LLSD only shares the reference counted value, so this is cheap.
             LLSD folder_sd(*folder_it);
 
             // These folders failed on the dataserver.  We probably don't want to retry them.

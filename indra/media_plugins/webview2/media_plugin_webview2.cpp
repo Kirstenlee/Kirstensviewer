@@ -81,6 +81,9 @@ private:
     std::string mRootCachePath;
     F32 mCurVolume;
 
+    std::string mLastLoadUri;       // S24 : the viewer's latest load_uri
+    std::string mDownloadUri;       // S24 : a load_uri that turned out to be a download
+
     // keyboard translation state
     unsigned mHighSurrogate;
 };
@@ -216,6 +219,19 @@ void MediaPluginWebView2::startHost(F32 zoom_factor)
         sendMessage(message);
     };
 
+    cb.onDownloadBlocked = [this](const std::string& uri, const std::string& filename)
+    {
+        // S24 : if the address the viewer asked for is itself the file, do not fetch it again.
+        // The engine may have upgraded http to https, so the scheme is ignored.
+        auto bare = [](const std::string& u) { const size_t p = u.find("://"); return p == std::string::npos ? u : u.substr(p + 3); };
+        if (bare(uri) == bare(mLastLoadUri)) mDownloadUri = mLastLoadUri;
+
+        // no blocking_request: the download is already cancelled, so nothing waits for a reply
+        LLPluginMessage message(LLPLUGIN_MESSAGE_CLASS_MEDIA, "file_download");
+        message.setValue("filename", filename);
+        sendMessage(message);
+    };
+
     cb.onCursor = [this](const std::string& name)
     {
         LLPluginMessage message(LLPLUGIN_MESSAGE_CLASS_MEDIA, "cursor_changed");
@@ -322,7 +338,6 @@ void MediaPluginWebView2::receiveMessage(const char* message_string)
                     if (mPixels == iter->second.mAddress)
                     {
                         mPixels = NULL;
-                        mTextureSegmentName.clear();
                     }
                     mSharedSegments.erase(iter);
                 }
@@ -402,7 +417,13 @@ void MediaPluginWebView2::receiveMessage(const char* message_string)
             }
             else if (message_name == "load_uri")
             {
-                mHost.navigate(message_in.getValue("uri"));
+                const std::string uri = message_in.getValue("uri");
+                if (uri != mDownloadUri)
+                {
+                    mLastLoadUri = uri;
+                    mDownloadUri.clear();
+                    mHost.navigate(uri);
+                }
             }
             else if (message_name == "execute_javascript")
             {

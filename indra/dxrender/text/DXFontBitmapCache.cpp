@@ -124,8 +124,7 @@ bool DXFontBitmapCache::nextOpenPos(S32 width, S32& pos_x, S32& pos_y, EFontGlyp
             mCurrentOffsetX[bitmap_idx] = 1;
             mCurrentOffsetY[bitmap_idx] = 1;
 
-            // Attach corresponding GL texture. (*TODO: is this needed?)
-            gDX.getTexUnit(0)->bind(image_gl);
+            // S24 FIX : no bind here, DXFont::render binds the glyph page before every draw.
             image_gl->setFilteringOption(DXTexUnit::TFO_POINT); // was setMipFilterNearest(true, true);
         }
         else

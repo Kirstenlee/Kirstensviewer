@@ -283,20 +283,7 @@ void LLAvatarActions::startAdhocCall(const uuid_vec_t& ids, const LLUUID& floate
 	make_ui_sound("UISndStartIM");
 }
 
-/* AD *TODO: Is this function needed any more?
-	I fixed it a bit(added check for canCall), but it appears that it is not used
-	anywhere. Maybe it should be removed?
-// static
-bool LLAvatarActions::isCalling(const LLUUID &id)
-{
-	if (id.isNull() || !canCall())
-	{
-		return false;
-	}
-
-	LLUUID session_id = gIMMgr->computeSessionID(IM_NOTHING_SPECIAL, id);
-	return (LLIMModel::getInstance()->findIMSession(session_id) != NULL);
-}*/
+// S24 NOTE : there is no isCalling() query; nothing needs one.
 
 //static
 bool LLAvatarActions::canCall()
@@ -307,16 +294,9 @@ bool LLAvatarActions::canCall()
 // static
 void LLAvatarActions::startConference(const uuid_vec_t& ids, const LLUUID& floater_id)
 {
-	// *HACK: Copy into dynamic array
-	std::vector<LLUUID> id_array;
-
-	id_array.reserve(ids.size());
-	for (uuid_vec_t::const_iterator it = ids.begin(); it != ids.end(); ++it)
-	{
-		id_array.push_back(*it);
-	}
+	// S24 FIX : uuid_vec_t is already std::vector<LLUUID>, so ids is passed straight to addSession.
 	const std::string title = LLTrans::getString("conference-title");
-	LLUUID  session_id = gIMMgr->addSession(title, IM_SESSION_CONFERENCE_START, ids[0], id_array, LLSD(), floater_id);
+	LLUUID  session_id = gIMMgr->addSession(title, IM_SESSION_CONFERENCE_START, ids[0], ids, LLSD(), floater_id);
 
 	if (session_id == LLUUID::null)
 	{

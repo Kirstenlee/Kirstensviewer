@@ -51,6 +51,7 @@ class LLPanelDirPlaces;
 class LLPanelProfileSecondLife;
 class LLPanelEventInfo;
 class LLPanelPlaces;
+class KVSearchCard;
 
 // Floater to find people, places, things
 class LLFloaterDirectory : public LLFloater
@@ -67,6 +68,7 @@ public:
     LLPanelProfileSecondLife* mPanelAvatarp;
     LLPanelEventInfo* mPanelEventp;
     LLPanelPlaces* mPanelPlacep;
+    KVSearchCard* mPanelCardp = nullptr;     // S24 : groups and classified adverts
 
 private:
     static LLFloaterDirectory *sInstance;

@@ -88,8 +88,7 @@ static const std::string INV_OWNER_ID("owner_id");
 static const std::string INV_VERSION("version");
 
 #if 1
-// *TODO$: LLInventoryCallback should be deprecated to conform to the new boost::bind/coroutine model.
-// temp code in transition
+// S24 NOTE : doInventoryCb() adapts LLInventoryCallback to AISAPI completions; the class is still widely used.
 void doInventoryCb(LLPointer<LLInventoryCallback> cb, LLUUID id)
 {
     if (cb.notNull())
@@ -924,11 +923,8 @@ void LLViewerInventoryCategory::buildDisplayName() const
     // so we only need to do this once.
     mNeedsDisplayNameUpdate = false;
 
-    //"Accessories" inventory category has folder type FT_NONE. So, this folder
-    //can not be detected as protected with LLFolderType::lookupIsProtectedType
-    //
-    // HACK: EXT - 6028 ([HARD CODED]? Inventory > Library > "Accessories" folder)
-    // Translation of Accessories folder in Library inventory folder
+    // "Accessories" in the Library has folder type FT_NONE, so lookupIsProtectedType misses it.
+    // S24 WONTFIX (by design) : it is matched by name and parent folder to get its translation.
     LLFolderType::EType preferred_type = getPreferredType();
 
     bool is_accessories = false;
@@ -1568,7 +1564,7 @@ void remove_inventory_item(
     }
     else
     {
-        // *TODO: Clean up callback?
+        // S24 WONTFIX (no benefit) : a missing item has no result to fire with; destructor-driven callbacks still run on release.
         LL_WARNS(LOG_INV) << "remove_inventory_item called for invalid or nonexistent item." << LL_ENDL;
     }
 }
@@ -1755,9 +1751,7 @@ void copy_inventory_from_notecard(const LLUUID& destination_id,
     body["folder-id"] = destination_id;
     body["callback-id"] = (LLSD::Integer)callback_id;
 
-    /// *TODO: RIDER: This posts the request under the agents policy.
-    /// When I convert the inventory over this call should be moved under that
-    /// policy as well.
+    // S24 WONTFIX (no benefit) : one small POST on the agent's HTTP policy; it needs no inventory policy.
     if (!gAgent.requestPostCapability("CopyInventoryFromNotecard", body))
     {
         LL_WARNS() << "SIM does not have the capability to copy from notecard." << LL_ENDL;
@@ -1872,10 +1866,11 @@ void remove_folder_contents(const LLUUID& category, bool keep_outfit_links,
     }
 }
 
-const std::string NEW_LSL_NAME = "New Script"; // *TODO:Translate? (probably not)
-const std::string NEW_NOTECARD_NAME = "New Note"; // *TODO:Translate? (probably not)
-const std::string NEW_GESTURE_NAME = "New Gesture"; // *TODO:Translate? (probably not)
-const std::string NEW_MATERIAL_NAME = "New Material"; // *TODO:Translate? (probably not)
+// S24 WONTFIX (already done) : stored names stay English and are translated on load by LLLocalizedInventoryItemsDictionary.
+const std::string NEW_LSL_NAME = "New Script";
+const std::string NEW_NOTECARD_NAME = "New Note";
+const std::string NEW_GESTURE_NAME = "New Gesture";
+const std::string NEW_MATERIAL_NAME = "New Material";
 
 // ! REFACTOR ! Really need to refactor this so that it's not a bunch of if-then statements...
 void menu_create_inventory_item(LLInventoryPanel* panel, LLFolderBridge *bridge, const LLSD& userdata, const LLUUID& default_parent_uuid)
@@ -2092,17 +2087,6 @@ S32 LLViewerInventoryItem::getSortField() const
     return LLFavoritesOrderStorage::instance().getSortIndex(mUUID);
 }
 
-//void LLViewerInventoryItem::setSortField(S32 sortField)
-//{
-//  LLFavoritesOrderStorage::instance().setSortIndex(mUUID, sortField);
-//  getSLURL();
-//}
-
-void LLViewerInventoryItem::getSLURL()
-{
-    LLFavoritesOrderStorage::instance().getSLURL(mAssetUUID);
-}
-
 const LLPermissions& LLViewerInventoryItem::getPermissions() const
 {
     // Use the actual permissions of the symlink, not its parent.
@@ -2222,42 +2206,7 @@ U32 LLViewerInventoryItem::getCRC32() const
     return LLInventoryItem::getCRC32();
 }
 
-// *TODO: mantipov: should be removed with LMSortPrefix patch in llinventorymodel.cpp, EXT-3985
-static char getSeparator() { return '@'; }
-bool LLViewerInventoryItem::extractSortFieldAndDisplayName(const std::string& name, S32* sortField, std::string* displayName)
-{
-    using std::string;
-    using std::stringstream;
-
-    const char separator = getSeparator();
-    const string::size_type separatorPos = name.find(separator, 0);
-
-    bool result = false;
-
-    if (separatorPos < string::npos)
-    {
-        if (sortField)
-        {
-            /*
-             * The conversion from string to S32 is made this way instead of old plain
-             * atoi() to ensure portability. If on some other platform S32 will not be
-             * defined to be signed int, this conversion will still work because of
-             * operators overloading, but atoi() may fail.
-             */
-            stringstream ss(name.substr(0, separatorPos));
-            ss >> *sortField;
-        }
-
-        if (displayName)
-        {
-            *displayName = name.substr(separatorPos + 1, string::npos);
-        }
-
-        result = true;
-    }
-
-    return result;
-}
+// S24 FIX : removed the unused name sort-prefix parser; favourite order comes from LLFavoritesOrderStorage.
 
 // This returns true if the item that this item points to
 // doesn't exist in memory (i.e. LLInventoryModel).  The baseitem

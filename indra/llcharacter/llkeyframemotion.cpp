@@ -847,7 +847,7 @@ void LLKeyframeMotion::applyKeyframes(F32 time)
 //-----------------------------------------------------------------------------
 void LLKeyframeMotion::applyConstraints(F32 time, U8* joint_mask)
 {
-	//TODO: investigate replacing spring simulation with critically damped motion
+	// S24 WONTFIX (no benefit) : the spring constraint solver works; replacing it would only change how animations look.
 
 	// re-init constraints if skeleton has changed
 	if (mCharacter->getSkeletonSerialNum() != mLastSkeletonSerialNum)
@@ -2415,14 +2415,8 @@ void LLKeyframeMotion::setEaseOut(F32 ease_in)
 }
 
 
-//-----------------------------------------------------------------------------
-// flushKeyframeCache()
-//-----------------------------------------------------------------------------
-void LLKeyframeMotion::flushKeyframeCache()
-{
-    // TODO: Make this safe to do
-//  LLKeyframeDataCache::clear();
-}
+// S24 FIX : removed flushKeyframeCache(), an empty stub. Clearing the shared cache during a reset would free
+// joint lists that live motions still point at.
 
 //-----------------------------------------------------------------------------
 // setLoop()

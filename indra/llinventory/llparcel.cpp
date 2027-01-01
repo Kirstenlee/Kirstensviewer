@@ -238,23 +238,6 @@ void LLParcel::init(const LLUUID &owner_id,
     setObscureMOAP(false);
 }
 
-void LLParcel::overrideOwner(const LLUUID& owner_id, bool is_group_owned)
-{
-    // Override with system permission (LLUUID::null)
-    // Overridden parcels have no group
-    mOwnerID = owner_id;
-    mGroupOwned = is_group_owned;
-    if(mGroupOwned)
-    {
-        mGroupID = mOwnerID;
-    }
-    else
-    {
-        mGroupID.setNull();
-    }
-    mInEscrow = false;
-}
-
 void LLParcel::overrideParcelFlags(U32 flags)
 {
     mParcelFlags = flags;
@@ -976,98 +959,7 @@ bool LLParcel::isMediaResetTimerExpired(const U64& time)
 }
 
 
-void LLParcel::startSale(const LLUUID& buyer_id, bool is_buyer_group)
-{
-    // TODO -- this and all Sale related methods need to move out of the LLParcel
-    // base class and into server-side-only LLSimParcel class
-    setPreviousOwnerID(mOwnerID);
-    setPreviouslyGroupOwned(mGroupOwned);
-
-    mOwnerID = buyer_id;
-    mGroupOwned = is_buyer_group;
-    if(mGroupOwned)
-    {
-        mGroupID = mOwnerID;
-    }
-    else
-    {
-        mGroupID.setNull();
-    }
-    mSaleTimerExpires.start();
-    mSaleTimerExpires.setTimerExpirySec(U64Microseconds(DEFAULT_USEC_SALE_TIMEOUT));
-    mStatus = OS_LEASE_PENDING;
-    mClaimDate = time(NULL);
-    setAuctionID(0);
-    // clear the autoreturn whenever land changes hands
-    setCleanOtherTime(0);
-}
-
-void LLParcel::expireSale(
-    U32& type,
-    U8& flags,
-    LLUUID& from_id,
-    LLUUID& to_id)
-{
-    mSaleTimerExpires.setTimerExpirySec(0.0);
-    mSaleTimerExpires.stop();
-    setPreviousOwnerID(LLUUID::null);
-    setPreviouslyGroupOwned(false);
-    setSellWithObjects(false);
-    type = TRANS_LAND_RELEASE;
-    mStatus = OS_NONE;
-    flags = pack_transaction_flags(mGroupOwned, false);
-    mAuthBuyerID.setNull();
-    from_id = mOwnerID;
-    mOwnerID.setNull();
-    to_id.setNull();
-}
-
-void LLParcel::completeSale(
-    U32& type,
-    U8& flags,
-    LLUUID& to_id)
-{
-    mSaleTimerExpires.setTimerExpirySec(0.0);
-    mSaleTimerExpires.stop();
-    mStatus = OS_LEASED;
-    type = TRANS_LAND_SALE;
-    flags = pack_transaction_flags(mGroupOwned, mGroupOwned);
-    to_id = mOwnerID;
-    mAuthBuyerID.setNull();
-
-    // Purchased parcels are assumed to no longer be for sale.
-    // Otherwise someone can snipe the sale.
-    setForSale(false);
-    setAuctionID(0);
-
-    // Turn off show directory, since it's a recurring fee that
-    // the buyer may not want.
-    setParcelFlag(PF_SHOW_DIRECTORY, false);
-
-    //should be cleared on sale.
-    mAccessList.clear();
-    mBanList.clear();
-}
-
-void LLParcel::clearSale()
-{
-    mSaleTimerExpires.setTimerExpirySec(0.0);
-    mSaleTimerExpires.stop();
-    if(isPublic())
-    {
-        mStatus = OS_NONE;
-    }
-    else
-    {
-        mStatus = OS_LEASED;
-    }
-    mAuthBuyerID.setNull();
-    setForSale(false);
-    setAuctionID(0);
-    setPreviousOwnerID(LLUUID::null);
-    setPreviouslyGroupOwned(false);
-    setSellWithObjects(false);
-}
+// S24 FIX : removed the unused server-side sale methods (start, expire, complete, clear).
 
 bool LLParcel::isPublic() const
 {

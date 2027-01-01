@@ -181,6 +181,7 @@ private:
     S32 mSourceFilter = 0;
     S32 mKindFilter = 0;
     S32 mScroll = 0;
+    S32 mScrollMax = 0;
     LLRect mListRect;
 
     Entry mCurrent;             // what the editor holds

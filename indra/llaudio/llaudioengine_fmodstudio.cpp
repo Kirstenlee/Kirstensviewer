@@ -44,7 +44,7 @@
 
 #include "sound_ids.h"
 
-FMOD_RESULT F_CALLBACK windCallback(FMOD_DSP_STATE *dsp_state, float *inbuffer, float *outbuffer, unsigned int length, int inchannels, int *outchannels);
+FMOD_RESULT F_CALL windCallback(FMOD_DSP_STATE *dsp_state, unsigned int length, const FMOD_DSP_BUFFER *in, const FMOD_DSP_BUFFER *out);
 
 FMOD::ChannelGroup *LLAudioEngine_FMODSTUDIO::mChannelGroups[LLAudioEngine::AUDIO_TYPE_COUNT] = {0};
 
@@ -240,7 +240,9 @@ bool LLAudioEngine_FMODSTUDIO::initWind()
         memset(mWindDSPDesc, 0, sizeof(*mWindDSPDesc));	//Set everything to zero
         strncpy(mWindDSPDesc->name, "Wind Unit", sizeof(mWindDSPDesc->name));
         mWindDSPDesc->pluginsdkversion = FMOD_PLUGIN_SDK_VERSION;
-        mWindDSPDesc->read = &windCallback; // Assign callback - may be called from arbitrary threads
+        mWindDSPDesc->mode = FMOD_DSP_MODE_GENERATOR;
+        mWindDSPDesc->outchannels = 2;
+        mWindDSPDesc->process = &windCallback; // Assign callback - may be called from arbitrary threads
         if (Check_FMOD_Error(mSystem->createDSP(mWindDSPDesc, &mWindDSP), "FMOD::createDSP"))
             return false;
 
@@ -249,8 +251,7 @@ bool LLAudioEngine_FMODSTUDIO::initWind()
 
         int frequency = 44100;
 
-        FMOD_SPEAKERMODE mode;
-        if (Check_FMOD_Error(mSystem->getSoftwareFormat(&frequency, &mode, nullptr), "FMOD::System::getSoftwareFormat"))
+        if (Check_FMOD_Error(mSystem->getSoftwareFormat(&frequency, nullptr, nullptr), "FMOD::System::getSoftwareFormat"))
         {
             cleanupWind();
             return false;
@@ -263,14 +264,9 @@ bool LLAudioEngine_FMODSTUDIO::initWind()
             cleanupWind();
             return false;
         }
-        if (Check_FMOD_Error(mWindDSP->setChannelFormat(FMOD_CHANNELMASK_STEREO, 2, mode), "FMOD::DSP::setChannelFormat"))
-        {
-            cleanupWind();
-            return false;
-        }
     }
 
-    // *TODO:  Should this guard against multiple plays?
+    // S24 NOTE : no guard needed; enableWind() only calls initWind() while wind is off.
     if (Check_FMOD_Error(mSystem->playDSP(mWindDSP, nullptr, false, nullptr), "FMOD::System::playDSP"))
     {
         cleanupWind();
@@ -785,10 +781,10 @@ void LLAudioChannelFMODSTUDIO::set3DMode(bool use3d)
 // not the main thread.  May have implications for callees or audio
 // engine shutdown.
 
-FMOD_RESULT F_CALLBACK windCallback(FMOD_DSP_STATE *dsp_state, float *inbuffer, float *outbuffer, unsigned int length, int inchannels, int *outchannels)
+FMOD_RESULT F_CALL windCallback(FMOD_DSP_STATE *dsp_state, unsigned int length, const FMOD_DSP_BUFFER *in, const FMOD_DSP_BUFFER *out)
 {
-    // inbuffer = fmod's original mixbuffer.
-    // outbuffer = the buffer passed from the previous DSP unit.
+    // in = unused, the wind unit is a generator.
+    // out = two interleaved channels of float to fill.
     // length = length in samples at this mix time.
 
     LLWindGen<LLAudioEngine_FMODSTUDIO::MIXBUFFERFORMAT> *windgen = NULL;
@@ -796,9 +792,14 @@ FMOD_RESULT F_CALLBACK windCallback(FMOD_DSP_STATE *dsp_state, float *inbuffer, 
 
     thisdsp->getUserData((void **)&windgen);
 
-    if (windgen)
+    // [S24] LLWindGen writes stereo; any other layout gets silence rather than a wrong sized write
+    if (windgen && out->numchannels == 2)
     {
-        windgen->windGenerate((LLAudioEngine_FMODSTUDIO::MIXBUFFERFORMAT *)outbuffer, length);
+        windgen->windGenerate((LLAudioEngine_FMODSTUDIO::MIXBUFFERFORMAT *)out->buffer, length);
+    }
+    else
+    {
+        memset(out->buffer, 0, length * out->numchannels * sizeof(float));
     }
 
     return FMOD_OK;

@@ -61,7 +61,6 @@ public:
 
     LLColor4 getSkyFogColor() const;
 
-    void updateCull();
     void updateSky();
 
     S32  mLightingGeneration;

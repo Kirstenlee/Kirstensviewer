@@ -91,8 +91,6 @@ public:
     ERenderPass             getRenderPass() const;
     bool                    isVisibilityMask() const;
 
-    virtual void            asLLSD(LLSD& sd) const {}
-
 protected:
     const std::string&      getGlobalColor() const;
     LLViewerVisualParam*    getVisualParamPtr(S32 index) const;
@@ -166,8 +164,6 @@ public:
 
     void                    setLTO(LLLocalTextureObject *lto)   { mLocalTextureObject = lto; }
     LLLocalTextureObject*   getLTO()                            { return mLocalTextureObject; }
-
-    /*virtual*/ void        asLLSD(LLSD& sd) const;
 
     static void             calculateTexLayerColor(const param_color_list_t &param_list, LLColor4 &net_color);
 protected:

@@ -1572,7 +1572,7 @@
   <word en="Voice chat" to="ボイスチャット" />
   <word en="Mute when the window is minimized" to="ウィンドウ最小化時はミュート" />
   <word en="Sound theme" to="サウンドテーマ" />
-  <word en="The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets." to="インターフェースの効果音です。Second Life標準の音か、S24の2種類のセットから選びます。" />
+  <word en="The sounds the interface makes: the standard Second Life ones, or one of the three S24 sets." to="インターフェースの効果音です。Second Life標準の音か、S24の3種類のセットから選びます。" />
   <word en="Hear media and sounds from" to="メディアと音を聞く位置" />
   <word en="Auto-play media" to="メディア自動再生" />
   <word en="First click on media" to="メディアの最初のクリック" />
@@ -3078,6 +3078,9 @@
   <word en="Particle Glow" to="パーティクルの発光" />
   <word en="Use DXVK (Vulkan)" to="DXVK (Vulkan) を使う" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="D3D11/DXGIのバックエンドを、DXVK同梱のVulkan変換レイヤーに置き換えます。既定はオフ。" />
+  <word en="Media Textures" to="メディアテクスチャ" />
+  <word en="Smooth distant media (mipmaps)" to="遠くのメディアを滑らかに（ミップマップ）" />
+  <word en="EXPERIMENTAL: builds mipmaps for web and video media so distant or tiled screens do not shimmer. Costs some speed and video memory while media plays. Applies to media started after the change." to="実験的機能：ウェブと動画のメディアにミップマップを作成し、遠くの画面や繰り返し表示のちらつきを防ぎます。再生中は速度とビデオメモリを少し消費します。変更後に開始したメディアに適用されます。" />
   <word en="Grass Height Offset (m)" to="草の高さオフセット (m)" />
   <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="すべての草を地面に対して上下させます。小さな負の値にすると葉の下の隙間が埋まります。変化は自分にだけ見えます。" />
   <word en="Decode textures on the GPU" to="GPUでテクスチャをデコード" />
@@ -3568,4 +3571,48 @@
   <word en="Minimal" to="ミニマル" />
   <word en="[COUNT] year" to="[COUNT]年" />
   <word en="[COUNT] years" to="[COUNT]年" />
+  <word en="Ownership" to="所有権" />
+  <word en="Sale" to="販売" />
+  <word en="Capacity" to="容量" />
+  <word en="On this parcel" to="この区画内" />
+  <word en="Listing and privacy" to="掲載とプライバシー" />
+  <word en="Arrival" to="到着" />
+  <word en="Parcel media" to="区画メディア" />
+  <word en="Music and sounds" to="音楽とサウンド" />
+  <word en="Voice and media" to="ボイスとメディア" />
+  <word en="Who can visit" to="訪問できる人" />
+  <word en="Media addresses" to="メディアのアドレス" />
+  <word en="Live streams (rtsp, rtmp, mms)" to="ライブ配信 (rtsp、rtmp、mms)" />
+  <word en="Lets parcels and objects play live video and audio streams. Web addresses always work." to="区画やオブジェクトがライブの映像や音声を再生できるようにします。ウェブのアドレスは常に使えます。" />
+  <word en="File servers (ftp, sftp, nfs)" to="ファイルサーバー (ftp、sftp、nfs)" />
+  <word en="Lets parcels and objects fetch media from a file server, which sees your network address. Rarely needed." to="区画やオブジェクトがファイルサーバーからメディアを取得できるようにします。サーバーにはあなたのネットワークアドレスが伝わります。通常は不要です。" />
+  <word en="Local files and network shares" to="ローカルファイルとネットワーク共有" />
+  <word en="Risky: opening a share on another computer can send it your Windows user name and password hash." to="危険: 他のコンピューターの共有を開くと、Windows のユーザー名とパスワードのハッシュが送られることがあります。" />
+  <word en="Devices and other types" to="デバイスとその他の種類" />
+  <word en="Risky: lets parcels and objects open anything else, including your camera, microphone and screen." to="危険: 区画やオブジェクトがカメラ、マイク、画面を含むその他すべてを開けるようになります。" />
+  <word en="SEARCH" to="検索" />
+  <word en="Join group" to="グループに参加" />
+  <word en="Group profile" to="グループのプロフィール" />
+  <word en="Full advert" to="広告の詳細" />
+  <word en="Members: [N]" to="メンバー: [N]" />
+  <word en="Open to anyone" to="誰でも参加可能" />
+  <word en="Join fee: L$[N]" to="参加費: L$[N]" />
+  <word en="Listing price: L$[N]" to="掲載料: L$[N]" />
+  <word en="Location: [PLACE]" to="場所: [PLACE]" />
+  <word en="Select a result to see its details" to="結果を選ぶと詳細が表示されます" />
+  <word en="Musical" to="ミュージカル" />
+  <word en="Station" to="宇宙船" />
+  <word en="Computer" to="コンピューター" />
+  <word en="Code fall" to="コードの滝" />
+  <word en="An animated scene that turns with your camera. For presentations, not for keying." to="カメラに合わせて回るアニメーション背景です。プレゼン向けで、キー合成には使えません。" />
+  <word en="The object's details are still arriving. Try again in a moment." to="オブジェクトの情報を受信中です。少し待ってからやり直してください。" />
+  <word en="Select one object or linkset at a time." to="オブジェクトまたはリンクセットは一度に1つだけ選択してください。" />
+  <word en="Only ordinary prims can be saved. This selection has a sculpt, mesh or plant in it." to="保存できるのは通常のプリムだけです。選択にスカルプト、メッシュ、植物が含まれています。" />
+  <word en="You can only save objects you created and own. [NAME] is not one of them." to="保存できるのは自分が作成して所有するオブジェクトだけです。[NAME]は該当しません。" />
+  <word en="There is nothing to save: every face is fully transparent." to="保存するものがありません。すべての面が完全に透明です。" />
+  <word en="Saved [PRIMS] prims as [TRIANGLES] triangles. Load the file with Upload Model to check it and see the cost." to="[PRIMS]個のプリムを[TRIANGLES]個の三角形として保存しました。モデルのアップロードで読み込むと確認と料金表示ができます。" />
+  <word en="Save the textures too? [N] can be saved with the mesh. Uploading them with it creates new copies, and each may cost an upload fee." to="テクスチャも保存しますか？[N]枚をメッシュと一緒に保存できます。アップロードすると新しいコピーが作られ、それぞれ料金がかかる場合があります。" />
+  <word en="Textures saved with it: [N]. Turn on Textures in the uploader to send them." to="一緒に保存したテクスチャ: [N]枚。送信するにはアップロード画面で「テクスチャ」をオンにしてください。" />
+  <word en="Textures left out: [N]. Only local textures, and textures you created, can be saved." to="除外したテクスチャ: [N]枚。保存できるのはローカルと自分で作成したテクスチャだけです。" />
+  <word en="Lower detail files saved beside it: [MEDIUM], [LOW] and [LOWEST] triangles. The uploader loads them by itself." to="低ディテールのファイルも保存しました: [MEDIUM]、[LOW]、[LOWEST]三角形。アップロード画面が自動で読み込みます。" />
 </words>

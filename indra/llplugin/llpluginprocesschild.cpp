@@ -99,7 +99,7 @@ void LLPluginProcessChild::idle(void)
 			if ((mState > STATE_INITIALIZED) && (mMessagePipe == NULL))
 			{
 				// The pipe has been closed -- we're done.
-                // TODO: This could be slightly more subtle, but I'm not sure it needs to be.
+                // S24 WONTFIX (no benefit) : a closed pipe ends the plugin process either way.
 				LL_INFOS("Plugin") << "message pipe went away, moving to STATE_ERROR" << LL_ENDL;
 				setState(STATE_ERROR);
 			}
@@ -109,12 +109,6 @@ void LLPluginProcessChild::idle(void)
 		// USE THIS CAREFULLY, since it can starve other code.  Specifically make sure there's no way to get into a closed cycle and never return.
 		// When in doubt, don't do it.
 		idle_again = false;
-
-		if (mInstance != NULL)
-		{
-			// Provide some time to the plugin
-			mInstance->idle();
-		}
 
 		switch (mState)
 		{
@@ -179,8 +173,6 @@ void LLPluginProcessChild::idle(void)
 				message.setValueReal("time", PLUGIN_IDLE_SECONDS);
 				sendMessageToPlugin(message);
 
-				mInstance->idle();
-
 				if (mHeartbeat.hasExpired())
 				{
 
@@ -233,8 +225,6 @@ void LLPluginProcessChild::idle(void)
                 LLPluginMessage message("base", "idle");
                 message.setValueReal("time", PLUGIN_IDLE_SECONDS);
                 sendMessageToPlugin(message);
-
-                mInstance->idle();
             }
 
 			break;
@@ -251,7 +241,7 @@ void LLPluginProcessChild::idle(void)
 		case STATE_ERROR:
 			// Close the socket to the launcher
 			killSockets();
-			// TODO: Where do we go from here?  Just exit()?
+			// S24 WONTFIX (already done) : STATE_DONE makes isDone() true and slplugin leaves its loop and exits.
 			setState(STATE_DONE);
 			break;
 
@@ -373,7 +363,7 @@ void LLPluginProcessChild::receiveMessageRaw(const std::string &message)
 
 	bool passMessage = true;
 
-	// FIXME: how should we handle queueing here?
+	// S24 WONTFIX (already done) : while a blocking request is outstanding, messages are queued above and delivered by deliverQueuedMessages().
 
 	{
 		std::string message_class = parsed.getClass();
@@ -498,7 +488,7 @@ void LLPluginProcessChild::receivePluginMessage(const std::string &message)
 	// Incoming message from the plugin instance
 	bool passMessage = true;
 
-	// FIXME: how should we handle queueing here?
+	// S24 WONTFIX (by design) : nothing to queue here; a plugin sending during a blocking request is an error, caught above.
 
 	// Intercept certain base messages (responses to ones sent by this class)
 	{

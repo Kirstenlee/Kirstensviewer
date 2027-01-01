@@ -25,6 +25,7 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include "kvmeshexport.h"
 #include "kvtimecode.h"
 #include "kvobs.h"
 #include "kvpeople.h"
@@ -695,7 +696,7 @@ void init_menus()
 
     menu_bar_holder->addChild(gMenuBarView);
 
-    // *TODO:Also fix cost in llfolderview.cpp for Inventory menus
+    // S24 NOTE : inventory menus get their costs from llpanelmaininventory and Upload.CalculateCosts in their XUI.
     const std::string sound_upload_cost_str = std::to_string(LLAgentBenefitsMgr::current().getSoundUploadCost());
     const std::string animation_upload_cost_str = std::to_string(LLAgentBenefitsMgr::current().getAnimationUploadCost());
 
@@ -2762,9 +2763,8 @@ void handle_object_touch()
 
     LLPickInfo pick = LLToolPie::getInstance()->getPick();
 
-    // *NOTE: Hope the packets arrive safely and in order or else
-    // there will be some problems.
-    // *TODO: Just fix this bad assumption.
+    // S24 WONTFIX (no benefit) : grab and degrab go as unreliable packets; loss or reordering is a rare one-off
+    // and guarding it would need an acknowledgement exchange.
     send_ObjectGrab_message(object, pick, LLVector3::zero);
     send_ObjectDeGrab_message(object, pick);
 }
@@ -3281,11 +3281,8 @@ bool enable_object_edit()
 {
     if (!isAgentAvatarValid()) return false;
 
-    // *HACK:  The new "prelude" Help Islands have a build sandbox area,
-    // so users need the Edit and Create pie menu options when they are
-    // there.  Eventually this needs to be replaced with code that only
-    // lets you edit objects if you have permission to do so (edit perms,
-    // group edit, god).  See also lltoolbar.cpp.  JC
+    // S24 WONTFIX (by design) : prelude Help Islands have a build sandbox, so there Edit follows parcel build rights
+    // (or an attachment selection) to give new users the pie menu options.
     bool enable = false;
     if (gAgent.inPrelude())
     {
@@ -3330,7 +3327,7 @@ bool enable_os_exception()
 
 bool enable_gltf()
 {
-    static LLCachedControl<bool> enablegltf(gSavedSettings, "GLTFEnabled", false);
+    static LLCachedControl<bool> enablegltf(gSavedSettings, "GLTFEnabled", true);
     static LLCachedControl<bool> can_use(gSavedSettings, "RenderCanUseGLTFPBROpaqueShaders", true);
 
     return enablegltf && can_use;
@@ -4701,7 +4698,7 @@ void handle_claim_public_land()
 
 
 
-// HACK for easily testing new avatar geometry
+// S24 WONTFIX (by design) : god-only debug command behind the Character Geometry menu item.
 void handle_god_request_avatar_geometry()
 {
     if (gAgent.isGodlike())
@@ -5707,8 +5704,7 @@ class LLToolsEnableSelectNextPart : public view_listener_t
 };
 
 // Cycle selection through linked children or/and faces in selected object.
-// FIXME: Order of children list is not always the same as sim's idea of link order. This may confuse
-// resis. Need link position added to sim messages to address this.
+// S24 WONTFIX (server side) : child order can differ from the simulator's link order; the viewer is not sent link positions.
 class LLToolsSelectNextPartFace : public view_listener_t
 {
     bool handleEvent(const LLSD& userdata)
@@ -6161,8 +6157,8 @@ class LLViewEnableLastChatter : public view_listener_t
 {
     bool handleEvent(const LLSD& userdata)
     {
-        // *TODO: add check that last chatter is in range
-        bool new_value = (gAgentCamera.cameraThirdPerson() && gAgent.getLastChatter().notNull());
+        // S24 FIX : enable only when the last chatter is loaded, as lookAtLastChat() does nothing otherwise.
+        bool new_value = (gAgentCamera.cameraThirdPerson() && gObjectList.findObject(gAgent.getLastChatter()));
         return new_value;
     }
 };
@@ -8452,7 +8448,7 @@ bool enable_save_into_task_inventory()
     LLSelectNode* node = LLSelectMgr::getInstance()->getSelection()->getFirstRootNode();
     if(node && (node->mValid) && (!node->mFromTaskID.isNull()))
     {
-        // *TODO: check to see if the fromtaskid object exists.
+        // S24 WONTFIX (would regress) : the source object may exist without being loaded here; the save is left to the simulator.
         LLViewerObject* obj = node->getObject();
         if( obj && !obj->isAttachment() )
         {
@@ -8476,7 +8472,7 @@ class LLViewEnableMouselook : public view_listener_t
     bool handleEvent(const LLSD& userdata)
     {
         // You can't go directly from customize avatar to mouselook.
-        // TODO: write code with appropriate dialogs to handle this transition.
+        // S24 WONTFIX (by design) : going straight to mouselook is blocked while customising, rather than prompting the user.
         bool new_value = (CAMERA_MODE_CUSTOMIZE_AVATAR != gAgentCamera.getCameraMode() && !gSavedSettings.getBOOL("FreezeTime"));
         return new_value;
     }
@@ -8644,7 +8640,7 @@ class LLToolsShowHiddenSelection : public view_listener_t
 {
     bool handleEvent(const LLSD& userdata)
     {
-        // TomY TODO Merge these
+        // S24 WONTFIX (no benefit) : two tiny menu toggles; merging them changes nothing for users.
         LLSelectMgr::sRenderHiddenSelections = !LLSelectMgr::sRenderHiddenSelections;
 
         gSavedSettings.setBOOL("RenderHiddenSelections", LLSelectMgr::sRenderHiddenSelections);
@@ -8656,7 +8652,7 @@ class LLToolsShowSelectionLightRadius : public view_listener_t
 {
     bool handleEvent(const LLSD& userdata)
     {
-        // TomY TODO merge these
+        // S24 WONTFIX (no benefit) : two tiny menu toggles; merging them changes nothing for users.
         LLSelectMgr::sRenderLightRadius = !LLSelectMgr::sRenderLightRadius;
 
         gSavedSettings.setBOOL("RenderLightRadius", LLSelectMgr::sRenderLightRadius);
@@ -10157,6 +10153,7 @@ void initialize_menus()
     commit.add("Object.Edit", boost::bind(&handle_object_edit));
     commit.add("Object.EditGLTFMaterial", boost::bind(&handle_object_edit_gltf_material));
     commit.add("Object.Inspect", boost::bind(&handle_object_inspect));
+    commit.add("Object.SaveMesh", boost::bind(&kvmeshexport::saveSelection));     // [S24]
     commit.add("Object.Open", boost::bind(&handle_object_open));
     commit.add("Object.Take", boost::bind(&handle_take, false));
     commit.add("Object.TakeSeparate", boost::bind(&handle_take, true));

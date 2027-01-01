@@ -51,7 +51,7 @@ float lum(float3 col)
 float4 main(PSInput IN) : SV_Target
 {
     float2 tc = IN.vary_fragcoord*0.6+0.2;
-    tc.y -= 0.1; // HACK - nudge exposure sample down a little bit to favor ground over sky
+    tc.y -= 0.1; // S24 WONTFIX (by design) : the exposure sample is nudged down to favour ground over sky.
     // GL/D3D11 texture-origin flip; safe here since tc only feeds the Sample() calls below, not position reconstruction.
     tc.y = 1.0 - tc.y;
     float3 c = diffuseRect.Sample(diffuseRectSampler, tc).rgb;

@@ -4640,4 +4640,15 @@ Naciśnij Zaloguj, gdy chcesz.
 <notification name="RenameItem" label="Zmień nazwę zaznaczonego obiektu">
 Wybierz nową nazwę dla:
 [NAME]
-<form name="form"><button name="Cancel" text="Anuluj" /></form></notification></notifications>
+<form name="form"><button name="Cancel" text="Anuluj" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="Z teksturami"
+     notext="Same kształty"
+     canceltext="Anuluj"/>
+  </notification>
+</notifications>

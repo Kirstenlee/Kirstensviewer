@@ -958,7 +958,7 @@ bool LLViewerObject::setDrawableParent(LLDrawable* parentp)
     if( (old_parent != parentp && old_parent)
         || (parentp && parentp->isActive()))
     {
-        // *TODO we should not be relying on setDrawable parent to call markMoved
+        // S24 WONTFIX (by design) : a parent change moves the drawable, and every re-parent passes through here.
         DXPipeline::markMoved(gPipeline, mDrawable, false);
     }
     else if (!mDrawable->isAvatar())
@@ -1170,8 +1170,6 @@ U32 LLViewerObject::processUpdateMessage(LLMessageSystem *mesgsys,
     U8 click_action = 0;
     U32 crc = 0;
 
-    bool old_special_hover_cursor = specialHoverCursor();
-
     LLViewerObject *cur_parentp = (LLViewerObject *)getParent();
 
     if (cur_parentp)
@@ -1204,7 +1202,7 @@ U32 LLViewerObject::processUpdateMessage(LLMessageSystem *mesgsys,
                 mesgsys->getU32Fast( _PREHASH_ObjectData, _PREHASH_CRC, crc, block_num);
                 mesgsys->getU32Fast( _PREHASH_ObjectData, _PREHASH_ParentID, parent_id, block_num);
                 mesgsys->getUUIDFast(_PREHASH_ObjectData, _PREHASH_Sound, audio_uuid, block_num );
-                // HACK: Owner id only valid if non-null sound id or particle system
+                // S24 WONTFIX (by design) : the sim only fills OwnerID for objects with a sound or particle system; it is used for muting.
                 mesgsys->getUUIDFast(_PREHASH_ObjectData, _PREHASH_OwnerID, owner_id, block_num );
                 mesgsys->getF32Fast( _PREHASH_ObjectData, _PREHASH_Gain, gain, block_num );
                 mesgsys->getF32Fast(  _PREHASH_ObjectData, _PREHASH_Radius, cutoff, block_num );
@@ -2316,14 +2314,6 @@ U32 LLViewerObject::processUpdateMessage(LLMessageSystem *mesgsys,
         }
     }
 
-    // Update special hover cursor status
-    bool special_hover_cursor = specialHoverCursor();
-    if (old_special_hover_cursor != special_hover_cursor
-        && mDrawable.notNull())
-    {
-        mDrawable->updateSpecialHoverCursor(special_hover_cursor);
-    }
-
     return retval;
 }
 
@@ -2389,9 +2379,7 @@ void LLViewerObject::interpolateLinearMotion(const F64SecondsImplicit& frame_tim
     // updates represents the average velocity of the last timestep, rather than the final velocity.
     // the time dilation above should guarantee that dt is never less than PHYSICS_TIMESTEP, theoretically
     //
-    // *TODO: should also wrap linear accel/velocity in check
-    // to see if object is selected, instead of explicitly
-    // zeroing it out
+    // S24 WONTFIX (already done) : the only caller, idleUpdate(), skips interpolation for selected objects.
 
     F32 dt = dt_seconds;
     F64Seconds time_since_last_update = frame_time - mLastMessageUpdateSecs;
@@ -4606,7 +4594,7 @@ void LLViewerObject::moveGLTFNode(S32 node_index, const LLVector3& offset)
         node.mMatrix = glm::make_mat4(mat.getF32ptr());
         node.mTRSValid = false;
 
-        // TODO -- only update transforms for this node and its children (or use a dirty flag)
+        // S24 WONTFIX (no benefit) : only runs while dragging a node with the manipulator; recomputing the node matrices is cheap.
         mGLTFAsset->updateTransforms();
     }
 }
@@ -4909,10 +4897,8 @@ void LLViewerObject::setPositionAgent(const LLVector3 &pos_agent, bool damped)
     setPositionRegion(pos_region, damped);
 }
 
-// identical to setPositionRegion() except it checks for child-joints
-// and doesn't also move the joint-parent
-// TODO -- implement similar intelligence for joint-parents toward
-// their joint-children
+// S24 WONTFIX (not applicable) : prim joints no longer exist. Unlike setPositionRegion(), a child here keeps its offset
+// and the edit root is moved instead.
 void LLViewerObject::setPositionEdit(const LLVector3 &pos_edit, bool damped)
 {
     if (!isRootEdit())
@@ -4994,19 +4980,7 @@ U8 LLViewerObject::getMediaType() const
     }
 }
 
-void LLViewerObject::setMediaType(U8 media_type)
-{
-    if (!mMedia)
-    {
-        // TODO what if we don't have a media pointer?
-    }
-    else if (mMedia->mMediaType != media_type)
-    {
-        mMedia->mMediaType = media_type;
-
-        // TODO: update materials with new image
-    }
-}
+// S24 FIX : removed setMediaType(), it had no callers.
 
 std::string LLViewerObject::getMediaURL() const
 {
@@ -5020,24 +4994,7 @@ std::string LLViewerObject::getMediaURL() const
     }
 }
 
-void LLViewerObject::setMediaURL(const std::string& media_url)
-{
-    if (!mMedia)
-    {
-        mMedia = new LLViewerObjectMedia;
-        mMedia->mMediaURL = media_url;
-        mMedia->mPassedWhitelist = false;
-
-        // TODO: update materials with new image
-    }
-    else if (mMedia->mMediaURL != media_url)
-    {
-        mMedia->mMediaURL = media_url;
-        mMedia->mPassedWhitelist = false;
-
-        // TODO: update materials with new image
-    }
-}
+// S24 FIX : removed setMediaURL(), it had no callers.
 
 bool LLViewerObject::getMediaPassedWhitelist() const
 {
@@ -5210,7 +5167,7 @@ void LLViewerObject::sendTEUpdate() const
         msg->addString("MediaURL", NULL);
     }
 
-    // TODO send media type
+    // S24 WONTFIX (not applicable) : ObjectImage carries only the local ID, media URL and texture entries.
 
     packTEMessage(msg);
 
@@ -5359,7 +5316,7 @@ bool LLViewerObject::updateTEMaterialTextures(U8 te)
         {
             if (LLAvatarAppearanceDefines::LLAvatarAppearanceDictionary::isBakedImageId(id))
             {
-                 // TODO -- fall back to LLTextureEntry::mGLTFRenderMaterial when overriding with baked texture
+                 // S24 WONTFIX (already done) : getBakedTextureForMagicId() returns a texture for every bake id (bake or default); local composites are handled below.
                 LLViewerTexture* viewerTexture = getBakedTextureForMagicId(id);
                 img = viewerTexture ? dynamic_cast<LLViewerFetchedTexture*>(viewerTexture) : nullptr;
 
@@ -6203,7 +6160,7 @@ void LLViewerObject::setIcon(LLViewerTexture* icon_image)
         mIcon = (LLHUDIcon *)LLHUDObject::addHUDObject(LLHUDObject::LL_HUD_ICON);
         mIcon->setSourceObject(this);
         mIcon->setImage(icon_image);
-        // *TODO: make this user configurable
+        // S24 WONTFIX (no benefit) : fixed size for the object icon; a setting would be a feature request.
         mIcon->setScale(0.03f);
     }
     else

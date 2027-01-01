@@ -361,17 +361,13 @@ public:
 
     void                    debugWearablesLoaded() { mDebugTimeWearablesLoaded = mDebugSelfLoadTimer.getElapsedTimeF32(); }
     void                    debugAvatarVisible() { mDebugTimeAvatarVisible = mDebugSelfLoadTimer.getElapsedTimeF32(); }
-    void                    outputRezDiagnostics() const;
     void                    outputRezTiming(const std::string& msg) const;
-    void                    reportAvatarRezTime() const;
     void                    debugBakedTextureUpload(LLAvatarAppearanceDefines::EBakedTextureIndex index, bool finished);
     static void             debugOnTimingLocalTexLoaded(bool success, LLViewerFetchedTexture *src_vi, LLImageRaw* src, LLImageRaw* aux_src, S32 discard_level, bool final, void* userdata);
 
     bool                    isAllLocalTextureDataFinal() const;
 
     const LLViewerTexLayerSet*  debugGetLayerSet(LLAvatarAppearanceDefines::EBakedTextureIndex index) const { return (LLViewerTexLayerSet*)(mBakedTextureDatas[index].mTexLayerSet); }
-    const std::string       verboseDebugDumpLocalTextureDataInfo(const LLViewerTexLayerSet* layerset) const; // Lists out state of this particular baked texture layer
-    void                    dumpAllTextures() const;
     const std::string       debugDumpLocalTextureDataInfo(const LLViewerTexLayerSet* layerset) const; // Lists out state of this particular baked texture layer
     const std::string       debugDumpAllLocalTextureDataInfo() const; // Lists out which baked textures are at highest LOD
     void                    sendViewerAppearanceChangeMetrics(); // send data associated with completing a change.

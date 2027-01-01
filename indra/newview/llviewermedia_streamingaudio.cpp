@@ -98,6 +98,13 @@ void LLStreamingAudio_MediaPlugins::start(const std::string& url)
             // People label their streams this way, ignore the 'label'.
             snt_url = snt_url.substr(0, pos);
         }
+        // S24 : the music address is the parcel owner's
+        if (!LLViewerMedia::allowMediaAddress(snt_url))
+        {
+            mURL.clear();
+            mMediaPlugin->stop();
+            return;
+        }
         mMediaPlugin->loadURI(snt_url);
 		mMediaPlugin->start();
 		LL_INFOS() << "Playing stream..." << LL_ENDL;	

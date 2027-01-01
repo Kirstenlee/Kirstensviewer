@@ -68,8 +68,7 @@ public:
 public:
     bool mIsGroup;
     U32 mCreateTime;    // unix time_t
-    // IDEVO TODO collapse names to one field, which will eliminate
-    // many string compares on "Resident"
+    // S24 WONTFIX (no benefit) : merging the name fields is a wide change to save a few string compares.
     std::string mFirstName;
     std::string mLastName;
     std::string mGroupName;
@@ -453,7 +452,7 @@ void LLCacheName::exportFile(std::ostream& ostr)
         // store it
         LLUUID id = iter->first;
         std::string id_str = id.asString();
-        // IDEVO TODO: Should we store SLIDs with last name "Resident" or not?
+        // S24 WONTFIX (by design) : stored as held in the cache, including "Resident", so importFile reads it back unchanged.
         if(!entry->mFirstName.empty() && !entry->mLastName.empty())
         {
             data[AGENTS][id_str][FIRST] = entry->mFirstName;
@@ -536,10 +535,9 @@ bool LLCacheName::getGroupName(const LLUUID& id, std::string& group)
     LLCacheNameEntry* entry = get_ptr_in_map(impl.mCache,id);
     if (entry && entry->mGroupName.empty())
     {
-        // COUNTER-HACK to combat James' HACK in exportFile()...
-        // this group name was loaded from a name cache that did not
-        // bother to save the group name ==> we must ask for it
-        LL_DEBUGS() << "LLCacheName queuing HACK group request: " << id << LL_ENDL;
+        // No group name held (exportFile() saves them, but the entry may predate that or be an agent)
+        // S24 WONTFIX (by design) : ask the server for it again.
+        LL_DEBUGS() << "LLCacheName re-requesting unnamed group: " << id << LL_ENDL;
         entry = NULL;
     }
 

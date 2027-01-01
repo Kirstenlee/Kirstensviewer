@@ -23,7 +23,7 @@
  */
 
 // Temporal resolve for the screen-space reflection buffer. Reprojects last frame's resolved
-// result into this frame with the same last-frame matrices as temporalResolveSSAOF.hlsl, clamps it
+// result into this frame with the same last-frame matrices as blurLightF.hlsl, clamps it
 // to the current 3x3 neighbourhood so stale values can't ghost, and blends in the new trace.
 // Attached helpers are declared below because the loader places the body first.
 

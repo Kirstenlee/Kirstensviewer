@@ -43,7 +43,6 @@ set(llmessage_SOURCE_FILES
     llhttpsdhandler.cpp
     llinstantmessage.cpp
     lliobuffer.cpp
-    lliohttpserver.cpp
     lliopipe.cpp
     lliosocket.cpp
     llioutil.cpp
@@ -65,7 +64,6 @@ set(llmessage_SOURCE_FILES
     llsdhttpserver.cpp
     llsdmessagebuilder.cpp
     llsdmessagereader.cpp
-    llservicebuilder.cpp
     llservice.cpp
     llstoredmessage.cpp
     lltemplatemessagebuilder.cpp
@@ -128,7 +126,6 @@ set(llmessage_HEADER_FILES
     llhttpsdhandler.h
     llinstantmessage.h
     lliobuffer.h
-    lliohttpserver.h
     lliopipe.h
     lliosocket.h
     llioutil.h
@@ -156,7 +153,6 @@ set(llmessage_HEADER_FILES
     llsdmessagebuilder.h
     llsdmessagereader.h
     llservice.h
-    llservicebuilder.h
     llstoredmessage.h
     llteleportflags.h
     lltemplatemessagebuilder.h

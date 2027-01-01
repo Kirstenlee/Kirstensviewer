@@ -33,4 +33,5 @@
 	<menu_item_call label="パーティクル所有者をブロック" name="Mute Particle" />
 	<menu_item_call label="XMLとしてダンプ" name="Dump XML" />
 	<menu_item_call label="スケルトンをリセット" name="Reset Skeleton" />
-<menu_item_call name="EditGLTFMaterial" label="PBRマテリアルを編集" /><menu_item_call name="Take combined" label="まとめて1つのアイテムとして取得" /><menu_item_call name="Take Copy combined" label="まとめて1つのアイテムとしてコピーを取得" /><menu_item_call name="Take Separate" label="別々のアイテムとして取得" /><menu_item_call name="Take Copy Separate" label="別々のアイテムとしてコピーを取得" /></context_menu>
+<menu_item_call name="EditGLTFMaterial" label="PBRマテリアルを編集" /><menu_item_call name="Take combined" label="まとめて1つのアイテムとして取得" /><menu_item_call name="Take Copy combined" label="まとめて1つのアイテムとしてコピーを取得" /><menu_item_call name="Take Separate" label="別々のアイテムとして取得" /><menu_item_call name="Take Copy Separate" label="別々のアイテムとしてコピーを取得" />	<menu_item_call label="メッシュファイルとして保存..." name="Object Save Mesh" />
+</context_menu>

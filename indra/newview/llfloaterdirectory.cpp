@@ -41,6 +41,7 @@
 #include "llpanelavatar.h"
 #include "llpanelplaces.h"
 #include "llpanelprofile.h"
+#include "kvdirectory.h"
 
 LLFloaterDirectory::LLFloaterDirectory(const std::string& name)
 :   LLFloater(name),
@@ -78,6 +79,9 @@ bool LLFloaterDirectory::postBuild()
     mPanelPlacep = findChild<LLPanelPlaces>("panel_places");
     mPanelPlacep->hideBackBtn();
     mPanelEventp = findChild<LLPanelEventInfo>("panel_event_info");
+    mPanelCardp = findChild<KVSearchCard>("panel_dir_card");
+
+    kvdirectory::dress(this, findChild<LLTabContainer>("Directory Tabs"));
 
     return true;
 }
@@ -87,4 +91,5 @@ void LLFloaterDirectory::hideAllDetailPanels()
     if (mPanelAvatarp) mPanelAvatarp->setVisible(false);
     if (mPanelPlacep) mPanelPlacep->setVisible(false);
     if (mPanelEventp) mPanelEventp->setVisible(false);
+    if (mPanelCardp) mPanelCardp->setVisible(false);
 }

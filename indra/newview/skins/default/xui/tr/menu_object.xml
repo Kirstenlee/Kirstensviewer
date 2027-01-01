@@ -30,4 +30,5 @@
 	<menu_item_call label="Parçacık Sahibini Engelle" name="Mute Particle" />
 	<menu_item_call label="XML Dökümü Al" name="Dump XML" />
 	<menu_item_call label="İskeleti Sıfırla" name="Reset Skeleton" />
-<menu_item_call name="EditGLTFMaterial" label="PBR materyalini düzenle" /><menu_item_call name="Take combined" label="Birleşik öğe olarak al" /><menu_item_call name="Take Copy combined" label="Birleşik öğe olarak kopya al" /><menu_item_call name="Take Separate" label="Ayrı öğeler olarak al" /><menu_item_call name="Take Copy Separate" label="Ayrı öğeler olarak kopya al" /></context_menu>
+<menu_item_call name="EditGLTFMaterial" label="PBR materyalini düzenle" /><menu_item_call name="Take combined" label="Birleşik öğe olarak al" /><menu_item_call name="Take Copy combined" label="Birleşik öğe olarak kopya al" /><menu_item_call name="Take Separate" label="Ayrı öğeler olarak al" /><menu_item_call name="Take Copy Separate" label="Ayrı öğeler olarak kopya al" />	<menu_item_call label="Mesh dosyası olarak kaydet..." name="Object Save Mesh" />
+</context_menu>

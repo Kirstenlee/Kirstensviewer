@@ -1572,7 +1572,7 @@
   <word en="Voice chat" to="語音聊天" />
   <word en="Mute when the window is minimized" to="視窗最小化時靜音" />
   <word en="Sound theme" to="音效主題" />
-  <word en="The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets." to="介面發出的音效：Second Life 的標準音效，或兩組 S24 音效之一。" />
+  <word en="The sounds the interface makes: the standard Second Life ones, or one of the three S24 sets." to="介面發出的音效：Second Life 的標準音效，或三組 S24 音效之一。" />
   <word en="Hear media and sounds from" to="聆聽媒體與聲音的位置" />
   <word en="Auto-play media" to="自動播放媒體" />
   <word en="First click on media" to="首次點按媒體" />
@@ -3078,6 +3078,9 @@
   <word en="Particle Glow" to="粒子光暈" />
   <word en="Use DXVK (Vulkan)" to="使用 DXVK（Vulkan）" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="將 D3D11/DXGI 後端換成 DXVK 內附的 Vulkan 轉譯層。預設關閉。" />
+  <word en="Media Textures" to="媒体纹理" />
+  <word en="Smooth distant media (mipmaps)" to="平滑远处媒体（多级纹理）" />
+  <word en="EXPERIMENTAL: builds mipmaps for web and video media so distant or tiled screens do not shimmer. Costs some speed and video memory while media plays. Applies to media started after the change." to="实验功能：为网页和视频媒体生成多级纹理，使远处或平铺的屏幕不再闪烁。播放媒体时会占用少量性能和显存。对更改后启动的媒体生效。" />
   <word en="Grass Height Offset (m)" to="草高度偏移（m）" />
   <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="將所有草相對於地面升高或降低。小幅負值可消除草葉下方的空隙。僅你看得到此變更。" />
   <word en="Decode textures on the GPU" to="在 GPU 上解碼材質" />
@@ -3568,4 +3571,48 @@
   <word en="Minimal" to="极简" />
   <word en="[COUNT] year" to="[COUNT] 年" />
   <word en="[COUNT] years" to="[COUNT] 年" />
+  <word en="Ownership" to="所有权" />
+  <word en="Sale" to="出售" />
+  <word en="Capacity" to="容量" />
+  <word en="On this parcel" to="本地块内" />
+  <word en="Listing and privacy" to="列表与隐私" />
+  <word en="Arrival" to="到达" />
+  <word en="Parcel media" to="地块媒体" />
+  <word en="Music and sounds" to="音乐与声音" />
+  <word en="Voice and media" to="语音与媒体" />
+  <word en="Who can visit" to="谁可以访问" />
+  <word en="Media addresses" to="媒体地址" />
+  <word en="Live streams (rtsp, rtmp, mms)" to="直播流 (rtsp、rtmp、mms)" />
+  <word en="Lets parcels and objects play live video and audio streams. Web addresses always work." to="允许地块和物体播放直播视频和音频。网页地址始终可用。" />
+  <word en="File servers (ftp, sftp, nfs)" to="文件服务器 (ftp、sftp、nfs)" />
+  <word en="Lets parcels and objects fetch media from a file server, which sees your network address. Rarely needed." to="允许地块和物体从文件服务器获取媒体，对方会看到你的网络地址。很少需要。" />
+  <word en="Local files and network shares" to="本地文件和网络共享" />
+  <word en="Risky: opening a share on another computer can send it your Windows user name and password hash." to="有风险：打开另一台电脑上的共享可能会把你的 Windows 用户名和密码哈希发送给对方。" />
+  <word en="Devices and other types" to="设备和其他类型" />
+  <word en="Risky: lets parcels and objects open anything else, including your camera, microphone and screen." to="有风险：允许地块和物体打开其他任何内容，包括你的摄像头、麦克风和屏幕。" />
+  <word en="SEARCH" to="搜索" />
+  <word en="Join group" to="加入群组" />
+  <word en="Group profile" to="群组资料" />
+  <word en="Full advert" to="完整广告" />
+  <word en="Members: [N]" to="成员：[N]" />
+  <word en="Open to anyone" to="任何人可加入" />
+  <word en="Join fee: L$[N]" to="入会费：L$[N]" />
+  <word en="Listing price: L$[N]" to="广告价格：L$[N]" />
+  <word en="Location: [PLACE]" to="位置：[PLACE]" />
+  <word en="Select a result to see its details" to="选择一个结果查看详情" />
+  <word en="Musical" to="音樂" />
+  <word en="Station" to="太空站" />
+  <word en="Computer" to="電腦" />
+  <word en="Code fall" to="代碼雨" />
+  <word en="An animated scene that turns with your camera. For presentations, not for keying." to="隨鏡頭轉動的動態場景。適用於簡報，不適用於去背。" />
+  <word en="The object's details are still arriving. Try again in a moment." to="物件資料仍在載入，請稍後再試。" />
+  <word en="Select one object or linkset at a time." to="一次只能選取一個物件或連結組。" />
+  <word en="Only ordinary prims can be saved. This selection has a sculpt, mesh or plant in it." to="只能儲存一般的幾何元件。選取範圍內含有雕刻元件、網格或植物。" />
+  <word en="You can only save objects you created and own. [NAME] is not one of them." to="只能儲存你自己建立並擁有的物件。[NAME] 不在此列。" />
+  <word en="There is nothing to save: every face is fully transparent." to="沒有可儲存的內容：所有面都完全透明。" />
+  <word en="Saved [PRIMS] prims as [TRIANGLES] triangles. Load the file with Upload Model to check it and see the cost." to="已將 [PRIMS] 個幾何元件儲存為 [TRIANGLES] 個三角形。用「上傳模型」載入檔案即可檢查並查看費用。" />
+  <word en="Save the textures too? [N] can be saved with the mesh. Uploading them with it creates new copies, and each may cost an upload fee." to="也要儲存材質嗎？有 [N] 個可隨網格儲存。上傳時會建立新副本，每個都可能收取上傳費用。" />
+  <word en="Textures saved with it: [N]. Turn on Textures in the uploader to send them." to="一併儲存的材質：[N]。在上傳視窗開啟「材質」即可傳送。" />
+  <word en="Textures left out: [N]. Only local textures, and textures you created, can be saved." to="略過的材質：[N]。只能儲存本機材質和你自己建立的材質。" />
+  <word en="Lower detail files saved beside it: [MEDIUM], [LOW] and [LOWEST] triangles. The uploader loads them by itself." to="已在旁邊儲存較低細節的檔案：[MEDIUM]、[LOW]、[LOWEST] 個三角形。上傳視窗會自動載入。" />
 </words>

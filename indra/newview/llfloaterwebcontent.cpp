@@ -49,7 +49,6 @@ LLFloaterWebContent::_Params::_Params()
     show_chrome("show_chrome", true),
     allow_address_entry("allow_address_entry", true),
     allow_back_forward_navigation("allow_back_forward_navigation", true),
-    preferred_media_size("preferred_media_size"),
     trusted_content("trusted_content", false),
     show_page_title("show_page_title", true),
     clean_browser("clean_browser", false),
@@ -166,40 +165,7 @@ void LLFloaterWebContent::closeRequest(const std::string &uuid)
     }
 }
 
-//static
-void LLFloaterWebContent::geometryChanged(const std::string &uuid, S32 x, S32 y, S32 width, S32 height)
-{
-    auto floaterp = instance_tracker_t::getInstance(uuid);
-    if (floaterp)
-    {
-        floaterp->geometryChanged(x, y, width, height);
-    }
-}
-
-void LLFloaterWebContent::geometryChanged(S32 x, S32 y, S32 width, S32 height)
-{
-    // Make sure the layout of the browser control is updated, so this calculation is correct.
-    getChild<LLLayoutStack>("stack1")->updateLayout();
-
-    // TODO: need to adjust size and constrain position to make sure floaters aren't moved outside the window view, etc.
-    LLCoordWindow window_size;
-    getWindow()->getSize(&window_size);
-
-    // Adjust width and height for the size of the chrome on the web Browser window.
-    LLRect browser_rect;
-    mWebBrowser->localRectToOtherView(mWebBrowser->getLocalRect(), &browser_rect, this);
-
-    S32 requested_browser_bottom = window_size.mY - (y + height);
-    LLRect geom;
-    geom.setOriginAndSize(x - browser_rect.mLeft,
-                        requested_browser_bottom - browser_rect.mBottom,
-                        width + getRect().getWidth() - browser_rect.getWidth(),
-                        height + getRect().getHeight() - browser_rect.getHeight());
-
-    LLRect new_rect;
-    getParent()->screenRectToLocal(geom, &new_rect);
-    setShape(new_rect);
-}
+// S24 FIX : removed page-driven resizing; no media plugin sends geometry_change and nothing set preferred_media_size.
 
 // static
 void LLFloaterWebContent::preCreate(LLFloaterWebContent::Params& p)
@@ -253,16 +219,6 @@ void LLFloaterWebContent::open_media(const Params& p)
     if (!p.show_chrome)
     {
         setResizeLimits(100, 100);
-    }
-
-    if (!p.preferred_media_size().isEmpty())
-    {
-        getChild<LLLayoutStack>("stack1")->updateLayout();
-        LLRect browser_rect = mWebBrowser->calcScreenRect();
-        LLCoordWindow window_size;
-        getWindow()->getSize(&window_size);
-
-        geometryChanged(browser_rect.mLeft, window_size.mY - browser_rect.mTop, p.preferred_media_size().getWidth(), p.preferred_media_size().getHeight());
     }
 
 }

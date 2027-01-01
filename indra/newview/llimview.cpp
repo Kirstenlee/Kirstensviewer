@@ -174,7 +174,7 @@ static void on_avatar_name_cache_toast(const LLUUID& agent_id,
     LLSD args;
     args["MESSAGE"] = msg["message"];
     args["TIME"] = msg["time"];
-    // *TODO: Can this ever be an object name or group name?
+    // S24 WONTFIX (invalid) : only IM sessions reach this toast and FROM_ID is the sending avatar; a group is the session, not the sender.
     args["FROM"] = av_name.getCompleteName();
     args["FROM_ID"] = msg["from_id"];
     args["SESSION_ID"] = msg["session_id"];
@@ -461,7 +461,7 @@ void startConferenceCoro(std::string url,
     {
         LL_WARNS("LLIMModel") << "Failed to start conference" << LL_ENDL;
         //try an "old school" way.
-        // *TODO: What about other error status codes?  4xx 5xx?
+        // S24 WONTFIX (by design) : only 400 has a legacy fallback; other failures are reported by LLSessionTimeoutTimer.
         if (status == LLCore::HttpStatus(HTTP_BAD_REQUEST))
         {
             start_deprecated_conference_chat(
@@ -510,7 +510,7 @@ void startP2PVoiceCoro(std::string url, LLUUID sessionID, LLUUID creatorId, LLUU
     {
         LL_WARNS("LLIMModel") << "Failed to start p2p session:" << postData << "->" << result << LL_ENDL;
         // try an "old school" way.
-        //  *TODO: What about other error status codes?  4xx 5xx?
+        // S24 WONTFIX (by design) : 400 is reported at once; other failures are reported by LLSessionTimeoutTimer.
         if (status == LLCore::HttpStatus(HTTP_BAD_REQUEST))
         {
             static const std::string error_string("session_does_not_exist_error");
@@ -614,13 +614,7 @@ void chatterBoxInvitationCoro(std::string url, LLUUID sessionId, LLIMMgr::EInvit
         gIMMgr->startCall(sessionId, LLVoiceChannel::INCOMING_CALL, voiceChannelInfo);
     }
 
-    if ((invitationType == LLIMMgr::INVITATION_TYPE_VOICE
-        || invitationType == LLIMMgr::INVITATION_TYPE_IMMEDIATE)
-        && LLIMModel::getInstance()->findIMSession(sessionId))
-    {
-        // TODO remove in 2010, for voice calls we do not open an IM window
-        //LLFloaterIMSession::show(mSessionID);
-    }
+        // S24 FIX : voice invitations do not open an IM window here.
 
     gIMMgr->clearPendingAgentListUpdates(sessionId);
     gIMMgr->clearPendingInvitation(sessionId);
@@ -1500,7 +1494,7 @@ void LLIMModel::reloadDirectHistories()
     }
 }
 
-//*TODO consider switching to using std::set instead of std::list for holding LLUUIDs across the whole code
+// S24 WONTFIX (no benefit) : participant lists are short; the std::list below is only a scratch copy of a uuid_vec_t.
 LLIMModel::LLIMSession* LLIMModel::findAdHocIMSession(const uuid_vec_t& ids)
 {
     auto num = ids.size();
@@ -2049,7 +2043,7 @@ const std::string& LLIMModel::getHistoryFileName(const LLUUID& session_id) const
 }
 
 
-// TODO get rid of other participant ID
+// S24 WONTFIX (invalid) : other_participant_id is the destination the typing message is addressed to.
 void LLIMModel::sendTypingState(LLUUID session_id, LLUUID other_participant_id, bool typing)
 {
     std::string name;
@@ -2090,7 +2084,7 @@ void LLIMModel::sendLeaveSession(const LLUUID& session_id, const LLUUID& other_p
     }
 }
 
-//*TODO this method is better be moved to the LLIMMgr
+// S24 WONTFIX (no benefit) : moving this static sender to LLIMMgr would change no behaviour.
 void LLIMModel::sendMessage(const std::string& utf8_text,
                      const LLUUID& im_session_id,
                      const LLUUID& other_participant_id,
@@ -2585,7 +2579,7 @@ void LLCallDialogManager::onVoiceChannelChangedInt(const LLUUID &session_id)
         LLVoiceChannel::getCurrentVoiceChannel()->getCallDirection() == LLVoiceChannel::OUTGOING_CALL)
     {
 
-        //*TODO get rid of duplicated code
+        // S24 WONTFIX (no benefit) : similar to the payload in onVoiceChannelStateChangedInt(); only a few assignments.
         LLSD mCallDialogPayload;
         mCallDialogPayload["session_id"] = mSession->mSessionID;
         mCallDialogPayload["session_name"] = mSession->mName;
@@ -3448,7 +3442,7 @@ void LLIMMgr::addMessage(
             // when answering questions.
             if (gAgent.isGodlike())
             {
-                // *TODO:translate (low priority, god ability)
+                // S24 WONTFIX (already done) : the labels in this god-only line come from strings.xml via LLTrans.
                 std::ostringstream bonus_info;
                 bonus_info << LLTrans::getString("***") + " " + LLTrans::getString("IMParentEstate") + ":" + " "
                     << parent_estate_id
@@ -3740,9 +3734,7 @@ LLUUID LLIMMgr::addSession(
 
     LL_INFOS("IMVIEW") << "LLIMMgr::addSession, new session added, name = " << name << ", session id = " << session_id << LL_ENDL;
 
-    //Per Plan's suggestion commented "explicit offline status warning" out to make Dessie happier (see EXT-3609)
-    //*TODO After February 2010 remove this commented out line if no one will be missing that warning
-    //noteOfflineUsers(session_id, floater, ids);
+    // S24 NOTE : no offline-status warning for new sessions, deliberately (EXT-3609).
 
     // Only warn for regular IMs - not group IMs
     if( dialog == IM_NOTHING_SPECIAL )
@@ -3958,12 +3950,6 @@ void LLIMMgr::onInviteNameLookup(LLSD payload, const LLUUID& id, const LLAvatarN
     std::string notify_box_type = payload["notify_box_type"].asString();
 
     LLFloaterReg::showInstance("incoming_call", payload, false);
-}
-
-//*TODO disconnects all sessions
-void LLIMMgr::disconnectAllSessions()
-{
-    //*TODO disconnects all IM sessions
 }
 
 bool LLIMMgr::hasSession(const LLUUID& session_id)

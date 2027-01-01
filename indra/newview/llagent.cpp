@@ -117,10 +117,9 @@ const F32 AUTOPILOT_MIN_TARGET_HEIGHT_OFF_GROUND = 1.f; // meters
 const F32 AUTOPILOT_MAX_TIME_NO_PROGRESS_WALK = 1.5f;       // seconds
 const F32 AUTOPILOT_MAX_TIME_NO_PROGRESS_FLY = 2.5f;        // seconds. Flying is less presize, needs a bit more time
 
-// Ground-sit requests that do not originate from a click on the ground (e.g. the
-// game-control/keyboard "toggle sit" action) have no target position to check
-// against, so refuse them outright when the ground below the agent is farther
-// than this away, rather than snapping the agent down onto distant terrain.
+// Game-control ground-sit requests made while flying have no target position
+// to check against, so refuse them outright when the ground below the agent
+// is farther than this away, rather than snapping the agent down onto distant terrain.
 const F32 MAX_SIT_ON_GROUND_DISTANCE = 30.f;                // meters
 
 const F32 MAX_VELOCITY_AUTO_LAND_SQUARED = 4.f * 4.f;
@@ -1028,11 +1027,8 @@ void LLAgent::setFlying(bool fly, bool fail_sound)
 {
     if (isAgentAvatarValid())
     {
-        // *HACK: Don't allow to start the flying mode if we got ANIM_AGENT_STANDUP signal
-        // because in this case we won't get a signal to start avatar flying animation and
-        // it will be walking with flying mode "ON" indication. However we allow to switch
-        // the flying mode off if we get ANIM_AGENT_STANDUP signal. See process_avatar_animation().
-        // See EXT-2781.
+        // S24 WONTFIX (by design) : while ANIM_AGENT_STANDUP is signalled no flying animation would follow, leaving the avatar walking
+        // with flight on, so starting (not stopping) flight is refused. See process_avatar_animation() and EXT-2781.
         if(fly && gAgentAvatarp->mSignaledAnimations.find(ANIM_AGENT_STANDUP) != gAgentAvatarp->mSignaledAnimations.end())
         {
             return;
@@ -1195,8 +1191,8 @@ void LLAgent::setRegion(LLViewerRegion *regionp)
             // Update all of the regions.
             LLWorld::getInstance()->updateAgentOffset(agent_offset_global);
 
-            // Hack to keep sky in the agent's region, otherwise it may get deleted - DJS 08/02/02
-            // *TODO: possibly refactor into gSky->setAgentRegion(regionp)? -Brad
+            // Keep the sky in the agent's region, otherwise it may get deleted.
+            // S24 WONTFIX (no benefit) : a gSky->setAgentRegion() wrapper would only move this call.
             if (gSky.mVOSkyp)
             {
                 gSky.mVOSkyp->setRegion(regionp);
@@ -1244,7 +1240,7 @@ void LLAgent::setRegion(LLViewerRegion *regionp)
 
     mRegionp = regionp;
 
-    // TODO - most of what follows probably should be moved into callbacks
+    // S24 WONTFIX (no benefit) : the region change updates below run in place; moving them to callbacks is only a restructure.
 
     // Pass the region host to LLUrlEntryParcel to resolve parcel name
     // with a server request.
@@ -1520,6 +1516,23 @@ void LLAgent::sitDown()
     {
         return;
     }
+    setControlFlags(AGENT_CONTROL_SIT_ON_GROUND);
+}
+
+// [LL] game-control ground sit: at once when standing on any surface, otherwise on the terrain below
+void LLAgent::sitDownNearby()
+{
+    // KRLV_TOUCHPOINT: @sit - also stops the walk to the sit spot
+    if (gKRlv.isRestricted("sit"))
+    {
+        return;
+    }
+    if (!getFlying() && isAgentAvatarValid() && !gAgentAvatarp->mInAir)
+    {
+        sitDown();
+        return;
+    }
+
     // Sit on the ground directly beneath (or above) the agent's current position.
     // Refuse if that spot is too far away, and otherwise walk/fly there first,
     // rather than snapping straight down onto it (e.g. terrain far below a flying
@@ -2336,7 +2349,9 @@ bool LLAgent::needsRenderAvatar()
 // true if we need to render your own avatar's head.
 bool LLAgent::needsRenderHead()
 {
-    return (LLVOAvatar::sVisibleInFirstPerson && DXPipeline::sReflectionRender) || (mShowAvatar && !gAgentCamera.isHidingAvatarForFirstPerson());
+    // [LL] reflections (water and mirrors) show the head even when the first person view hides it
+    const bool reflection_pass = DXPipeline::sReflectionRender || gPipeline.mMirrorProbes.isMirrorPass();
+    return (LLVOAvatar::sVisibleInFirstPerson && reflection_pass) || (mShowAvatar && !gAgentCamera.isHidingAvatarForFirstPerson());
 }
 
 //-----------------------------------------------------------------------------
@@ -2881,8 +2896,7 @@ void LLAgent::onAnimStop(const LLUUID& id)
         // FIRE-34049/FIRE-34273/https://github.com/secondlife/viewer/issues/4218
         // Avoid forcing AGENT_CONTROL_FINISH_ANIM, which can short-circuit the next pre-jump
         // during rapid successive jumps.
-        // TODO: a more robust fix would require knowing which specific animation finished,
-        // information that is not currently provided by the simulator.
+        // S24 WONTFIX (server side) : the simulator does not say which specific animation finished.
         const bool up_pos = (mControlFlags & AGENT_CONTROL_UP_POS) != 0;
         const F64 now = LLTimer::getTotalSeconds();
         const F64 elapsed = now - mLastJumpInputTime;
@@ -3277,24 +3291,7 @@ void LLAgent::handleMaturity(const LLSD &pNewValue)
 
 //----------------------------------------------------------------------------
 
-//*TODO remove, is not used anywhere as of August 20, 2009
-void LLAgent::buildFullnameAndTitle(std::string& name) const
-{
-    if (isGroupMember())
-    {
-        name = mGroupTitle;
-        name += ' ';
-    }
-    else
-    {
-        name.erase(0, name.length());
-    }
-
-    if (isAgentAvatarValid())
-    {
-        name += gAgentAvatarp->getFullname();
-    }
-}
+// S24 FIX : removed buildFullnameAndTitle(), it had no callers.
 
 bool LLAgent::isInGroup(const LLUUID& group_id, bool ignore_god_mode /* false */) const
 {
@@ -3711,8 +3708,7 @@ void update_group_floaters(const LLUUID& group_id)
 {
 
     LLGroupActions::refresh(group_id);
-    //*TODO Implement group update for Profile View
-    // still actual as of July 31, 2009 (DZ)
+    // S24 WONTFIX (no benefit) : the profile group list is filled from avatar properties and refreshes when the profile is reloaded.
 
     gAgent.fireEvent(new LLOldEvents::LLEvent(&gAgent, "new group"), "");
 }
@@ -4957,8 +4953,7 @@ void LLAgent::requestAgentUserInfoCoro(std::string capurl)
     email = result["email"].asString();
     dir_visibility = result["directory_visibility"].asString();
 
-    // TODO: This should probably be changed.  I'm not entirely comfortable
-    // having LLAgent interact directly with the UI in this way.
+    // S24 WONTFIX (no benefit) : passing user info straight to preferences and snapshot is a small coupling with no visible effect.
     kvact::updateUserInfo(dir_visibility);
     LLFloaterSnapshot::setAgentEmail(email);
 }
@@ -5293,7 +5288,7 @@ void LLAgent::applyExternalActions(const LLGameControl::AgentActions& actions)
         }
         else
         {
-            sitDown();
+            sitDownNearby();
         }
     }
 
@@ -5447,9 +5442,8 @@ void LLAgent::applyExternalActions(const LLGameControl::AgentActions& actions)
         - (S32)((mExternalActionFlags & AGENT_CONTROL_UP_NEG) >> 1);
     if (direction != 0)
     {
-        // HACK: this auto-fly logic based on original code still extant in llviewerinput.cpp::agent_jump()
-        // but has been cleaned up.
-        // TODO?: DRY this logic
+        // S24 WONTFIX (no benefit) : auto-fly is a tidied version of the logic in llviewerinput.cpp agent_jump(); they time the
+        // jump differently (key state there, frame stamps here), so they are not merged.
         if (direction > 0)
         {
             if (!getFlying()
@@ -5549,7 +5543,7 @@ void LLAgent::applyExternalActions(const LLGameControl::AgentActions& actions)
         setControlFlags(AGENT_CONTROL_STOP);
     }
 
-    // HACK: AGENT_CONTROL_NUDGE_AT_POS is used to toggle running
+    // S24 WONTFIX (by design) : the external NUDGE_AT_POS bit toggles running; mToggleRun limits it to once per press.
     if ((mExternalActionFlags & AGENT_CONTROL_NUDGE_AT_POS) > 0)
     {
         if (mToggleRun)
@@ -5577,7 +5571,7 @@ void LLAgent::applyExternalActions(const LLGameControl::AgentActions& actions)
     {
         // "Sit": only sit if currently standing; a no-op otherwise
         // (already sitting, flying, or airborne).
-        sitDown();
+        sitDownNearby();
     }
     else if ((mExternalActionFlags & AGENT_CONTROL_STAND_UP) > 0 && isSitting())
     {
@@ -5675,7 +5669,7 @@ void LLTeleportRequest::restartTeleport()
     llassert(0);
 }
 
-// TODO this enum -> name idiom should be in a common class rather than repeated various places.
+// S24 WONTFIX (no benefit) : this lookup only serves the teleport request log output; a shared enum-name helper is not needed.
 const std::string& LLTeleportRequest::statusName(EStatus status)
 {
     static std::string invalid_status_str("INVALID");

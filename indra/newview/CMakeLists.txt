@@ -10,7 +10,6 @@ include(Linking)
 include(AGS)
 include(Boost)
 include(BuildVersion)
-include(CMakeCopyIfDifferent)
 
 
 include(DragDrop)
@@ -42,7 +41,6 @@ include(LLWindow)
 include(LLXML)
 include(NDOF)
 include(NVAPI)
-include(OPENAL)
 include(OpenGL)
 include(OpenCL)
 include(OpenSSL)
@@ -172,7 +170,6 @@ set(viewer_SOURCE_FILES
     llbuycurrencyhtml.cpp
     llcallingcard.cpp
     llchannelmanager.cpp
-    llchatbar.cpp
     llchathistory.cpp
     llchatitemscontainerctrl.cpp
     llchatmsgbox.cpp
@@ -353,7 +350,9 @@ set(viewer_SOURCE_FILES
     kvtoolbar.cpp
     kvtopbar.cpp
     kvwebframe.cpp
+    kvdirectory.cpp
     kvland.cpp
+    kvmeshexport.cpp
     kvdeal.cpp
     kvcreator.cpp
     kvchat.cpp
@@ -493,7 +492,6 @@ set(viewer_SOURCE_FILES
     lllandmarklist.cpp
     lllegacyatmospherics.cpp
     lllistcontextmenu.cpp
-    lllistview.cpp
     lllocalbitmaps.cpp
     lllocalgltfmaterials.cpp
     lllocationhistory.cpp
@@ -652,7 +650,6 @@ set(viewer_SOURCE_FILES
     llregioninfomodel.cpp
     llregionposition.cpp
     llremoteparcelrequest.cpp
-    llsaveoutfitcombobtn.cpp
     llsceneview.cpp
     llscreenchannel.cpp
     llscripteditor.cpp
@@ -920,7 +917,6 @@ set(viewer_HEADER_FILES
     llcallingcard.h
     llcapabilityprovider.h
     llchannelmanager.h
-    llchatbar.h
     llchathistory.h
     llchatitemscontainerctrl.h
     llchatmsgbox.h
@@ -1103,7 +1099,9 @@ set(viewer_HEADER_FILES
     kvmove.h
     kvbuild.h
     kvpickers.h
+    kvdirectory.h
     kvland.h
+    kvmeshexport.h
     kvdeal.h
     kvcreator.h
     kvchat.h
@@ -1238,7 +1236,6 @@ set(viewer_HEADER_FILES
     lllandmarklist.h
     lllightconstants.h
     lllistcontextmenu.h
-    lllistview.h
     lllocalbitmaps.h
     lllocalgltfmaterials.h
     lllocationhistory.h
@@ -1384,7 +1381,6 @@ set(viewer_HEADER_FILES
     llremoteparcelrequest.h
     llresourcedata.h
     llrootview.h
-    llsaveoutfitcombobtn.h
     llsceneview.h
     llscreenchannel.h
     llscripteditor.h
@@ -1790,10 +1786,6 @@ set_source_files_properties(${viewer_INSTALLER_FILES}
                             PROPERTIES HEADER_FILE_ONLY TRUE)
 
 list(APPEND viewer_SOURCE_FILES ${viewer_INSTALLER_FILES})
-
-if(OPENAL)
-  set(LLSTARTUP_COMPILE_FLAGS "${LLSTARTUP_COMPILE_FLAGS} -DLL_OPENAL")
-endif()
 
 if (FMODSTUDIO)
   set(LLSTARTUP_COMPILE_FLAGS "${LLSTARTUP_COMPILE_FLAGS} -DLL_FMODSTUDIO")

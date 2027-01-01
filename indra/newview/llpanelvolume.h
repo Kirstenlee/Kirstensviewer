@@ -67,8 +67,6 @@ public:
 
     void            sendIsFlexible();
 
-    static bool     precommitValidate(const LLSD& data);
-
     static void     onCommitIsLight(        LLUICtrl* ctrl, void* userdata);
     static void     onCommitLight(          LLUICtrl* ctrl, void* userdata);
     static void     onCommitIsReflectionProbe(LLUICtrl* ctrl, void* userdata);

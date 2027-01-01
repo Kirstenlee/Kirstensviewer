@@ -361,19 +361,14 @@ template<>
 void LLSurfacePatch::calcNormal</*PBR=*/true>(const U32 x, const U32 y, const U32 stride)
 {
     llassert(mDataNorm);
-    constexpr U32 index = 0;
-
     const U32 surface_stride = mSurfacep->getGridsPerEdge();
     LLVector3& normal_out = *(mDataNorm + surface_stride * y + x);
-    calcNormalFlat(normal_out, x, y, index);
+    calcNormalFlat(normal_out, x, y);
 }
 
-// Calculate the flat normal of a triangle whose least coordinate is specified by the given x,y values.
-// If index = 0, calculate the normal of the first triangle, otherwise calculate the normal of the second.
-void LLSurfacePatch::calcNormalFlat(LLVector3& normal_out, const U32 x, const U32 y, const U32 index)
+// Calculate the flat normal of the first triangle (p00, p10, p01) whose least coordinate is x,y.
+void LLSurfacePatch::calcNormalFlat(LLVector3& normal_out, const U32 x, const U32 y)
 {
-    llassert(index == 0 || index == 1);
-
     U32 patch_width = mSurfacep->mPVArray.mPatchWidth;
     U32 surface_stride = mSurfacep->getGridsPerEdge();
 
@@ -493,25 +488,12 @@ void LLSurfacePatch::calcNormalFlat(LLVector3& normal_out, const U32 x, const U3
     //
     // (z up / out of the screen due to right-handed coordinate system)
 
-    LLVector3 normal;
-    if (index == 0)
-    {
-        LLVector3 c1 = p10 - p00;
-        LLVector3 c2 = p01 - p00;
+    LLVector3 c1 = p10 - p00;
+    LLVector3 c2 = p01 - p00;
 
-        normal = c1;
-        normal %= c2;
-        normal.normVec();
-    }
-    else // index == 1
-    {
-        LLVector3 c1 = p11 - p01;
-        LLVector3 c2 = p11 - p10;
-
-        normal = c1;
-        normal %= c2;
-        normal.normVec();
-    }
+    LLVector3 normal = c1;
+    normal %= c2;
+    normal.normVec();
 
     llassert(&normal_out);
     normal_out = normal;

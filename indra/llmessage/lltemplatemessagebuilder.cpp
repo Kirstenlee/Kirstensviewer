@@ -446,10 +446,7 @@ void LLTemplateMessageBuilder::compressMessage(U8*& buf_ptr, U32& buffer_length)
                                            LL_PACKET_ID_SIZE);
     if (encoded_size >= 0)
     {
-        // TODO: babbage: reinstate stat collecting...
-        //mCompressedPacketsOut++;
-        //mUncompressedBytesOut += buffer_length;
-        //mCompressedBytesOut += encoded_size;
+        // S24 NOTE : outgoing compression counters are not kept; the builder has no access to them, so they read zero.
 
         buf_ptr = encodedSendBuffer;
         buffer_length = (U32)encoded_size;
@@ -762,11 +759,8 @@ void LLTemplateMessageBuilder::copyFromMessageData(const LLMsgData& data)
 //virtual
 void LLTemplateMessageBuilder::copyFromLLSD(const LLSD&)
 {
-    // TODO
+    // S24 NOTE : deliberately empty; LLSD messages are only ever copied into LLSDMessageBuilder.
 }
-
-//virtual
-void LLTemplateMessageBuilder::setBuilt(bool b) { mbSBuilt = b; }
 
 //virtual
 bool LLTemplateMessageBuilder::isBuilt() const {return mbSBuilt;}

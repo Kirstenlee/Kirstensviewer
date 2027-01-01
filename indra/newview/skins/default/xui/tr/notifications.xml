@@ -4761,4 +4761,15 @@ Hazır olduğunuzda Oturum Aç düğmesine basın.
 <notification name="RenameGesture" label="Mimiği yeniden adlandır">Yeni mimik adı:<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification><notification name="RenameLandmark" label="Yer imini yeniden adlandır">[NAME] için yeni bir ad seçin<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification><notification name="RenameItem" label="Seçili öğeyi yeniden adlandır">
 Şunun için yeni bir ad seçin:
 [NAME]
-<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification></notifications>
+<form name="form"><button name="OK" text="Tamam" /><button name="Cancel" text="İptal" /></form></notification>  <notification
+   icon="alertmodal.tga"
+   name="S24SaveMeshTextures"
+   type="alertmodal">
+[MESSAGE]
+    <usetemplate
+     name="yesnocancelbuttons"
+     yestext="Dokularla"
+     notext="Yalnızca şekil"
+     canceltext="İptal"/>
+  </notification>
+</notifications>

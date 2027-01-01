@@ -40,6 +40,9 @@ Colours, window design, effects and hue shifts are set in Theme Studio. Open The
 == Beam colour
 The selection beam's colour is set under Preferences, Appearance, Colours. It is not an Engine setting.
 
+[note S24MediaMipmaps]
+Off by default. Turn it on, then reload the media or relog. Turn it off again if video playback costs too much frame rate.
+
 [intro Maintenance]
 Reset all changed in the status bar puts every setting back to its default. It takes effect at once, with no restart and no confirmation.
 
@@ -372,7 +375,7 @@ AudioEqualizerLowGain / MidGain / HighGain
 VLCAudioEQBand0-9 (60Hz/170Hz/310Hz/600Hz/1k/3k/6k/12k/14k/16k) VLCAudioEQPreamp VLCAudioEQPreset Treble Boost, Full Bass & Treble
 
 [note GLTFEnabled]
-⚠ Can trigger implicit texture uploads costing L$. Persists across restarts.
+⚠ Can trigger implicit texture uploads costing L$. On by default, and persists across restarts.
 
 [note RenderCubeMap]
 bump/shiny, sky). Requires restart.
@@ -675,6 +678,48 @@ OBS Studio is a free recording program. The viewer does not include it and does 
 - OBS must be running with its WebSocket server enabled.
 - OBS refused the password: copy it again from Show Connect Info.
 - The password is kept in your viewer settings file as plain text.
+
+[page Save as Mesh File]
+Turns something you built from ordinary prims into a mesh file, so you can upload it as a mesh without using a modelling program. A mesh object can cost significantly less land impact than the same object made of prims.
+
+It works only on objects you made. Every prim must have been created by you and be owned by you, so it cannot be used to copy other people's work.
+
+== Saving
+1. Link your prims if there is more than one.
+2. Right-click the object and choose Save as mesh file.
+3. If some textures can be saved, choose With textures or Shapes only.
+4. Choose where to save. Use a new folder for each object: files with the same names are replaced.
+
+You get the mesh (.dae) and three lower detail versions of it, ending _LOD2, _LOD1 and _LOD0, made from the simpler shapes the prims use at a distance.
+
+== Uploading
+1. Open Upload Model and load the main file. The lower detail files load by themselves.
+2. Turn on Textures if you saved them with it.
+3. Look over each level of detail, run the physics analysis and check the cost before you pay.
+4. You can still choose other levels of detail or triangle counts in the uploader if that works out cheaper.
+
+== Textures
+Your texture repeats, offsets, rotation and planar mapping are built into the mesh. When you apply a texture to the mesh by hand, leave it at 1 repeat with no offset or rotation and it lines up as before.
+
+- Only local textures, and textures in your inventory that you created, can be saved with the mesh. The viewer tells you how many it left out.
+- Uploading a saved texture makes a new copy of it, and each may cost an upload fee.
+- A texture you have already uploaded does not need saving: choose Shapes only and apply it to the mesh afterwards.
+
+== What does not carry over
+- Shine, bumpiness, full bright and glow. Faces that differ in these stay separate, so you can select them and set them again.
+- The tint of a face saved with its texture. Set it again after upload.
+- PBR material placement may not match: the alignment comes from the standard texture settings.
+- Scripts, sounds, particles, light and other prim features. The result is one solid shape, so parts that moved on their own no longer can.
+- Flexible prims are saved straight.
+
+== Limits
+- Sculpts, mesh and plants cannot be included.
+- One object or linked set at a time.
+- Fully transparent faces are left out. This is a useful way to drop surfaces that will never be seen.
+- Where prims pass through each other, the hidden parts are still saved and still count towards the cost.
+- More than eight different combinations of texture, tint and finish splits the upload into several models.
+
+> Try the upload preview first: it costs nothing and shows the shape, the detail levels and the price.
 
 [page Troubleshooting]
 

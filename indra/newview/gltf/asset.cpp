@@ -477,8 +477,8 @@ void Asset::update()
                 if (image.mLoadIntoTexturePipe)
                 {
                     if (image.mTexture.notNull())
-                    { // HACK - force texture to be loaded full rez
-                        // TODO: calculate actual vsize
+                    { // S24 WONTFIX (too costly) : force full resolution; a real vsize needs the on-screen area
+                        // of every primitive using the image.
                         image.mTexture->addTextureStats(2048.f * 2048.f);
                         image.mTexture->setBoostLevel(LLViewerTexture::BOOST_HIGH);
                     }
@@ -613,34 +613,7 @@ bool Asset::prep()
                         }
                     }
 
-                    // allocate vertex buffer and pack it
-                    if (vertex_count[variant] > 0)
-                    {
-                        U32 mat_idx = mat_id + 1;
-                        #if 0
-                        DXVertexBuffer* vb = new DXVertexBuffer(attribute_mask);
-
-                        rd.mBatches[variant][mat_idx].mVertexBuffer = vb;
-                        vb->allocateBuffer(vertex_count[variant],
-                            index_count[variant] * 2); // hack double index count... TODO: find a better way to indicate 32-bit indices will be used
-                        vb->setBuffer();
-
-                        for (auto& mesh : mMeshes)
-                        {
-                            for (auto& primitive : mesh.mPrimitives)
-                            {
-                                if (primitive.mMaterial == mat_id && primitive.mShaderVariant == variant)
-                                {
-                                    primitive.upload(vb);
-                                }
-                            }
-                        }
-
-                        vb->unmapBuffer();
-
-                        vb->unbind();
-                        #endif
-                    }
+                    // S24 FIX : no shared per-material vertex buffer is built here; only the primitive offsets above are set.
                 }
             }
         }

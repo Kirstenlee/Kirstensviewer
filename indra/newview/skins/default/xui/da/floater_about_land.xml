@@ -368,19 +368,19 @@ Kun større parceller kan vises i søgning.
 			</combo_box>
 		<text name="allow_label0">Flyv:</text><text name="allow_see_label">Avatarer på andre parceller kan se og chatte med avatarer på denne parcel</text><check_box name="SeeAvatarsCheck" tool_tip="Tillader avatarer på andre parceller at se og chatte med avatarer på denne parcel, og dig at se og chatte med dem." /></panel>
 		<panel label="MEDIA" name="land_media_panel">
-			<text left="4" name="with media:">
+			<text name="with media:">
 				Medie type:
 			</text>
 			<combo_box name="media type" tool_tip="Specificer om URL-adressen er til en film, hjemmeside eller et andet medie." />
-			<text left="4" name="at URL:">
+			<text name="at URL:">
 				Hjemmeside:
 			</text>
 			<button label="Vælg" name="set_media_url" />
-			<text left="4" name="Description:">
+			<text name="Description:">
 				Beskrivelse:
 			</text>
 			<line_editor name="url_description" tool_tip="Tekst vist ved siden af Afspil/Hent knappen" />
-			<text left="4" name="Media texture:">
+			<text name="Media texture:">
 				Erstat tekstur:
 			</text>
 			<texture_picker label="" name="media texture" tool_tip="Klik for at vælge billede" />
@@ -389,10 +389,10 @@ Kun større parceller kan vises i søgning.
 				Objects using this texture will show the movie or web page after you click the play arrow.  Select the thumbnail for at vælge anden tekstur.
 			</text>
 			<check_box label="Auto skalér" name="media_auto_scale" tool_tip="Vælg denne mulighed for at skalere indholdet for dette parcel automatisk. Det kan være lidt langsommere og have lavere kvalitet, men ingen anden tekstur skalering eller tilpasning vil være nødvendigt." />
-			<text name="media_size" tool_tip="Størrelse for rendering af Web medie, benyt 0 for standard." width="105">
+			<text name="media_size" tool_tip="Størrelse for rendering af Web medie, benyt 0 for standard.">
 				Medie Størrelse:
 			</text>
-			<spinner left_delta="89" name="media_size_width" tool_tip="Størrelse for rendering af Web medie, benyt 0 for standard." />
+			<spinner name="media_size_width" tool_tip="Størrelse for rendering af Web medie, benyt 0 for standard." />
 			<spinner name="media_size_height" tool_tip="Størrelse for rendering af Web medie, benyt 0 for standard." />
 			<text name="pixels">pixels</text>
 			<text name="Options:">

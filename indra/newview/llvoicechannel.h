@@ -153,9 +153,6 @@ public:
 
     bool isP2P() { return mIsP2P; }
 
-protected:
-    void setState(EState state) override;
-
 private:
     // Static, since the channel may be destroyed while the request is
     // outstanding; the handle tells it whether the channel still exists.

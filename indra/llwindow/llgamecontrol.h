@@ -306,8 +306,6 @@ public:
             return mType == other.mType && mSign == other.mSign && mIndex == other.mIndex;
         }
 
-        std::string getLocalName() const; // AXIS_0, AXIS_1, BUTTON_0, NONE etc.
-        std::string getSignedLocalName() const; // AXIS_0-, AXIS_0+, BUTTON_0, NONE etc.
         std::string getRemoteName() const; // AXIS_LEFTX, BUTTON_SOUTH, etc
 
         Type mType { TYPE_NONE };

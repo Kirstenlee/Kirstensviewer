@@ -74,9 +74,6 @@ private:
     virtual ~LLToastAlertPanel();
     // No you can't kill it.  It can only kill itself.
 
-    // Does it have a readable title label, or minimize or close buttons?
-    bool hasTitleBar() const;
-
     // [S24] the background, outline, icon plate and button shapes
     void drawS24Frame();
     void drawS24Check();

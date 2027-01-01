@@ -825,7 +825,6 @@ void MediaPluginLibVLC::receiveMessage(const char* message_string)
 						mLibVLCMediaPlayer = 0;
 
 						mPixels = NULL;
-						mTextureSegmentName.clear();
 					}
 					mSharedSegments.erase(iter);
 				}

@@ -88,12 +88,6 @@ public:
     void    setHighlighted( bool b );
     bool    getHighlighted() const          { return mHighlighted; }
 
-    void    setSelectedCell( S32 cell );
-    S32     getSelectedCell() const         { return mSelectedIndex; }
-
-    void    setHoverCell( S32 cell );
-    S32     getHoverCell() const            { return mHoverIndex; }
-
     void    setUserdata( void* userdata )   { mUserdata = userdata; }
     void*   getUserdata() const             { return mUserdata; }
 
@@ -118,8 +112,8 @@ public:
 
     virtual void draw(const LLRect& rect,
                       const LLColor4& fg_color,
-                      const LLColor4& hover_color, // highlight/hover selection of whole item or cell
-                      const LLColor4& select_color, // highlight/hover selection of whole item or cell
+                      const LLColor4& hover_color, // hover highlight of the whole item
+                      const LLColor4& select_color, // selection highlight of the whole item
                       const LLColor4& highlight_color, // highlights contents of cells (ex: text)
                       S32 column_padding);
 
@@ -129,8 +123,6 @@ protected:
 private:
     bool    mSelected;
     bool    mHighlighted;
-    S32     mHoverIndex;
-    S32     mSelectedIndex;
     bool    mEnabled;
     void*   mUserdata;
     LLSD    mItemValue;

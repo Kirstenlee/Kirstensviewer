@@ -130,6 +130,7 @@ struct Host::Impl
     ComPtr<ICoreWebView2Controller> ctrl;
     ComPtr<ICoreWebView2> wv;
     EventRegistrationToken tokNavStart{}, tokNavDone{}, tokSource{}, tokTitle{}, tokNewWin{}, tokPerm{}, tokCursor{}, tokStatus{};
+    EventRegistrationToken tokDownload{}, tokScheme{}, tokAuth{}, tokCert{};
 
     // capture
     winrt::com_ptr<ID3D11Device> dev;
@@ -168,6 +169,8 @@ struct Host::Impl
     void onController(ICoreWebView2CompositionController* cc);
     void configure();
     void hookEvents();
+    bool hookDownloads();
+    void hookGuards();
     void startCapture();
     void onFrame(wgc::Direct3D11CaptureFramePool const& p);
 };
@@ -297,6 +300,8 @@ void Host::Impl::onController(ICoreWebView2CompositionController* cc)
     }
 
     configure();
+    // S24 : never run an engine that cannot be stopped from saving files
+    if (!hookDownloads()) { fail("runtime too old to block downloads"); return; }
     hookEvents();
 
     try { startCapture(); }
@@ -330,6 +335,11 @@ void Host::Impl::configure()
     st->put_IsStatusBarEnabled(FALSE);
     st->put_IsZoomControlEnabled(FALSE);
     st->put_IsBuiltInErrorPageEnabled(TRUE);
+    {
+        // S24 : no browser shortcuts (save page, print, ...); editing keys are unaffected
+        ComPtr<ICoreWebView2Settings3> st3;
+        if (SUCCEEDED(st.As(&st3))) st3->put_AreBrowserAcceleratorKeysEnabled(FALSE);
+    }
 
     if (!settings.userAgentSuffix.empty())
     {
@@ -347,8 +357,86 @@ void Host::Impl::configure()
     }
 }
 
+// S24 : media pages are untrusted (any parcel or object can set one). The engine's defaults are a
+// desktop browser's, and its own prompts cannot be seen off screen, so everything that would act
+// outside the page is refused here.
+bool Host::Impl::hookDownloads()
+{
+    ComPtr<ICoreWebView2_4> w4;
+    if (FAILED(wv.As(&w4))) return false;
+
+    // without this WebView2 saves into the user's Downloads folder with no click and no notice
+    return SUCCEEDED(w4->add_DownloadStarting(Callback<ICoreWebView2DownloadStartingEventHandler>(
+        [this](ICoreWebView2*, ICoreWebView2DownloadStartingEventArgs* a) -> HRESULT
+        {
+            a->put_Cancel(TRUE);
+            a->put_Handled(TRUE);   // no download dialog either
+
+            std::string uri, name;
+            ComPtr<ICoreWebView2DownloadOperation> op;
+            LPWSTR w = nullptr;
+            if (SUCCEEDED(a->get_DownloadOperation(&op)) && op && SUCCEEDED(op->get_Uri(&w)) && w)
+            {
+                uri = ToUtf8(w);
+                CoTaskMemFree(w);
+            }
+            w = nullptr;
+            if (SUCCEEDED(a->get_ResultFilePath(&w)) && w)
+            {
+                name = ToUtf8(w);
+                CoTaskMemFree(w);
+                name.erase(0, name.find_last_of("\\/") + 1);
+            }
+            if (cb.onDownloadBlocked) cb.onDownloadBlocked(uri, name);
+            return S_OK;
+        }).Get(), &tokDownload));
+}
+
+// S24 : the other ways a page can reach outside itself
+void Host::Impl::hookGuards()
+{
+    // links that start another program (any registered URI scheme)
+    ComPtr<ICoreWebView2_18> w18;
+    if (SUCCEEDED(wv.As(&w18)))
+    {
+        w18->add_LaunchingExternalUriScheme(Callback<ICoreWebView2LaunchingExternalUriSchemeEventHandler>(
+            [](ICoreWebView2*, ICoreWebView2LaunchingExternalUriSchemeEventArgs* a) -> HRESULT
+            {
+                a->put_Cancel(TRUE);
+                return S_OK;
+            }).Get(), &tokScheme);
+    }
+
+    // the engine's own sign-in prompt
+    ComPtr<ICoreWebView2_10> w10;
+    if (SUCCEEDED(wv.As(&w10)))
+    {
+        w10->add_BasicAuthenticationRequested(Callback<ICoreWebView2BasicAuthenticationRequestedEventHandler>(
+            [](ICoreWebView2*, ICoreWebView2BasicAuthenticationRequestedEventArgs* a) -> HRESULT
+            {
+                a->put_Cancel(TRUE);
+                return S_OK;
+            }).Get(), &tokAuth);
+    }
+
+    // a site asking for a certificate from the user's Windows store
+    ComPtr<ICoreWebView2_5> w5;
+    if (SUCCEEDED(wv.As(&w5)))
+    {
+        w5->add_ClientCertificateRequested(Callback<ICoreWebView2ClientCertificateRequestedEventHandler>(
+            [](ICoreWebView2*, ICoreWebView2ClientCertificateRequestedEventArgs* a) -> HRESULT
+            {
+                a->put_Handled(TRUE);
+                a->put_Cancel(TRUE);
+                return S_OK;
+            }).Get(), &tokCert);
+    }
+}
+
 void Host::Impl::hookEvents()
 {
+    hookGuards();
+
     wv->add_NavigationStarting(Callback<ICoreWebView2NavigationStartingEventHandler>(
         [this](ICoreWebView2*, ICoreWebView2NavigationStartingEventArgs* a) -> HRESULT
         {
@@ -711,6 +799,14 @@ void Host::shutdown()
             m->wv->remove_DocumentTitleChanged(m->tokTitle);
             m->wv->remove_NewWindowRequested(m->tokNewWin);
             m->wv->remove_PermissionRequested(m->tokPerm);
+            ComPtr<ICoreWebView2_4> w4;
+            if (SUCCEEDED(m->wv.As(&w4))) w4->remove_DownloadStarting(m->tokDownload);
+            ComPtr<ICoreWebView2_5> w5;
+            if (SUCCEEDED(m->wv.As(&w5))) w5->remove_ClientCertificateRequested(m->tokCert);
+            ComPtr<ICoreWebView2_10> w10;
+            if (SUCCEEDED(m->wv.As(&w10))) w10->remove_BasicAuthenticationRequested(m->tokAuth);
+            ComPtr<ICoreWebView2_18> w18;
+            if (SUCCEEDED(m->wv.As(&w18))) w18->remove_LaunchingExternalUriScheme(m->tokScheme);
             ComPtr<ICoreWebView2_12> w12;
             if (SUCCEEDED(m->wv.As(&w12))) w12->remove_StatusBarTextChanged(m->tokStatus);
         }

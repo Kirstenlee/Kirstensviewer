@@ -100,38 +100,6 @@ private:
 
 };
 
-/**
- * @brief Listener for plugin messages.
- */
-class LLPluginMessageListener
-{
-public:
-	virtual ~LLPluginMessageListener();
-   /** Plugin receives message from plugin loader shell. */
-	virtual void receivePluginMessage(const LLPluginMessage &message) = 0;
-	
-};
-
-/**
- * @brief Dispatcher for plugin messages.
- *
- * Manages the set of plugin message listeners and distributes messages to plugin message listeners.
- */
-class LLPluginMessageDispatcher
-{
-public:
-	virtual ~LLPluginMessageDispatcher();
-	
-	void addPluginMessageListener(LLPluginMessageListener *);
-	void removePluginMessageListener(LLPluginMessageListener *);
-protected:
-	void dispatchPluginMessage(const LLPluginMessage &message);
-
-   /** A set of message listeners. */
-	typedef std::set<LLPluginMessageListener*> listener_set_t;
-   /** The set of message listeners. */
-	listener_set_t mListeners;
-};
 
 
 #endif // LL_LLPLUGINMESSAGE_H

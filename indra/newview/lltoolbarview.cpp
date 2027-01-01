@@ -43,10 +43,10 @@
 #include "lltooldraganddrop.h"
 #include "llxmlnode.h"
 
-#include "llagent.h"  // HACK for destinations guide on startup
-#include "llfloaterreg.h"  // HACK for destinations guide on startup
-#include "llviewercontrol.h"  // HACK for destinations guide on startup
-#include "llinventorymodel.h" // HACK to disable starter avatars button for NUX
+// S24 FIX : llviewercontrol.h was unused here and is removed.
+#include "llagent.h"
+#include "llfloaterreg.h"
+#include "llinventorymodel.h"
 
 LLToolBarView* gToolBarView = NULL;
 

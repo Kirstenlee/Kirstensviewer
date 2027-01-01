@@ -31,7 +31,6 @@
 
 class LLMessageSystem;
 class LLParcel;
-class LLViewerParcelMediaNavigationObserver;
 
 
 // This class understands land parcels, network traffic, LSL media
@@ -71,7 +70,6 @@ public:
 
 	static void parcelMediaCommandMessageHandler( LLMessageSystem *msg, void ** );
 	static void parcelMediaUpdateHandler( LLMessageSystem *msg, void ** );
-	void sendMediaNavigateMessage(const std::string& url);
 
 	// inherited from LLViewerMediaObserver
 	virtual void handleMediaEvent(LLPluginClassMedia* self, EMediaEvent event) override;
@@ -82,19 +80,9 @@ private:
 
 	S32 mMediaParcelLocalID;
 	LLUUID mMediaRegionID;
-	// HACK: this will change with Media on a Prim
+	// S24 WONTFIX (by design) : parcel media is separate from media on a prim and keeps its own single media instance.
 	viewer_media_t mMediaImpl;
 };
 
-
-class LLViewerParcelMediaNavigationObserver
-{
-public:
-	std::string mCurrentURL;
-	bool mFromMessage;
-
-	// void onNavigateComplete( const EventType& event_in );
-
-};
 
 #endif

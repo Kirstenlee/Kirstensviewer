@@ -1339,10 +1339,8 @@ void LLVOAvatar::calculateSpatialExtents(LLVector4a& newMin, LLVector4a& newMax)
         }
     }
 
-    // FIXME the update_min_max function used below assumes there is a
-    // known starting point, but in general there isn't. Ideally the
-    // box update logic should be modified to handle the no-point-yet
-    // case. For most models, starting with the pelvis is safe though.
+    // update_min_max() below needs a starting point; the pelvis is used once the avatar is initialised.
+    // S24 WONTFIX (no benefit) : handling an empty box would gain little, as the pelvis is a safe seed for most models.
     LLVector3 zero_pos;
     LLVector4a pos;
     if (dist_vec(zero_pos, mPelvisp->getWorldPosition())<0.001)
@@ -3554,7 +3552,7 @@ void LLVOAvatar::idleUpdateWindEffect()
 
         if (mBelowWater)
         {
-            // TODO: make cloth flow more gracefully when underwater
+            // S24 WONTFIX (no benefit) : underwater only adds lift to the cloth wind; a flowing effect would be new cosmetic work.
             hover_strength += UNDERWATER_EFFECT_STRENGTH;
         }
 
@@ -3828,7 +3826,8 @@ void LLVOAvatar::idleUpdateNameTagText(bool new_name)
             // Suppress SLID display if display name matches exactly (ugh)
             if (show_usernames && !av_name.isDisplayNameDefault())
             {
-                // *HACK: Desaturate the color
+                // Dim the colour to set the username apart from the display name.
+                // S24 WONTFIX (by design) : deliberate styling.
                 LLColor4 username_color = name_tag_color * 0.83f;
                 addNameTagLine(av_name.getUserName(), username_color, DXFont::NORMAL,
                     DXFont::getFontSansSerifSmall(), true);
@@ -5898,7 +5897,7 @@ void LLVOAvatar::updateTextures()
     }
 
     std::vector<bool> layer_baked;
-    // GL NOT ACTIVE HERE - *TODO
+    // S24 NOTE : nothing is drawn here; binding a bake that is not yet loaded just marks it as in use.
     for (U32 i = 0; i < mBakedTextureDatas.size(); i++)
     {
         layer_baked.push_back(isTextureDefined(mBakedTextureDatas[i].mTextureIndex));
@@ -6380,7 +6379,6 @@ bool LLVOAvatar::isAnyAnimationSignaled(const LLUUID *anim_array, const S32 num_
 //-----------------------------------------------------------------------------
 void LLVOAvatar::resetAnimations()
 {
-    LLKeyframeMotion::flushKeyframeCache();
     flushAllMotions();
 }
 
@@ -8000,7 +7998,7 @@ void LLVOAvatar::rebuildRiggedAttachments( void )
              attachmentIter != attachmentIterEnd; ++attachmentIter)
         {
             const LLViewerObject* pAttachedObject =  *attachmentIter;
-            if ( pAttachment && pAttachedObject->mDrawable.notNull() )
+            if ( pAttachedObject && pAttachedObject->mDrawable.notNull() )
             {
                 DXPipeline::markRebuild(gPipeline, pAttachedObject->mDrawable);
             }
@@ -8015,7 +8013,7 @@ void LLVOAvatar::cleanupAttachedMesh( LLViewerObject* pVO )
     LLUUID mesh_id;
     if (getRiggedMeshID(pVO, mesh_id))
     {
-        // FIXME this seems like an odd place for this code.
+        // S24 NOTE : kept here; detaching rigged mesh while editing appearance must unpause and re-aim the camera.
         if ( gAgentCamera.cameraCustomizeAvatar() )
         {
             gAgent.unpauseAnimation();
@@ -8512,12 +8510,8 @@ bool LLVOAvatar::shouldRenderRigged() const
     return false;
 }
 
-// FIXME: We have an mVisible member, set in updateVisibility(), but this
-// function doesn't return it! isVisible() and mVisible are used
-// different places for different purposes. mVisible seems to be more
-// related to whether the actual avatar mesh is shown, and isVisible()
-// to whether anything about the avatar is displayed in the scene.
-// Maybe better naming could make this clearer?
+// S24 WONTFIX (no benefit) : mVisible (set by updateVisibility()) relates to whether the avatar mesh is shown, isVisible()
+// to whether anything of the avatar is in the scene. A rename would change no behaviour.
 bool LLVOAvatar::isVisible() const
 {
     static LLCachedControl<bool> friends_only(gSavedSettings, "RenderAvatarFriendsOnly", false);
@@ -9555,7 +9549,7 @@ void LLVOAvatar::dumpAvatarTEs( const std::string& context ) const
          ++iter)
     {
         const LLAvatarAppearanceDictionary::TextureEntry *texture_dict = iter->second;
-        // TODO: MULTI-WEARABLE: handle multiple textures for self
+        // S24 WONTFIX (no benefit) : debug dump only; it lists the first layer of each slot.
         const LLViewerTexture* te_image = getImage(iter->first,0);
         if( !te_image )
         {

@@ -113,7 +113,7 @@ public:
 
         LLUUID generateOutgoingAdHocHash() const;
 
-        //*TODO make private
+        // S24 WONTFIX (no benefit) : only the constructor calls this; narrowing access changes no behaviour.
         /** ad-hoc sessions involve sophisticated chat history file naming schemes */
         void buildHistoryFileName();
 
@@ -298,7 +298,8 @@ public:
      * Get uuid of other participant in a session with session_id
      * Returns LLUUID::null if the session doesn't exist
      *
-     * *TODO what to do with other participants in ad-hoc and group chats?
+     * S24 WONTFIX (by design) : group and ad-hoc sessions return the one id given at creation;
+     * the full participant list belongs to the session's speaker manager.
      */
     const LLUUID& getOtherParticipantID(const LLUUID& session_id) const;
 
@@ -462,12 +463,6 @@ public:
      * Calculates number of unread IMs from real participants in all stored sessions
      */
     S32 getNumberOfUnreadParticipantMessages();
-
-    // This method is used to go through all active sessions and
-    // disable all of them. This method is usally called when you are
-    // forced to log out or similar situations where you do not have a
-    // good connection.
-    void disconnectAllSessions();
 
     bool hasSession(const LLUUID& session_id);
 

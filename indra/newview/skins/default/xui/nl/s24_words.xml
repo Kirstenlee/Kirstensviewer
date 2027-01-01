@@ -1572,7 +1572,7 @@
   <word en="Voice chat" to="Spraakchat" />
   <word en="Mute when the window is minimized" to="Dempen als het venster geminimaliseerd is" />
   <word en="Sound theme" to="Geluidsthema" />
-  <word en="The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets." to="De geluiden van de interface: de standaardgeluiden van Second Life of een van de twee S24-sets." />
+  <word en="The sounds the interface makes: the standard Second Life ones, or one of the three S24 sets." to="De geluiden van de interface: de standaardgeluiden van Second Life of een van de drie S24-sets." />
   <word en="Hear media and sounds from" to="Media en geluiden horen vanaf" />
   <word en="Auto-play media" to="Media automatisch afspelen" />
   <word en="First click on media" to="Eerste klik op media" />
@@ -3078,6 +3078,9 @@
   <word en="Particle Glow" to="Deeltjesgloed" />
   <word en="Use DXVK (Vulkan)" to="DXVK gebruiken (Vulkan)" />
   <word en="Swaps the D3D11/DXGI backend for DXVK's bundled Vulkan translation layer. Off by default." to="Vervangt de D3D11/DXGI-backend door de meegeleverde Vulkan-vertaallaag van DXVK. Standaard uit." />
+  <word en="Media Textures" to="Mediatexturen" />
+  <word en="Smooth distant media (mipmaps)" to="Verre media gladstrijken (mipmaps)" />
+  <word en="EXPERIMENTAL: builds mipmaps for web and video media so distant or tiled screens do not shimmer. Costs some speed and video memory while media plays. Applies to media started after the change." to="EXPERIMENTEEL: maakt mipmaps voor web- en videomedia, zodat verre of herhaalde schermen niet flikkeren. Kost wat snelheid en videogeheugen tijdens het afspelen. Geldt voor media die na de wijziging worden gestart." />
   <word en="Grass Height Offset (m)" to="Hoogteverschuiving gras (m)" />
   <word en="Raises or lowers all grass relative to the ground. A small negative value closes the gap under the blades. Only you see the change." to="Verhoogt of verlaagt al het gras ten opzichte van de grond. Een kleine negatieve waarde dicht de kier onder de sprieten. Alleen jij ziet de wijziging." />
   <word en="Decode textures on the GPU" to="Texturen op de GPU decoderen" />
@@ -3568,4 +3571,48 @@
   <word en="Minimal" to="Minimaal" />
   <word en="[COUNT] year" to="[COUNT] jaar" />
   <word en="[COUNT] years" to="[COUNT] jaar" />
+  <word en="Ownership" to="Eigendom" />
+  <word en="Sale" to="Verkoop" />
+  <word en="Capacity" to="Capaciteit" />
+  <word en="On this parcel" to="Op dit perceel" />
+  <word en="Listing and privacy" to="Vermelding en privacy" />
+  <word en="Arrival" to="Aankomst" />
+  <word en="Parcel media" to="Perceelmedia" />
+  <word en="Music and sounds" to="Muziek en geluiden" />
+  <word en="Voice and media" to="Voice en media" />
+  <word en="Who can visit" to="Wie mag er komen" />
+  <word en="Media addresses" to="Media-adressen" />
+  <word en="Live streams (rtsp, rtmp, mms)" to="Livestreams (rtsp, rtmp, mms)" />
+  <word en="Lets parcels and objects play live video and audio streams. Web addresses always work." to="Laat percelen en objecten live video en audio afspelen. Webadressen werken altijd." />
+  <word en="File servers (ftp, sftp, nfs)" to="Bestandsservers (ftp, sftp, nfs)" />
+  <word en="Lets parcels and objects fetch media from a file server, which sees your network address. Rarely needed." to="Laat percelen en objecten media van een bestandsserver halen, die je netwerkadres ziet. Zelden nodig." />
+  <word en="Local files and network shares" to="Lokale bestanden en netwerkshares" />
+  <word en="Risky: opening a share on another computer can send it your Windows user name and password hash." to="Riskant: een share op een andere computer openen kan die je Windows-gebruikersnaam en wachtwoordhash sturen." />
+  <word en="Devices and other types" to="Apparaten en andere typen" />
+  <word en="Risky: lets parcels and objects open anything else, including your camera, microphone and screen." to="Riskant: laat percelen en objecten al het andere openen, ook je camera, microfoon en scherm." />
+  <word en="SEARCH" to="ZOEKEN" />
+  <word en="Join group" to="Lid worden" />
+  <word en="Group profile" to="Groepsprofiel" />
+  <word en="Full advert" to="Volledige advertentie" />
+  <word en="Members: [N]" to="Leden: [N]" />
+  <word en="Open to anyone" to="Voor iedereen open" />
+  <word en="Join fee: L$[N]" to="Inschrijfgeld: L$[N]" />
+  <word en="Listing price: L$[N]" to="Advertentieprijs: L$[N]" />
+  <word en="Location: [PLACE]" to="Locatie: [PLACE]" />
+  <word en="Select a result to see its details" to="Kies een resultaat om de details te zien" />
+  <word en="Musical" to="Muzikaal" />
+  <word en="Station" to="Station" />
+  <word en="Computer" to="Computer" />
+  <word en="Code fall" to="Coderegen" />
+  <word en="An animated scene that turns with your camera. For presentations, not for keying." to="Een geanimeerde scène die met de camera meedraait. Voor presentaties, niet om te keyen." />
+  <word en="The object's details are still arriving. Try again in a moment." to="De gegevens van het object komen nog binnen. Probeer het zo nog eens." />
+  <word en="Select one object or linkset at a time." to="Selecteer één object of linkset tegelijk." />
+  <word en="Only ordinary prims can be saved. This selection has a sculpt, mesh or plant in it." to="Alleen gewone prims kunnen worden opgeslagen. De selectie bevat een sculpt, mesh of plant." />
+  <word en="You can only save objects you created and own. [NAME] is not one of them." to="Je kunt alleen objecten opslaan die je zelf hebt gemaakt en bezit. [NAME] hoort daar niet bij." />
+  <word en="There is nothing to save: every face is fully transparent." to="Niets om op te slaan: alle vlakken zijn volledig transparant." />
+  <word en="Saved [PRIMS] prims as [TRIANGLES] triangles. Load the file with Upload Model to check it and see the cost." to="[PRIMS] prims opgeslagen als [TRIANGLES] driehoeken. Open het bestand met Model uploaden om het te controleren en de kosten te zien." />
+  <word en="Save the textures too? [N] can be saved with the mesh. Uploading them with it creates new copies, and each may cost an upload fee." to="Ook de textures opslaan? [N] kunnen met de mesh worden opgeslagen. Uploaden maakt nieuwe kopieën, die elk uploadkosten kunnen hebben." />
+  <word en="Textures saved with it: [N]. Turn on Textures in the uploader to send them." to="Meegeslagen textures: [N]. Zet Textures aan in de uploader om ze te versturen." />
+  <word en="Textures left out: [N]. Only local textures, and textures you created, can be saved." to="Weggelaten textures: [N]. Alleen lokale textures en textures die je zelf maakte, kunnen worden opgeslagen." />
+  <word en="Lower detail files saved beside it: [MEDIUM], [LOW] and [LOWEST] triangles. The uploader loads them by itself." to="Bestanden met minder detail ernaast opgeslagen: [MEDIUM], [LOW] en [LOWEST] driehoeken. De uploader laadt ze zelf." />
 </words>

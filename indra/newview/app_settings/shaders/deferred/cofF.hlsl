@@ -37,6 +37,13 @@ Texture2D depthMap : register(t1);
 SamplerState depthMapSampler : register(s1);
 #endif
 
+// S24 FIX : blended alpha (dxdrawpoolalpha.cpp) - its coverage, and the depth without it
+Texture2D lightMap : register(t8);
+SamplerState lightMapSampler : register(s8);
+Texture2D specularRect : register(t9);
+SamplerState specularRectSampler : register(s9);
+uniform float dof_coverage;
+
 uniform float depth_cutoff;
 uniform float norm_cutoff;
 uniform float focal_distance;
@@ -80,14 +87,9 @@ float calc_cof(float depth)
     return sc;
 }
 
-float4 main(PSInput IN) : SV_Target
+// circle of confusion for a depth buffer value, clamped to max_cof
+float cof_from_z(float z)
 {
-    // S24: GL-vs-D3D11 texture-origin flip - tc feeds only the two direct
-    // Sample() calls below (the depth read's NDC.xy is hardcoded), so it's
-    // safe to flip once here rather than per call site.
-    float2 tc = float2(IN.vary_fragcoord.x, 1.0 - IN.vary_fragcoord.y);
-
-    float z = depthMap.Sample(depthMapSampler, tc).r;
     // S24: reversed-Z: 1.0-z*2.0, not z*2.0-1.0 - see deferredUtil.hlsl's
     // linearDepth() comment. Getting this wrong inverts calc_cof()'s
     // near/far sense and breaks the focal-plane/blur falloff.
@@ -96,11 +98,24 @@ float4 main(PSInput IN) : SV_Target
     float4 p = mul(inv_proj, ndc);
     float depth = p.z/p.w;
 
+    return clamp(calc_cof(depth), -max_cof, max_cof);
+}
+
+float4 main(PSInput IN) : SV_Target
+{
+    // S24: GL-vs-D3D11 texture-origin flip - tc feeds only the two direct
+    // Sample() calls below (the depth read's NDC.xy is hardcoded), so it's
+    // safe to flip once here rather than per call site.
+    float2 tc = float2(IN.vary_fragcoord.x, 1.0 - IN.vary_fragcoord.y);
+
     float4 diff = diffuseRect.Sample(diffuseRectSampler, tc);
 
-    float sc = calc_cof(depth);
-    sc = min(sc, max_cof);
-    sc = max(sc, -max_cof);
+    float sc = cof_from_z(depthMap.Sample(depthMapSampler, tc).r);
+
+    // S24 FIX : see-through pixels focus between what is behind and the surface, by how opaque they are
+    float coverage = lightMap.Sample(lightMapSampler, tc).a;
+    float behind = cof_from_z(specularRect.Sample(specularRectSampler, tc).r);
+    sc = lerp(sc, lerp(behind, sc, coverage), dof_coverage);
 
     float4 frag_color;
     frag_color.rgb = diff.rgb;

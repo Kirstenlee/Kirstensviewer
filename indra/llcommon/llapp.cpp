@@ -90,10 +90,6 @@ LLApp::LLApp()
 
 LLApp::~LLApp()
 {
-	// reclaim live file memory
-	std::for_each(mLiveFiles.begin(), mLiveFiles.end(), DeletePointer());
-	mLiveFiles.clear();
-
 	setStopped();
 
 	SUBSYSTEM_CLEANUP_DBG(LLCommon);
@@ -229,14 +225,6 @@ bool LLApp::parseCommandOptions(int argc, wchar_t** wargv)
 	}
 	setOptionData(PRIORITY_COMMAND_LINE, commands);
 	return true;
-}
-
-void LLApp::manageLiveFile(LLLiveFile* livefile)
-{
-	if (!livefile) return;
-	livefile->checkAndReload();
-	livefile->addToEventTimer();
-	mLiveFiles.push_back(livefile);
 }
 
 bool LLApp::setOptionData(OptionPriority level, LLSD data)

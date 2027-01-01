@@ -406,6 +406,11 @@ public:
     // [S24] Last frame's AO/shadow lightmap, blended to stop flicker.
     DXRenderTarget          mSSAOHistory;
 
+    // [S24] depth of field: the depth without blended alpha, and that alpha's coverage in the colour alpha
+    // channel. Valid for the frame it was copied in (see DXPipeline::copyDoFDepth).
+    DXRenderTarget          mDoFDepth;
+    U32                     mDoFDepthFrame = 0;
+
     DXRenderTarget          mFXAAMap;
     DXRenderTarget          mSMAABlendBuffer;
 
@@ -1413,6 +1418,9 @@ public:
     static int doAllocateScreenBuffer(LLPipeline& pipeline, U32 resX, U32 resY);
     static bool allocateScreenBufferInternal(LLPipeline& pipeline, U32 resX, U32 resY);
     static bool allocateShadowBuffer(LLPipeline& pipeline, U32 resX, U32 resY);
+
+    // copies the depth so far into mDoFDepth; false if there is no buffer to copy into
+    static bool copyDoFDepth(LLPipeline& pipeline);
     // S24: right-sizes the two spot-shadow maps by texel density (the spot's own FOV vs
     // the camera's) instead of the flat screen-tied scale the sun cascades use - a spot's
     // shadow map only needs enough resolution to cover its own cone. Called once per frame

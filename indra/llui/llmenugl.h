@@ -117,10 +117,6 @@ public:
     // returns the height in pixels for the current font.
     virtual U32 getNominalHeight( void ) const;
 
-    // Marks item as not needing space for check marks or accelerator keys
-    virtual void setBriefItem(bool brief);
-    virtual bool isBriefItem() const;
-
     virtual bool addToAcceleratorList(std::list<LLMenuKeyboardBinding*> *listp);
     void setAllowKeyRepeat(bool allow) { mAllowKeyRepeat = allow; }
     bool getAllowKeyRepeat() const { return mAllowKeyRepeat; }
@@ -221,10 +217,6 @@ private:
     // Keyboard and mouse variables
     bool mAllowKeyRepeat;
     bool mGotHover;
-
-    // If true, suppress normal space for check marks on the left and accelerator
-    // keys on the right.
-    bool mBriefItem;
 
     // Font for this item
     const DXFont* mFont;
@@ -584,7 +576,7 @@ public:
     // to add an item of context menu branch
     bool addContextChild(LLView* view, S32 tab_group);
 
-    // TODO: create accessor methods for these?
+    // S24 WONTFIX (no benefit) : accessors would only wrap members that the menu classes use directly.
     typedef std::list< LLMenuItemGL* > item_list_t;
     item_list_t mItems;
     LLMenuItemGL*mFirstVisibleItem;
@@ -958,22 +950,11 @@ public:
 };
 
 
-// *TODO: this is currently working, so finish implementation
-class LLEditMenuHandlerMgr
-{
-public:
-    LLEditMenuHandlerMgr& getInstance() {
-        static LLEditMenuHandlerMgr instance;
-        return instance;
-    }
-    virtual ~LLEditMenuHandlerMgr() {}
-private:
-    LLEditMenuHandlerMgr() {};
-};
+// S24 FIX : removed LLEditMenuHandlerMgr; nothing used it and, with a private constructor, nothing could.
 
 
-// *TODO: Eliminate
-// For backwards compatability only; generally just use boost::bind
+// S24 WONTFIX (too costly) : compatibility base for menu listeners, still derived from by hundreds of
+// classes; new code should use boost::bind.
 class view_listener_t : public boost::signals2::trackable
 {
 public:

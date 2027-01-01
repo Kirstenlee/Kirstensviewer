@@ -5,7 +5,6 @@ project(llaudio)
 include(00-Common)
 include(LLAudio)
 include(FMODSTUDIO)
-include(OPENAL)
 include(LLCommon)
 include(LLMath)
 include(LLMessage)
@@ -52,18 +51,6 @@ if (FMODSTUDIO)
          lllistener_fmodstudio.h
          llstreamingaudio_fmodstudio.h
          )
-endif()
-
-if (OPENAL)
-  list(APPEND llaudio_SOURCE_FILES
-    llaudioengine_openal.cpp
-    lllistener_openal.cpp
-    )
-
-  list(APPEND llaudio_HEADER_FILES
-    llaudioengine_openal.h
-    lllistener_openal.h
-    )
 endif()
 
 list(APPEND llaudio_SOURCE_FILES ${llaudio_HEADER_FILES})

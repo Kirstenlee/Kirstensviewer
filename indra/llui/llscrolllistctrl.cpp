@@ -127,13 +127,6 @@ struct SortScrollListItem
 // LLScrollListCtrl
 //---------------------------------------------------------------------------
 
-void LLScrollListCtrl::SelectionTypeNames::declareValues()
-{
-    declare("row", LLScrollListCtrl::ROW);
-    declare("cell", LLScrollListCtrl::CELL);
-    declare("header", LLScrollListCtrl::HEADER);
-}
-
 LLScrollListCtrl::Contents::Contents()
 :   columns("column"),
     rows("row")
@@ -147,7 +140,6 @@ LLScrollListCtrl::Params::Params()
     has_border("draw_border"),
     draw_heading("draw_heading"),
     search_column("search_column", 0),
-    selection_type("selection_type", ROW),
     sort_column("sort_column", -1),
     sort_ascending("sort_ascending", true),
     can_sort("can_sort", true),
@@ -186,7 +178,6 @@ LLScrollListCtrl::LLScrollListCtrl(const LLScrollListCtrl::Params& p)
     mCommitOnKeyboardMovement(p.commit_on_keyboard_movement),
     mCommitOnSelectionChange(p.commit_on_selection_change),
     mSelectionChanged(false),
-    mSelectionType(p.selection_type),
     mNeedsScroll(false),
     mCanSelect(true),
     mCanSort(p.can_sort),
@@ -624,7 +615,8 @@ bool LLScrollListCtrl::addItem( LLScrollListItem* item, EAddPosition pos, bool r
 
 // NOTE: This is *very* expensive for large lists, especially when we are dirtying the list every frame
 //  while receiving a long list of names.
-// *TODO: Use bookkeeping to make this an incramental cost with item additions
+// S24 WONTFIX (too costly) : incremental widths need bookkeeping on every item add, edit and removal;
+// only the combo drop-down and column resizing call this.
 S32 LLScrollListCtrl::calcMaxContentWidth()
 {
     const S32 HEADING_TEXT_PADDING = 25;
@@ -842,15 +834,7 @@ bool LLScrollListCtrl::selectFirstItem()
         {
             if (!itemp->getSelected())
             {
-                switch (mSelectionType)
-                {
-                case CELL:
-                    selectItem(itemp, 0);
-                    break;
-                case HEADER:
-                case ROW:
-                    selectItem(itemp, -1);
-                }
+                selectItem(itemp);
             }
             success = true;
             mOriginalSelection = 0;
@@ -906,8 +890,7 @@ bool LLScrollListCtrl::selectItemRange(S32 first_index, S32 last_index)
         {
             if (itemp->getEnabled())
             {
-                // TODO: support range selection for cells
-                selectItem(itemp, -1, false);
+                selectItem(itemp, false);
                 success = true;
             }
         }
@@ -978,30 +961,7 @@ void LLScrollListCtrl::deleteSingleItem(S32 target_index)
     dirtyColumns();
 }
 
-//FIXME: refactor item deletion
-void LLScrollListCtrl::deleteItems(const LLSD& sd)
-{
-    item_list::iterator iter;
-    for (iter = mItemList.begin(); iter < mItemList.end(); )
-    {
-        LLScrollListItem* itemp = *iter;
-        if (itemp->getValue().asString() == sd.asString())
-        {
-            if (itemp == mLastSelected)
-            {
-                mLastSelected = NULL;
-            }
-            delete itemp;
-            iter = mItemList.erase(iter);
-        }
-        else
-        {
-            iter++;
-        }
-    }
-
-    dirtyColumns();
-}
+// S24 FIX : removed deleteItems(const LLSD&), which had no callers.
 
 void LLScrollListCtrl::deleteSelectedItems()
 {
@@ -1033,14 +993,7 @@ void LLScrollListCtrl::clearHighlightedItems()
 
 void LLScrollListCtrl::mouseOverHighlightNthItem(S32 target_index)
 {
-    if (mHighlightedItem != target_index)
-    {
-        if (mHighlightedItem >= 0 && mHighlightedItem < mItemList.size())
-        {
-            mItemList[mHighlightedItem]->setHoverCell(-1);
-        }
-        mHighlightedItem = target_index;
-    }
+    mHighlightedItem = target_index;
 }
 
 S32 LLScrollListCtrl::selectMultiple( uuid_vec_t ids )
@@ -1055,8 +1008,7 @@ S32 LLScrollListCtrl::selectMultiple( uuid_vec_t ids )
         {
             if (item->getEnabled() && (item->getUUID() == (*iditr)))
             {
-                // TODO: support multiple selection for cells
-                selectItem(item, -1, false);
+                selectItem(item, false);
                 ++count;
                 break;
             }
@@ -1126,7 +1078,7 @@ void LLScrollListCtrl::selectPrevItem( bool extend_selection)
             {
                 if (prev_item)
                 {
-                    selectItem(prev_item, cur_item->getSelectedCell(), !extend_selection);
+                    selectItem(prev_item, !extend_selection);
                 }
                 else
                 {
@@ -1168,7 +1120,7 @@ void LLScrollListCtrl::selectNextItem( bool extend_selection)
             {
                 if (next_item)
                 {
-                    selectItem(next_item, cur_item->getSelectedCell(), !extend_selection);
+                    selectItem(next_item, !extend_selection);
                 }
                 else
                 {
@@ -1240,7 +1192,7 @@ bool LLScrollListCtrl::selectItemByLabel(const std::string& label, bool case_sen
     bool found = NULL != item;
     if (found)
     {
-        selectItem(item, -1);
+        selectItem(item);
     }
 
     if (mCommitOnSelectionChange)
@@ -1328,7 +1280,7 @@ bool LLScrollListCtrl::selectItemByPrefix(const LLWString& target, bool case_sen
             bool select = cellp ? item->getEnabled() && ('\0' == cellp->getValue().asString()[0]) : false;
             if (select)
             {
-                selectItem(item, -1);
+                selectItem(item);
                 found = true;
                 break;
             }
@@ -1368,7 +1320,7 @@ bool LLScrollListCtrl::selectItemByPrefix(const LLWString& target, bool case_sen
                 // find offset of matching text (might have leading whitespace)
                 auto offset = item_label.find(target_trimmed);
                 cellp->highlightText(static_cast<S32>(offset), static_cast<S32>(target_trimmed.size()));
-                selectItem(item, -1);
+                selectItem(item);
                 found = true;
                 break;
             }
@@ -1436,7 +1388,7 @@ U32 LLScrollListCtrl::searchItems(const LLWString& substring, bool case_sensitiv
             {
                 // find offset of matching text
                 cellp->highlightText(static_cast<S32>(found_iter), static_cast<S32>(substring_trimmed.size()));
-                selectItem(item, -1, false);
+                selectItem(item, false);
 
                 found++;
 
@@ -1534,7 +1486,7 @@ bool LLScrollListCtrl::setSelectedByValue(const LLSD& value, bool selected)
             {
                 if (selected)
                 {
-                    selectItem(item, -1);
+                    selectItem(item);
                 }
                 else
                 {
@@ -1849,7 +1801,7 @@ bool LLScrollListCtrl::selectItemAt(S32 x, S32 y, MASK mask)
             {
                 if (mLastSelected == NULL)
                 {
-                    selectItem(hit_item, getColumnIndexFromOffset(x));
+                    selectItem(hit_item);
                 }
                 else
                 {
@@ -1873,7 +1825,7 @@ bool LLScrollListCtrl::selectItemAt(S32 x, S32 y, MASK mask)
                         LLScrollListItem *item = *itor;
                         if (item == hit_item || item == lastSelected)
                         {
-                            selectItem(item, getColumnIndexFromOffset(x), false);
+                            selectItem(item, false);
                             selecting = !selecting;
                             if (hit_item == lastSelected)
                             {
@@ -1883,7 +1835,7 @@ bool LLScrollListCtrl::selectItemAt(S32 x, S32 y, MASK mask)
                         }
                         if (selecting)
                         {
-                            selectItem(item, getColumnIndexFromOffset(x), false);
+                            selectItem(item, false);
                         }
                     }
                 }
@@ -1898,7 +1850,7 @@ bool LLScrollListCtrl::selectItemAt(S32 x, S32 y, MASK mask)
                 {
                     if(!(mMaxSelectable > 0 && getAllSelected().size() >= mMaxSelectable))
                     {
-                        selectItem(hit_item, getColumnIndexFromOffset(x), false);
+                        selectItem(hit_item, false);
                     }
                     else
                     {
@@ -1912,12 +1864,12 @@ bool LLScrollListCtrl::selectItemAt(S32 x, S32 y, MASK mask)
             else
             {
                 deselectAllItems(true);
-                selectItem(hit_item, getColumnIndexFromOffset(x));
+                selectItem(hit_item);
             }
         }
         else
         {
-            selectItem(hit_item, getColumnIndexFromOffset(x));
+            selectItem(hit_item);
         }
 
         selection_changed = mSelectionChanged;
@@ -2177,7 +2129,7 @@ bool LLScrollListCtrl::handleClick(S32 x, S32 y, MASK mask)
                     }
                 }
             }
-            //FIXME: find a better way to signal cell changes
+            // S24 WONTFIX (by design) : onCommit tells the list owner that cell values changed.
             onCommit();
         }
         // eat click (e.g. do not trigger double click callback)
@@ -2304,27 +2256,6 @@ bool LLScrollListCtrl::handleHover(S32 x,S32 y,MASK mask)
         if (item)
         {
             mouseOverHighlightNthItem(getItemIndex(item));
-            switch (mSelectionType)
-            {
-            case CELL:
-                item->setHoverCell(getColumnIndexFromOffset(x));
-                break;
-            case HEADER:
-                {
-                    S32 cell = getColumnIndexFromOffset(x);
-                    if (cell > 0)
-                    {
-                        item->setHoverCell(cell);
-                    }
-                    else
-                    {
-                        item->setHoverCell(-1);
-                    }
-                    break;
-                }
-            case ROW:
-                break;
-            }
         }
         else
         {
@@ -2373,55 +2304,11 @@ bool LLScrollListCtrl::handleKeyHere(KEY key,MASK mask )
                 }
                 break;
             case KEY_LEFT:
-                if (mAllowKeyboardMovement || hasFocus())
-                {
-                    // TODO: support multi-select
-                    LLScrollListItem *item = getFirstSelected();
-                    if (item)
-                    {
-                        S32 cell = item->getSelectedCell();
-                        switch (mSelectionType)
-                        {
-                        case CELL:
-                            if (cell < mColumns.size()) cell++;
-                            break;
-                        case HEADER:
-                            if (cell == -1) cell = 1;
-                            else if (cell > 1 && cell < mColumns.size()) cell++; // skip header
-                            break;
-                        case ROW:
-                            cell = -1;
-                            break;
-                        }
-                        item->setSelectedCell(cell);
-                        handled = true;
-                    }
-                }
-                break;
             case KEY_RIGHT:
-                if (mAllowKeyboardMovement || hasFocus())
+                // S24 FIX : removed the unused CELL and HEADER selection modes and their selection_type param.
+                if ((mAllowKeyboardMovement || hasFocus()) && getFirstSelected())
                 {
-                    // TODO: support multi-select
-                    LLScrollListItem *item = getFirstSelected();
-                    if (item)
-                    {
-                        S32 cell = item->getSelectedCell();
-                        switch (mSelectionType)
-                        {
-                        case CELL:
-                            if (cell >= 0) cell--;
-                            break;
-                        case HEADER:
-                            if (cell > 1) cell--;
-                            else if (cell == 1) cell = -1; // skip header
-                            break;
-                        case ROW:
-                            cell = -1;
-                            break;
-                        }
-                        item->setSelectedCell(cell);
-                        handled = true;
-                    }
+                    handled = true;
                 }
                 break;
             case KEY_PAGE_UP:
@@ -2521,7 +2408,7 @@ bool LLScrollListCtrl::handleKeyHere(KEY key,MASK mask )
                 break;
             }
         }
-        // TODO: multiple: shift-up, shift-down, shift-home, shift-end, select all
+        // S24 WONTFIX (no benefit) : shift-click selects a range; shift with the keyboard is not supported.
     }
 
     return handled;
@@ -2592,7 +2479,7 @@ bool LLScrollListCtrl::handleUnicodeCharHere(llwchar uni_char)
                 LLWString item_label = utf8str_to_wstring(cellp->getValue().asString());
                 if (item->getEnabled() && LLStringOps::toLower(item_label[0]) == uni_char)
                 {
-                    selectItem(item, -1);
+                    selectItem(item);
                     mNeedsScroll = true;
                     cellp->highlightText(0, 1);
                     mSearchTimer.reset();
@@ -2644,25 +2531,11 @@ bool LLScrollListCtrl::isRepeatedChars(const LLWString& string) const
     return true;
 }
 
-void LLScrollListCtrl::selectItem(LLScrollListItem* itemp, S32 cell, bool select_single_item)
+void LLScrollListCtrl::selectItem(LLScrollListItem* itemp, bool select_single_item)
 {
     if (!itemp) return;
 
-    // S24 : compare in the same normalised form the selected cell is stored in (ROW mode stores -1)
-    S32 norm_cell = cell;
-    switch (mSelectionType)
-    {
-    case HEADER:
-        norm_cell = cell <= 0 ? -1 : cell;
-        break;
-    case ROW:
-        norm_cell = -1;
-        break;
-    default:
-        break;
-    }
-
-    if (!itemp->getSelected() || itemp->getSelectedCell() != norm_cell)
+    if (!itemp->getSelected())
     {
         if (mLastSelected)
         {
@@ -2677,18 +2550,6 @@ void LLScrollListCtrl::selectItem(LLScrollListItem* itemp, S32 cell, bool select
             deselectAllItems(true);
         }
         itemp->setSelected(true);
-        switch (mSelectionType)
-        {
-        case CELL:
-            itemp->setSelectedCell(cell);
-            break;
-        case HEADER:
-            itemp->setSelectedCell(cell <= 0 ? -1 : cell);
-            break;
-        case ROW:
-            itemp->setSelectedCell(-1);
-            break;
-        }
         mLastSelected = itemp;
         mSelectionChanged = true;
     }
@@ -2942,7 +2803,7 @@ void LLScrollListCtrl::selectAll()
     {
         if (itemp->getEnabled())
         {
-            selectItem(itemp, -1, false);
+            selectItem(itemp, false);
         }
     }
 

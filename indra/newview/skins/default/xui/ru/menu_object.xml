@@ -30,4 +30,5 @@
 	<menu_item_call label="Блокировать владельца участка" name="Mute Particle" />
 	<menu_item_call label="Вывод XML" name="Dump XML" />
 	<menu_item_call label="Возврат скелета в исходное положение" name="Reset Skeleton" />
-<menu_item_call name="EditGLTFMaterial" label="Изменить PBR-материал" /><menu_item_call name="Take combined" label="Взять как один предмет" /><menu_item_call name="Take Copy combined" label="Взять копию как один предмет" /><menu_item_call name="Take Separate" label="Взять как отдельные предметы" /><menu_item_call name="Take Copy Separate" label="Взять копии как отдельные предметы" /></context_menu>
+<menu_item_call name="EditGLTFMaterial" label="Изменить PBR-материал" /><menu_item_call name="Take combined" label="Взять как один предмет" /><menu_item_call name="Take Copy combined" label="Взять копию как один предмет" /><menu_item_call name="Take Separate" label="Взять как отдельные предметы" /><menu_item_call name="Take Copy Separate" label="Взять копии как отдельные предметы" />	<menu_item_call label="Сохранить как файл меша..." name="Object Save Mesh" />
+</context_menu>

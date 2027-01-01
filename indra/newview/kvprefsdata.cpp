@@ -184,6 +184,7 @@ const Choice kChoices[] =
     { KVTR_NOOP("Default"), "0" },
     { "Pure", "1" },
     { "Pure Deep", "2" },
+    { KVTR_NOOP("Musical"), "3" },
     { KVTR_NOOP("Pill"), "1" },
     { KVTR_NOOP("Key"), "2" },
     { KVTR_NOOP("Soft"), "3" },
@@ -343,7 +344,7 @@ const Item kItems[] =
     { "AudioStreamingMedia", KVTR_NOOP("Streaming media"), "", 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 0, "" },
     { "EnableVoiceChat", KVTR_NOOP("Voice chat"), "", 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 0, "" },
     { "MuteWhenMinimized", KVTR_NOOP("Mute when the window is minimized"), "", 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 0, "" },
-    { "KVUISoundTheme", KVTR_NOOP("Sound theme"), KVTR_NOOP("The sounds the interface makes: the standard Second Life ones, or one of the two S24 sets."), 3, 0, 0, 0, 139, 3, 0.0f, 0.0f, "", 0, "" },
+    { "KVUISoundTheme", KVTR_NOOP("Sound theme"), KVTR_NOOP("The sounds the interface makes: the standard Second Life ones, or one of the three S24 sets."), 3, 0, 0, 0, 139, 4, 0.0f, 0.0f, "", 0, "" },
     { "MediaSoundsEarLocation", KVTR_NOOP("Hear media and sounds from"), "", 2, 0, 0, 0, 86, 2, 0.0f, 0.0f, "", 0, "" },
     { "ParcelMediaAutoPlayEnable", KVTR_NOOP("Auto-play media"), "", 2, 0, 0, 0, 88, 3, 0.0f, 0.0f, "AudioStreamingMedia", 0, "" },
     { "MediaFirstClickInteract", KVTR_NOOP("First click on media"), KVTR_NOOP("This setting controls which media (once loaded) does not require a first click to focus before interaction can begin. This allows clicks to be passed directly to media bypassing the focus click requirement. Each option also inherits the previous ones."), 2, 0, 0, 0, 91, 8, 0.0f, 0.0f, "AudioStreamingMedia", 0, "" },
@@ -499,6 +500,10 @@ const Item kItems[] =
     { "", KVTR_NOOP("Performance"), "", 6, 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 3, "0" },
     { "", KVTR_NOOP("Rendering"), "", 6, 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 3, "1" },
     { "", KVTR_NOOP("Environment"), "", 6, 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 3, "3" },
+    { "S24MediaAllowStreams", KVTR_NOOP("Live streams (rtsp, rtmp, mms)"), KVTR_NOOP("Lets parcels and objects play live video and audio streams. Web addresses always work."), 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 0, "" },
+    { "S24MediaAllowFileServers", KVTR_NOOP("File servers (ftp, sftp, nfs)"), KVTR_NOOP("Lets parcels and objects fetch media from a file server, which sees your network address. Rarely needed."), 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 0, "" },
+    { "S24MediaAllowFiles", KVTR_NOOP("Local files and network shares"), KVTR_NOOP("Risky: opening a share on another computer can send it your Windows user name and password hash."), 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 0, "" },
+    { "S24MediaAllowOther", KVTR_NOOP("Devices and other types"), KVTR_NOOP("Risky: lets parcels and objects open anything else, including your camera, microphone and screen."), 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, "", 0, "" },
 };
 
 const Card kCards[] =
@@ -552,6 +557,7 @@ const Card kCards[] =
     { KVTR_NOOP("Looking and selecting"), 0, 1, 208, 4, "" },
     { KVTR_NOOP("Discord"), 0, 1, 212, 3, "" },
     { KVTR_NOOP("Lists and history"), 0, 1, 215, 2, "" },
+    { KVTR_NOOP("Media addresses"), 0, 1, 262, 4, "" },
     { KVTR_NOOP("Depth of field"), 4, 1, 217, 6, "" },
     { KVTR_NOOP("Anaglyph 3D"), 4, 1, 223, 9, "" },
     { KVTR_NOOP("Black and white"), 4, 1, 232, 1, "" },
@@ -584,10 +590,10 @@ const Section kSections[] =
     { KVTR_NOOP("Keys and controllers"), 39, 3 },
     { KVTR_NOOP("Interface"), 42, 1 },
     { KVTR_NOOP("Colours"), 43, 1 },
-    { KVTR_NOOP("Who sees what"), 44, 5 },
-    { KVTR_NOOP("Camera effects"), 49, 2 },
-    { KVTR_NOOP("Visual effects"), 51, 8 },
-    { KVTR_NOOP("S24 Engine"), 59, 1 },
+    { KVTR_NOOP("Who sees what"), 44, 6 },
+    { KVTR_NOOP("Camera effects"), 50, 2 },
+    { KVTR_NOOP("Visual effects"), 52, 8 },
+    { KVTR_NOOP("S24 Engine"), 60, 1 },
 };
 
 const Group kGroups[] =

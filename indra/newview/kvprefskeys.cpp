@@ -227,6 +227,7 @@ private:
     S32 mLh = 13;
     S32 mBh = 15;
     S32 mScroll = 0;
+    S32 mScrollMax = 0;
     S32 mContentH = 0;
     S32 mMouseX = -1;
     S32 mMouseY = -1;
@@ -891,7 +892,8 @@ void KVKeysView::draw()
         y -= 10;
     }
     mContentH = (y0 - y) + 10;
-    mScroll = std::clamp(mScroll, 0, std::max(0, mContentH - H));
+    mScrollMax = std::max(0, mContentH - H);
+    mScroll = std::clamp(mScroll, 0, mScrollMax);
     flushText(mText);
 
     if (mContentH > H)
@@ -1061,6 +1063,6 @@ void KVKeysView::onMouseLeave(S32 x, S32 y, MASK mask)
 
 bool KVKeysView::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
-    mScroll = std::max(0, mScroll + clicks * 54);
+    mScroll = std::clamp(mScroll + clicks * 54, 0, mScrollMax);
     return true;
 }

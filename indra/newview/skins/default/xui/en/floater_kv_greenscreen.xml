@@ -3,7 +3,7 @@
  legacy_header_height="18"
  can_minimize="true"
  can_resize="false"
- height="302"
+ height="332"
  layout="topleft"
  name="kv_greenscreen"
  help_topic="kv_greenscreen"
@@ -13,7 +13,7 @@
 
   <kv_green_screen_view
    follows="all"
-   height="280"
+   height="310"
    layout="topleft"
    left="0"
    name="green_screen_view"

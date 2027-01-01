@@ -32,4 +32,5 @@
 	<menu_item_call label="Bloquer le propriétaire des particules" name="Mute Particle" />
 	<menu_item_call label="Dump XML" name="Dump XML" />
 	<menu_item_call label="Réinitialiser le squelette" name="Reset Skeleton" />
-<menu_item_call name="EditGLTFMaterial" label="Modifier le matériau PBR" /><menu_item_call name="Take combined" label="Prendre en un objet combiné" /><menu_item_call name="Take Copy combined" label="Prendre une copie en un objet combiné" /><menu_item_call name="Take Separate" label="Prendre en objets séparés" /><menu_item_call name="Take Copy Separate" label="Prendre des copies en objets séparés" /></context_menu>
+<menu_item_call name="EditGLTFMaterial" label="Modifier le matériau PBR" /><menu_item_call name="Take combined" label="Prendre en un objet combiné" /><menu_item_call name="Take Copy combined" label="Prendre une copie en un objet combiné" /><menu_item_call name="Take Separate" label="Prendre en objets séparés" /><menu_item_call name="Take Copy Separate" label="Prendre des copies en objets séparés" />	<menu_item_call label="Enregistrer en fichier mesh..." name="Object Save Mesh" />
+</context_menu>

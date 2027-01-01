@@ -225,7 +225,7 @@ X(CUBE_SNAPSHOT, "cube_snapshot")
 // current-frame eye-space position into last frame's screen UV.
 X(LAST_PROJECTION_MATRIX, "last_projection_matrix")
 // History-buffer texture channel for the same pass (mSSAOHistory).
-X(DEFERRED_SSAO_HISTORY_MAP, "history_map")
+X(DEFERRED_SSAO_HISTORY_MAP, "historyMap")
 
 X(FXAA_TC_SCALE, "tc_scale")
 X(FXAA_RCP_SCREEN_RES, "rcp_screen_res")

@@ -201,7 +201,7 @@ void LLPluginProcessParent::requestShutdown()
 
     namestream << "LLPluginProcessParentListener" << ++count;
 
-    //*HACK!*//
+    // S24 WONTFIX (by design) : event loop hook for shutdown.
     // After requestShutdown has been called our previous owner will no longer call 
     // our idle() method.  Tie into the event loop here to do that until we are good
     // and finished.
@@ -481,7 +481,7 @@ void LLPluginProcessParent::idle(void)
 				// to keep a queue of incoming connections for ACCEPT.
 				status = apr_socket_listen(
 					mListenSocket->getSocket(),
-					10); // FIXME: Magic number for queue size
+					10); // S24 WONTFIX (no benefit) : backlog only; one plugin process connects to each listening socket.
 					
 				if(ll_apr_warn_status(status))
 				{
@@ -1082,28 +1082,8 @@ void LLPluginProcessParent::receiveMessageEarly(const LLPluginMessage &message)
 {
 	// NOTE: this function will be called from the polling thread.  It will be called with mIncomingQueueMutex _already locked_. 
 
-	bool handled = false;
-	
-	std::string message_class = message.getClass();
-	if(message_class == LLPLUGIN_MESSAGE_CLASS_INTERNAL)
-	{
-		// no internal messages need to be handled early.
-	}
-	else
-	{
-		// Call out to the owner and see if they to reply
-		// TODO: Should this only happen when blocked?
-		if(mOwner != NULL)
-		{
-			handled = mOwner->receivePluginMessageEarly(message);
-		}
-	}
-	
-	if(!handled)
-	{
-		// any message that wasn't handled early needs to be queued.
-		mIncomingQueue.push(message);
-	}
+	// S24 FIX : removed the receivePluginMessageEarly() hook, which no owner overrode; every message is queued.
+	mIncomingQueue.push(message);
 }
 
 void LLPluginProcessParent::receiveMessage(const LLPluginMessage &message)
@@ -1137,8 +1117,7 @@ void LLPluginProcessParent::receiveMessage(const LLPluginMessage &message)
 				LL_INFOS("Plugin") << "plugin version string: " << mPluginVersionString << LL_ENDL;
 
 				// Check which message classes/versions the plugin supports.
-				// TODO: check against current versions
-				// TODO: kill plugin on major mismatches?
+				// S24 WONTFIX (no benefit) : plugins are built and shipped with the viewer; their versions are only logged.
 				mMessageClassVersions = message.getValueLLSD("versions");
 				LLSD::map_iterator iter;
 				for(iter = mMessageClassVersions.beginMap(); iter != mMessageClassVersions.endMap(); iter++)

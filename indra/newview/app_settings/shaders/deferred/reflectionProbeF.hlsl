@@ -292,7 +292,7 @@ void preProbeSample(float3 pos)
 
     int start = getStartIndex(pos);
 
-    // TODO: make some sort of structure that reduces the number of distance checks
+    // S24 WONTFIX (already done) : getStartIndex() skips ahead using a per-depth bucket and the loop stops at REF_SAMPLE_COUNT.
     for (int i = start; i < refmapCount && probeInfluences < REF_SAMPLE_COUNT; ++i)
     {
         // found an influencing probe
@@ -1038,7 +1038,7 @@ void tapHeroProbe(float3 glossenv, float3 pos, float3 norm, float glossiness)
 void doProbeSample(inout float3 ambenv, inout float3 glossenv,
         float2 tc, float3 pos, float3 norm, float glossiness, bool transparent, float3 amblit)
 {
-    // TODO - don't hard code lods
+    // S24 WONTFIX (already done) : the LOD count comes from the max_probe_lod uniform.
     float reflection_lods = max_probe_lod;
 
     float3 refnormpersp = reflect(pos.xyz, norm.xyz);

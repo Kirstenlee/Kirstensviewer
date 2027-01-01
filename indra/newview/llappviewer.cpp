@@ -909,7 +909,7 @@ bool LLAppViewer::init()
 	LLUI::settings_map_t settings_map;
 	settings_map["config"] = &gSavedSettings;
 	settings_map["ignores"] = &gWarningSettings;
-	settings_map["floater"] = &gSavedSettings; // *TODO: New settings file
+	settings_map["floater"] = &gSavedSettings; // S24 WONTFIX (no benefit) : floater settings persist in settings.xml; a separate file would only need a migration.
 	settings_map["account"] = &gSavedPerAccountSettings;
 
 	LLUI::createInstance(settings_map,
@@ -983,7 +983,8 @@ bool LLAppViewer::init()
 
 	LLMIMETypes::parseMIMETypes(mime_types_name);
 
-	// Copy settings to globals. *TODO: Remove or move to appropriage class initializers
+	// Copy settings to globals.
+	// S24 WONTFIX (no benefit) : moving these into class initialisers would change nothing the user sees.
 	settings_to_globals();
 	// Setup settings listeners
 	settings_setup_listeners();
@@ -1214,7 +1215,7 @@ bool LLAppViewer::init()
 		std::bind(&LLControlGroup::getU32, std::ref(gSavedSettings), std::placeholders::_1),
 		std::bind(&LLControlGroup::declareU32, std::ref(gSavedSettings), std::placeholders::_1, std::placeholders::_2, std::placeholders::_3, LLControlVariable::PERSIST_ALWAYS));
 
-	// TODO: ensure the network is not used before the proxy is initialised.
+	// S24 WONTFIX (already done) : init() sends no request; startLLProxy() runs in STATE_FIRST, before the login screen.
 
 	// Create IO Pump to use for HTTP Requests.
 	gServicePump = new LLPumpIO(gAPRPoolp);
@@ -5271,9 +5272,6 @@ bool LLAppViewer::initCache()
 	const U32 CACHE_NUMBER_OF_REGIONS_FOR_OBJECTS = 128;
 	LLVOCache::getInstance()->initCache(LL_PATH_CACHE, CACHE_NUMBER_OF_REGIONS_FOR_OBJECTS, getObjectCacheVersion());
 
-	// Remove old, stale CEF cache folders
-	purgeCefStaleCaches();
-
 	return true;
 }
 
@@ -5300,17 +5298,7 @@ void LLAppViewer::loadKeyBindings()
 	LLUrlRegistry::instance().setKeybindingHandler(&gViewerInput);
 }
 
-// [LL] Deliberately a no-op: CEF keeps a nested profile layout, and selective cleaning wiped it.
-// Any future clean must be limited to CEF's documented profile folders.
-void LLAppViewer::purgeCefStaleCaches()
-{
-	// TODO: we really shouldn't use a hard coded name for the cache folder here...
-	const std::string browser_parent_cache = gDirUtilp->getExpandedFilename(LL_PATH_CACHE, "cef_cache");
-	if (!LLFile::isdir(browser_parent_cache))
-	{
-		return;
-	}
-}
+// S24 FIX : removed purgeCefStaleCaches(), which did nothing. Any CEF cache clean must stay within CEF's documented profile folders.
 
 // [LL] Purge texture, object, shader and other cache files.
 void LLAppViewer::purgeCache()
@@ -5319,7 +5307,6 @@ void LLAppViewer::purgeCache()
 	LLAppViewer::getTextureCache()->purgeCache(LL_PATH_CACHE);
 	LLVOCache::getInstance()->removeCache(LL_PATH_CACHE);
 	LLViewerShaderMgr::instance()->clearShaderCache();
-	purgeCefStaleCaches();
 	removeCacheFiles("*");
 	if (!mSecondInstance)
 	{
@@ -5392,7 +5379,7 @@ void LLAppViewer::forceDisconnect(const std::string& mesg)
 		return;
 	}
 
-	// *TODO: Translate the message if possible
+	// S24 NOTE : known message keys are translated here; other text (LLTrans strings, server kick reasons) is shown as given.
 	std::string big_reason = LLAgent::sTeleportErrorMessages[mesg];
 	if (big_reason.size() == 0)
 	{
@@ -6061,13 +6048,12 @@ void LLAppViewer::idleShutdown()
 		}
 	}
 
-	// ProductEngine: Try moving this code to where we shut down sTextureCache in cleanup()
-	// *TODO: ugly
+	// S24 WONTFIX (no benefit) : quitting is staged one step per call; restructuring it gains the user nothing.
 	static bool saved_teleport_history = false;
 	if (!saved_teleport_history)
 	{
 		saved_teleport_history = true;
-		LLLocationHistory::getInstance()->save(); // *TODO: find a better place for doing this
+		LLLocationHistory::getInstance()->save(); // S24 WONTFIX (no benefit) : saved here once, while the main loop still runs and before cleanup().
 		return;
 	}
 
@@ -6447,8 +6433,7 @@ void LLAppViewer::disconnectViewer()
 	saveNameCache();
 	if (LLExperienceCache::instanceExists())
 	{
-		// TODO: LLExperienceCache::cleanup() logic should be moved to
-		// cleanupSingleton().
+		// S24 WONTFIX (no benefit) : an explicit cleanup() saves the cache at a known point, alongside the name cache.
 		LLExperienceCache::instance().cleanup();
 	}
 

@@ -134,11 +134,7 @@ const U64 GP_ACCOUNTING_ACCOUNTABLE		= 0x1LL << 40;	// Pay Group Liabilities and
 const U64 GP_NOTICES_SEND				= 0x1LL << 42;	// Send Notices
 const U64 GP_NOTICES_RECEIVE			= 0x1LL << 43;	// Receive Notices and View Notice History
 
-// Proposals
-// TODO: _DEPRECATED suffix as part of vote removal - DEV-24856:
-const U64 GP_PROPOSAL_START				= 0x1LL << 44;	// Start Proposal
-// TODO: _DEPRECATED suffix as part of vote removal - DEV-24856:
-const U64 GP_PROPOSAL_VOTE				= 0x1LL << 45;	// Vote on Proposal
+// S24 FIX : bits 44 and 45 were the group proposal and voting powers; do not reuse them.
 
 // Group chat moderation related
 const U64 GP_SESSION_JOIN				= 0x1LL << 16;	//can join session

@@ -187,7 +187,8 @@ public:
     // convention. Pair with updateDynamic() below, never updateSubImage() -
     // calling the DEFAULT-usage update path against a DYNAMIC resource is a
     // D3D11 validation failure.
-    bool createDynamic(const uint8_t* data, int width, int height, int components, bool alpha_only = false, bool bgra = false, bool raw_channels = false);
+    // [S24] mipped: frames are written to a one-level upload texture, copied down and mipmapped
+    bool createDynamic(const uint8_t* data, int width, int height, int components, bool alpha_only = false, bool bgra = false, bool raw_channels = false, bool mipped = false);
 
     // Updates a createDynamic() texture via Map(D3D11_MAP_WRITE_DISCARD) -
     // the standard D3D11 pattern for a resource rewritten wholesale every
@@ -352,4 +353,5 @@ private:
     bool mGenerateMips = false;
     bool mIsCompressed = false;
     bool mIsDynamic = false;
+    ID3D11Texture2D* mUploadTexture = nullptr; // [S24] CPU-written source of a mipped dynamic texture
 };

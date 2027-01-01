@@ -40,8 +40,6 @@
 LLScrollListItem::LLScrollListItem( const Params& p )
 :   mSelected(false),
     mHighlighted(false),
-    mHoverIndex(-1),
-    mSelectedIndex(-1),
     mEnabled(p.enabled),
     mUserdata(p.userdata),
     mItemValue(p.value),
@@ -59,23 +57,11 @@ LLScrollListItem::~LLScrollListItem()
 void LLScrollListItem::setSelected(bool b)
 {
     mSelected = b;
-    mSelectedIndex = -1;
 }
 
 void LLScrollListItem::setHighlighted(bool b)
 {
     mHighlighted = b;
-    mHoverIndex = -1;
-}
-
-void LLScrollListItem::setHoverCell(S32 cell)
-{
-    mHoverIndex = cell;
-}
-
-void LLScrollListItem::setSelectedCell(S32 cell)
-{
-    mSelectedIndex = cell;
 }
 
 void LLScrollListItem::addColumn(const LLScrollListCell::Params& p)
@@ -152,7 +138,7 @@ void LLScrollListItem::draw(const LLRect& rect, const LLColor4& fg_color, const 
     LLRect bg_rect = rect;
     // S24 : a fully transparent colour draws nothing, but each rect is a flush of the batch and a draw call, and
     // an ordinary row (not selected, hovered or striped) used to submit one every frame
-    if (mSelectedIndex < 0 && getSelected())
+    if (getSelected())
     {
         // Whole item is highlighted/selected
         if (select_color.mV[VALPHA] > 0.f)
@@ -160,9 +146,9 @@ void LLScrollListItem::draw(const LLRect& rect, const LLColor4& fg_color, const 
             dx_rect_2d(bg_rect, select_color);
         }
     }
-    else if (mHoverIndex < 0)
+    else
     {
-        // Whole item is highlighted/selected
+        // Whole item is hovered
         if (hover_color.mV[VALPHA] > 0.f)
         {
             dx_rect_2d(bg_rect, hover_color);
@@ -182,31 +168,6 @@ void LLScrollListItem::draw(const LLRect& rect, const LLColor4& fg_color, const 
         LLUI::pushMatrix();
         {
             LLUI::translate((F32) cur_x, (F32) rect.mBottom);
-
-            if (mSelectedIndex == cur_col)
-            {
-                // select specific cell
-                LLRect highlight_rect(0,
-                    cell->getHeight(),
-                    cell->getWidth(),
-                    0);
-                if (select_color.mV[VALPHA] > 0.f)
-                {
-                    dx_rect_2d(highlight_rect, select_color);
-                }
-            }
-            else if (mHoverIndex == cur_col)
-            {
-                // highlight specific cell
-                LLRect highlight_rect(0,
-                    cell->getHeight(),
-                    cell->getWidth() ,
-                    0);
-                if (hover_color.mV[VALPHA] > 0.f)
-                {
-                    dx_rect_2d(highlight_rect, hover_color);
-                }
-            }
 
             cell->draw( fg_color, highlight_color );
         }

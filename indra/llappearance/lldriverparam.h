@@ -67,12 +67,9 @@ public:
 
     /*virtual*/ bool parseXml(LLXmlTreeNode* node);
 
-    /*virtual*/ void toStream(std::ostream &out);
-
 protected:
     typedef std::deque<LLDrivenEntryInfo> entry_info_list_t;
     entry_info_list_t mDrivenInfoList;
-    LLDriverParam* mDriverParam; // backpointer
 };
 
 //-----------------------------------------------------------------------------

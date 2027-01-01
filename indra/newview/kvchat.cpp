@@ -423,7 +423,8 @@ void KVChatRail::draw()
 
     const S32 list_top = height - (slim ? 30 : 56);
     const S32 list_bottom = slim ? 84 : 32;
-    mScroll = std::clamp(mScroll, 0, std::max(0, mContent - (list_top - list_bottom)));
+    mScrollMax = std::max(0, mContent - (list_top - list_bottom));
+    mScroll = std::clamp(mScroll, 0, mScrollMax);
     const LLUUID selected = im->getSelectedSession();
     // names, and who said what, stay out of the list while names are hidden
     const bool names_hidden = gKRlv.isRestricted("shownames");
@@ -701,7 +702,8 @@ bool KVChatRail::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
     LLFloaterIMContainer* im = container();
     S32& scroll = im && im->kvLogShown() ? mLogScroll : mScroll;
-    scroll = std::max(0, scroll + clicks * ROW_H);
+    const S32 limit = &scroll == &mLogScroll ? mLogScrollMax : mScrollMax;
+    scroll = std::clamp(scroll + clicks * ROW_H, 0, limit);
     return true;
 }
 
@@ -1028,7 +1030,8 @@ void KVChatRail::drawLog(LLFloaterIMContainer* im, S32 width, S32 height, bool s
 
     const S32 list_top = height - (slim ? 30 : 56);
     const S32 list_bottom = slim ? 32 : 56;
-    mLogScroll = std::clamp(mLogScroll, 0, std::max(0, mLogContent - (list_top - list_bottom)));
+    mLogScrollMax = std::max(0, mLogContent - (list_top - list_bottom));
+    mLogScroll = std::clamp(mLogScroll, 0, mLogScrollMax);
     S32 y = list_top + mLogScroll;
     {
         LLLocalClipRect clip(LLRect(0, list_top, width - 1, list_bottom));

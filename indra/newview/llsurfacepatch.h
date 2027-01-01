@@ -104,16 +104,14 @@ public:
     LLVector2 getTexCoords(const U32 x, const U32 y) const;
 
     // Per-vertex normals
-    // *TODO: PBR=true is a test implementation solely for proof-of-concept.
-    // Final implementation would likely be very different and may not even use
-    // this function. If we decide to keep calcNormalFlat, remove index as it
-    // is a debug parameter for testing.
+    // S24 FIX : normals for the opt-in PBR terrain path (RenderTerrainPBRNormalsEnabled, experimental, off by default);
+    // removed the unused debug triangle index from calcNormalFlat.
     template<bool PBR>
     void calcNormal(const U32 x, const U32 y, const U32 stride);
     const LLVector3 &getNormal(const U32 x, const U32 y) const;
 
     // Per-triangle normals for flat edges
-    void calcNormalFlat(LLVector3& normal_out, const U32 x, const U32 y, const U32 index /* 0 or 1 */);
+    void calcNormalFlat(LLVector3& normal_out, const U32 x, const U32 y);
 
     void eval(const U32 x, const U32 y,
                 LLVector3 *vertex, LLVector3 *normal, LLVector2* tex0, LLVector2 *tex1) const;

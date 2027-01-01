@@ -45,8 +45,6 @@ public:
 
     /*virtual*/ bool parseXml(LLXmlTreeNode* node);
 
-    /*virtual*/ void toStream(std::ostream &out);
-
 protected:
     S32         mWearableType;
     bool        mCrossWearable;

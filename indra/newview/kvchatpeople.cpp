@@ -365,7 +365,8 @@ void KVChatPeople::drawList(LLFloaterIMContainer* im, LLFloaterIMSessionTab* flo
     const S32 foot = (voice_moderator || may_ban) ? 92 : 0;
 
     const S32 list_top = height - HEAD_H - 2;
-    mScroll = std::clamp(mScroll, 0, std::max(0, mContent - (list_top - foot)));
+    mScrollMax = std::max(0, mContent - (list_top - foot));
+    mScroll = std::clamp(mScroll, 0, mScrollMax);
     S32 y = list_top + mScroll;
     flushText(text);
     {
@@ -565,6 +566,6 @@ bool KVChatPeople::handleRightMouseDown(S32 x, S32 y, MASK mask)
 
 bool KVChatPeople::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
-    mScroll = std::max(0, mScroll + clicks * ROW_H);
+    mScroll = std::clamp(mScroll + clicks * ROW_H, 0, mScrollMax);
     return true;
 }

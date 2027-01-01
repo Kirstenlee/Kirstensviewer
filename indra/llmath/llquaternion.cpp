@@ -437,7 +437,7 @@ LLMatrix4	LLQuaternion::getMatrix4(void) const
     mat.mMatrix[2][1]  =	   2.f * ( yz - xw );
     mat.mMatrix[2][2]  = 1.f - 2.f * ( xx + yy );
 
-	// TODO -- should we set the translation portion to zero?
+	// S24 WONTFIX (already done) : mat is constructed as identity, so the translation is already zero.
 
 	return mat;
 }
@@ -604,18 +604,7 @@ F32 dot(const LLQuaternion &a, const LLQuaternion &b)
 		   a.mQ[VW] * b.mQ[VW]; 
 }
 
-// DEMO HACK: This lerp is probably inocrrect now due intermediate normalization
-// it should look more like the lerp below
-#if 0
-// linear interpolation
-LLQuaternion lerp(F32 t, const LLQuaternion &p, const LLQuaternion &q)
-{
-	LLQuaternion r;
-	r = t * (q - p) + p;
-	r.normalize();
-	return r;
-}
-#endif
+// S24 FIX : removed a disabled duplicate of lerp(t, p, q); the live version is below.
 
 // lerp from identity to q
 LLQuaternion lerp(F32 t, const LLQuaternion &q)

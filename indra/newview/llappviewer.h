@@ -221,7 +221,6 @@ public:
     // are not; see the definition for its users.
     void initDXPool();
 	void purgeUserDataOnExit() { mPurgeUserDataOnExit = true; }
-    void purgeCefStaleCaches();  // Remove old, stale CEF cache folders
 	void purgeCache(); // Clear the local cache. 
 	void purgeCacheImmediate(); //clear local cache immediately.
 	S32  updateTextureThreads(F32 max_time);

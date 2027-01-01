@@ -299,6 +299,7 @@ private:
     std::string mDeviceGuid;
     bool mFoldOpen[3] = { false, false, false };    // device tuning, device mapping, data for scripts
     S32 mScroll = 0;
+    S32 mScrollMax = 0;
     S32 mContentH = 0;
     S32 mMouseX = -1;
     S32 mMouseY = -1;
@@ -1207,7 +1208,8 @@ void KVPadView::draw()
     }
     y -= drawDevice(x, y, w);
     mContentH = (y0 - y) + 10;
-    mScroll = std::clamp(mScroll, 0, std::max(0, mContentH - H));
+    mScrollMax = std::max(0, mContentH - H);
+    mScroll = std::clamp(mScroll, 0, mScrollMax);
     flushText(mText);
 
     if ((F64)LLTimer::getElapsedSeconds() < mToastUntil)
@@ -1466,6 +1468,6 @@ void KVPadView::onMouseLeave(S32 x, S32 y, MASK mask)
 bool KVPadView::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
     if (mPopOpen) { return true; }
-    mScroll = std::max(0, mScroll + clicks * 54);
+    mScroll = std::clamp(mScroll + clicks * 54, 0, mScrollMax);
     return true;
 }

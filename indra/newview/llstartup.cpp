@@ -40,10 +40,6 @@
 # include "llaudioengine_fmodstudio.h"
 #endif
 
-#ifdef LL_OPENAL
-#include "llaudioengine_openal.h"
-#endif
-
 #include "llavatarnamecache.h"
 #include "llexperiencecache.h"
 #include "lllandmark.h"
@@ -447,9 +443,8 @@ bool idle_startup()
 	// last location by default
 	static S32  agent_location_id = START_LOCATION_ID_LAST;
 
-	// HACK: These are things from the main loop that usually aren't done
-	// until initialization is complete, but need to be done here for things
-	// to work.
+	// Run the main loop work that normally waits for initialisation to finish.
+	// S24 WONTFIX (by design) : login needs idle callbacks, UI and mortician updates.
 	gIdleCallbacks.callFunctions();
 	gViewerWindow->updateUI();
 
@@ -702,10 +697,6 @@ bool idle_startup()
 
 			gAudiop = (LLAudioEngine*) new LLAudioEngine_FMODSTUDIO(gSavedSettings.getBOOL("FMODExProfilerEnable"));
 
-#endif
-
-#ifdef LL_OPENAL
-			gAudiop = (LLAudioEngine*) new LLAudioEngine_OpenAL();
 #endif
 
 			if (gAudiop)
@@ -1146,8 +1137,7 @@ bool idle_startup()
 
 			if (!localized_by_id && !message_response.empty())
 			{
-				// *HACK: "no_inventory_host" sent as the message itself.
-				// Remove this clause when server is sending message_id as well.
+				// S24 WONTFIX (server side) : "no_inventory_host" arrives as the message itself, with no message_id.
 				message = LLAgent::sTeleportErrorMessages[message_response];
 			}
 

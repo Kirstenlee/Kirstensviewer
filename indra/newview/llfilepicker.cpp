@@ -518,11 +518,11 @@ bool LLFilePicker::getSaveFile(ESaveFilter filter, const std::string& filename, 
 	case FFSAVE_COLLADA:
 		if (filename.empty())
 		{
-			wcsncpy(mFilesW, L"untitled.collada", FILENAME_BUFFER_SIZE);    /*Flawfinder: ignore*/
+			wcsncpy(mFilesW, L"untitled.dae", FILENAME_BUFFER_SIZE);    /*Flawfinder: ignore*/
 		}
-		mOFN.lpstrDefExt = L"collada";
+		mOFN.lpstrDefExt = L"dae";
 		mOFN.lpstrFilter =
-			L"COLLADA File (*.collada)\0*.collada\0" \
+			L"COLLADA File (*.dae)\0*.dae\0" \
 			L"\0";
 		break;
 	case FFSAVE_RAW:

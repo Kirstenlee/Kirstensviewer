@@ -133,6 +133,7 @@ struct KVWorldMapView::Impl
     bool fxOpen = false;
     S32 tab = 0;
     S32 resScroll = 0;
+    S32 resScrollMax = 0;
     bool dragZoom = false;
     bool wired = false;
     LLRect zoomTrack;
@@ -485,7 +486,8 @@ void KVWorldMapView::Impl::drawFind(const LLRect& cardRect)
         gDX.getTexUnit(0)->unbind(DXTexUnit::TT_TEXTURE);
         dx_rect_2d(box, LLColor4(0.f, 0.f, 0.f, 0.25f), true);
         dx_rect_2d(box, kvpalette::veil(0.10f), false);
-        resScroll = std::clamp(resScroll, 0, std::max(0, count - rows));
+        resScrollMax = std::max(0, count - rows);
+        resScroll = std::clamp(resScroll, 0, resScrollMax);
         const S32 sel = results ? results->getFirstSelectedIndex() : -1;
         if (count == 0)
         {
@@ -885,7 +887,7 @@ bool KVWorldMapView::handleScrollWheel(S32 x, S32 y, S32 clicks)
     {
         if (h.kind == H_RESULT && h.rect.pointInRect(x, y))
         {
-            m.resScroll = std::max(0, m.resScroll + clicks);
+            m.resScroll = std::clamp(m.resScroll + clicks, 0, m.resScrollMax);
             return true;
         }
     }

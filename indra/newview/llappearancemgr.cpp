@@ -79,8 +79,8 @@ namespace
     const F32   BAKE_RETRY_TIMEOUT = 2.0F;
 }
 
-// *TODO$: LLInventoryCallback should be deprecated to conform to the new boost::bind/coroutine model.
-// temp code in transition
+// S24 WONTFIX (no benefit) : LLInventoryCallback is still widely used; this adapts it to a boost::bind
+// completion, and replacing the class is only a restructure.
 void doAppearanceCb(LLPointer<LLInventoryCallback> cb, LLUUID id)
 {
     if (cb.notNull())
@@ -93,9 +93,8 @@ std::string self_av_string()
     return isAgentAvatarValid() ? gAgentAvatarp->avString() : "";
 }
 
-// RAII thingy to guarantee that a variable gets reset when the Setter
-// goes out of scope.  More general utility would be handy - TODO:
-// check boost.
+// RAII thingy to guarantee that a variable gets reset when the Setter goes out of scope.
+// S24 NOTE : kept as a small local class; it is only used in this file.
 class BoolSetter
 {
 public:
@@ -574,7 +573,7 @@ void edit_wearable_and_customize_avatar(LLUUID item_id)
     // Start editing the item if previously requested.
     gAgentWearables.editWearableIfRequested(item_id);
 
-    // TODO: camera mode may not be changed if a debug setting is tweaked
+    // S24 WONTFIX (no benefit) : with AppearanceCameraMovement off the camera may not enter customise mode, so the tab is not reset.
     if( gAgentCamera.cameraCustomizeAvatar() )
     {
         // If we're in appearance editing mode, the current tab may need to be refreshed
@@ -1581,7 +1580,7 @@ void LLAppearanceMgr::wearItemsOnAvatar(const uuid_vec_t& item_ids_to_wear,
 
             case LLAssetType::AT_BODYPART:
             {
-                // TODO: investigate wearables may not be loaded at this point EXT-8231
+                // S24 WONTFIX (not applicable) : body parts are replaced through COF inventory links, which do not need wearables to be loaded.
 
                 // Remove the existing wearables of the same type.
                 // Remove existing body parts anyway because we must not be able to wear e.g. two skins.
@@ -2056,7 +2055,7 @@ bool LLAppearanceMgr::getCanReplaceCOF(const LLUUID& outfit_cat_id)
 // Moved from LLWearableList::ContextMenu for wider utility.
 bool LLAppearanceMgr::canAddWearables(const uuid_vec_t& item_ids, bool warn_on_type_mismatch) const
 {
-    // TODO: investigate wearables may not be loaded at this point EXT-8231
+    // S24 WONTFIX (no benefit) : before wearables load the layer count only reads low, so at worst an add menu entry is briefly enabled.
 
     U32 n_objects = 0;
     U32 n_clothes = 0;
@@ -2691,7 +2690,11 @@ void LLAppearanceMgr::updateAppearanceFromCOF(bool enforce_item_restrictions,
     dumpItemArray(obj_items,"asset_dump: obj_item");
 
     LLViewerInventoryCategory *cof = gInventory.getCategory(current_outfit_id);
-    if (!gInventory.isCategoryComplete(current_outfit_id))
+    if (!cof)
+    {
+        LL_WARNS() << "COF not found" << LL_ENDL;
+    }
+    else if (!gInventory.isCategoryComplete(current_outfit_id))
     {
         LL_WARNS() << "COF info is not complete. Version " << cof->getVersion()
                 << " descendent_count " << cof->getDescendentCount()
@@ -3075,7 +3078,7 @@ void LLAppearanceMgr::wearInventoryCategoryOnAvatar( LLInventoryCategory* catego
     LLAppearanceMgr::changeOutfit(true, category->getUUID(), append);
 }
 
-// FIXME do we really want to search entire inventory for matching name?
+// S24 WONTFIX (no benefit) : only the Test Male and Test Female menu items call this, so a whole inventory search is acceptable.
 void LLAppearanceMgr::wearOutfitByName(const std::string& name)
 {
     LL_INFOS("Avatar") << self_av_string() << "Wearing category " << name << LL_ENDL;
@@ -3483,7 +3486,7 @@ void LLAppearanceMgr::updateIsDirty()
     LL_DEBUGS("Avatar") << "clean" << LL_ENDL;
 }
 
-// *HACK: Must match name in Library or agent inventory
+// S24 WONTFIX (by design) : these names must match the gesture folders in the Library or agent inventory.
 const std::string ROOT_GESTURES_FOLDER = "Gestures";
 const std::string COMMON_GESTURES_FOLDER = "Common Gestures";
 const std::string MALE_GESTURES_FOLDER = "Male Gestures";
@@ -3566,7 +3569,6 @@ void LLAppearanceMgr::copyLibraryGestures()
 void LLAppearanceMgr::onFirstFullyVisible()
 {
     gAgentAvatarp->outputRezTiming("Avatar fully loaded");
-    gAgentAvatarp->reportAvatarRezTime();
     gAgentAvatarp->debugAvatarVisible();
 
     // If this is the first time we've ever logged in,
@@ -4380,7 +4382,7 @@ bool LLAppearanceMgr::moveWearable(LLViewerInventoryItem* item, bool closer_to_b
 
     setOutfitDirty(true);
 
-    //*TODO do we need to notify observers here in such a way?
+    // S24 WONTFIX (by design) : updateItem() only records the changes; this call sends them to the observers.
     gInventory.notifyObservers();
 
     return result;
@@ -4958,7 +4960,7 @@ public:
             // Assume this is coming from the predefined avatars web floater
             LLUIUsage::instance().logCommand("Avatar.WearPredefinedAppearance");
 
-            // *TODO: This may not be necessary if initial outfit is chosen already -- josh
+            // S24 WONTFIX (by design) : marking the outfit as chosen stops login from loading a default; setting it twice is harmless.
             gAgent.setOutfitChosen(true);
         }
 

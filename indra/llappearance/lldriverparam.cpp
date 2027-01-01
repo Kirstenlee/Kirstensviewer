@@ -36,8 +36,7 @@
 // LLDriverParamInfo
 //-----------------------------------------------------------------------------
 
-LLDriverParamInfo::LLDriverParamInfo() :
-    mDriverParam(nullptr)
+LLDriverParamInfo::LLDriverParamInfo()
 {
 }
 
@@ -96,63 +95,7 @@ bool LLDriverParamInfo::parseXml(LLXmlTreeNode* node)
     return true;
 }
 
-//virtual
-void LLDriverParamInfo::toStream(std::ostream &out)
-{
-    LLViewerVisualParamInfo::toStream(out);
-    out << "driver" << "\t";
-    out << mDrivenInfoList.size() << "\t";
-    for (LLDrivenEntryInfo& driven : mDrivenInfoList)
-    {
-        out << driven.mDrivenID << "\t";
-    }
-
-    out << std::endl;
-
-    // FIXME - this mDriverParam backlink makes no sense, because the
-    // LLDriverParamInfos are static objects - there's only one copy
-    // for each param type, so the backlink will just reference the
-    // corresponding param in the most recently created
-    // avatar. Apparently these toStream() methods are not currently
-    // used anywhere, so it's not an urgent problem.
-    LL_WARNS_ONCE() << "Invalid usage of mDriverParam." << LL_ENDL;
-
-    if(mDriverParam && mDriverParam->getAvatarAppearance()->isSelf() &&
-        mDriverParam->getAvatarAppearance()->isValid())
-    {
-        for (LLDrivenEntryInfo& driven : mDrivenInfoList)
-        {
-            LLViewerVisualParam *param =
-                (LLViewerVisualParam*)mDriverParam->getAvatarAppearance()->getVisualParam(driven.mDrivenID);
-            if (param)
-            {
-                param->getInfo()->toStream(out);
-                if (param->getWearableType() != mWearableType)
-                {
-                    if(param->getCrossWearable())
-                    {
-                        out << "cross-wearable" << "\t";
-                    }
-                    else
-                    {
-                        out << "ERROR!" << "\t";
-                    }
-                }
-                else
-                {
-                    out << "valid" << "\t";
-                }
-            }
-            else
-            {
-                LL_WARNS() << "could not get parameter " << driven.mDrivenID << " from avatar "
-                        << mDriverParam->getAvatarAppearance()
-                        << " for driver parameter " << getID() << LL_ENDL;
-            }
-            out << std::endl;
-        }
-    }
-}
+// S24 FIX : removed the unused toStream() parameter dumpers and the mDriverParam backlink they needed.
 
 //-----------------------------------------------------------------------------
 // LLDriverParam
@@ -194,7 +137,6 @@ bool LLDriverParam::setInfo(LLDriverParamInfo *info)
         return false;
     mInfo = info;
     mID = info->mID;
-    info->mDriverParam = this;
 
     setWeight(getDefaultWeight());
 

@@ -48,7 +48,6 @@
 #include "llstring.h"
 #include "llkeyboard.h"
 #include "llkeywords.h"
-#include "llundo.h"
 #include "llviewborder.h"
 #include "llcontrol.h"
 #include "llwindow.h"
@@ -280,7 +279,7 @@ LLTextEditor::LLTextEditor(const LLTextEditor::Params& p) :
 {
     mSourceID.generate();
 
-    //FIXME: use image?
+    // S24 WONTFIX (no benefit) : a 1px LLViewBorder draws the edge; an image would look no different.
     LLViewBorder::Params params;
     params.name = "text ed border";
     params.rect = getLocalRect();
@@ -298,7 +297,7 @@ void LLTextEditor::initFromParams( const LLTextEditor::Params& p)
 {
     LLTextBase::initFromParams(p);
 
-    // HACK:  text editors always need to be enabled so that we can scroll
+    // S24 WONTFIX (by design) : text editors stay enabled so they can scroll; setEnabled() maps to read-only instead.
     LLView::setEnabled(true);
 
     if (p.commit_on_focus_lost.isProvided())
@@ -2045,7 +2044,7 @@ bool LLTextEditor::handleUnicodeCharHere(llwchar uni_char)
             unindentLineBeforeCloseBrace();
         }
 
-        // TODO: KLW Add auto show of tool tip on (
+        // S24 WONTFIX (no benefit) : keyword help already appears on hover; a popup on '(' would cover the code being typed.
         addChar( uni_char );
 
         // Keys that add characters temporarily hide the cursor

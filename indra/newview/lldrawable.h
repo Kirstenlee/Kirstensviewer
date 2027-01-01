@@ -161,8 +161,6 @@ public:
 
     void updateFaceSize(S32 idx);
 
-    void updateSpecialHoverCursor(bool enabled);
-
     virtual void shiftPos(const LLVector4a &shift_vector);
 
     S32 getGeneration() const                   { return mGeneration; }

@@ -528,7 +528,7 @@ bool LLComboBox::setCurrentByIndex(S32 index)
     {
         if (item->getEnabled())
         {
-            mList->selectItem(item, -1, true);
+            mList->selectItem(item, true);
             LLSD::String label = getSelectedItemLabel();
             if (mTextEntry)
             {
@@ -674,7 +674,8 @@ void LLComboBox::showList()
     // Make sure we don't go off top of screen.
     LLCoordWindow window_size;
     getWindow()->getSize(&window_size);
-    //HACK: shouldn't have to know about scale here
+    // S24 WONTFIX (invalid) : the window size is in screen pixels, so it must be divided by the UI scale
+    // to get UI units. The scroll list ignores the width argument.
     mList->fitContents( 192, llfloor((F32)window_size.mY / LLUI::getScaleFactor().mV[VY]) - 50 );
 
     // Make sure that we can see the whole list

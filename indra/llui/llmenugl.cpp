@@ -87,8 +87,6 @@ const U32 RIGHT_PLAIN_PIXELS = RIGHT_PAD_PIXELS + RIGHT_WIDTH_PIXELS;
 
 const U32 PLAIN_PAD_PIXELS = LEFT_PAD_PIXELS + LEFT_WIDTH_PIXELS + RIGHT_PAD_PIXELS + RIGHT_WIDTH_PIXELS;
 
-const U32 BRIEF_PAD_PIXELS = 2;
-
 const U32 SEPARATOR_HEIGHT_PIXELS = 8;
 const S32 TEAROFF_SEPARATOR_HEIGHT_PIXELS = 10;
 const S32 MENU_ITEM_PADDING = 4;
@@ -155,7 +153,6 @@ LLMenuItemGL::LLMenuItemGL(const LLMenuItemGL::Params& p)
     mAllowKeyRepeat(p.allow_key_repeat),
     mHighlight( false ),
     mGotHover( false ),
-    mBriefItem( false ),
     mDrawTextDisabled( false ),
     mFont(p.font),
     mAcceleratorKey(KEY_NONE),
@@ -334,18 +331,6 @@ U32 LLMenuItemGL::getNominalHeight( void ) const
     return mFont->getLineHeight() + MENU_ITEM_PADDING;
 }
 
-//virtual
-void LLMenuItemGL::setBriefItem(bool brief)
-{
-    mBriefItem = brief;
-}
-
-//virtual
-bool LLMenuItemGL::isBriefItem() const
-{
-    return mBriefItem;
-}
-
 // Get the parent menu for this item
 LLMenuGL* LLMenuItemGL::getMenu() const
 {
@@ -358,16 +343,7 @@ LLMenuGL* LLMenuItemGL::getMenu() const
 // for horizontal arrangement.
 U32 LLMenuItemGL::getNominalWidth( void ) const
 {
-    U32 width;
-
-    if (mBriefItem)
-    {
-        width = BRIEF_PAD_PIXELS;
-    }
-    else
-    {
-        width = PLAIN_PAD_PIXELS;
-    }
+    U32 width = PLAIN_PAD_PIXELS;
 
     if( KEY_NONE != mAcceleratorKey )
     {
@@ -501,9 +477,9 @@ void LLMenuItemGL::draw( void )
     // *FIX: This can be optimized by using switches. Want to avoid
     // that until the functionality is finalized.
 
-    // HACK: Brief items don't highlight.  Pie menu takes care of it.  JC
+    // S24 FIX : removed the brief item mode; setBriefItem had no callers, so it was never set.
     // let disabled items be highlighted, just don't draw them as such
-    if( getEnabled() && getHighlight() && !mBriefItem)
+    if( getEnabled() && getHighlight() )
     {
         if (ll_kv_style_on())
         {
@@ -537,34 +513,26 @@ void LLMenuItemGL::draw( void )
         color = ll::ui::SearchableControl::getHighlightFontColor();
 
     // Draw the text on top.
-    if (mBriefItem)
+    // Munus are all of the same size, so fixed offset works here,
+    // but it won't work if somebody decides to use different font
+    // todo: adjust logic to work of rect and font height
+    F32 y = (F32)MENU_ITEM_PADDING / 2.f;
+    if( !mDrawBoolLabel.empty() )
     {
-        mFont->render( mLabel, 0, BRIEF_PAD_PIXELS / 2, 0, color,
-                       DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL);
-    }
-    else
-    {
-        // Munus are all of the same size, so fixed offset works here,
-        // but it won't work if somebody decides to use different font
-        // todo: adjust logic to work of rect and font height
-        F32 y = (F32)MENU_ITEM_PADDING / 2.f;
-        if( !mDrawBoolLabel.empty() )
-        {
-            mFont->render( mDrawBoolLabel.getWString(), 0, (F32)LEFT_PAD_PIXELS, y, color,
-                           DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
-        }
-        mFont->render( mLabel.getWString(), 0, (F32)LEFT_PLAIN_PIXELS, y, color,
+        mFont->render( mDrawBoolLabel.getWString(), 0, (F32)LEFT_PAD_PIXELS, y, color,
                        DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
-        if( !mDrawAccelLabel.empty() )
-        {
-            mFont->render( mDrawAccelLabel.getWString(), 0, (F32)getRect().mRight - (F32)RIGHT_PLAIN_PIXELS, y, color,
-                           DXFont::RIGHT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
-        }
-        if( !mDrawBranchLabel.empty() )
-        {
-            mFont->render( mDrawBranchLabel.getWString(), 0, (F32)getRect().mRight - (F32)RIGHT_PAD_PIXELS, y, color,
-                           DXFont::RIGHT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
-        }
+    }
+    mFont->render( mLabel.getWString(), 0, (F32)LEFT_PLAIN_PIXELS, y, color,
+                   DXFont::LEFT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
+    if( !mDrawAccelLabel.empty() )
+    {
+        mFont->render( mDrawAccelLabel.getWString(), 0, (F32)getRect().mRight - (F32)RIGHT_PLAIN_PIXELS, y, color,
+                       DXFont::RIGHT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
+    }
+    if( !mDrawBranchLabel.empty() )
+    {
+        mFont->render( mDrawBranchLabel.getWString(), 0, (F32)getRect().mRight - (F32)RIGHT_PAD_PIXELS, y, color,
+                       DXFont::RIGHT, DXFont::BOTTOM, DXFont::NORMAL, DXFont::NO_SHADOW, S32_MAX, S32_MAX, NULL, false );
     }
 
     // underline "jump" key only when keyboard navigation has been initiated
@@ -788,7 +756,7 @@ void LLMenuItemTearOffGL::onCommit()
 void LLMenuItemTearOffGL::draw()
 {
     // disabled items can be highlighted, but shouldn't render as such
-    if( getEnabled() && getHighlight() && !isBriefItem())
+    if( getEnabled() && getHighlight() )
     {
         if (ll_kv_style_on())
         {
@@ -1654,7 +1622,7 @@ bool LLMenuItemBranchDownGL::handleKeyHere(KEY key, MASK mask)
 
 void LLMenuItemBranchDownGL::draw( void )
 {
-    //FIXME: try removing this
+    // S24 WONTFIX (would regress) : keeps the menu bar entry highlighted while its menu is open.
     if (getBranch()->getVisible() && !getBranch()->getTornOff())
     {
         setHighlight(true);
@@ -2158,7 +2126,7 @@ void LLMenuGL::arrange( void )
         U32 max_height = getTornOff() ? U32_MAX: menu_region_rect.getHeight();
 
         // *FIX: create the item first and then ask for its dimensions?
-        S32 spillover_item_width = PLAIN_PAD_PIXELS + DXFont::getFontSansSerif()->getWidth( std::string("More") ); // *TODO: Translate
+        S32 spillover_item_width = PLAIN_PAD_PIXELS + DXFont::getFontSansSerif()->getWidth( LLTrans::getString("More") ); // S24 FIX : measured the English word, the item shows the translated one
         S32 spillover_item_height = DXFont::getFontSansSerif()->getLineHeight() + MENU_ITEM_PADDING;
 
         // Scrolling support
@@ -3249,10 +3217,8 @@ bool LLMenuGL::handleHover( S32 x, S32 y, MASK mask )
     }
     getWindow()->setCursor(UI_CURSOR_ARROW);
 
-    // *HACK Release the mouse capture
-    // This is done to release the mouse after the Navigation Bar "Back" or "Forward" button
-    // drop-down menu is shown. Otherwise any other view won't be able to handle mouse events
-    // until the user chooses one of the drop-down menu items.
+    // S24 WONTFIX (invalid) : no mouse capture is released here and none needs to be; the navigation bar
+    // history menu manages its own capture.
 
     return true;
 }
@@ -3723,7 +3689,8 @@ bool LLMenuBarGL::appendMenu( LLMenuGL* menu )
 
     bool success = true;
 
-    // *TODO: Hack! Fix this
+    // S24 WONTFIX (by design) : a menu on the bar is wrapped in a branch-down item that takes its name,
+    // label, font and visibility from the menu.
     LLMenuItemBranchDownGL::Params p;
     p.name = menu->getName();
     p.label = menu->getLabel();

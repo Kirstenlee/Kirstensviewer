@@ -394,6 +394,7 @@ private:
     std::vector<Hit> mHits;
     TextList mText;
     S32 mScroll = 0;
+    S32 mScrollMax = 0;
     S32 mMouseX = -1;
     S32 mMouseY = -1;
     bool mMouseInside = false;
@@ -693,7 +694,8 @@ void KVClockView::draw()
 
     const S32 content_h = content_top - y + kPad;
     const S32 view_h = H - toolbar_h;
-    mScroll = std::clamp(mScroll, 0, std::max(0, content_h - view_h));
+    mScrollMax = std::max(0, content_h - view_h);
+    mScroll = std::clamp(mScroll, 0, mScrollMax);
 
     {
         LLLocalClipRect content_clip(LLRect(0, H - toolbar_h, W, 0));
@@ -842,7 +844,7 @@ bool KVClockView::handleMouseDown(S32 x, S32 y, MASK mask)
 
 bool KVClockView::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
-    mScroll = std::max(0, mScroll + clicks * 48);
+    mScroll = std::clamp(mScroll + clicks * 48, 0, mScrollMax);
     return true;
 }
 

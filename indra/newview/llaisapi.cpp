@@ -1262,8 +1262,8 @@ void AISUpdate::parseItem(const LLSD& item_map)
     }
     else
     {
-        // *TODO: Wow, harsh.  Should we just complain and get out?
-        LL_ERRS() << "unpack failed" << LL_ENDL;
+        // S24 FIX : a badly formed entry from the server is skipped instead of stopping the viewer.
+        LL_WARNS("Inventory") << "unpack failed for " << item_id << LL_ENDL;
     }
 }
 
@@ -1327,8 +1327,8 @@ void AISUpdate::parseLink(const LLSD& link_map, S32 depth)
     }
     else
     {
-        // *TODO: Wow, harsh.  Should we just complain and get out?
-        LL_ERRS() << "unpack failed" << LL_ENDL;
+        // S24 FIX : a badly formed entry from the server is skipped instead of stopping the viewer.
+        LL_WARNS("Inventory") << "unpack failed for " << item_id << LL_ENDL;
     }
 }
 
@@ -1459,11 +1459,7 @@ void AISUpdate::parseCategory(const LLSD& category_map, S32 depth)
             mCatDescendentDeltas[new_cat->getParentUUID()]++;
         }
     }
-    else
-    {
-        // *TODO: Wow, harsh.  Should we just complain and get out?
-        LL_ERRS() << "unpack failed" << LL_ENDL;
-    }
+    // S24 FIX : no failure branch here, LLInventoryCategory::fromLLSD() always succeeds.
 
     // Check for more embedded content.
     if (category_map.has("_embedded"))
@@ -1722,9 +1718,7 @@ void AISUpdate::doUpdate()
         LLUUID item_id(create_it->first);
         LLPointer<LLViewerInventoryItem> new_item = create_it->second;
 
-        // FIXME risky function since it calls updateServer() in some
-        // cases.  Maybe break out the update/create cases, in which
-        // case this is create.
+        // S24 WONTFIX (by design) : updateItem() only writes back to the server to repair a missing parent, which is wanted here.
         LL_DEBUGS("Inventory") << "created item " << item_id << LL_ENDL;
         gInventory.updateItem(new_item, LLInventoryObserver::CREATE);
 
@@ -1742,9 +1736,7 @@ void AISUpdate::doUpdate()
     {
         LLUUID item_id(update_it->first);
         LLPointer<LLViewerInventoryItem> new_item = update_it->second;
-        // FIXME risky function since it calls updateServer() in some
-        // cases.  Maybe break out the update/create cases, in which
-        // case this is update.
+        // S24 WONTFIX (by design) : updateItem() only writes back to the server to repair a missing parent, which is wanted here.
         LL_DEBUGS("Inventory") << "updated item " << item_id << LL_ENDL;
         //LL_DEBUGS("Inventory") << ll_pretty_print_sd(new_item->asLLSD()) << LL_ENDL;
         gInventory.updateItem(new_item);
@@ -1758,9 +1750,7 @@ void AISUpdate::doUpdate()
         gInventory.onObjectDeletedFromServer(*del_it, false, false, false);
     }
 
-    // TODO - how can we use this version info? Need to be sure all
-    // changes are going through AIS first, or at least through
-    // something with a reliable responder.
+    // S24 WONTFIX (already done) : the AIS category versions are applied to the local categories below.
     for (uuid_int_map_t::iterator ucv_it = mCatVersionsUpdated.begin();
          ucv_it != mCatVersionsUpdated.end(); ++ucv_it)
     {

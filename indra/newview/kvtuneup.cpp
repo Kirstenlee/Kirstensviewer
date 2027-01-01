@@ -260,6 +260,7 @@ private:
     std::vector<Cost> mCosts;
     F64 mCostTime = 0.0;
     S32 mScroll = 0;
+    S32 mScrollMax = 0;
     std::vector<Hit> mHits;
     S32 mMouseX = -1, mMouseY = -1;
     bool mInside = false;
@@ -674,7 +675,8 @@ void KVTuneUpView::drawCosts(const LLRect& area)
     }
     const S32 row = lh + 12;
     const S32 rows = std::max(1, (y - (area.mBottom + 6)) / row);
-    mScroll = llclamp(mScroll, 0, std::max(0, (S32)mCosts.size() - rows));
+    mScrollMax = std::max(0, (S32)mCosts.size() - rows);
+    mScroll = llclamp(mScroll, 0, mScrollMax);
     const F32 top_ms = std::max(0.001f, mCosts.front().ms);
     const S32 dw = sm->getWidth(kvtr("DON'T DRAW")) + 16, aw = sm->getWidth(kvtr("ALWAYS DRAW")) + 16, xw = sm->getWidth(kvtr("DETACH")) + 16;
     const S32 actions = mTab == T_AVATARS ? dw + aw + 4 : xw;
@@ -816,7 +818,7 @@ bool KVTuneUpView::handleHover(S32 x, S32 y, MASK mask)
 
 bool KVTuneUpView::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
-    mScroll = std::max(0, mScroll + clicks);
+    mScroll = std::clamp(mScroll + clicks, 0, mScrollMax);
     return true;
 }
 

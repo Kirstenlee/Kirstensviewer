@@ -505,6 +505,7 @@ private:
     LLRect mPane;
     LLRect mTrack;
     bool mDragScroll = false;
+    S32 mScrollMax = 0; // of the tab last drawn
     bool mPressed = false;        // the left button is down
     F64 mPressAt = -10.0;         // when it went down, so a quick click still shows lit
     bool lit(const LLRect& r) const { return over(r) && LLTimer::getElapsedSeconds() - mPressAt < (mPressed ? 2.0 : 0.18); }
@@ -1747,7 +1748,8 @@ void KVProfileView::drawPane(Person& p, const LLRect& area)
     };
     const S32 total = run(false, area.mTop) + 2 * kPad;
     p.contentH[mTab] = total;
-    p.scroll[mTab] = std::clamp(p.scroll[mTab], 0, std::max(0, total - area.getHeight()));
+    mScrollMax = std::max(0, total - area.getHeight());
+    p.scroll[mTab] = std::clamp(p.scroll[mTab], 0, mScrollMax);
     {
         LLLocalClipRect clip(area);
         run(true, area.mTop + p.scroll[mTab] - kPad);
@@ -3278,7 +3280,7 @@ void KVProfileView::onMouseLeave(S32 x, S32 y, MASK mask)
 bool KVProfileView::handleScrollWheel(S32 x, S32 y, S32 clicks)
 {
     if (mViewer.open || mMenu.open || mEditKind != E_NONE || (mTab == T_FEED && mWebWanted)) { return true; }
-    if (Person* p = cur()) { p->scroll[mTab] = std::max(0, p->scroll[mTab] + clicks * 54); }
+    if (Person* p = cur()) { p->scroll[mTab] = std::clamp(p->scroll[mTab] + clicks * 54, 0, mScrollMax); }
     return true;
 }
 

@@ -424,19 +424,13 @@ void LLFloaterRegionInfo::processRegionInfo(LLMessageSystem* msg)
     {
         return;
     }
-#if 0
-    // We need to re-request environment setting here,
-    // otherwise after we apply (send) updated region settings we won't get them back,
-    // so our environment won't be updated.
-    // This is also the way to know about externally changed region environment.
-    LLEnvManagerNew::instance().requestRegionSettings();
-#endif
     LLTabContainer* tab = floater->getChild<LLTabContainer>("region_panels");
 
     LLViewerRegion* region = gAgent.getRegion();
     bool allow_modify = gAgent.isGodlike() || (region && region->canManageEstate());
 
-    // *TODO: Replace parsing msg with accessing the region info model.
+    // S24 FIX : removed a disabled environment re-request. LLRegionInfoModel has already read msg;
+    // it is parsed again here for the floater widgets.
     LLRegionInfoModel& region_info = LLRegionInfoModel::instance();
 
     // extract message
@@ -537,7 +531,7 @@ void LLFloaterRegionInfo::processRegionInfo(LLMessageSystem* msg)
 
     U32 parent_estate_id;
     msg->getU32("RegionInfo", "ParentEstateID", parent_estate_id);
-    bool teen_grid = (parent_estate_id == 5);  // *TODO add field to estate table and test that
+    bool teen_grid = (parent_estate_id == 5);  // S24 WONTFIX (server side) : no teen grid field is sent; parent estate 5 identifies the teen estate.
     panel->getChildView("access_combo")->setEnabled(gAgent.isGodlike() || (region && region->canManageEstate() && !teen_grid));
     panel->setCtrlsEnabled(allow_modify);
 
@@ -1543,16 +1537,8 @@ bool LLPanelRegionTerrainInfo::validateMaterials()
         if (is_texture_selected) { return true; }
     }
 
-    // *TODO: If/when we implement additional GLTF extensions, they may not be
-    // compatible with our GLTF terrain implementation. We may want to disallow
-    // materials with some features from being set on terrain, if their
-    // implementation on terrain is not compliant with the spec:
-    //     - KHR_materials_transmission: Probably OK?
-    //     - KHR_materials_ior: Probably OK?
-    //     - KHR_materials_volume: Likely incompatible, as our terrain
-    //       heightmaps cannot currently be described as finite enclosed
-    //       volumes.
-    // See also LLGLTFMaterial
+    // S24 WONTFIX (not applicable) : LLGLTFMaterial has no transmission, IOR or volume support. If added, check them
+    // against terrain here (volume is unlikely to work on heightmaps); the assert below trips when the class changes.
 #ifdef LL_WINDOWS
     llassert(sizeof(LLGLTFMaterial) == 232);
 #endif
@@ -2279,9 +2265,7 @@ bool LLPanelEstateInfo::kickUserConfirm(const LLSD& notification, const LLSD& re
 
 //---------------------------------------------------------------------------
 // Core Add/Remove estate access methods
-// TODO: INTERNATIONAL: don't build message text here;
-// instead, create multiple translatable messages and choose
-// one based on the status.
+// S24 WONTFIX (already done) : each status picks its own translatable string.
 //---------------------------------------------------------------------------
 std::string all_estates_text()
 {
@@ -2551,33 +2535,7 @@ bool LLPanelEstateInfo::callbackChangeLindenEstate(const LLSD& notification, con
 }
 
 
-/*
-// Request = "getowner"
-// SParam[0] = "" (empty string)
-// IParam[0] = serial
-void LLPanelEstateInfo::getEstateOwner()
-{
-    // TODO -- disable the panel
-    // and call this function whenever we cross a region boundary
-    // re-enable when owner matches, and get new estate info
-    LLMessageSystem* msg = gMessageSystem;
-    msg->newMessageFast(_PREHASH_EstateOwnerRequest);
-    msg->nextBlockFast(_PREHASH_AgentData);
-    msg->addUUIDFast(_PREHASH_AgentID, gAgent.getID());
-
-    msg->nextBlockFast(_PREHASH_RequestData);
-    msg->addStringFast(_PREHASH_Request, "getowner");
-
-    // we send an empty string so that the variable block is not empty
-    msg->nextBlockFast(_PREHASH_StringData);
-    msg->addStringFast(_PREHASH_SParam, "");
-
-    msg->nextBlockFast(_PREHASH_IntegerData);
-    msg->addS32Fast(_PREHASH_IParam, LLFloaterRegionInfo::getSerial());
-
-    gAgent.sendMessage();
-}
-*/
+// S24 NOTE : no separate "getowner" request is sent; the owner field is filled by setOwnerName().
 
 const std::string LLPanelEstateInfo::getOwnerName() const
 {
@@ -3008,7 +2966,7 @@ bool LLDispatchEstateUpdateInfo::operator()(
 
     // Update estate info model.
     // This will call LLPanelEstateInfo::refreshFromEstate().
-    // *TODO: Move estate message handling stuff to llestateinfomodel.cpp.
+    // S24 WONTFIX (already done) : the parsing is in LLEstateInfoModel::update(); this only forwards to it.
     LLEstateInfoModel::instance().update(strings);
 
     return true;
@@ -4180,17 +4138,27 @@ void LLPanelEstateAccess::requestEstateGetAccessCoro(std::string url)
 
             columns[3]["column"] = "bannedby";
             LLUUID banning_id = (*it)["banning_id"].asUUID();
-            LLAvatarName av_name;
             if (banning_id.isNull())
             {
                 columns[3]["value"] = LLTrans::getString("na");
             }
-            else if (LLAvatarNameCache::get(banning_id, &av_name))
-            {
-                columns[3]["value"] = av_name.getCompleteName(); //TODO: fetch the name if it wasn't cached
-            }
 
-            banned_agent_name_list->addElement(item);
+            LLNameListItem* row = static_cast<LLNameListItem*>(banned_agent_name_list->addElement(item));
+
+            // S24 FIX : "banned by" stayed blank unless the name was already cached. Ask for it, and fill
+            // the cell when it arrives; the handle is dead if the list has been refilled meanwhile.
+            if (row && banning_id.notNull())
+            {
+                LLHandle<LLNameListItem> handle = row->getHandle();
+                LLAvatarNameCache::get(banning_id, [handle](const LLUUID&, const LLAvatarName& name)
+                {
+                    LLNameListItem* cell_row = handle.get();
+                    if (cell_row && cell_row->getColumn(3))
+                    {
+                        cell_row->getColumn(3)->setValue(name.getCompleteName());
+                    }
+                });
+            }
         }
         banned_agent_name_list->sortByName(true);
     }
@@ -4373,6 +4341,7 @@ bool LLPanelRegionEnvironment::refreshFromRegion(LLViewerRegion* region)
         setControlsEnabled(false);
         mCurEnvVersion = INVALID_PARCEL_ENVIRONMENT_VERSION;
         getChild<LLUICtrl>("region_text")->setValue(LLSD(""));
+        return true;
     }
     else
     {
@@ -4384,6 +4353,8 @@ bool LLPanelRegionEnvironment::refreshFromRegion(LLViewerRegion* region)
     {
         setCrossRegion(true);
         mCurEnvVersion = INVALID_PARCEL_ENVIRONMENT_VERSION;
+        setControlsEnabled(false);
+        return true;
     }
     setCrossRegion(false);
 

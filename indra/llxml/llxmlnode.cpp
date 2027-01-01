@@ -2226,7 +2226,7 @@ void LLXMLNode::setByteValue(U32 length, const U8* const array, Encoding encodin
 			}
 		}
 	}
-	// TODO -- Handle Base32
+	// S24 NOTE : Base32 is not supported; ENCODING_BASE32 is commented out of the Encoding enum.
 
 	mValue = new_value;
 	mEncoding = encoding;
@@ -2275,7 +2275,7 @@ void LLXMLNode::setIntValue(U32 length, const S32 *array, Encoding encoding)
 	{
 		mValue = new_value;
 	}
-	// TODO -- Handle Base32
+	// S24 NOTE : Base32 is not supported; ENCODING_BASE32 is commented out of the Encoding enum.
 
 	mEncoding = encoding;
 	mLength = length;
@@ -2317,7 +2317,7 @@ void LLXMLNode::setUnsignedValue(U32 length, const U32* array, Encoding encoding
 		}
 		mValue = new_value;
 	}
-	// TODO -- Handle Base32
+	// S24 NOTE : Base32 is not supported; ENCODING_BASE32 is commented out of the Encoding enum.
 
 	mValue = new_value;
 	mEncoding = encoding;
@@ -2373,7 +2373,7 @@ void LLXMLNode::setLongValue(U32 length, const U64* array, Encoding encoding)
 	{
 		mValue = new_value;
 	}
-	// TODO -- Handle Base32
+	// S24 NOTE : Base32 is not supported; ENCODING_BASE32 is commented out of the Encoding enum.
 
 	mEncoding = encoding;
 	mLength = length;
@@ -2475,7 +2475,7 @@ void LLXMLNode::setDoubleValue(U32 length, const F64 *array, Encoding encoding, 
 	{
 		mValue = new_value;
 	}
-	// TODO -- Handle Base32
+	// S24 NOTE : Base32 is not supported; ENCODING_BASE32 is commented out of the Encoding enum.
 
 	mEncoding = encoding;
 	mLength = length;
@@ -2606,30 +2606,8 @@ bool LLXMLNode::deleteChildren(const std::string& name)
 	findName(name, node_list);
 	if (!node_list.empty())
 	{
-		// TODO -- use multimap::find()
-		// TODO -- need to watch out for invalid iterators
-		LLXMLNodeList::iterator children_itr;
-		for (children_itr = node_list.begin(); children_itr != node_list.end(); ++children_itr)
-		{ 
-			LLXMLNode* child = (*children_itr).second;
-			if (deleteChild(child))
-			{
-				removed_count++;
-			}
-		}
-	}
-    return removed_count > 0;
-}
-
-bool LLXMLNode::deleteChildren(LLStringTableEntry* name)
-{
-	U32 removed_count = 0;
-	LLXMLNodeList node_list;
-	findName(name, node_list);
-	if (!node_list.empty())
-	{
-		// TODO -- use multimap::find()
-		// TODO -- need to watch out for invalid iterators
+		// S24 WONTFIX (invalid) : findName() returns a separate list of matches only, so there is nothing to search
+		// and deleting a child cannot invalidate its iterators.
 		LLXMLNodeList::iterator children_itr;
 		for (children_itr = node_list.begin(); children_itr != node_list.end(); ++children_itr)
 		{ 

@@ -38,7 +38,7 @@
 #include "llanimationstates.h"
 #include "llaudioengine.h"
 #include "llavataractions.h"
-#include "llavatarnamecache.h"      // IDEVO HACK
+#include "llavatarnamecache.h"      // S24 NOTE : LLAvatarNameCache lookups
 #include "lleventtimer.h"
 #include "llfloatercreatelandmark.h"
 #include "llfloaterreg.h"
@@ -99,7 +99,7 @@
 #include "lltrans.h"
 #include "lltranslate.h"
 #include "llviewerfoldertype.h"
-#include "llvoavatar.h"             // IDEVO HACK
+#include "llvoavatar.h"             // S24 NOTE : for the LLVOAvatar calls in this file
 #include "lluri.h"
 #include "llviewergenericmessage.h"
 #include "llviewermenu.h"
@@ -360,16 +360,6 @@ bool friendship_offer_callback(const LLSD& notification, const LLSD& response)
             // close button probably, possibly timed out
             break;
         }
-
-        // TODO: this set of calls has undesirable behavior under Windows OS (CHUI-985):
-        // here appears three additional toasts instead one modified
-        // need investigation and fix
-
-        // LLNotificationFormPtr modified_form(new LLNotificationForm(*notification_ptr->getForm()));
-        // modified_form->setElementEnabled("Accept", false);
-        // modified_form->setElementEnabled("Decline", false);
-        // notification_ptr->updateForm(modified_form);
-        // notification_ptr->repost();
     }
 
     return false;
@@ -1347,7 +1337,7 @@ void open_inventory_offer(const uuid_vec_t& objects, const std::string& from_nam
                             if (parent_folder)
                             {
                                 // Localize folder name.
-                                // *TODO: share this code?
+                                // S24 WONTFIX (no benefit) : a short "InvFolder <name>" lookup; LLViewerInventoryCategory::getDisplayName() covers the general case.
                                 folder_name = parent_folder->getName();
                                 if (LLFolderType::lookupIsProtectedType(parent_folder->getPreferredType()))
                                 {
@@ -1711,7 +1701,7 @@ bool LLOfferInfo::inventory_offer_callback(const LLSD& notification, const LLSD&
     std::string from_string; // Used in the pop-up.
     std::string chatHistory_string;  // Used in chat history.
 
-    // TODO: when task inventory offers can also be handled the new way, migrate the code that sets these strings here:
+    // S24 WONTFIX (by design) : object offers go through handleRespond() to inventory_task_offer_callback(), which builds its own strings.
     from_string = chatHistory_string = mFromName;
 
     // accept goes to proper folder, decline gets accepted to trash, muted gets declined
@@ -2156,7 +2146,7 @@ void process_improved_im(LLMessageSystem *msg, void **user_data)
     U8 binary_bucket[MTUBYTES];
     S32 binary_bucket_size;
 
-    // *TODO: Translate - need to fix the full name to first/last (maybe)
+    // S24 WONTFIX (not applicable) : FromAgentName is a proper name supplied as one string; there is nothing to translate.
     msg->getUUIDFast(_PREHASH_AgentData, _PREHASH_AgentID, from_id);
     msg->getBOOLFast(_PREHASH_MessageBlock, _PREHASH_FromGroup, from_group);
     msg->getUUIDFast(_PREHASH_MessageBlock, _PREHASH_ToAgentID, to_id);
@@ -3038,8 +3028,7 @@ void process_agent_movement_complete(LLMessageSystem* msg, void**)
 
     gAgentMovementCompleted = true; // [S24] only for our own agent and session
 
-    // *TODO: check timestamp to make sure the movement compleation
-    // makes sense.
+    // S24 WONTFIX (no benefit) : agent and session ids are checked above and an unknown region is rejected below; a timestamp adds nothing.
     LLVector3 agent_pos;
     msg->getVector3Fast(_PREHASH_Data, _PREHASH_Position, agent_pos);
     LLVector3 look_at;
@@ -3163,18 +3152,8 @@ void process_agent_movement_complete(LLMessageSystem* msg, void**)
         }
     }
 
-    // TODO: Put back a check for flying status! DK 12/19/05
-    // Sim tells us whether the new position is off the ground
-    /*
-    if (teleport_flags & TELEPORT_FLAGS_IS_FLYING)
-    {
-        gAgent.setFlying(true);
-    }
-    else
-    {
-        gAgent.setFlying(false);
-    }
-    */
+    // S24 NOTE : the sim's flying flag is not applied on this path, only region block-fly below;
+    // local teleports do honour TELEPORT_FLAGS_IS_FLYING.
 
     send_agent_update(true, true);
 
@@ -3617,8 +3596,7 @@ void clear_expired_postponed_sounds()
     postponed_sounds_update_expiration = LLFrameTimer::getTotalSeconds() + 2 * PostponedSoundData::MAXIMUM_PLAY_DELAY;
 }
 
-// *TODO: Remove this dependency, or figure out a better way to handle
-// this hack.
+// S24 WONTFIX (no benefit) : byte counter added to by the object update handlers here and read and reset in llviewerstats.cpp.
 extern U32Bits gObjectData;
 
 void process_object_update(LLMessageSystem *mesgsys, void **user_data)
@@ -4047,8 +4025,7 @@ void process_sim_stats(LLMessageSystem *msg, void **user_data)
         bool was_flying = gAgent.getFlying();
         regionp->setRegionFlags(region_flags);
         regionp->setMaxTasks(max_tasks_per_region);
-        // HACK: This makes agents drop from the sky if the region is
-        // set to no fly while people are still in the sim.
+        // S24 WONTFIX (by design) : if the region becomes no-fly, flight stops for anyone canFly() now refuses, so they drop.
         if (was_flying && regionp->getBlockFly())
         {
             gAgent.setFlying(gAgent.canFly());
@@ -4101,12 +4078,8 @@ void process_avatar_animation(LLMessageSystem *mesgsys, void **user_data)
 
             avatarp->mSignaledAnimations[animation_id] = anim_sequence_id;
 
-            // *HACK: Disabling flying mode if it has been enabled shortly before the agent
-            // stand up animation is signaled. In this case we don't get a signal to start
-            // flying animation from server, the AGENT_CONTROL_FLY flag remains set but the
-            // avatar does not play flying animation, so we switch flying mode off.
-            // See LLAgent::setFlying(). This may cause "Stop Flying" button to blink.
-            // See EXT-2781.
+            // S24 WONTFIX (by design) : a stand-up signalled just after flight was enabled gets no flying animation, leaving AGENT_CONTROL_FLY set,
+            // so flight is switched off ("Stop Flying" may blink). See LLAgent::setFlying() and EXT-2781.
             if (animation_id == ANIM_AGENT_STANDUP && gAgent.getFlying())
             {
                 gAgent.setFlying(false);
@@ -5168,7 +5141,7 @@ bool attempt_standard_notification(LLMessageSystem* msgsystem)
                 return true;
             }
         }
-        // HACK -- handle callbacks for specific alerts.
+        // S24 WONTFIX (by design) : side effects for particular alerts, keyed on the notification ID the sim sends.
         if( notificationID == "HomePositionSet" )
         {
             // save the home location image to disk
@@ -5522,17 +5495,7 @@ void process_frozen_message(LLMessageSystem *msgsystem, void **user_data)
     // make sure the cursor is back to the usual default since the
     // alert is probably due to some kind of error.
     gViewerWindow->getWindow()->resetBusyCount();
-    bool b_frozen;
-
-    msgsystem->getBOOL("FrozenData", "Data", b_frozen);
-
-    // TODO: make being frozen change view
-    if (b_frozen)
-    {
-    }
-    else
-    {
-    }
+    // S24 FIX : FrozenData is not read; being frozen does not change the view.
 }
 
 // do some extra stuff once we get our economy data
@@ -5766,7 +5729,7 @@ void process_script_experience_details(const LLSD& experience_details, LLSD args
 
 void process_script_question(LLMessageSystem *msg, void **user_data)
 {
-    // *TODO: Translate owner name -> [FIRST] [LAST]
+    // S24 WONTFIX (already done) : the ScriptQuestion text is translated and takes the cleaned owner name as [NAME].
 
     LLHost sender = msg->getSender();
 
@@ -6171,9 +6134,9 @@ void process_teleport_local(LLMessageSystem *msg,void**)
     {
         if( gAgent.getTeleportState() == LLAgent::TELEPORT_LOCAL )
         {
-            // To prevent TeleportStart messages re-activating the progress screen right
-            // after tp, keep the teleport state and let progress screen clear it after a short delay
-            // (progress screen is active but not visible)  *TODO: remove when SVC-5290 is fixed
+            // To prevent TeleportStart messages re-activating the progress screen right after tp, keep the
+            // teleport state and let the progress screen (active but not visible) clear it after a short delay.
+            // S24 WONTFIX (would regress) : guards against a late TeleportStart (SVC-5290); costs only a short delay in clearing state.
             gTeleportDisplayTimer.reset();
             gTeleportDisplay = true;
         }
@@ -6209,8 +6172,7 @@ void process_teleport_local(LLMessageSystem *msg,void**)
     send_agent_update(true, true);
 
     // Let the interested parties know we've teleported.
-    // Vadim *HACK: Agent position seems to get reset (to render position?)
-    //              on each frame, so we have to pass the new position manually.
+    // S24 WONTFIX (by design) : the agent position is not reliable here (it can be reset to the render position), so pass the message position.
     LLViewerParcelMgr::getInstance()->onTeleportFinished(true, gAgent.getPosGlobalFromAgent(pos));
 }
 
@@ -6245,8 +6207,11 @@ void send_group_notice(const LLUUID& group_id,
 
     // Combine subject + message into a single string.
     std::ostringstream subject_and_message;
-    // TODO: turn all existing |'s into ||'s in subject and message.
-    subject_and_message << subject << "|" << message;
+    // S24 FIX : the first | divides subject from message, so one typed in the subject is sent as a
+    // broken bar. Doubling them, as once suggested, would show doubled in other viewers.
+    std::string safe_subject(subject);
+    LLStringUtil::replaceString(safe_subject, "|", "\xC2\xA6");
+    subject_and_message << safe_subject << "|" << message;
 
     // Create an empty binary bucket.
     U8 bin_bucket[MAX_INVENTORY_BUFFER_SIZE];
@@ -6316,9 +6281,8 @@ void send_lures(const LLSD& notification, const LLSD& response)
 
             LLSD payload;
 
-            //*TODO please rewrite all keys to the same case, lower or upper
+            // S24 FIX : toast is already off via show_toast="false" on TeleportOfferSent; payload keys are case-sensitive.
             payload["from_id"] = target_id;
-            payload["SUPPRESS_TOAST"] = true;
             LLNotificationsUtil::add("TeleportOfferSent", args, payload);
 
             // Add the recepient to the recent people list.

@@ -164,17 +164,6 @@ LLVOAvatarSelf::LLVOAvatarSelf(const LLUUID& id,
     LL_DEBUGS() << "Marking avatar as self " << id << LL_ENDL;
 }
 
-// Called periodically for diagnostics, return true when done.
-bool output_self_av_texture_diagnostics()
-{
-    if (!isAgentAvatarValid())
-        return true; // done checking
-
-    gAgentAvatarp->outputRezDiagnostics();
-
-    return false;
-}
-
 bool update_avatar_rez_metrics()
 {
     if (!isAgentAvatarValid())
@@ -220,7 +209,6 @@ void LLVOAvatarSelf::initInstance()
 
     setHoverIfRegionEnabled();
 
-    //doPeriodically(output_self_av_texture_diagnostics, 30.0);
     doPeriodically(update_avatar_rez_metrics, 5.0);
     doPeriodically(boost::bind(&LLVOAvatarSelf::checkStuckAppearance, this), 30.0);
 
@@ -533,7 +521,8 @@ bool LLVOAvatarSelf::buildMenus()
 
     for (S32 pass = 0; pass < 2; pass++)
     {
-        // *TODO: Skinning - gAttachSubMenu is an awful, awful hack
+        // S24 WONTFIX (no benefit) : the main menu bar's Attach/Detach Object menus are found by name in llviewermenu.cpp and filled
+        // here once the attachment points exist.
         if (!gAttachSubMenu)
         {
             break;
@@ -562,11 +551,7 @@ bool LLVOAvatarSelf::buildMenus()
             item_params.on_click.parameter = iter->first;
             item_params.on_enable.function_name = "Object.EnableWear";
             item_params.on_enable.parameter = iter->first;
-            //* TODO: Skinning:
-            //LLSD params;
-            //params["index"] = iter->first;
-            //params["label"] = attachment->getName();
-            //item->addEventHandler("on_enable", LLMenuItemCallGL::MenuCallback().function_name("Attachment.Label").parameter(params));
+            // S24 NOTE : no Attachment.Label here; on_enable holds Object.EnableWear, so entries show the point name only.
 
             LLMenuItemCallGL* item = LLUICtrlFactory::create<LLMenuItemCallGL>(item_params);
             gAttachSubMenu->addChild(item);
@@ -575,7 +560,7 @@ bool LLVOAvatarSelf::buildMenus()
             item_params.on_click.parameter = iter->first;
             item_params.on_enable.function_name = "Attachment.PointFilled";
             item_params.on_enable.parameter = iter->first;
-            //* TODO: Skinning: item->addEventHandler("on_enable", LLMenuItemCallGL::MenuCallback().function_name("Attachment.Label").parameter(params));
+            // S24 NOTE : likewise for Detach, where on_enable holds Attachment.PointFilled.
 
             item = LLUICtrlFactory::create<LLMenuItemCallGL>(item_params);
             gDetachSubMenu->addChild(item);
@@ -2092,84 +2077,6 @@ void LLVOAvatarSelf::debugBakedTextureUpload(EBakedTextureIndex index, bool fini
     mDebugBakedTextureTimes[index][done] = mDebugSelfLoadTimer.getElapsedTimeF32();
 }
 
-const std::string LLVOAvatarSelf::verboseDebugDumpLocalTextureDataInfo(const LLViewerTexLayerSet* layerset) const
-{
-    std::ostringstream outbuf;
-    LLWearableType *wr_inst = LLWearableType::getInstance();
-    for (LLAvatarAppearanceDictionary::BakedTextures::const_iterator baked_iter =
-             sAvatarDictionary->getBakedTextures().begin();
-         baked_iter != sAvatarDictionary->getBakedTextures().end();
-         ++baked_iter)
-    {
-        const EBakedTextureIndex baked_index = baked_iter->first;
-        if (layerset == mBakedTextureDatas[baked_index].mTexLayerSet)
-        {
-            outbuf << "baked_index: " << baked_index << "\n";
-            const LLAvatarAppearanceDictionary::BakedEntry *baked_dict = baked_iter->second;
-            for (texture_vec_t::const_iterator local_tex_iter = baked_dict->mLocalTextures.begin();
-                 local_tex_iter != baked_dict->mLocalTextures.end();
-                 ++local_tex_iter)
-            {
-                const ETextureIndex tex_index = *local_tex_iter;
-                const std::string tex_name = sAvatarDictionary->getTexture(tex_index)->mName;
-                outbuf << "  tex_index " << (S32) tex_index << " name " << tex_name << "\n";
-                const LLWearableType::EType wearable_type = sAvatarDictionary->getTEWearableType(tex_index);
-                const U32 wearable_count = gAgentWearables.getWearableCount(wearable_type);
-                if (wearable_count > 0)
-                {
-                    for (U32 wearable_index = 0; wearable_index < wearable_count; wearable_index++)
-                    {
-                        outbuf << "    " << wr_inst->getTypeName(wearable_type) << " " << wearable_index << ":";
-                        const LLLocalTextureObject *local_tex_obj = getLocalTextureObject(tex_index, wearable_index);
-                        if (local_tex_obj)
-                        {
-                            LLViewerFetchedTexture* image = dynamic_cast<LLViewerFetchedTexture*>( local_tex_obj->getImage() );
-                            if (tex_index >= 0
-                                && local_tex_obj->getID() != IMG_DEFAULT_AVATAR
-                                && !image->isMissingAsset())
-                            {
-                                outbuf << " id: " << image->getID()
-                                       << " refs: " << image->getNumRefs()
-                                       << " glocdisc: " << getLocalDiscardLevel(tex_index, wearable_index)
-                                       << " discard: " << image->getDiscardLevel()
-                                       << " desired: " << image->getDesiredDiscardLevel()
-                                       << " vsize: " << image->getMaxVirtualSize()
-                                       << " ts: " << image->getTextureState()
-                                       << " bl: " << image->getBoostLevel()
-                                       << " fl: " << image->isFullyLoaded() // this is not an accessor for mFullyLoaded - see comment there.
-                                       << " cl: " << (image->isFullyLoaded() && image->getDiscardLevel()==0) // "completely loaded"
-                                       << " mvs: " << image->getMaxVirtualSize()
-                                       << " mvsc: " << image->getMaxVirtualSizeResetCounter()
-                                       << " mem: " << image->getTextureMemory();
-                            }
-                        }
-                        outbuf << "\n";
-                    }
-                }
-            }
-            break;
-        }
-    }
-    return outbuf.str();
-}
-
-void LLVOAvatarSelf::dumpAllTextures() const
-{
-    std::string vd_text = "Local textures per baked index and wearable:\n";
-    for (LLAvatarAppearanceDefines::LLAvatarAppearanceDictionary::BakedTextures::const_iterator baked_iter = sAvatarDictionary->getBakedTextures().begin();
-         baked_iter != sAvatarDictionary->getBakedTextures().end();
-         ++baked_iter)
-    {
-        const LLAvatarAppearanceDefines::EBakedTextureIndex baked_index = baked_iter->first;
-        const LLViewerTexLayerSet *layerset = debugGetLayerSet(baked_index);
-        if (!layerset) continue;
-        const LLViewerTexLayerSetBuffer *layerset_buffer = layerset->getViewerComposite();
-        if (!layerset_buffer) continue;
-        vd_text += verboseDebugDumpLocalTextureDataInfo(layerset);
-    }
-    LL_DEBUGS("Avatar") << vd_text << LL_ENDL;
-}
-
 const std::string LLVOAvatarSelf::debugDumpLocalTextureDataInfo(const LLViewerTexLayerSet* layerset) const
 {
     std::string text="";
@@ -2567,67 +2474,7 @@ ETextureIndex LLVOAvatarSelf::getBakedTE( const LLViewerTexLayerSet* layerset ) 
     return TEX_HEAD_BAKED;
 }
 
-// FIXME: This is not called consistently. Something may be broken.
-void LLVOAvatarSelf::outputRezDiagnostics() const
-{
-    if(!gSavedSettings.getBOOL("DebugAvatarLocalTexLoadedTime"))
-    {
-        return ;
-    }
-
-    const F32 final_time = mDebugSelfLoadTimer.getElapsedTimeF32();
-    LL_DEBUGS("Avatar") << "REZTIME: Myself rez stats:" << LL_ENDL;
-    LL_DEBUGS("Avatar") << "\t Time from avatar creation to load wearables: " << (S32)mDebugTimeWearablesLoaded << LL_ENDL;
-    LL_DEBUGS("Avatar") << "\t Time from avatar creation to de-cloud: " << (S32)mDebugTimeAvatarVisible << LL_ENDL;
-    LL_DEBUGS("Avatar") << "\t Time from avatar creation to de-cloud for others: " << (S32)final_time << LL_ENDL;
-    LL_DEBUGS("Avatar") << "\t Load time for each texture: " << LL_ENDL;
-    for (U32 i = 0; i < LLAvatarAppearanceDefines::TEX_NUM_INDICES; ++i)
-    {
-        std::stringstream out;
-        out << "\t\t (" << i << ") ";
-        U32 j=0;
-        for (j=0; j <= MAX_DISCARD_LEVEL; j++)
-        {
-            out << "\t";
-            S32 load_time = (S32)mDebugTextureLoadTimes[i][j];
-            if (load_time == -1)
-            {
-                out << "*";
-                if (j == 0)
-                    break;
-            }
-            else
-            {
-                out << load_time;
-            }
-        }
-
-        // Don't print out non-existent textures.
-        if (j != 0)
-        {
-            LL_DEBUGS("Avatar") << out.str() << LL_ENDL;
-        }
-    }
-    LL_DEBUGS("Avatar") << "\t Time points for each upload (start / finish)" << LL_ENDL;
-    for (U32 i = 0; i < LLAvatarAppearanceDefines::BAKED_NUM_INDICES; ++i)
-    {
-        LL_DEBUGS("Avatar") << "\t\t (" << i << ") \t" << (S32)mDebugBakedTextureTimes[i][0] << " / " << (S32)mDebugBakedTextureTimes[i][1] << LL_ENDL;
-    }
-
-    for (LLAvatarAppearanceDefines::LLAvatarAppearanceDictionary::BakedTextures::const_iterator baked_iter = sAvatarDictionary->getBakedTextures().begin();
-         baked_iter != sAvatarDictionary->getBakedTextures().end();
-         ++baked_iter)
-    {
-        const LLAvatarAppearanceDefines::EBakedTextureIndex baked_index = baked_iter->first;
-        const LLViewerTexLayerSet *layerset = debugGetLayerSet(baked_index);
-        if (!layerset) continue;
-        const LLViewerTexLayerSetBuffer *layerset_buffer = layerset->getViewerComposite();
-        if (!layerset_buffer) continue;
-        LL_DEBUGS("Avatar") << layerset_buffer->dumpTextureInfo() << LL_ENDL;
-    }
-
-    dumpAllTextures();
-}
+// S24 FIX : no periodic rez diagnostics dump; rez times are logged by outputRezTiming().
 
 void LLVOAvatarSelf::outputRezTiming(const std::string& msg) const
 {
@@ -2637,10 +2484,7 @@ void LLVOAvatarSelf::outputRezTiming(const std::string& msg) const
         << LL_ENDL;
 }
 
-void LLVOAvatarSelf::reportAvatarRezTime() const
-{
-    // TODO: report mDebugSelfLoadTimer.getElapsedTimeF32() somehow.
-}
+// S24 FIX : rez time is not reported; it is only logged by outputRezTiming().
 
 // SUNSHINE CLEANUP - not clear we need any of this, may be sufficient to request server appearance in llviewermenu.cpp:handle_rebake_textures()
 void LLVOAvatarSelf::forceBakeAllTextures(bool slam_for_debug)
@@ -2793,9 +2637,7 @@ void LLVOAvatarSelf::sendHoverHeight() const
 
         LL_DEBUGS("Avatar") << avString() << "sending hover height value " << hover_offset[2] << LL_ENDL;
 
-        // *TODO: - this class doesn't really do anything, could just use a base
-        // class responder if nothing else gets added.
-        // (comment from removed Responder)
+        // S24 NOTE : the reply is not needed, so the post has no response handler.
         LLCoreHttpUtil::HttpCoroutineAdapter::messageHttpPost(url, update);
         mLastHoverOffsetSent = hover_offset;
     }

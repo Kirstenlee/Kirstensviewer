@@ -87,7 +87,7 @@
 		<type>tarball</type>
 		<name>fmod</name>
 		<url>https://kirstensviewer.s3.eu-north-1.amazonaws.com/S24/fmod.tar.gz</url>
-		<md5>074c242528ce798de3890abf3f6d68c8</md5>
+		<md5>71aa16f6b6fda1f4e2ece8780b466dd7</md5>
 	</package>
 
 	<package>
@@ -680,13 +680,6 @@
 		<name>nvapi</name>
 		<triplet>x64-windows-static-viewer</triplet>
 		<args>--overlay-triplets=triplets --overlay-ports=overlay-ports</args>
-	</package>
-
-	<package>
-		<type>tarball</type>
-		<name>cubemaptoequiretangular</name>
-		<url>https://kirstensviewer.s3.eu-north-1.amazonaws.com/S24/cubemaptoequiretangular.tar.gz</url>
-		<md5>63c1ea419817978c2ea0f7f5829b07f2</md5>
 	</package>
 
 	<!-- ================================================================ -->

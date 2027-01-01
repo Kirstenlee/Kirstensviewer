@@ -66,9 +66,7 @@
 
 #include "stringize.h"
 
-//
-// TODO: Many of these includes are unnecessary.  Remove them.
-//
+// S24 WONTFIX (no benefit) : pruning these includes would only affect build time.
 
 // linden library includes
 #include "llaudioengine.h"      // mute on minimize
@@ -274,38 +272,7 @@ static const char KEY_MOUSELOOK = 'M';
 
 LLTrace::SampleStatHandle<> LLViewerWindow::sMouseVelocityStat("Mouse Velocity");
 
-// +-------------------------------------------------------------------------+
-// | LOG TO CHAT                                                             |
-// +-------------------------------------------------------------------------+
-
-class RecordToChatConsoleRecorder : public LLError::Recorder
-{
-public:
-	virtual void recordMessage(LLError::ELevel level,
-		const std::string& message)
-	{
-		//FIXME: this is NOT thread safe, and will do bad things when a warning is issued from a non-UI thread
-	}
-};
-
-class RecordToChatConsole : public LLSingleton<RecordToChatConsole>
-{
-	LLSINGLETON(RecordToChatConsole);
-public:
-	void startRecorder() { LLError::addRecorder(mRecorder); }
-	void stopRecorder() { LLError::removeRecorder(mRecorder); }
-
-private:
-	LLError::RecorderPtr mRecorder;
-};
-
-RecordToChatConsole::RecordToChatConsole() :
-	mRecorder(new RecordToChatConsoleRecorder())
-{
-	mRecorder->showTags(false);
-	mRecorder->showLocation(false);
-	mRecorder->showMultiline(true);
-}
+// S24 FIX : warnings are not forwarded to chat; the recorder for it did nothing.
 
 ////////////////////////////////////////////////////////////////////////////
 //
@@ -1415,12 +1382,12 @@ LLWindowCallbacks::DragNDropResult LLViewerWindow::handleDragNDrop(LLWindow* win
 								{
 									// Create new media entry
 									LLSD media_data;
-									// XXX Should we really do Home URL too?
+									// S24 WONTFIX (by design) : a new media entry needs a home page, and the dropped URL is the only candidate.
 									media_data[LLMediaEntry::HOME_URL_KEY] = url;
 									media_data[LLMediaEntry::CURRENT_URL_KEY] = url;
 									media_data[LLMediaEntry::AUTO_PLAY_KEY] = true;
 									obj->syncMediaData(object_face, media_data, true, true);
-									// XXX This shouldn't be necessary, should it ?!?
+									// S24 WONTFIX (by design) : a new media instance only loads itself if auto-playable; a drop is an explicit request, so load it.
 									if (obj->getMediaImpl(object_face))
 										obj->getMediaImpl(object_face)->navigateReload();
 									obj->sendMediaDataUpdate();
@@ -1582,14 +1549,6 @@ void LLViewerWindow::handleMouseDragged(LLWindow* window, LLCoordYUp pos, MASK m
 	{
 		handleMouseMove(window, pos, mask);
 	}
-}
-
-void LLViewerWindow::handleMouseLeave(LLWindow* window)
-{
-	// Note: we won't get this if we have captured the mouse.
-	llassert(gFocusMgr.getMouseCapture() == NULL);
-	mMouseInWindow = false;
-	LLToolTipMgr::instance().blockToolTips();
 }
 
 bool LLViewerWindow::handleCloseRequest(LLWindow *window, bool from_user)
@@ -1915,7 +1874,7 @@ void LLViewerWindow::handleDataCopy(LLWindow* window, S32 data_type, void* data)
 
 bool LLViewerWindow::handleTimerEvent(LLWindow* window)
 {
-	//TODO: just call this every frame from gatherInput instead of using a convoluted 30fps timer callback
+	// S24 WONTFIX (no benefit) : 30 Hz sampling is enough for the flycam, which moves every frame from the last sample.
 	if (LLViewerJoystick::getInstance()->getOverrideCamera())
 	{
 		LLViewerJoystick::getInstance()->updateStatus();
@@ -2298,13 +2257,6 @@ void LLViewerWindow::initBase()
 	gConsole = LLUICtrlFactory::create<LLConsole>(cp);
 	getRootView()->addChild(gConsole);
 
-	// optionally forward warnings to chat console/chat floater
-	// for qa runs and dev builds
-	if (gSavedSettings.getBOOL("QAMode"))
-	{
-		RecordToChatConsole::getInstance()->startRecorder();
-	}
-
 	gDebugView = getRootView()->getChild<LLDebugView>("DebugView");
 	gDebugView->init();
 	gToolTipView = getRootView()->getChild<LLToolTipView>("tooltip view");
@@ -2476,10 +2428,6 @@ void LLViewerWindow::initWorldUI()
 // Destroy the UI
 void LLViewerWindow::shutdownViews()
 {
-	// clean up warning logger
-	RecordToChatConsole::getInstance()->stopRecorder();
-	LL_INFOS() << "Warning logger is cleaned." << LL_ENDL;
-
 	gFocusMgr.unlockFocus();
 	gFocusMgr.setMouseCapture(NULL);
 	gFocusMgr.setKeyboardFocus(NULL);
@@ -2510,7 +2458,7 @@ void LLViewerWindow::shutdownViews()
 	LL_INFOS() << "LLModalDialog shut down." << LL_ENDL;
 
 	// destroy the nav bar, not currently part of gViewerWindow
-	// *TODO: Make LLNavigationBar part of gViewerWindow
+	// S24 WONTFIX (no benefit) : moving ownership would change nothing for the user.
 	LLNavigationBar::deleteSingleton();
 	LL_INFOS() << "LLNavigationBar destroyed." << LL_ENDL;
 
@@ -2807,7 +2755,7 @@ void LLViewerWindow::draw()
 	gUIProgram.bind();
 	gDX.color4f(1, 1, 1, 1);
 
-	// HACK for timecode debugging
+	// S24 NOTE : debug aid; draws the frame timecode when the DisplayTimecode setting is on.
 	if (gSavedSettings.getBOOL("DisplayTimecode"))
 	{
 		// draw timecode block
@@ -3234,13 +3182,11 @@ bool LLViewerWindow::handleKey(KEY key, MASK mask)
 
 bool LLViewerWindow::handleUnicodeChar(llwchar uni_char, MASK mask)
 {
-	// HACK:  We delay processing of return keys until they arrive as a Unicode char,
-	// so that if you're typing chat text at low frame rate, we don't send the chat
-	// until all keystrokes have been entered. JC
-	// HACK: Numeric keypad <enter> on Mac is Unicode 3
-	// HACK: Control-M on Windows is Unicode 13
-	if ((uni_char == 13 && mask != MASK_CONTROL)
-		|| (uni_char == 3 && mask == MASK_NONE))
+	// We delay processing of return keys until they arrive as a Unicode char,
+	// so that if you're typing chat text at low frame rate, we don't send the chat until all keystrokes have been entered.
+	// S24 WONTFIX (by design) : the delay is deliberate.
+	// S24 FIX : only Enter (13) is handled on Windows; Ctrl-M also sends 13, hence the mask test.
+	if (uni_char == 13 && mask != MASK_CONTROL)
 	{
 		if (mask != MASK_ALT)
 		{
@@ -3550,7 +3496,7 @@ void LLViewerWindow::updateUI()
 		captor_view = nullptr;
 	}
 
-	//FIXME: only include captor and captor's ancestors if mouse is truly over them --RN
+	// S24 WONTFIX (would regress) : the captor's ancestors stay in the hover set so a drag outside them does not fire mouse-leave.
 
 	//build set of views containing mouse cursor by traversing UI hierarchy and testing
 	//screen rect against mouse cursor

@@ -417,9 +417,7 @@ public:
 
 	/*virtual*/ void setCounter(S32 counter);
 
-	// *TODO: mantipov: seems getCounter is not necessary for LLNotificationChiclet
-	// but inherited interface requires it to implement. 
-	// Probably it can be safe removed.
+	// S24 WONTFIX (invalid) : getCounter() is used: LLNotificationChiclet::setCounter() reads it to update the well.
 	/*virtual*/S32 getCounter() { return mCounter; }
 
 	boost::signals2::connection setClickCallback(const commit_callback_t& cb);
@@ -731,8 +729,6 @@ protected:
 	 * Callback for chiclet size changed event, rearranges chiclets.
 	 */
 	void onChicletSizeChanged(LLChiclet* ctrl, const LLSD& param);
-
-	void onMessageCountChanged(const LLSD& data);
 
 	void objectChicletCallback(const LLSD& data);
 

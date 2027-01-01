@@ -49,17 +49,13 @@
 #include "tiny_gltf.h"
 
 
-// TODO: includes inherited from dae loader.  Validate / prune
+// S24 FIX : pruned the includes copied from the DAE loader.
 
-#include "llsdserialize.h"
 #include "lljoint.h"
-#include "llbase64.h"
 #include "lldir.h"
 
 #include "llmatrix4a.h"
 
-#include <boost/regex.hpp>
-#include <boost/algorithm/string/replace.hpp>
 #include <boost/exception/diagnostic_information.hpp>
 #include <fstream>
 #include "../../../include/meshoptimizer/meshoptimizer.h"
@@ -330,7 +326,7 @@ bool LLGLTFLoader::parseMeshes()
 {
 	if (!mGltfLoaded) return false;
 
-	// 2022-04 DJH Volume params from dae example. TODO understand PCODE
+	// S24 NOTE : placeholder volume (square profile, line path) for the LLModel constructor; geometry comes from the glTF mesh.
 	LLVolumeParams volume_params;
 	volume_params.setType(LL_PCODE_PROFILE_SQUARE, LL_PCODE_PATH_LINE);
 
@@ -484,10 +480,8 @@ void LLGLTFLoader::processNodeHierarchy(S32 node_idx, std::map<std::string, S32>
 				// In GLTF, this matrix is omitted, and it is assumed that this transform is either
 				// premultiplied with the mesh data, or postmultiplied to the inverse bind matrices.
 				//
-				// TODO: There appears to be missing rotation when joints rotate the model
-				// or inverted bind matrices are missing inherited rotation
-				// (based of values the 'bento shoes' mesh might be missing 90 degrees horizontaly
-				// prior to skinning)
+				// S24 WONTFIX (would regress) : some models (possibly the "bento shoes" mesh, 90 degrees) may lack a joint or inverse bind rotation
+				// before skinning; this is unconfirmed, and changing the bind shape matrix risks models that import correctly.
 
 				pModel->mSkinInfo.mBindShapeMatrix.loadu(mesh_scale);
 				LL_INFOS("GLTF_DEBUG") << "Model: " << pModel->mLabel << " mBindShapeMatrix: " << pModel->mSkinInfo.mBindShapeMatrix << LL_ENDL;
@@ -777,9 +771,8 @@ bool LLGLTFLoader::populateModelFromMesh(LLModel* pModel, const std::string& bas
     // This preserves local axes (#6618) and the object's rotation/scale/position (#5431).
     // Skinned meshes: coord rotation + hierarchy are baked into vertex positions because
     // inverse bind matrices and skin weights are already computed in that space.
-    // TODO: consider aligning skinned meshes with the DAE loader (scene transform instead
-    // of vertex baking), which would require adjusting inverse bind matrices, bind shape
-    // matrix, and weight keying to match.
+    // S24 WONTFIX (would regress) : baking works with the file's inverse bind matrices; matching the DAE loader would mean
+    // reworking those, the bind shape matrix and weight keying.
     S32 node_index = static_cast<S32>(&nodeno - &mGLTFAsset.mNodes[0]);
     glm::mat4 hierarchy_transform = {};
     computeCombinedNodeTransform(mGLTFAsset, node_index, hierarchy_transform);
@@ -1583,10 +1576,10 @@ void LLGLTFLoader::buildOverrideMatrix(LLJointData& viewer_data, joints_data_map
 				<< "' (singular matrix) - using no-op override" << LL_ENDL;
 		}
 
-        glm::mat4 viewer_rotation_scale(1.0f);
-        viewer_rotation_scale = glm::rotate(viewer_rotation_scale, glm::radians(viewer_data.mRotation[0]), glm::vec3(1, 0, 0));
-        viewer_rotation_scale = glm::rotate(viewer_rotation_scale, glm::radians(viewer_data.mRotation[1]), glm::vec3(0, 1, 0));
-        viewer_rotation_scale = glm::rotate(viewer_rotation_scale, glm::radians(viewer_data.mRotation[2]), glm::vec3(0, 0, 1));
+        // [LL] same rotation order as the avatar skeleton (LLAvatarAppearance::setupBone), so a GLB
+        // upload matches a DAE one; glm::quat takes (w, x, y, z)
+        const LLQuaternion viewer_rotation = mayaQ(viewer_data.mRotation[0], viewer_data.mRotation[1], viewer_data.mRotation[2], LLQuaternion::XYZ);
+        glm::mat4 viewer_rotation_scale = glm::mat4_cast(glm::quat(viewer_rotation.mQ[VW], viewer_rotation.mQ[VX], viewer_rotation.mQ[VY], viewer_rotation.mQ[VZ]));
         viewer_rotation_scale = glm::scale(viewer_rotation_scale, viewer_data.mScale);
 
 		// Viewer allows overrides, which are base joint with applied translation override.
@@ -1801,13 +1794,8 @@ bool LLGLTFLoader::checkForXYrotation(const LL::GLTF::Skin& gltf_skin, S32 joint
 
 void LLGLTFLoader::checkForXYrotation(const LL::GLTF::Skin& gltf_skin)
 {
-	// HACK: figure out model's rotation from shoulders' matrix.
-	// This is wrong on many levels:
-	// Too limited (only models that have shoulders),
-	// Will not work well with things that emulate 3 hands in some manner
-	// Only supports xy 90 degree rotation
-	// Todo: figure out how to find skeleton's orientation Correctly
-	// when model is rotated at a triangle level
+	// S24 WONTFIX (would regress) : rotation is guessed from the two shoulder joints, so only rigs with shoulders and a 90 degree
+	// XY rotation are handled; a general orientation solver risks breaking rigs that import correctly now.
 	constexpr char right_shoulder_str[] = "mShoulderRight";
 	constexpr char left_shoulder_str[] = "mShoulderLeft";
 
