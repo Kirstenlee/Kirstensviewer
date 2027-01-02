@@ -27,6 +27,7 @@
 */
 
 #include "linden_common.h"
+#include "llwin32headers.h"
 #include "indra_constants.h" // for indra keyboard codes
 
 #include "llsdutil.h"

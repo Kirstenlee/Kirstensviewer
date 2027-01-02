@@ -25,12 +25,12 @@
  */
 
 #include "linden_common.h"
-#include "llsdserialize_xml.h"
+#include "llsdserialize.h"
 
 #include <iostream>
 #include <deque>
 
-#include "apr_base64.h"
+#include "llbase64.h"
 #include <boost/iostreams/device/array.hpp>
 #include <boost/iostreams/stream.hpp>
 #include <boost/regex.hpp>
@@ -198,17 +198,7 @@ S32 LLSDXMLFormatter::format_impl(const LLSD& data, std::ostream& ostr,
 		}
 		else
 		{
-			// *FIX: memory inefficient.
-			// *TODO: convert to use LLBase64
-			ostr << pre << "<binary encoding=\"base64\">";
-			int b64_buffer_length = apr_base64_encode_len(narrow<size_t>(buffer.size()));
-			char* b64_buffer = new char[b64_buffer_length];
-			b64_buffer_length = apr_base64_encode_binary(
-				b64_buffer,
-				&buffer[0],
-				narrow<size_t>(buffer.size()));
-			ostr.write(b64_buffer, b64_buffer_length - 1);
-			delete[] b64_buffer;
+			ostr << "<binary encoding=\"base64\">" << LLBase64::encode(buffer.data(), buffer.size());
 			ostr << "</binary>" << post;
 		}
 		break;
@@ -798,11 +788,7 @@ void LLSDXMLParser::Impl::endElementHandler(const XML_Char* name)
 		// so performance impact shold be negligible. + poppy 2009-09-04
             static const boost::regex r("\\s");
 		std::string stripped = boost::regex_replace(mCurrentContent, r, "");
-		S32 len = apr_base64_decode_len(stripped.c_str());
-		std::vector<U8> data;
-		data.resize(len);
-		len = apr_base64_decode_binary(&data[0], stripped.c_str());
-		data.resize(len);
+		std::vector<U8> data = LLBase64::decode(stripped);
             value = std::move(data);
 		break;
 	}

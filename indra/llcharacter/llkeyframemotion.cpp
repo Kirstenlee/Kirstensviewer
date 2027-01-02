@@ -41,6 +41,7 @@
 #include "llquantize.h"
 #include "m3math.h"
 #include "message.h"
+#include "llfile.h"
 #include "llfilesystem.h"
 
 //-----------------------------------------------------------------------------
@@ -2330,9 +2331,8 @@ bool LLKeyframeMotion::dumpToFile(const std::string& name)
         LLDataPackerBinaryBuffer dp(buffer, file_size);
         if (serialize(dp))
         {
-            LLAPRFile outfile;
-            outfile.open(outfilename, LL_APR_WPB);
-            if (outfile.getFileHandle())
+            LLFile outfile;
+            if (outfile.open(outfilename, LLFile::in | LLFile::out | LLFile::trunc | LLFile::binary))
             {
                 S32 wrote_bytes = outfile.write(buffer, file_size);
                 succ = (wrote_bytes == file_size);

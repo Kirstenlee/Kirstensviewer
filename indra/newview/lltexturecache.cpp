@@ -25,10 +25,10 @@
  */
 
 #include "llviewerprecompiledheaders.h"
+#include <atomic>
 
 #include "lltexturecache.h"
 
-#include "llapr.h"
 #include "lldir.h"
 #include "llimage.h"
 #include "llimagej2c.h" // for version control
@@ -160,7 +160,7 @@ protected:
     LLPointer<LLTextureCache::Responder> mResponder;
     LLLFSThread::handle_t mFileHandle;
     S32 mBytesToRead;
-    LLAtomicS32 mBytesRead;
+    std::atomic<S32> mBytesRead;
 };
 
 class LLTextureCacheLocalFileWorker : public LLTextureCacheWorker
@@ -185,7 +185,7 @@ private:
 
 bool LLTextureCacheLocalFileWorker::doRead()
 {
-    S32 local_size = LLAPRFile::size(mFileName, mCache->getLocalAPRFilePool());
+    S32 local_size = LLFile::size(mFileName);
 
     if (local_size > 0 && mFileName.size() > 4)
     {
@@ -215,7 +215,7 @@ bool LLTextureCacheLocalFileWorker::doRead()
     }
     mReadData = (U8*)ll_aligned_malloc_16(mDataSize);
 
-    S32 bytes_read = LLAPRFile::readEx(mFileName, mReadData, mOffset, mDataSize, mCache->getLocalAPRFilePool());
+    S32 bytes_read = LLFile::readEx(mFileName, mReadData, mOffset, mDataSize);
 
     if (bytes_read != mDataSize)
     {
@@ -311,11 +311,10 @@ bool LLTextureCacheRemoteWorker::doRead()
 
         if (mReadData)
         {
-            S32 bytes_read = LLAPRFile::readEx( local_filename,
+            S32 bytes_read = LLFile::readEx( local_filename,
                                                 mReadData,
                                                 mOffset,
-                                                mDataSize,
-                                                mCache->getLocalAPRFilePool());
+                                                mDataSize);
 
             if (bytes_read != mDataSize)
             {
@@ -375,8 +374,8 @@ bool LLTextureCacheRemoteWorker::doRead()
         mReadData = (U8*)ll_aligned_malloc_16(size);
         if (mReadData)
         {
-            S32 bytes_read = LLAPRFile::readEx(mCache->mHeaderDataFileName,
-                                                 mReadData, offset, size, mCache->getLocalAPRFilePool());
+            S32 bytes_read = LLFile::readEx(mCache->mHeaderDataFileName,
+                                                 mReadData, offset, size);
             if (bytes_read != size)
             {
                 LL_WARNS() << "LLTextureCacheWorker: "  << mID
@@ -413,9 +412,8 @@ bool LLTextureCacheRemoteWorker::doRead()
         std::string filename = mCache->getTextureFileName(mID);
         // S24 : the body file is opened once: its size comes from the same handle the read below uses (it used to
         // be opened to find the size, closed, and opened again to read)
-        LLAPRFile body_file;
-        S32 filesize = 0;
-        body_file.open(filename, APR_READ | APR_BINARY, mCache->getLocalAPRFilePool(), &filesize);
+        LLFile body_file;
+        const S32 filesize = body_file.open(filename, LLFile::in | LLFile::binary) ? body_file.size32() : 0;
 
         if (filesize && (filesize + TEXTURE_CACHE_ENTRY_SIZE) > mOffset)
         {
@@ -457,7 +455,7 @@ bool LLTextureCacheRemoteWorker::doRead()
 
                 // Read the data at last
                 S32 bytes_read = 0;
-                if (file_offset <= 0 || body_file.seek(APR_SET, file_offset) >= 0)
+                if (file_offset <= 0 || body_file.seekTo(file_offset) >= 0)
                 {
                     bytes_read = body_file.read(mReadData + data_offset, file_size);
                 }
@@ -633,13 +631,13 @@ bool LLTextureCacheRemoteWorker::doWrite()
                 U8* padBuffer = (U8*)ll_aligned_malloc_16(TEXTURE_CACHE_ENTRY_SIZE);
                 memset(padBuffer, 0, TEXTURE_CACHE_ENTRY_SIZE);     // Init with zeros
                 memcpy(padBuffer, mWriteData, mDataSize);           // Copy the write buffer
-                bytes_written = LLAPRFile::writeEx(mCache->mHeaderDataFileName, padBuffer, offset, size, mCache->getLocalAPRFilePool());
+                bytes_written = LLFile::writeEx(mCache->mHeaderDataFileName, padBuffer, offset, size);
                 ll_aligned_free_16(padBuffer);
             }
             else
             {
                 // Write the header record (== first TEXTURE_CACHE_ENTRY_SIZE bytes of the raw file) in the header file
-                bytes_written = LLAPRFile::writeEx(mCache->mHeaderDataFileName, mWriteData, offset, size, mCache->getLocalAPRFilePool());
+                bytes_written = LLFile::writeEx(mCache->mHeaderDataFileName, mWriteData, offset, size);
             }
 
             if (bytes_written <= 0)
@@ -680,10 +678,9 @@ bool LLTextureCacheRemoteWorker::doWrite()
                 // build the cache file name from the UUID
                 std::string filename = mCache->getTextureFileName(mID);
                 //          LL_INFOS() << "Writing Body: " << filename << " Bytes: " << file_offset+file_size << LL_ENDL;
-                S32 bytes_written = LLAPRFile::writeEx(filename,
+                S32 bytes_written = LLFile::writeEx(filename,
                                                        mWriteData + TEXTURE_CACHE_ENTRY_SIZE,
-                                                       0, file_size,
-                                                       mCache->getLocalAPRFilePool());
+                                                       0, file_size);
                 if (bytes_written <= 0)
                 {
                     LL_WARNS() << "LLTextureCacheWorker: " << mID
@@ -790,17 +787,14 @@ LLTextureCache::LLTextureCache(bool threaded)
       mHeaderMutex(),
       mListMutex(),
       mFastCacheMutex(),
-      mHeaderAPRFile(NULL),
+      mHeaderEntriesFile(NULL),
       mReadOnly(true), //do not allow to change the texture cache until setReadOnly() is called.
       mTexturesSizeTotal(0),
       mDoPurge(false),
       mDecayPurgeInFlight(false),
       mFastCachep(NULL),
-      mFastCachePoolp(NULL),
       mFastCachePadBuffer(NULL)
 {
-    mHeaderAPRFilePoolp = new LLVolatileAPRPool(); // is_local = true, because this pool is for headers, headers are under own mutex
-    mHeaderReadPoolp = new LLVolatileAPRPool();
 }
 
 LLTextureCache::~LLTextureCache()
@@ -809,9 +803,6 @@ LLTextureCache::~LLTextureCache()
     writeUpdatedEntries() ;
     closeHeaderReadFile();
     delete mFastCachep;
-    delete mFastCachePoolp;
-    delete mHeaderReadPoolp;
-    delete mHeaderAPRFilePoolp;
     ll_aligned_free_16(mFastCachePadBuffer);
 }
 
@@ -955,7 +946,7 @@ void LLTextureCache::purgeCache(ELLPath location, bool remove_dir)
     if (!mReadOnly)
     {
         setDirNames(location);
-        llassert_always(mHeaderAPRFile == NULL);
+        llassert_always(mHeaderEntriesFile == NULL);
 
         //remove the legacy cache if exists
         std::string texture_dir = mTexturesDirName ;
@@ -964,11 +955,10 @@ void LLTextureCache::purgeCache(ELLPath location, bool remove_dir)
         if (gDirUtilp->getCacheDir() == gDirUtilp->getCacheDir(true) && LLFile::isdir(mTexturesDirName))
         {
             std::string file_name = gDirUtilp->getExpandedFilename(location, entries_filename);
-            // mHeaderAPRFilePoolp because we are under header mutex, and can be in main thread
-            LLAPRFile::remove(file_name, mHeaderAPRFilePoolp);
+            LLFile::remove(file_name);
 
             file_name = gDirUtilp->getExpandedFilename(location, cache_filename);
-            LLAPRFile::remove(file_name, mHeaderAPRFilePoolp);
+            LLFile::remove(file_name);
 
             purgeAllTextures(true);
         }
@@ -1047,16 +1037,17 @@ S64 LLTextureCache::initCache(ELLPath location, S64 max_size, bool texture_cache
 // | HEADER ENTRIES FILE                                                     |
 // +-------------------------------------------------------------------------+
 
-LLAPRFile* LLTextureCache::openHeaderEntriesFile(bool readonly, S32 offset)
+LLFile* LLTextureCache::openHeaderEntriesFile(bool readonly, S32 offset)
 {
-    llassert_always(mHeaderAPRFile == NULL);
-    apr_int32_t flags = readonly ? APR_READ|APR_BINARY : APR_READ|APR_WRITE|APR_BINARY;
-    mHeaderAPRFile = new LLAPRFile(mHeaderEntriesFileName, flags, mHeaderAPRFilePoolp);
+    llassert_always(mHeaderEntriesFile == NULL);
+    const auto mode = readonly ? (LLFile::in | LLFile::binary) : (LLFile::in | LLFile::out | LLFile::nocreate | LLFile::binary);
+    mHeaderEntriesFile = new LLFile();
+    mHeaderEntriesFile->open(mHeaderEntriesFileName, mode);
     if(offset > 0)
     {
-        mHeaderAPRFile->seek(APR_SET, offset);
+        mHeaderEntriesFile->seekTo(offset);
     }
-    return mHeaderAPRFile;
+    return mHeaderEntriesFile;
 }
 
 void LLTextureCache::closeHeaderReadFile()
@@ -1067,23 +1058,22 @@ void LLTextureCache::closeHeaderReadFile()
 
 void LLTextureCache::closeHeaderEntriesFile()
 {
-    if(!mHeaderAPRFile)
+    if(!mHeaderEntriesFile)
     {
         return ;
     }
 
-    delete mHeaderAPRFile;
-    mHeaderAPRFile = NULL;
+    delete mHeaderEntriesFile;
+    mHeaderEntriesFile = NULL;
 }
 
 void LLTextureCache::readEntriesHeader()
 {
     // mHeaderEntriesInfo initializes to default values so safe not to read it
-    llassert_always(mHeaderAPRFile == NULL);
-    if (LLAPRFile::isExist(mHeaderEntriesFileName, mHeaderAPRFilePoolp))
+    llassert_always(mHeaderEntriesFile == NULL);
+    if (LLFile::isfile(mHeaderEntriesFileName))
     {
-        LLAPRFile::readEx(mHeaderEntriesFileName, (U8*)&mHeaderEntriesInfo, 0, sizeof(EntriesInfo),
-                          mHeaderAPRFilePoolp);
+        LLFile::readEx(mHeaderEntriesFileName, (U8*)&mHeaderEntriesInfo, 0, sizeof(EntriesInfo));
     }
     else //create an empty entries header.
     {
@@ -1111,12 +1101,11 @@ void LLTextureCache::setEntriesHeader()
 
 void LLTextureCache::writeEntriesHeader()
 {
-    llassert_always(mHeaderAPRFile == NULL);
+    llassert_always(mHeaderEntriesFile == NULL);
     closeHeaderReadFile();
     if (!mReadOnly)
     {
-        LLAPRFile::writeEx(mHeaderEntriesFileName, (U8*)&mHeaderEntriesInfo, 0, sizeof(EntriesInfo),
-                           mHeaderAPRFilePoolp);
+        LLFile::writeEx(mHeaderEntriesFileName, (U8*)&mHeaderEntriesInfo, 0, sizeof(EntriesInfo));
     }
 }
 
@@ -1219,13 +1208,13 @@ S32 LLTextureCache::openAndReadEntry(const LLUUID& id, Entry& entry, bool create
 //mHeaderMutex is locked before calling this.
 void LLTextureCache::writeEntryToHeaderImmediately(S32& idx, Entry& entry, bool write_header)
 {
-    LLAPRFile* aprfile ;
+    LLFile* entries_file ;
     S32 bytes_written ;
     S32 offset = sizeof(EntriesInfo) + idx * sizeof(Entry);
     if(write_header)
     {
-        aprfile = openHeaderEntriesFile(false, 0);
-        bytes_written = aprfile->write((U8*)&mHeaderEntriesInfo, sizeof(EntriesInfo)) ;
+        entries_file = openHeaderEntriesFile(false, 0);
+        bytes_written = entries_file->write((U8*)&mHeaderEntriesInfo, sizeof(EntriesInfo)) ;
         if(bytes_written != sizeof(EntriesInfo))
         {
             clearCorruptedCache() ; //clear the cache.
@@ -1233,13 +1222,13 @@ void LLTextureCache::writeEntryToHeaderImmediately(S32& idx, Entry& entry, bool 
             return ;
         }
 
-        mHeaderAPRFile->seek(APR_SET, offset);
+        mHeaderEntriesFile->seekTo(offset);
     }
     else
     {
-        aprfile = openHeaderEntriesFile(false, offset);
+        entries_file = openHeaderEntriesFile(false, offset);
     }
-    bytes_written = aprfile->write((void*)&entry, (S32)sizeof(Entry));
+    bytes_written = entries_file->write((void*)&entry, (S32)sizeof(Entry));
     if(bytes_written != sizeof(Entry))
     {
         clearCorruptedCache() ; //clear the cache.
@@ -1259,10 +1248,11 @@ void LLTextureCache::readEntryFromHeaderImmediately(S32& idx, Entry& entry)
     // S24 : the handle is kept open between reads instead of opening and closing the file for every entry
     if (!mHeaderReadFile)
     {
-        mHeaderReadFile = new LLAPRFile(mHeaderEntriesFileName, APR_READ|APR_BINARY, mHeaderReadPoolp);
+        mHeaderReadFile = new LLFile();
+        mHeaderReadFile->open(mHeaderEntriesFileName, LLFile::in | LLFile::binary);
     }
     S32 bytes_read = 0;
-    if (mHeaderReadFile->seek(APR_SET, offset) == offset)
+    if (mHeaderReadFile->seekTo(offset) == offset)
     {
         bytes_read = mHeaderReadFile->read((void*)&entry, (S32)sizeof(Entry));
     }
@@ -1370,20 +1360,20 @@ U32 LLTextureCache::openAndReadEntries(std::vector<Entry>& entries)
     // adding every entry back made the texture console's Cache reading drop to 0 for the whole header read.
     S64 recount_total = 0;
 
-    LLAPRFile* aprfile = NULL;
+    LLFile* entries_file = NULL;
     if(mUpdatedEntryMap.empty())
     {
-        aprfile = openHeaderEntriesFile(true, (S32)sizeof(EntriesInfo));
+        entries_file = openHeaderEntriesFile(true, (S32)sizeof(EntriesInfo));
     }
     else //update the header file first.
     {
-        aprfile = openHeaderEntriesFile(false, 0);
+        entries_file = openHeaderEntriesFile(false, 0);
         updatedHeaderEntriesFile() ;
-        if(!aprfile)
+        if(!entries_file)
         {
             return 0;
         }
-        aprfile->seek(APR_SET, (S32)sizeof(EntriesInfo));
+        entries_file->seekTo((S32)sizeof(EntriesInfo));
     }
     try
     {
@@ -1392,7 +1382,7 @@ U32 LLTextureCache::openAndReadEntries(std::vector<Entry>& entries)
     for (U32 idx = 0; idx < num_entries; ++idx)
         {
             Entry entry;
-            S32 bytes_read = aprfile->read((void*)(&entry), (S32)sizeof(Entry));
+            S32 bytes_read = entries_file->read((void*)(&entry), (S32)sizeof(Entry));
             if (bytes_read < sizeof(Entry))
             {
                 LL_WARNS() << "Corrupted header entries, failed at " << idx << " / " << num_entries << LL_ENDL;
@@ -1437,10 +1427,10 @@ void LLTextureCache::writeEntriesAndClose(const std::vector<Entry>& entries)
 
     if (!mReadOnly)
     {
-        LLAPRFile* aprfile = openHeaderEntriesFile(false, (S32)sizeof(EntriesInfo));
+        LLFile* entries_file = openHeaderEntriesFile(false, (S32)sizeof(EntriesInfo));
         for (size_t idx=0; idx<num_entries; idx++)
         {
-            S32 bytes_written = aprfile->write((void*)(&entries[idx]), (S32)sizeof(Entry));
+            S32 bytes_written = entries_file->write((void*)(&entries[idx]), (S32)sizeof(Entry));
             if(bytes_written != sizeof(Entry))
             {
                 clearCorruptedCache() ; //clear the cache.
@@ -1463,14 +1453,14 @@ void LLTextureCache::writeUpdatedEntries()
     unlockHeaders() ;
 }
 
-//mHeaderMutex is locked and mHeaderAPRFile is created before calling this.
+//mHeaderMutex is locked and mHeaderEntriesFile is created before calling this.
 void LLTextureCache::updatedHeaderEntriesFile()
 {
-    if (!mReadOnly && !mUpdatedEntryMap.empty() && mHeaderAPRFile)
+    if (!mReadOnly && !mUpdatedEntryMap.empty() && mHeaderEntriesFile)
     {
         //entriesInfo
-        mHeaderAPRFile->seek(APR_SET, 0);
-        S32 bytes_written = mHeaderAPRFile->write((U8*)&mHeaderEntriesInfo, sizeof(EntriesInfo)) ;
+        mHeaderEntriesFile->seekTo(0);
+        S32 bytes_written = mHeaderEntriesFile->write((U8*)&mHeaderEntriesInfo, sizeof(EntriesInfo)) ;
         if(bytes_written != sizeof(EntriesInfo))
         {
             clearCorruptedCache() ; //clear the cache.
@@ -1487,10 +1477,10 @@ void LLTextureCache::updatedHeaderEntriesFile()
             prev_idx = iter->first ;
             if(delta_idx)
             {
-                mHeaderAPRFile->seek(APR_CUR, delta_idx * entry_size);
+                mHeaderEntriesFile->seekTo(delta_idx * entry_size, LLFile::cur);
             }
 
-            bytes_written = mHeaderAPRFile->write((void*)(&iter->second), entry_size);
+            bytes_written = mHeaderEntriesFile->write((void*)(&iter->second), entry_size);
             if(bytes_written != entry_size)
             {
                 clearCorruptedCache() ; //clear the cache.
@@ -1875,8 +1865,7 @@ void LLTextureCache::purgeTextures(bool validate)
             {
                 std::string filename = getTextureFileName(entries[idx].mID);
                 LL_DEBUGS("TextureCache") << "Validating: " << filename << "Size: " << entries[idx].mBodySize << LL_ENDL;
-                // mHeaderAPRFilePoolp because this is under header mutex in main thread
-                S32 bodysize = LLAPRFile::size(filename, mHeaderAPRFilePoolp);
+                S32 bodysize = LLFile::size(filename);
                 if (bodysize != entries[idx].mBodySize)
                 {
                     LL_WARNS("TextureCache") << "TEXTURE CACHE BODY HAS BAD SIZE: " << bodysize << " != " << entries[idx].mBodySize << filename << LL_ENDL;
@@ -2150,7 +2139,7 @@ LLPointer<LLImageRaw> LLTextureCache::readFromFastCache(const LLUUID& id, S32& d
 
         openFastCache(); // only reopens if needed, lasts 10 seconds
 
-        mFastCachep->seek(APR_SET, offset);
+        mFastCachep->seekTo(offset);
 
         if(mFastCachep->read(head, TEXTURE_FAST_CACHE_ENTRY_OVERHEAD) != TEXTURE_FAST_CACHE_ENTRY_OVERHEAD)
         {
@@ -2252,7 +2241,7 @@ bool LLTextureCache::writeToFastCache(LLUUID image_id, S32 id, LLPointer<LLImage
 
         openFastCache();
 
-        mFastCachep->seek(APR_SET, offset);
+        mFastCachep->seekTo(offset);
 
         //no need to do this assertion check. When it fails, let it fail quietly.
         //this failure could happen because other viewer removes the fast cache file when clearing cache.
@@ -2282,7 +2271,7 @@ void LLTextureCache::clearFastCacheEntry(S32 id)
 
     // all-zero entry: width*height*components == 0, which readFromFastCache() rejects
     memset(mFastCachePadBuffer, 0, TEXTURE_FAST_CACHE_ENTRY_SIZE);
-    mFastCachep->seek(APR_SET, id * TEXTURE_FAST_CACHE_ENTRY_SIZE);
+    mFastCachep->seekTo(id * TEXTURE_FAST_CACHE_ENTRY_SIZE);
     mFastCachep->write(mFastCachePadBuffer, TEXTURE_FAST_CACHE_ENTRY_SIZE);
     closeFastCache(true);
 }
@@ -2297,19 +2286,13 @@ void LLTextureCache::openFastCache(bool first_time)
             {
                 mFastCachePadBuffer = (U8*)ll_aligned_malloc_16(TEXTURE_FAST_CACHE_ENTRY_SIZE);
             }
-            mFastCachePoolp = new LLVolatileAPRPool(); // is_local= true by default, so not thread safe by default
-            if (LLAPRFile::isExist(mFastCacheFileName, mFastCachePoolp))
-            {
-                mFastCachep = new LLAPRFile(mFastCacheFileName, APR_READ|APR_WRITE|APR_BINARY, mFastCachePoolp) ;
-            }
-            else
-            {
-                mFastCachep = new LLAPRFile(mFastCacheFileName, APR_CREATE|APR_READ|APR_WRITE|APR_BINARY, mFastCachePoolp) ;
-            }
+            mFastCachep = new LLFile();
+            mFastCachep->open(mFastCacheFileName, LLFile::in | LLFile::out | LLFile::binary);
         }
         else
         {
-            mFastCachep = new LLAPRFile(mFastCacheFileName, APR_READ|APR_WRITE|APR_BINARY, mFastCachePoolp) ;
+            mFastCachep = new LLFile();
+            mFastCachep->open(mFastCacheFileName, LLFile::in | LLFile::out | LLFile::nocreate | LLFile::binary);
         }
 
         mFastCacheTimer.reset();
@@ -2388,9 +2371,7 @@ void LLTextureCache::removeCachedTexture(const LLUUID& id)
         LLMutexLock lock(&mHeaderIDMapMutex);
         mHeaderIDMap.erase(id);
     }
-    // We are inside header's mutex so mHeaderAPRFilePoolp is safe to use,
-    // but getLocalAPRFilePool() is not safe, it might be in use by worker
-    LLAPRFile::remove(getTextureFileName(id), mHeaderAPRFilePoolp);
+    LLFile::remove(getTextureFileName(id));
 }
 
 //called after mHeaderMutex is locked.
@@ -2403,9 +2384,7 @@ void LLTextureCache::removeEntry(S32 idx, Entry& entry, std::string& filename)
         if (entry.mBodySize == 0)   // Always attempt to remove when mBodySize > 0.
         {
           // Sanity check. Shouldn't exist when body size is 0.
-          // We are inside header's mutex so mHeaderAPRFilePoolp is safe to use,
-          // but getLocalAPRFilePool() is not safe, it might be in use by worker
-          if (LLAPRFile::isExist(filename, mHeaderAPRFilePoolp))
+          if (LLFile::isfile(filename))
           {
               LL_WARNS("TextureCache") << "Entry has body size of zero but file " << filename << " exists. Deleting this file, too." << LL_ENDL;
           }
@@ -2428,7 +2407,7 @@ void LLTextureCache::removeEntry(S32 idx, Entry& entry, std::string& filename)
 
     if (file_maybe_exists)
     {
-        LLAPRFile::remove(filename, mHeaderAPRFilePoolp);
+        LLFile::remove(filename);
     }
 }
 

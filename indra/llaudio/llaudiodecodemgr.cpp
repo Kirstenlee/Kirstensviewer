@@ -24,6 +24,7 @@
  */
 
 #include "linden_common.h"
+#include <atomic>
 
 #include "llaudiodecodemgr.h"
 
@@ -102,7 +103,7 @@ protected:
 
 	bool mValid;
 	bool mDone;
-	LLAtomicS32 mBytesRead;
+	std::atomic<S32> mBytesRead;
 	LLUUID mUUID;
 
 	std::vector<U8> mWAVBuffer;

@@ -1048,7 +1048,8 @@ public:
     // not always the same as isUsingLocalAppearance().
     /*virtual*/ bool    isEditingAppearance() const { return mIsEditingAppearance; }
 
-    // FIXME review isUsingLocalAppearance uses, some should be isEditing instead.
+    // S24 WONTFIX (invalid) : mesh texture code wants isUsingLocalAppearance(), which stays true after editing ends until the
+    // server appearance arrives; callers that mean "in the editor" already use isEditingAppearance().
 
 private:
     bool            mAppearanceAnimating;
@@ -1408,7 +1409,7 @@ extern const F32 MIN_HOVER_Z;
 std::string get_sequential_numbered_file_name(const std::string& prefix,
                                               const std::string& suffix);
 void dump_sequential_xml(const std::string outprefix, const LLSD& content);
-void dump_visual_param(apr_file_t* file, LLVisualParam* viewer_param, F32 value);
+void dump_visual_param(LLFILE* file, LLVisualParam* viewer_param, F32 value);
 
 #endif // LL_VOAVATAR_H
 

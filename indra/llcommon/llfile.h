@@ -68,7 +68,7 @@ typedef struct _stat64  llstat;
 /// LLFile is a class of static functions operating on paths, plus (added here,
 /// ported from upstream's LLUniqueFile-style RAII rewrite) an instance-based
 /// RAII wrapper around a raw OS file handle for callers that want to avoid the
-/// FILE*/LLAPRFile allocation/UTF16-conversion overhead of repeated fopen() calls.
+/// FILE* allocation/UTF16-conversion overhead of repeated fopen() calls.
 /// All the functions with a path string input take UTF8 path/filenames
 class LL_COMMON_API LLFile
 {
@@ -84,6 +84,7 @@ public:
     static const std::ios_base::openmode out       = static_cast<std::ios_base::openmode>(1 << 5);    // for writing
     static const std::ios_base::openmode trunc     = static_cast<std::ios_base::openmode>(1 << 6);    // truncate on open
     static const std::ios_base::openmode noreplace = static_cast<std::ios_base::openmode>(1 << 7);    // no replace if it exists
+    static const std::ios_base::openmode nocreate  = static_cast<std::ios_base::openmode>(1 << 8);    // fail if it does not exist
 
     // Optional lock flags (Windows: mandatory; see LockFileEx) - not currently used by
     // any S24 caller but kept so the open()/constructor signatures match upstream.
@@ -107,6 +108,7 @@ public:
     LLFile(LLFile&& other) noexcept
     {
         mHandle = other.mHandle;
+        mEOF = other.mEOF;
         other.mHandle = InvalidHandle;
     }
 
@@ -146,7 +148,7 @@ public:
     ///@{
     inline int open(const std::string& filename, std::ios_base::openmode omode, std::error_code& ec, int perm = 0666)
     {
-        return open(std::filesystem::path(fsyspath(filename)), omode, ec, perm);
+        return openNative(utf8path_to_wstring(filename, true), omode, ec, perm);
     }
     int open(const std::filesystem::path& file_path, std::ios_base::openmode omode, std::error_code& ec, int perm = 0666);
     ///< @returns 0 on success, -1 on failure
@@ -170,6 +172,25 @@ public:
     int close(std::error_code& ec);
     int close();
     ///< @returns 0 on success, -1 on failure
+    ///@}
+
+    // ================================================================================
+    /// @name S32 forms for the caches and loaders: no error_code, failures are 0 / -1 / false
+    ///@{
+    bool open(const std::string& filename, std::ios_base::openmode omode);
+    S32  read(void* buffer, S32 nbytes);
+    S32  write(const void* buffer, S32 nbytes);
+    S32  seekTo(S32 offset, std::ios_base::seekdir dir = std::ios_base::beg);
+    ///< @returns the new position
+    S32  size32();
+    ///< @returns 0 if not open or 2GB and over
+    bool eof() const { return mEOF; }
+    ///< set by a read that found nothing left, cleared by a seek
+
+    // one-shot: open, transfer, close
+    static S32 readEx(const std::string& filename, void* buffer, S32 offset, S32 nbytes);
+    static S32 writeEx(const std::string& filename, const void* buffer, S32 offset, S32 nbytes);  // offset < 0 appends
+    static S32 size(const std::string& filename);
     ///@}
 
 	// All these functions take UTF8 path/filenames.
@@ -262,6 +283,9 @@ public:
 	static  const char * tmpdir();
 
 private:
+    // UTF-8 to a wide path, prefixed when long. strict: bad UTF-8 gives an empty path instead of a renamed file
+    static std::wstring utf8path_to_wstring(const std::string& utf8path, bool strict = false);
+
     // Windows HANDLE backing the instance RAII API above, kept as an opaque void*
     // here so this widely-included header doesn't need windows.h (which would
     // risk a winsock.h/winsock2.h include-order clash in some translation units -
@@ -269,7 +293,9 @@ private:
     typedef void*          llfile_handle_t;
     llfile_handle_t const  InvalidHandle = reinterpret_cast<void*>(static_cast<intptr_t>(-1));
     llfile_handle_t        mHandle       = InvalidHandle;
-    std::ios_base::openmode mOpen{}; // used to emulate std::ios_base::app
+    bool                   mEOF = false;
+
+    int openNative(const std::wstring& path, std::ios_base::openmode omode, std::error_code& ec, int perm);
 };
 
 /// RAII class

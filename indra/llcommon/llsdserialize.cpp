@@ -35,7 +35,8 @@
 #include <locale>
 #include <locale.h>
 #include <stdio.h>
-#include "apr_base64.h"
+#include "llbase64.h"
+#include "llwin32headers.h" // ntohl and htonl
 
 #include <boost/iostreams/device/array.hpp>
 #include <boost/iostreams/stream.hpp>
@@ -175,7 +176,7 @@ bool LLSDSerialize::deserialize(LLSD& sd, std::istream& str, llssize max_bytes)
 	// S24 : keep the SIZE_UNLIMITED sentinel instead of subtracting from it
 	const llssize remaining = (max_bytes == LLSDSerialize::SIZE_UNLIMITED) ? max_bytes : max_bytes - inbuf;
 
-	if (!strncasecmp(LEGACY_NON_HEADER, hdr_buf, strlen(LEGACY_NON_HEADER))) /* Flawfinder: ignore */
+	if (!_strnicmp(LEGACY_NON_HEADER, hdr_buf, strlen(LEGACY_NON_HEADER))) /* Flawfinder: ignore */
 	{	// Create a LLSD XML parser, and parse the first chunk read above.
 		LLSDXMLParser x;
 		x.parsePart(hdr_buf, inbuf);	// Parse the first part that was already read
@@ -901,14 +902,7 @@ bool LLSDNotationParser::parseBinary(std::istream& istr, LLSD& data) const
 		get(istr, *(coded_stream.rdbuf()), '\"');
 		c = get(istr);
         std::string encoded(std::move(coded_stream).str());
-		S32 len = apr_base64_decode_len(encoded.c_str());
-		std::vector<U8> value;
-		if (len)
-		{
-			value.resize(len);
-			len = apr_base64_decode_binary(&value[0], encoded.c_str());
-			value.resize(len);
-		}
+		std::vector<U8> value = LLBase64::decode(encoded);
         data = std::move(value);
 	}
 	else if (0 == strncmp("b16", buf, 3))

@@ -63,15 +63,15 @@ const S32 ENTRY_HEADER_SIZE = 6 * sizeof(S32);
 const S32 MAX_ENTRY_BODY_SIZE = 10000;
 
 // [LL] Read exactly n_bytes; false on a short read.
-bool check_read(LLAPRFile* apr_file, void* src, S32 n_bytes)
+bool check_read(LLFile* file, void* src, S32 n_bytes)
 {
-    return apr_file->read(src, n_bytes) == n_bytes ;
+    return file->read(src, n_bytes) == n_bytes ;
 }
 
 // [LL] Write exactly n_bytes; false on a short write.
-bool check_write(LLAPRFile* apr_file, void* src, S32 n_bytes)
+bool check_write(LLFile* file, void* src, S32 n_bytes)
 {
-    return apr_file->write(src, n_bytes) == n_bytes ;
+    return file->write(src, n_bytes) == n_bytes ;
 }
 
 // +-------------------------------------------------------------------------+
@@ -209,7 +209,7 @@ LLVOCacheEntry::LLVOCacheEntry()
 }
 
 // [LL] Read an entry from a region cache file; local id 0 marks a bad read.
-LLVOCacheEntry::LLVOCacheEntry(LLAPRFile* apr_file)
+LLVOCacheEntry::LLVOCacheEntry(LLFile* file)
 :   LLViewerOctreeEntryData(LLViewerOctreeEntry::LLVOCACHEENTRY),
     mBuffer(NULL),
     mUpdateFlags(-1),
@@ -225,7 +225,7 @@ LLVOCacheEntry::LLVOCacheEntry(LLAPRFile* apr_file)
 
     mDP.assignBuffer(mBuffer, 0);
 
-    success = check_read(apr_file, (void *)data_buffer, ENTRY_HEADER_SIZE);
+    success = check_read(file, (void *)data_buffer, ENTRY_HEADER_SIZE);
     if (success)
     {
         memcpy(&mLocalID, data_buffer, sizeof(U32));
@@ -243,7 +243,7 @@ LLVOCacheEntry::LLVOCacheEntry(LLAPRFile* apr_file)
     if(success && size > 0)
     {
         mBuffer = new U8[size];
-        success = check_read(apr_file, mBuffer, size);
+        success = check_read(file, mBuffer, size);
 
         if(success)
         {
@@ -1124,7 +1124,6 @@ LLVOCache::LLVOCache(bool read_only) :
 #ifndef LL_TEST
     mEnabled = gSavedSettings.getBOOL("ObjectCacheEnabled");
 #endif
-    mLocalAPRFilePoolp = new LLVolatileAPRPool() ;
 }
 
 // [LL] Write the header and free the index.
@@ -1135,7 +1134,6 @@ LLVOCache::~LLVOCache()
 		writeCacheHeader();
         clearCacheInMemory();
     }
-    delete mLocalAPRFilePoolp;
 }
 
 // [LL] Paths of the cache folder and header file.
@@ -1339,7 +1337,7 @@ void LLVOCache::removeFromCache(HeaderEntryInfo* entry)
 	std::string filename;
 	getObjectCacheFilename(entry->mHandle, filename);
 	LL_DEBUGS("GLTF", "VOCache") << "Removing object cache for handle " << entry->mHandle << " Filename: " << filename << LL_ENDL;
-	LLAPRFile::remove(filename, mLocalAPRFilePoolp);
+	LLFile::remove(filename);
 
 	filename = getObjectCacheExtrasFilename(entry->mHandle);
 	LL_DEBUGS("GLTF", "VOCache") << "Removing generic extras for handle " << entry->mHandle << " Filename: " << filename << LL_ENDL;
@@ -1361,11 +1359,12 @@ void LLVOCache::readCacheHeader()
     clearCacheInMemory();
 
     bool success = true ;
-    if (LLAPRFile::isExist(mHeaderFileName, mLocalAPRFilePoolp))
+    if (LLFile::isfile(mHeaderFileName))
     {
-        LLAPRFile apr_file(mHeaderFileName, APR_READ|APR_BINARY, mLocalAPRFilePoolp);
+        LLFile file;
+        file.open(mHeaderFileName, LLFile::in | LLFile::binary);
 
-        success = check_read(&apr_file, &mMetaInfo, sizeof(HeaderMetaInfo)) ;
+        success = check_read(&file, &mMetaInfo, sizeof(HeaderMetaInfo)) ;
 
         if(success)
         {
@@ -1378,7 +1377,7 @@ void LLVOCache::readCacheHeader()
                 {
                     entry = new HeaderEntryInfo() ;
                 }
-                success = check_read(&apr_file, entry, sizeof(HeaderEntryInfo));
+                success = check_read(&file, entry, sizeof(HeaderEntryInfo));
 
                 if(!success) //failed
                 {
@@ -1434,15 +1433,16 @@ void LLVOCache::writeCacheHeader()
 
     bool success = true ;
     {
-        LLAPRFile apr_file(mHeaderFileName, APR_CREATE|APR_WRITE|APR_BINARY, mLocalAPRFilePoolp);
+        LLFile file;
+        file.open(mHeaderFileName, LLFile::out | LLFile::binary);
 
-        success = check_write(&apr_file, &mMetaInfo, sizeof(HeaderMetaInfo)) ;
+        success = check_write(&file, &mMetaInfo, sizeof(HeaderMetaInfo)) ;
 
         mNumEntries = 0 ;
         for(header_entry_queue_t::iterator iter = mHeaderEntryQueue.begin() ; success && iter != mHeaderEntryQueue.end(); ++iter)
         {
             (*iter)->mIndex = mNumEntries++ ;
-            success = check_write(&apr_file, (void*)*iter, sizeof(HeaderEntryInfo));
+            success = check_write(&file, (void*)*iter, sizeof(HeaderEntryInfo));
         }
 
         mNumEntries = static_cast<U32>(mHeaderEntryQueue.size());
@@ -1452,7 +1452,7 @@ void LLVOCache::writeCacheHeader()
             entry->mTime = INVALID_TIME ;
             for(S32 i = mNumEntries ; success && i < MAX_NUM_OBJECT_ENTRIES ; i++)
             {
-                success = check_write(&apr_file, entry, sizeof(HeaderEntryInfo)) ;
+                success = check_write(&file, entry, sizeof(HeaderEntryInfo)) ;
             }
             delete entry ;
         }
@@ -1469,10 +1469,11 @@ void LLVOCache::writeCacheHeader()
 // [LL] Rewrite one header slot.
 bool LLVOCache::updateEntry(const HeaderEntryInfo* entry)
 {
-    LLAPRFile apr_file(mHeaderFileName, APR_WRITE|APR_BINARY, mLocalAPRFilePoolp);
-    apr_file.seek(APR_SET, entry->mIndex * sizeof(HeaderEntryInfo) + sizeof(HeaderMetaInfo)) ;
+    LLFile file;
+    file.open(mHeaderFileName, LLFile::out | LLFile::nocreate | LLFile::binary);
+    file.seekTo((S32)(entry->mIndex * sizeof(HeaderEntryInfo) + sizeof(HeaderMetaInfo)));
 
-    return check_write(&apr_file, (void*)entry, sizeof(HeaderEntryInfo)) ;
+    return check_write(&file, (void*)entry, sizeof(HeaderEntryInfo)) ;
 }
 
 // +-------------------------------------------------------------------------+
@@ -1502,9 +1503,10 @@ bool LLVOCache::readFromCache(U64 handle, const LLUUID& id, LLVOCacheEntry::voca
 	{
 		LLUUID cache_id;
 		getObjectCacheFilename(handle, filename);
-		LLAPRFile apr_file(filename, APR_READ | APR_BINARY, mLocalAPRFilePoolp);
+		LLFile file;
+		file.open(filename, LLFile::in | LLFile::binary);
 
-        success = check_read(&apr_file, cache_id.mData, UUID_BYTES);
+        success = check_read(&file, cache_id.mData, UUID_BYTES);
 
         if(success)
         {
@@ -1516,13 +1518,13 @@ bool LLVOCache::readFromCache(U64 handle, const LLUUID& id, LLVOCacheEntry::voca
 
             if(success)
             {
-                success = check_read(&apr_file, &num_entries, sizeof(S32)) ;
+                success = check_read(&file, &num_entries, sizeof(S32)) ;
 
                 if(success)
                 {
-                    for (S32 i = 0; i < num_entries && apr_file.eof() != APR_EOF; i++)
+                    for (S32 i = 0; i < num_entries && !file.eof(); i++)
 					{
-						LLPointer<LLVOCacheEntry> entry = new LLVOCacheEntry(&apr_file);
+						LLPointer<LLVOCacheEntry> entry = new LLVOCacheEntry(&file);
 						if (!entry->getLocalID())
 						{
 							LL_DEBUGS("VOCache") << "Aborting cache file load for " << filename << ", cache file corruption!" << LL_ENDL;
@@ -1754,14 +1756,15 @@ void LLVOCache::writeToCache(U64 handle, const LLUUID& id, const LLVOCacheEntry:
     {
 	std::string filename;
 	getObjectCacheFilename(handle, filename);
-		LLAPRFile apr_file(filename, APR_CREATE | APR_WRITE | APR_BINARY | APR_TRUNCATE, mLocalAPRFilePoolp);
+		LLFile file;
+		file.open(filename, LLFile::out | LLFile::trunc | LLFile::binary);
 
-        success = check_write(&apr_file, (void*)id.mData, UUID_BYTES);
+        success = check_write(&file, (void*)id.mData, UUID_BYTES);
 
         if(success)
         {
             S32 num_entries = static_cast<S32>(cache_entry_map.size()); // if removal is enabled num_entries might be wrong
-            success = check_write(&apr_file, &num_entries, sizeof(S32));
+            success = check_write(&file, &num_entries, sizeof(S32));
             if (success)
             {
                 const S32 buffer_size = 32768; //should be large enough for couple MAX_ENTRY_BODY_SIZE
@@ -1787,7 +1790,7 @@ void LLVOCache::writeToCache(U64 handle, const LLUUID& id, const LLVOCacheEntry:
 
 								if (buffer_size - size_in_buffer < MAX_ENTRY_BODY_SIZE + ENTRY_HEADER_SIZE)
 								{
-									success = check_write(&apr_file, (void*)data_buffer, size_in_buffer);
+									success = check_write(&file, (void*)data_buffer, size_in_buffer);
 									size_in_buffer = 0;
 									if (!success)
 									{
@@ -1800,7 +1803,7 @@ void LLVOCache::writeToCache(U64 handle, const LLUUID& id, const LLVOCacheEntry:
 
 						if (success && size_in_buffer > 0)
 						{
-							success = check_write(&apr_file, (void*)data_buffer, size_in_buffer);
+							success = check_write(&file, (void*)data_buffer, size_in_buffer);
 							if (!success)
 							{
 								LL_WARNS_ONCE("VOCache") << "Failed to write cache entry to disk " << filename << LL_ENDL;

@@ -8,7 +8,6 @@ set(cmake_SOURCE_FILES
         CMakeLists.txt
         00-BuildOptions.cmake
         00-Common.cmake
-        Apr.cmake
         Audio.cmake
         Boost.cmake
         BuildVersion.cmake

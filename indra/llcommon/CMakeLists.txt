@@ -24,12 +24,8 @@ set(llcommon_SOURCE_FILES
     apply.cpp
     commoncontrol.cpp
     indra_constants.cpp
-    lazyeventapi.cpp
     llapp.cpp
-    llapr.cpp
     llassettype.cpp
-    llatomic.cpp
-    llbase32.cpp
     llbase64.cpp
     llbitpack.cpp
     llcallbacklist.cpp
@@ -57,15 +53,11 @@ set(llcommon_SOURCE_FILES
     llfixedbuffer.cpp
     llformat.cpp
     llframetimer.cpp
-    llheartbeat.cpp
     llheteromap.cpp
     llinitparam.cpp
     llinitdestroyclass.cpp
     llinstancetracker.cpp
     llkeybind.cpp
-    llleap.cpp
-    llleaplistener.cpp
-    llliveappconfig.cpp
     lllivefile.cpp
     llmd5.cpp
     llmemory.cpp
@@ -82,7 +74,6 @@ set(llcommon_SOURCE_FILES
     llqueuedthread.cpp
     llrand.cpp
     llrefcount.cpp
-    llrun.cpp
     llsd.cpp
     llsdjson.cpp
     llsdparam.cpp
@@ -91,12 +82,10 @@ set(llcommon_SOURCE_FILES
     llsdutil.cpp
     llsingleton.cpp
     llstacktrace.cpp
-    llstreamqueue.cpp
     llstreamtools.cpp
     llstring.cpp
     llstringtable.cpp
     llsys.cpp
-    lltempredirect.cpp
     llthread.cpp
     llthreadsafequeue.cpp
     lltimer.cpp
@@ -125,14 +114,10 @@ set(llcommon_HEADER_FILES
     fsyspath.h
     function_types.h
     indra_constants.h
-    lazyeventapi.h
     linden_common.h
     llalignedarray.h
     llapp.h
-    llapr.h
     llassettype.h
-    llatomic.h
-    llbase32.h
     llbase64.h
     llbitpack.h
     llboost.h
@@ -166,8 +151,6 @@ set(llcommon_HEADER_FILES
     llformat.h
     llframetimer.h
     llhandle.h
-    llhash.h
-    llheartbeat.h
     llheteromap.h
     llindexedvector.h
     llinitdestroyclass.h
@@ -176,9 +159,6 @@ set(llcommon_HEADER_FILES
     llinstancetrackersubclass.h
     llkeybind.h
     llkeythrottle.h
-    llleap.h
-    llleaplistener.h
-    llliveappconfig.h
     lllivefile.h
     llmainthreadtask.h
     llmd5.h
@@ -202,19 +182,16 @@ set(llcommon_HEADER_FILES
     llrefcount.h
     llregex.h
     llregistry.h
-    llrun.h
     llsafehandle.h
     llsd.h
     llsdjson.h
     llsdparam.h
     llsdserialize.h
-    llsdserialize_xml.h
     llsdutil.h
     llsimplehash.h
     llsingleton.h
     llstacktrace.h
     llstl.h
-    llstreamqueue.h
     llstreamtools.h
     llstrider.h
     llstring.h
@@ -222,7 +199,6 @@ set(llcommon_HEADER_FILES
     llstaticstringtable.h
     llstatsaccumulator.h
     llsys.h
-    lltempredirect.h
     llthread.h
     llthreadlocalstorage.h
     llthreadsafequeue.h
@@ -246,7 +222,6 @@ set(llcommon_HEADER_FILES
     threadpool.h
     threadpool_fwd.h
     threadsafeschedule.h
-    tuple.h
     u64.h
     workqueue.h
     )
@@ -262,8 +237,6 @@ add_dependencies(llcommon prepare)
 
 target_link_libraries(
     llcommon
-    ${APRUTIL_LIBRARIES}
-    ${APR_LIBRARIES}
     ${EXPAT_LIBRARIES}
     ${JSONCPP_LIBRARIES}
     ${ZLIB_LIBRARIES}

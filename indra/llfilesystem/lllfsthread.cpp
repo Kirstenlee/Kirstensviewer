@@ -27,7 +27,7 @@
 #include "linden_common.h"
 #include "lllfsthread.h"
 #include "llstl.h"
-#include "llapr.h"
+#include "llfile.h"
 
  //============================================================================
 
@@ -67,15 +67,10 @@ void LLLFSThread::cleanupClass()
 LLLFSThread::LLLFSThread(bool threaded) :
 	LLQueuedThread("LFS", threaded)
 {
-	if (!mLocalAPRFilePoolp)
-	{
-		mLocalAPRFilePoolp = new LLVolatileAPRPool();
-	}
 }
 
 LLLFSThread::~LLLFSThread()
 {
-	// mLocalAPRFilePoolp cleanup in LLThread
 	// ~LLQueuedThread() will be called here
 }
 
@@ -178,9 +173,8 @@ bool LLLFSThread::Request::processRequest()
 	if (mOperation == FILE_READ)
 	{
 		llassert(mOffset >= 0);
-		LLAPRFile infile; // auto-closes
-		infile.open(mFileName, LL_APR_RB, mThread->getLocalAPRFilePool());
-		if (!infile.getFileHandle())
+		LLFile infile; // auto-closes
+		if (!infile.open(mFileName, LLFile::in | LLFile::binary))
 		{
 			LL_WARNS() << "LLLFS: Unable to read file: " << mFileName << LL_ENDL;
 			mBytesRead = 0; // fail
@@ -188,21 +182,20 @@ bool LLLFSThread::Request::processRequest()
 		}
 		S32 off;
 		if (mOffset < 0)
-			off = infile.seek(APR_END, 0);
+			off = infile.seekTo(0, LLFile::end);
 		else
-			off = infile.seek(APR_SET, mOffset);
+			off = infile.seekTo(mOffset);
 		llassert_always(off >= 0);
 		mBytesRead = infile.read(mBuffer, mBytes);
 		complete = true;
 	}
 	else if (mOperation == FILE_WRITE)
 	{
-		apr_int32_t flags = APR_CREATE | APR_WRITE | APR_BINARY;
+		auto mode = LLFile::out | LLFile::binary;
 		if (mOffset < 0)
-			flags |= APR_APPEND;
-		LLAPRFile outfile; // auto-closes
-		outfile.open(mFileName, flags, mThread->getLocalAPRFilePool());
-		if (!outfile.getFileHandle())
+			mode |= LLFile::app;
+		LLFile outfile; // auto-closes
+		if (!outfile.open(mFileName, mode))
 		{
 			LL_WARNS() << "LLLFS: Unable to write file: " << mFileName << LL_ENDL;
 			mBytesRead = 0; // fail
@@ -210,7 +203,7 @@ bool LLLFSThread::Request::processRequest()
 		}
 		if (mOffset >= 0)
 		{
-			S32 seek = outfile.seek(APR_SET, mOffset);
+			S32 seek = outfile.seekTo(mOffset);
 			if (seek < 0)
 			{
 				LL_WARNS() << "LLLFS: Unable to write file (seek failed): " << mFileName << LL_ENDL;

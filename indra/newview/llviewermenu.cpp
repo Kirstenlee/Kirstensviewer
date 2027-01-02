@@ -2145,17 +2145,7 @@ class LLAdvancedViewerEventRecorder : public view_listener_t
     bool handleEvent(const LLSD& userdata)
     {
         std::string command = userdata.asString();
-        if ("start playback" == command)
-        {
-            LL_INFOS() << "Event Playback starting" << LL_ENDL;
-            LLViewerEventRecorder::instance().playbackRecording();
-            LL_INFOS() << "Event Playback completed" << LL_ENDL;
-        }
-        else if ("stop playback" == command)
-        {
-            // Future
-        }
-        else if ("start recording" == command)
+        if ("start recording" == command)
         {
             LLViewerEventRecorder::instance().setEventLoggingOn();
             LL_INFOS() << "Event recording started" << LL_ENDL;

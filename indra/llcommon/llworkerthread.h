@@ -33,7 +33,7 @@
 #include <string>
 
 #include "llqueuedthread.h"
-#include "llatomic.h"
+#include <atomic>
 #include "llmutex.h"
 
 //============================================================================
@@ -190,7 +190,7 @@ protected:
 
 private:
 	LLMutex mMutex;
-	LLAtomicU32 mWorkFlags;
+	std::atomic<U32> mWorkFlags;
 };
 
 //============================================================================

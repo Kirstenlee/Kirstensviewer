@@ -27,10 +27,12 @@
 #ifndef LL_LLTHREAD_H
 #define LL_LLTHREAD_H
 
-#include "llapr.h"
+#include "llwin32headers.h"
+#include "llstring.h"
 #include "boost/intrusive_ptr.hpp"
 #include "llrefcount.h"
 #include <atomic>
+#include <condition_variable>
 #include <thread>
 
 namespace LLTrace
@@ -53,7 +55,7 @@ public:
     } EThreadStatus;
     typedef std::thread::id id_t;
 
-    LLThread(const std::string& name, apr_pool_t *poolp = NULL);
+    LLThread(const std::string& name);
     virtual ~LLThread(); // Warning!  You almost NEVER want to destroy a thread unless it's in the STOPPED state.
     virtual void shutdown(); // stops the thread
     
@@ -75,15 +77,12 @@ public:
     void wake();
 
     // Same as above, but to be used when the condition is already locked.
-    void wakeLocked();
 
     // Called from run() (CHILD THREAD). Pause the thread if requested until unpaused.
     void checkPause();
 
-    // this kicks off the apr thread
+    // starts the thread
     void start(void);
-
-    LLVolatileAPRPool* getLocalAPRFilePool() { return mLocalAPRFilePoolp ; }
 
     id_t getID() const { return mID; }
 
@@ -91,7 +90,7 @@ private:
     bool                mPaused;
     std::atomic<unsigned long> mNativeThreadId{ 0 }; // Win32 thread id, set by the thread itself; for termination in case of issues
     
-    // static function passed to APR thread creation routine
+    // the body of the new thread
     void threadRun();
     void tryRun();
 
@@ -99,18 +98,14 @@ private:
 
 protected:
     std::string         mName;
-    class LLCondition*  mRunCondition;
+    // waited on with mDataLock held, see checkPause()
+    std::condition_variable_any mRunCondition;
     LLMutex*            mDataLock;
 
     std::thread        *mThreadp;
     EThreadStatus       mStatus;
     id_t                mID;
     LLTrace::ThreadRecorder* mRecorder;
-
-    //a local apr_pool for APRFile operations in this thread. If it exists, LLAPRFile::sAPRFilePoolp should not be used.
-    //Note: this pool is used by APRFile ONLY, do NOT use it for any other purposes.
-    //      otherwise it will cause severe memory leaking!!! --bao
-    LLVolatileAPRPool  *mLocalAPRFilePoolp ; 
 
     void setQuitting();
     
@@ -128,12 +123,6 @@ protected:
     // It should only be called with mDataLock locked, since the virtual runCondition() function may need to access
     // data structures that are thread-unsafe.
     bool shouldSleep(void) { return (mStatus == RUNNING) && (isPaused() || (!runCondition())); }
-
-    // To avoid spurious signals (and the associated context switches) when the condition may or may not have changed, you can do the following:
-    // mDataLock->lock();
-    // if(!shouldSleep())
-    //     mRunCondition->signal();
-    // mDataLock->unlock();
 };
 
 

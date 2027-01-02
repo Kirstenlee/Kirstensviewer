@@ -37,7 +37,6 @@
 #include "threadpool.h"
 #include "workqueue.h"
 
-#include "llapr.h"
 
 //virtual 
 LLPluginProcessParentOwner::~LLPluginProcessParentOwner()
@@ -45,45 +44,11 @@ LLPluginProcessParentOwner::~LLPluginProcessParentOwner()
 	
 }
 
-bool LLPluginProcessParent::sUseReadThread = false;
-apr_pollset_t *LLPluginProcessParent::sPollSet = NULL;
-bool LLPluginProcessParent::sPollsetNeedsRebuild = false;
 LLCoros::Mutex *LLPluginProcessParent::sInstancesMutex = nullptr;
 LLPluginProcessParent::mapInstances_t LLPluginProcessParent::sInstances;
-LLThread *LLPluginProcessParent::sReadThread = NULL;
 
 
-class LLPluginProcessParentPollThread: public LLThread
-{
-public:
-	LLPluginProcessParentPollThread() :
-		LLThread("LLPluginProcessParentPollThread", gAPRPoolp)
-	{
-	}
-protected:
-	// Inherited from LLThread
-	/*virtual*/ void run(void)
-	{
-		while(!isQuitting() && LLPluginProcessParent::getUseReadThread())
-		{
-			LLPluginProcessParent::poll(0.1f);
-			checkPause();
-		}
-		
-		// Final poll to clean up the pollset, etc.
-		LLPluginProcessParent::poll(0.0f);
-	} 
-
-    // Inherited from LLThread
-    /*virtual*/ bool runCondition(void)
-    {
-        return(LLPluginProcessParent::canPollThreadRun());
-    }
-
-};
-
-LLPluginProcessParent::LLPluginProcessParent(LLPluginProcessParentOwner *owner):
-    mIncomingQueueMutex()
+LLPluginProcessParent::LLPluginProcessParent(LLPluginProcessParentOwner *owner)
 {
     if(!sInstancesMutex)
     {
@@ -98,8 +63,6 @@ LLPluginProcessParent::LLPluginProcessParent(LLPluginProcessParentOwner *owner):
 	mDisableTimeout = false;
 	mDebug = false;
 	mBlocked = false;
-	mPolledInput = false;
-	mPollFD.client_data = NULL;
 
 	mPluginLaunchTimeout = 60.0f;
 	mPluginLockupTimeout = 15.0f;
@@ -236,28 +199,13 @@ bool LLPluginProcessParent::pollTick()
 void LLPluginProcessParent::removeFromProcessing()
 {
     // Remove from the global list before beginning destruction.
-    {
-        // Make sure to get the global mutex _first_ here, to avoid a possible deadlock against LLPluginProcessParent::poll()
-        LLCoros::LockType lock(*sInstancesMutex);
-        {
-            LLMutexLock lock2(&mIncomingQueueMutex);
-            sInstances.erase(this);
-        }
-    }
+    LLCoros::LockType lock(*sInstancesMutex);
+    sInstances.erase(this);
 }
-
-bool LLPluginProcessParent::wantsPolling() const
-{
-    return (mPollFD.client_data && (mState != STATE_DONE));
-}
-
 
 void LLPluginProcessParent::killSockets(void)
 {
-	{
-		LLMutexLock lock(&mIncomingQueueMutex);
-		killMessagePipe();
-	}
+	killMessagePipe();
 
 	mListenSocket.reset();
 	mSocket.reset();
@@ -285,43 +233,23 @@ void LLPluginProcessParent::init(const std::string &launcher_filename, const std
 bool LLPluginProcessParent::accept()
 {
 	bool result = false;
-	
-	apr_status_t status = APR_EGENERAL;
-	apr_socket_t *new_socket = NULL;
-	
-	status = apr_socket_accept(
-		&new_socket,
-		mListenSocket->getSocket(),
-		gAPRPoolp);
 
-	
-	if(status == APR_SUCCESS)
+	LLSocket::IO status;
+	mSocket = mListenSocket->accept(status);
+
+	if(mSocket)
 	{
-
 		// Success.  Create a message pipe on the new socket
-        // we MUST create a new pool for the LLSocket, since it will take ownership of it and delete it in its destructor!
-		apr_pool_t* new_pool = NULL;
-		status = apr_pool_create(&new_pool, gAPRPoolp);
-
-		mSocket = LLSocket::create(new_socket, new_pool);
 		new LLPluginMessagePipe(this, mSocket);
-
 		result = true;
 	}
-	else if(APR_STATUS_IS_EAGAIN(status))
+	else if(status != LLSocket::IO::WOULD_BLOCK)
 	{
-		// No incoming connections.  This is not an error.
-		status = APR_SUCCESS;
-	}
-	else
-	{
-		ll_apr_warn_status(status);
-		
-		// Some other error.
 		errorState();
 	}
+	// WOULD_BLOCK: no incoming connection yet, which is not an error
 
-    return result;
+	return result;
 }
 
 void LLPluginProcessParent::idle(void)
@@ -330,52 +258,39 @@ void LLPluginProcessParent::idle(void)
 
 	do
 	{
-		// process queued messages
-        // Inside main thread, it is preferable not to block it on mutex.
-		bool locked = mIncomingQueueMutex.trylock();
-		while(locked && !mIncomingQueue.empty())
-		{
-			LLPluginMessage message = mIncomingQueue.front();
-			mIncomingQueue.pop();
-			mIncomingQueueMutex.unlock();
-				
-			receiveMessage(message);
-			
-			locked = mIncomingQueueMutex.trylock();
-		}
-
-        if (locked)
-        {
-            mIncomingQueueMutex.unlock();
-        }
-		
 		// Give time to network processing
 		if(mMessagePipe)
 		{
 			// Drain any queued outgoing messages
 			mMessagePipe->pumpOutput();
-			
-			// Only do input processing here if this instance isn't in a pollset.
+
 			// If viewer and plugin are both shutting down, don't process further
 			// input, viewer won't be able to handle it.
-			if(!mPolledInput
-			   && !(mState >= STATE_GOODBYE && LLApp::isExiting()))
+			if(!(mState >= STATE_GOODBYE && LLApp::isExiting()))
 			{
 				mMessagePipe->pumpInput();
 			}
 		}
+
+		// handle what has arrived before acting on a closed socket, so last messages are not lost
+		while(!mIncomingQueue.empty())
+		{
+			LLPluginMessage message = mIncomingQueue.front();
+			mIncomingQueue.pop();
+			receiveMessage(message);
+		}
 		
 		if(mState <= STATE_RUNNING)
 		{
-			if(APR_STATUS_IS_EOF(mSocketError))
+			if(mSocketError == LLSocket::IO::CLOSED)
 			{
 				// Plugin socket was closed.  This covers both normal plugin termination and plugin crashes.
 				errorState();
 			}
-			else if(mSocketError != APR_SUCCESS)
+			else if(mSocketError != LLSocket::IO::OK)
 			{
 				// The socket is in an error state -- the plugin is gone.
-				LL_WARNS("Plugin") << "Socket hit an error state (" << mSocketError << ")" << LL_ENDL;
+				LL_WARNS("Plugin") << "Socket hit an error state" << LL_ENDL;
 				errorState();
 			}
 		}	
@@ -399,96 +314,18 @@ void LLPluginProcessParent::idle(void)
                     break;
                 }
                 	
-				apr_status_t status = APR_SUCCESS;
-				apr_sockaddr_t* addr = NULL;
-				mListenSocket = LLSocket::create(gAPRPoolp, LLSocket::STREAM_TCP);
+				mListenSocket = LLSocket::create();
 				mBoundPort = 0;
-                if (!mListenSocket)
-                {
-                    killSockets();
-                    errorState();
-                    break;
-                }
-				
-				// This code is based on parts of LLSocket::create() in lliosocket.cpp.
-				status = apr_sockaddr_info_get(
-					&addr,
-					"127.0.0.1",
-					APR_INET,
-					0,	// port 0 = ephemeral ("find me a port")
-					0,
-					gAPRPoolp);
-					
-				if(ll_apr_warn_status(status))
+
+				U16 port = 0;
+				if (!mListenSocket || !mListenSocket->listenLoopback(port) || port == 0)
 				{
 					killSockets();
 					errorState();
 					break;
 				}
-
-				// This allows us to reuse the address on quick down/up. This is unlikely to create problems.
-				ll_apr_warn_status(apr_socket_opt_set(mListenSocket->getSocket(), APR_SO_REUSEADDR, 1));
-				
-				status = apr_socket_bind(mListenSocket->getSocket(), addr);
-				if(ll_apr_warn_status(status))
-				{
-					killSockets();
-					errorState();
-					break;
-				}
-
-				// Get the actual port the socket was bound to
-				{
-					apr_sockaddr_t* bound_addr = NULL;
-					if(ll_apr_warn_status(apr_socket_addr_get(&bound_addr, APR_LOCAL, mListenSocket->getSocket())))
-					{
-						killSockets();
-						errorState();
-						break;
-					}
-					mBoundPort = bound_addr->port;	
-
-					if(mBoundPort == 0)
-					{
-						LL_WARNS("Plugin") << "Bound port number unknown, bailing out." << LL_ENDL;
-						
-						killSockets();
-						errorState();
-						break;
-					}
-				}
-				
-				LL_DEBUGS("Plugin") << "Bound tcp socket to port: " << addr->port << LL_ENDL;
-
-				// Make the listen socket non-blocking
-				status = apr_socket_opt_set(mListenSocket->getSocket(), APR_SO_NONBLOCK, 1);
-				if(ll_apr_warn_status(status))
-				{
-					killSockets();
-					errorState();
-					break;
-				}
-
-				apr_socket_timeout_set(mListenSocket->getSocket(), 0);
-				if(ll_apr_warn_status(status))
-				{
-					killSockets();
-					errorState();
-					break;
-				}
-				
-				// If it's a stream based socket, we need to tell the OS
-				// to keep a queue of incoming connections for ACCEPT.
-				status = apr_socket_listen(
-					mListenSocket->getSocket(),
-					10); // S24 WONTFIX (no benefit) : backlog only; one plugin process connects to each listening socket.
-					
-				if(ll_apr_warn_status(status))
-				{
-					killSockets();
-					errorState();
-					break;
-				}
+				mBoundPort = port;
+				LL_DEBUGS("Plugin") << "Bound tcp socket to port: " << port << LL_ENDL;
 				
 				// If we got here, we're listening.
                 setState(STATE_LISTENING);
@@ -716,7 +553,6 @@ void LLPluginProcessParent::idle(void)
                 LLProcess::kill(mProcess);
                 killSockets();
                 setState(STATE_DONE);
-                dirtyPollSet();
                 break;
 
             case STATE_DONE:
@@ -802,255 +638,7 @@ void LLPluginProcessParent::sendMessage(const LLPluginMessage &message)
 //virtual
 void LLPluginProcessParent::setMessagePipe(LLPluginMessagePipe *message_pipe)
 {
-    bool update_pollset = false;
-
-    if(mMessagePipe)
-    {
-        // Unsetting an existing message pipe -- remove from the pollset
-        mPollFD.client_data = NULL;
-
-        // pollset needs an update
-        update_pollset = true;
-    }
-    if(message_pipe != NULL)
-    {
-        // Set up the apr_pollfd_t
-        mPollFD.p = gAPRPoolp;
-        mPollFD.desc_type = APR_POLL_SOCKET;
-        mPollFD.reqevents = APR_POLLIN|APR_POLLERR|APR_POLLHUP;
-        mPollFD.rtnevents = 0;
-        mPollFD.desc.s = mSocket->getSocket();
-        mPollFD.client_data = (void*)this;
-
-        // pollset needs an update
-        update_pollset = true;
-    }
-
     mMessagePipe = message_pipe;
-
-    if(update_pollset)
-    {
-        dirtyPollSet();
-    }
-}
-
-//static
-void LLPluginProcessParent::dirtyPollSet()
-{
-    sPollsetNeedsRebuild = true;
-
-    if(sReadThread)
-    {
-        LL_DEBUGS("PluginPoll") << "unpausing read thread " << LL_ENDL;
-        sReadThread->unpause();
-    }
-}
-
-void LLPluginProcessParent::updatePollset()
-{
-    // Early out: read thread unavailable or quitting
-    if (!sUseReadThread || !sReadThread || sReadThread->isQuitting())
-        return;
-
-    // Early out: no instances mutex
-    if (!sInstancesMutex)
-        return;
-
-    LLCoros::LockType lock(*sInstancesMutex);
-
-    // Count pollable instances
-    int pollable_count = 0;
-    for (auto& [id, instance] : sInstances)
-    {
-        instance->mPolledInput = false;
-        if (instance->wantsPolling())
-            ++pollable_count;
-    }
-
-    // Early out: no pollable instances
-    if (pollable_count == 0)
-    {
-        if (sPollSet)
-        {
-            apr_pollset_destroy(sPollSet);
-            sPollSet = nullptr;
-        }
-        return;
-    }
-
-    // Rebuild only if pollset is missing
-    if (!sPollSet)
-    {
-        apr_status_t status = apr_pollset_create(&sPollSet, pollable_count, gAPRPoolp, APR_POLLSET_NOCOPY);
-        if (status != APR_SUCCESS)
-        {
-            sPollSet = nullptr;
-            LL_WARNS("PluginPoll") << "Pollset creation failed, disabling polling" << LL_ENDL;
-            return;
-        }
-
-        // Add instances to pollset
-        for (auto& [id, instance] : sInstances)
-        {
-            if (instance->wantsPolling())
-            {
-                status = apr_pollset_add(sPollSet, &instance->mPollFD);
-                if (status == APR_SUCCESS)
-                {
-                    instance->mPolledInput = true;
-                }
-                else
-                {
-                    LL_WARNS("PluginPoll") << "Pollset add failed for instance " << id << " (status " << status << ")" << LL_ENDL;
-                }
-            }
-        }
-    }
-}
-
-void LLPluginProcessParent::setUseReadThread(bool use_read_thread)
-{
-    if(sUseReadThread != use_read_thread)
-    {
-        sUseReadThread = use_read_thread;
-
-        if(sUseReadThread)
-        {
-            if(!sReadThread)
-            {
-                // start up the read thread
-                LL_INFOS("PluginPoll") << "creating read thread " << LL_ENDL;
-
-                // make sure the pollset gets rebuilt.
-                sPollsetNeedsRebuild = true;
-
-                sReadThread = new LLPluginProcessParentPollThread;
-                sReadThread->start();
-            }
-        }
-        else
-        {
-            if(sReadThread)
-            {
-                // shut down the read thread
-                LL_INFOS("PluginPoll") << "destroying read thread " << LL_ENDL;
-                delete sReadThread;
-                sReadThread = NULL;
-            }
-        }
-
-    }
-}
-
-void LLPluginProcessParent::poll(F64 timeout)
-{
-    if (!sUseReadThread || !sReadThread || sReadThread->isQuitting())
-        return;
-
-    if (sPollsetNeedsRebuild)
-    {
-        sPollsetNeedsRebuild = false;
-        updatePollset(); // existing function
-    }
-
-    if (!sPollSet)
-        return;
-
-    {
-        LLCoros::LockType lock(*sInstancesMutex);
-        if (sInstances.empty())
-            return;
-    }
-
-    apr_int32_t count = 0;
-    const apr_pollfd_t* descriptors = nullptr;
-    apr_status_t status = apr_pollset_poll(sPollSet, static_cast<apr_interval_time_t>(timeout * 1e6), &count, &descriptors);
-
-    if (status == APR_SUCCESS)
-    {
-        for (int i = 0; i < count; ++i)
-        {
-            void* thatId = descriptors[i].client_data;
-            ptr_t that;
-
-            {
-                LLCoros::LockType lock(*sInstancesMutex);
-                mapInstances_t::iterator it = sInstances.find(thatId);
-                if (it != sInstances.end())
-                    that = it->second;
-            }
-
-            if (that)
-            {
-                that->mIncomingQueueMutex.lock();
-                that->servicePoll();
-                that->mIncomingQueueMutex.unlock();
-            }
-        }
-    }
-    else if (APR_STATUS_IS_TIMEUP(status))
-    {
-        return; // No activity
-    }
-    else if (status == EBADF)
-    {
-        // Descriptor likely closed — flag for rebuild
-        sPollsetNeedsRebuild = true;
-    }
-    else
-    {
-        static int failCount = 0;
-        ++failCount;
-
-        if (failCount == 1 || failCount % 500 == 0)
-        {
-            LL_WARNS("PluginPoll") << "apr_pollset_poll failed, status=" << status << ", count=" << failCount << LL_ENDL;
-        }
-
-        if (failCount > 5000)
-        {
-            LL_WARNS("PluginPoll") << "Excessive poll failures — triggering pollset rebuild" << LL_ENDL;
-            dirtyPollSet(); // existing function, safely flags rebuild and unpauses thread
-            return;
-        }
-    }
-
-    {
-        LLCoros::LockType lock(*sInstancesMutex);
-        for (mapInstances_t::iterator it = sInstances.begin(); it != sInstances.end(); )
-        {
-            if (it->second->isDone())
-                it = sInstances.erase(it);
-            else
-                ++it;
-        }
-    }
-}
-
-void LLPluginProcessParent::servicePoll()
-{
-    if (!sUseReadThread || !sReadThread || sReadThread->isQuitting())
-    {
-        LL_WARNS("PluginPoll") << "ServicePoll aborted: read thread quitting" << LL_ENDL;
-        return; // result remains untouched, and no descriptor changes happen
-    }
-
-    bool result = true;
-
-    // poll signalled on this object's socket.  Try to process incoming messages.
-    if(mMessagePipe)
-    {
-        result = mMessagePipe->pumpInput(0.0f);
-    }
-
-    if(!result)
-    {
-        // If we got a read error on input, remove this pipe from the pollset
-        apr_pollset_remove(sPollSet, &mPollFD);
-
-        // and tell the code not to re-add it
-        mPollFD.client_data = NULL;
-    }
 }
 
 void LLPluginProcessParent::receiveMessageRaw(const std::string &message)
@@ -1065,25 +653,9 @@ void LLPluginProcessParent::receiveMessageRaw(const std::string &message)
 			mBlocked = true;
 		}
 
-		if(mPolledInput)
-		{
-			// This is being called on the polling thread -- only do minimal processing/queueing.
-			receiveMessageEarly(parsed);
-		}
-		else
-		{
-			// This is not being called on the polling thread -- do full message processing at this time.
-			receiveMessage(parsed);
-		}
+		// queued, not handled here: a handler must not run inside the pipe that is still being read
+		mIncomingQueue.push(parsed);
 	}
-}
-
-void LLPluginProcessParent::receiveMessageEarly(const LLPluginMessage &message)
-{
-	// NOTE: this function will be called from the polling thread.  It will be called with mIncomingQueueMutex _already locked_. 
-
-	// S24 FIX : removed the receivePluginMessageEarly() hook, which no owner overrode; every message is queued.
-	mIncomingQueue.push(message);
 }
 
 void LLPluginProcessParent::receiveMessage(const LLPluginMessage &message)

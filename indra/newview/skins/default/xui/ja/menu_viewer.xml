@@ -266,7 +266,6 @@
 			<menu_item_check label="FRInfoのテスト" name="Test FRInfo" />
 			<menu_item_check label="フレキシブルオブジェクト" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="プラグイン読み取りスレッドを使用" name="Use Plugin Read Thread" />
 		<menu_item_call label="グループキャッシュのクリア" name="ClearGroupCache" />
 		<menu_item_check label="マウスの平滑化" name="Mouse Smoothing" />
 		<menu_item_call label="リリースキー" name="Release Keys" />
@@ -416,7 +415,6 @@
 		<menu label="レコーダー" name="Recorder">
 			<menu_item_call label="イベントの記録開始" name="Start event recording" />
 			<menu_item_call label="イベントの記録停止" name="Stop event recording" />
-			<menu_item_call label="イベントの記録のプレイバック" name="Playback event recording" />
 			<menu_item_call label="再生開始" name="Start Playback" />
 			<menu_item_call label="再生停止" name="Stop Playback" />
 			<menu_item_check label="再生をループ" name="Loop Playback" />

@@ -26,7 +26,6 @@
 
 #include "llviewereventrecorder.h"
 #include "llui.h"
-#include "llleap.h"
 
 LLViewerEventRecorder::LLViewerEventRecorder() {
 
@@ -115,9 +114,8 @@ void LLViewerEventRecorder::updateMouseEventInfo(S32 local_x, S32 local_y, S32 g
 
   // ONLY record deepest xui path for hierarchy searches - or first/only xui for floaters/panels reached via mouse captor - and llmousehandler
   if (mName!="" &&  mName!="/" && xui=="") { 
-    //	xui=std::string("/")+mName+xui; 
-    //xui=mName+xui; 
-    xui = mName; // TODO review confirm we never call with partial path - also cAN REMOVE CHECK FOR "" - ON OTHER HAND IT'S PRETTY HARMLESS
+    // S24 FIX : every caller passes getPathname(), a full path, so mName is stored as it is.
+    xui = mName;
   }
 
   LL_DEBUGS() << "LLViewerEventRecorder::updateMouseEventInfo after updatemouseeventinfo - local_x|global x   "<< this->local_x << " " << this->global_x  << "local/global y " << this->local_y << " " << this->global_y << " mname: " << mName << " xui: " << xui << LL_ENDL;
@@ -183,9 +181,7 @@ void LLViewerEventRecorder::logKeyEvent(KEY key, MASK mask) {
   // as a vita script - it does become useful if you edit the resulting vita script and wish to remove some steps leading to a key event - that sort of edit might
   // break the test script and it would be useful to have more context to make these sorts of edits safer
  
-  // TODO  replace this with a call which extracts to an array of names of masks (just like vita expects during playback)
-  // This is looking more and more like an object is a good idea, for this part a handy method call to setMask(mask) would be nice :-)
-  // call the func - llkeyboard::llsdStringarrayFromMask
+  // S24 WONTFIX (no benefit) : this is the only place mask names are needed, so they are built here.
 
   LLSD key_mask=LLSD::emptyArray();
 
@@ -211,19 +207,6 @@ void LLViewerEventRecorder::logKeyEvent(KEY key, MASK mask) {
   recordEvent(event);
 
 }
-
-void LLViewerEventRecorder::playbackRecording() {
-
-  LLSD LeapCommand;
-
-  // ivita sets this on startup, it also sends commands to the viewer to make start, stop, and playback menu items visible in viewer
-  LeapCommand =LLUI::getInstance()->mSettingGroups["config"]->getLLSD("LeapPlaybackEventsCommand");
-  
-  LL_DEBUGS() << "[VITA] launching playback - leap command is: " << LLSDXMLStreamer(LeapCommand) << LL_ENDL;
-  LLLeap::create("", LeapCommand, false); // exception=false
-  
-}
-
 
 void LLViewerEventRecorder::recordEvent(LLSD event) {
   LL_DEBUGS() << "LLViewerEventRecorder::recordEvent event written to log: " << LLSDXMLStreamer(event) << LL_ENDL;
@@ -254,7 +237,7 @@ void LLViewerEventRecorder::logKeyUnicodeEvent(llwchar uni_char) {
   // as a vita script - it does become useful if you edit the resulting vita script and wish to remove some steps leading to a key event - that sort of edit might
   // break the test script and it would be useful to have more context to make these sorts of edits safer
 
-  // TODO need to consider mask keys too? Doesn't seem possible - at least not easily at this point
+  // S24 WONTFIX (invalid) : the character already reflects Shift/AltGr; logKeyEvent() records the mask for key commands.
 
   event.insert("event",LLSD("keyDown")); 
 

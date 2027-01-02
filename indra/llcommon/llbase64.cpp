@@ -1,6 +1,6 @@
 /** 
  * @file llbase64.cpp
- * @brief Wrapper for apr base64 encoding that returns a std::string
+ * @brief Base64 encoding that returns a std::string
  * @author James Cook
  *
  * $LicenseInfo:firstyear=2007&license=viewerlgpl$
@@ -29,48 +29,92 @@
 
 #include "llbase64.h"
 
-#include <string>
+#include <array>
 
-#include "apr_base64.h"
 
+namespace
+{
+    constexpr char ALPHABET[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    constexpr U8 NOT_BASE64 = 0xFF;
+
+    // value of each character of the alphabet
+    constexpr std::array<U8, 256> VALUES = []
+    {
+        std::array<U8, 256> values{};
+        values.fill(NOT_BASE64);
+        for (U8 i = 0; i < 64; ++i)
+        {
+            values[static_cast<U8>(ALPHABET[i])] = i;
+        }
+        return values;
+    }();
+
+    template <typename OUTPUT>
+    OUTPUT decodeInto(const std::string& input)
+    {
+        OUTPUT output;
+        output.reserve(input.size() / 4 * 3 + 2);
+        U32 bits = 0;
+        S32 held = 0; // bits not yet written out
+        for (unsigned char c : input)
+        {
+            const U8 value = VALUES[c];
+            if (value == NOT_BASE64)
+            {
+                break;
+            }
+            bits = (bits << 6) | value;
+            held += 6;
+            if (held >= 8)
+            {
+                held -= 8;
+                output.push_back(static_cast<typename OUTPUT::value_type>(bits >> held));
+            }
+        }
+        return output;
+    }
+}
 
 // static
 std::string LLBase64::encode(const U8* input, size_t input_size)
 {
-	std::string output;
-	if (input
-		&& input_size > 0)
-	{
-		// Yes, it returns int.
-		int b64_buffer_length = apr_base64_encode_len(narrow<size_t>(input_size));
-		char* b64_buffer = new char[b64_buffer_length];
-		
-		// This is faster than apr_base64_encode() if you know
-		// you're not on an EBCDIC machine.  Also, the output is
-		// null terminated, even though the documentation doesn't
-		// specify.  See apr_base64.c for details. JC
-		b64_buffer_length = apr_base64_encode_binary(
-			b64_buffer,
-			input,
-			narrow<size_t>(input_size));
-		output.assign(b64_buffer);
-		delete[] b64_buffer;
-	}
-	return output;
+    if (!input || input_size == 0)
+    {
+        return std::string();
+    }
+
+    // three bytes become four characters; a short last group is padded with =
+    std::string output((input_size + 2) / 3 * 4, '=');
+    char* out = output.data();
+    for (size_t i = 0; i < input_size; i += 3)
+    {
+        const size_t count = input_size - i;
+        const U32 group = (U32(input[i]) << 16)
+            | (count > 1 ? U32(input[i + 1]) << 8 : 0)
+            | (count > 2 ? U32(input[i + 2]) : 0);
+        out[0] = ALPHABET[group >> 18];
+        out[1] = ALPHABET[(group >> 12) & 63];
+        if (count > 1)
+        {
+            out[2] = ALPHABET[(group >> 6) & 63];
+        }
+        if (count > 2)
+        {
+            out[3] = ALPHABET[group & 63];
+        }
+        out += 4;
+    }
+    return output;
 }
 
-std::string LLBase64::decodeAsString(const std::string &input)
+// static
+std::string LLBase64::decodeAsString(const std::string& input)
 {
-    int b64_buffer_length = apr_base64_decode_len(input.c_str());
-    char* b64_buffer = new char[b64_buffer_length];
+    return decodeInto<std::string>(input);
+}
 
-        // This is faster than apr_base64_encode() if you know
-        // you're not on an EBCDIC machine.  Also, the output is
-        // null terminated, even though the documentation doesn't
-        // specify.  See apr_base64.c for details. JC
-    b64_buffer_length = apr_base64_decode(b64_buffer, input.c_str());
-    std::string res;
-    res.assign(b64_buffer, b64_buffer_length);
-    delete[] b64_buffer;
-    return res;
+// static
+std::vector<U8> LLBase64::decode(const std::string& input)
+{
+    return decodeInto<std::vector<U8>>(input);
 }

@@ -207,7 +207,6 @@
 			<menu_item_check label="Nebbia" name="Fog" />
 			<menu_item_check label="Oggetti flessibili" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="Usa thread lettura plugin" name="Use Plugin Read Thread" />
 		<menu_item_call label="Pulisci cache di gruppo" name="ClearGroupCache" />
 		<menu_item_check label="Fluidità mouse" name="Mouse Smoothing" />
 		<menu_item_call label="Rilascia tasti" name="Release Keys" />
@@ -382,7 +381,6 @@
 		<menu_item_call name="Appearance To XML" label="Aspetto codice XML" />
 		<menu_item_check name="Raycast" label="Raycast" />
 		<menu_item_call name="Dump Focus Holder" label="Elimina il Supporto per la messa a fuoco" />
-		<menu_item_call name="Playback event recording" label="Riproduzione della registrazione di eventi" />
 		<menu_item_call name="Selected Texture Info Basis" label="Informazioni base sulla struttura selezionata" />
 		<menu_item_check name="Object-Object Occlusion" label="Occlusione oggetto-oggetto" />
 		<menu_item_check name="Output Debug Minidump" label="Uscita Debug Minidump" />
@@ -417,7 +415,7 @@
 		<menu_item_call name="Compress Images" label="Comprimi le immagini" />
 		<menu_item_check name="Tangent Basis" label="Base tangente" />
 		<menu_item_check name="Show Point At" label="Mostra il punto a" />
-	<menu name="GLTF" label="GLTF"><menu_item_call name="Save As..." label="Salva con nome..." /><menu_item_call name="Edit..." label="Modifica..." /><menu_item_call name="Open..." label="Apri..." /><menu_item_call name="Upload..." label="Carica..." /></menu><menu name="DevelopTerrain" label="Terreno"><menu_item_call name="Rebuild Terrain" label="Ricostruisci terreno" /><menu_item_call name="Create Local Paintmap" label="Crea paintmap locale" /><menu_item_call name="Delete Local Paintmap" label="Elimina paintmap locale" /></menu><menu name="Video" label="Video" /><menu name="Cache" label="Cache"><menu_item_call name="Purge Disk Cache" label="Svuota cache su disco" /></menu><menu name="Recorder" label="Registratore"><menu_item_call name="Start event recording" label="Avvia registrazione eventi" /><menu_item_call name="Stop event recording" label="Ferma registrazione eventi" /><menu_item_call name="Playback event recording" label="Riproduci eventi registrati" /><menu_item_call name="Start Playback" label="Avvia riproduzione" /><menu_item_call name="Stop Playback" label="Ferma riproduzione" /><menu_item_check name="Loop Playback" label="Riproduzione ciclica" /><menu_item_call name="Start Record" label="Avvia registrazione" /><menu_item_call name="Stop Record" label="Ferma registrazione" /></menu><menu_item_call name="Compress File Test" label="Test compressione file" /></menu>
+	<menu name="GLTF" label="GLTF"><menu_item_call name="Save As..." label="Salva con nome..." /><menu_item_call name="Edit..." label="Modifica..." /><menu_item_call name="Open..." label="Apri..." /><menu_item_call name="Upload..." label="Carica..." /></menu><menu name="DevelopTerrain" label="Terreno"><menu_item_call name="Rebuild Terrain" label="Ricostruisci terreno" /><menu_item_call name="Create Local Paintmap" label="Crea paintmap locale" /><menu_item_call name="Delete Local Paintmap" label="Elimina paintmap locale" /></menu><menu name="Video" label="Video" /><menu name="Cache" label="Cache"><menu_item_call name="Purge Disk Cache" label="Svuota cache su disco" /></menu><menu name="Recorder" label="Registratore"><menu_item_call name="Start event recording" label="Avvia registrazione eventi" /><menu_item_call name="Stop event recording" label="Ferma registrazione eventi" /><menu_item_call name="Start Playback" label="Avvia riproduzione" /><menu_item_call name="Stop Playback" label="Ferma riproduzione" /><menu_item_check name="Loop Playback" label="Riproduzione ciclica" /><menu_item_call name="Start Record" label="Avvia registrazione" /><menu_item_call name="Stop Record" label="Ferma registrazione" /></menu><menu_item_call name="Compress File Test" label="Test compressione file" /></menu>
 	<menu label="Admin" name="Admin">
 		<menu label="Oggetto" name="AdminObject">
 			<menu_item_call label="Prendi copia" name="Admin Take Copy" />

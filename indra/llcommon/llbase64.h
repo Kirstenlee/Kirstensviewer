@@ -1,6 +1,6 @@
 /** 
  * @file llbase64.h
- * @brief Wrapper for apr base64 encoding that returns a std::string
+ * @brief Base64 encoding that returns a std::string
  * @author James Cook
  *
  * $LicenseInfo:firstyear=2007&license=viewerlgpl$
@@ -32,7 +32,9 @@ class LL_COMMON_API LLBase64
 {
 public:
 	static std::string encode(const U8* input, size_t input_size);
+    // Both decoders stop at the first character that is not base64, padding included.
     static std::string decodeAsString(const std::string& input);
+    static std::vector<U8> decode(const std::string& input);
 };
 
 #endif

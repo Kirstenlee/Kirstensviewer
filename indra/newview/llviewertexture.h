@@ -27,7 +27,7 @@
 #ifndef LL_LLVIEWERTEXTURE_H
 #define LL_LLVIEWERTEXTURE_H
 
-#include "llatomic.h"
+#include <atomic>
 #include "DXTextureBase.h"
 #include "lltimer.h"
 #include "llframetimer.h"
@@ -376,12 +376,12 @@ public:
     void setVRAMForcedDiscardLevel(S32 discard) const { mVRAMForcedDiscardLevel = (S8)discard; }
     S32 getVRAMForcedDiscardLevel() const             { return mVRAMForcedDiscardLevel; }
 
-    // mNeedsCreateTexture is the atomic (LLAtomicBool) signal that this texture's DXImage fields may
+    // mNeedsCreateTexture is the atomic (std::atomic<bool>) signal that this texture's DXImage fields may
     // currently be getting written by a DXImageThread worker inside createGLTexture() - set before
     // scheduleCreateTexture() posts the work, cleared by postCreateTexture() on the main thread once
     // the worker's call returns. Exposed read-only so runVRAMBudgetAllocation() can skip a
     // mid-creation texture instead of racing those unsynchronized field reads. Not const:
-    // LLAtomicBool's operator Type() is a live atomic read, not a logically-const query.
+    // std::atomic<bool>'s operator Type() is a live atomic read, not a logically-const query.
     bool isCreateTexturePending() { return mNeedsCreateTexture; }
     // S24 : for the critical-memory drain, which discards a scheduled create without postCreateTexture()
     void abandonCreateTexture() { mNeedsCreateTexture = false; }
@@ -558,7 +558,7 @@ protected:
     bool  mInImageList;             // true if image is in list (in which case don't reset priority!)
     // This needs to be atomic, since it is written both in the main thread
     // and in the GL image worker thread... HB
-    LLAtomicBool  mNeedsCreateTexture;
+    std::atomic<bool>  mNeedsCreateTexture;
 
     bool   mForSculpt ; //a flag if the texture is used as sculpt data.
     bool   mIsFetched ; //is loaded from remote or from cache, not generated locally.

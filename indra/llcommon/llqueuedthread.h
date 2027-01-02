@@ -33,7 +33,6 @@
 #include <map>
 #include <set>
 
-#include "llatomic.h"
 
 #include "llthread.h"
 #include "llsimplehash.h"
@@ -104,7 +103,7 @@ public:
 		virtual void deleteRequest(); // Only method to delete a request
 
 	protected:
-		LLAtomicBase<status_t> mStatus;
+		std::atomic<status_t> mStatus;
 		U32 mFlags;
 	};
 
@@ -162,7 +161,7 @@ public:
 protected:
     bool mThreaded;  // if false, run on main thread and do updates during update()
     bool mStarted;  // required when mThreaded is false to call startThread() from update()
-	LLAtomicBool mIdleThread; // request queue is empty (or we are quitting) and the thread is idle
+	std::atomic<bool> mIdleThread; // request queue is empty (or we are quitting) and the thread is idle
 	std::atomic<bool> mUpdateQueued{ false }; // [S24] a threadedUpdate() call is waiting in the queue
 	
 	//typedef std::set<QueuedRequest*, queued_request_less> request_queue_t;
@@ -174,7 +173,7 @@ protected:
 	typedef LLSimpleHash<handle_t, REQUEST_HASH_SIZE> request_hash_t;
 	request_hash_t mRequestHash;
 
-	LLAtomicU32 mNextHandle;
+	std::atomic<U32> mNextHandle;
 };
 
 #endif // LL_LLQUEUEDTHREAD_H

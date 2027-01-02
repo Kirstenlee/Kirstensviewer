@@ -36,7 +36,7 @@
 #include "llkeyframemotion.h"
 #include "llquantize.h"
 #include "llstl.h"
-#include "llapr.h"
+#include "llfile.h"
 #include "llsdserialize.h"
 
 
@@ -204,9 +204,8 @@ ELoadStatus LLBVHLoader::loadTranslationTable(const char *fileName)
 	//--------------------------------------------------------------------
 	std::string path = gDirUtilp->getExpandedFilename(LL_PATH_APP_SETTINGS,fileName);
 
-	LLAPRFile infile ;
-	infile.open(path, LL_APR_R);
-	apr_file_t *fp = infile.getFileHandle();
+	LLUniqueFile infile(LLFile::fopen(path, "rb"));
+	LLFILE* fp = infile;
 	if (!fp)
 		return E_ST_NO_XLT_FILE;
 
@@ -1266,13 +1265,13 @@ void LLBVHLoader::reset()
 //------------------------------------------------------------------------
 // LLBVHLoader::getLine()
 //------------------------------------------------------------------------
-bool LLBVHLoader::getLine(apr_file_t* fp)
+bool LLBVHLoader::getLine(LLFILE* fp)
 {
-	if (apr_file_eof(fp) == APR_EOF)
+	if (feof(fp))
 	{
         return false;
 	}
-	if ( apr_file_gets(mLine, BVH_PARSER_LINE_SIZE, fp) == APR_SUCCESS)
+	if (fgets(mLine, BVH_PARSER_LINE_SIZE, fp))
 	{
 		mLineNumber++;
         return true;

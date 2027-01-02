@@ -41,7 +41,7 @@ LLPluginProcessChild::LLPluginProcessChild()
 {
 	mState = STATE_UNINITIALIZED;
 	mInstance = NULL;
-	mSocket = LLSocket::create(gAPRPoolp, LLSocket::STREAM_TCP);
+	mSocket = LLSocket::create();
 	mSleepTime = PLUGIN_IDLE_SECONDS;	// default: send idle messages at 100Hz
 	mCPUElapsed = 0.0f;
 	mBlockingRequest = false;
@@ -54,7 +54,7 @@ LLPluginProcessChild::~LLPluginProcessChild()
 	{
 		sendMessageToPlugin(LLPluginMessage("base", "cleanup"));
 
-		// IMPORTANT: under some (unknown) circumstances the apr_dso_unload() triggered when mInstance is deleted 
+		// IMPORTANT: under some (unknown) circumstances the unload of the plugin DLL when mInstance is deleted 
 		// appears to fail and lock up which means that a given instance of the slplugin process never exits. 
 		// This is bad, especially when users try to update their version of SL - it fails because the slplugin 
 		// process as well as a bunch of plugin specific files are locked and cannot be overwritten.
@@ -85,14 +85,14 @@ void LLPluginProcessChild::idle(void)
 		{   // Once we have hit the shutdown request state checking for errors might put us in a spurious 
 			// error state... don't do that.
 
-			if (APR_STATUS_IS_EOF(mSocketError))
+			if (mSocketError == LLSocket::IO::CLOSED)
 			{
 				// Plugin socket was closed.  This covers both normal plugin termination and host crashes.
 				setState(STATE_ERROR);
 			}
-			else if (mSocketError != APR_SUCCESS)
+			else if (mSocketError != LLSocket::IO::OK)
 			{
-				LL_INFOS("Plugin") << "message pipe is in error state (" << mSocketError << "), moving to STATE_ERROR" << LL_ENDL;
+				LL_INFOS("Plugin") << "message pipe is in error state, moving to STATE_ERROR" << LL_ENDL;
 				setState(STATE_ERROR);
 			}
 
@@ -116,7 +116,7 @@ void LLPluginProcessChild::idle(void)
 			break;
 
 		case STATE_INITIALIZED:
-			if (mSocket->blockingConnect(mLauncherHost))
+			if (mSocket && mSocket->blockingConnect(mLauncherHost))
 			{
 				// This automatically sets mMessagePipe
 				new LLPluginMessagePipe(this, mSocket);
@@ -231,7 +231,7 @@ void LLPluginProcessChild::idle(void)
 
 		case STATE_UNLOADED:
 			killSockets();
-			// Deleting mInstance here causes apr_dso_unload() to trigger a fault on SLPlugin when it unloads libcef
+			// Unloading the plugin DLL here would trigger a fault on SLPlugin when it unloads libcef
 			// Instead, let the process exit on its own and allow the OS reclaim the memory to prevent the error
 			//delete mInstance;
 			//mInstance = NULL;
@@ -569,7 +569,7 @@ void LLPluginProcessChild::receivePluginMessage(const std::string &message)
 		// The plugin wants to block and wait for a response to this message.
 		sleep(mSleepTime);	// this will pump the message pipe and process messages
 
-		if (mBlockingResponseReceived || mSocketError != APR_SUCCESS || (mMessagePipe == NULL))
+		if (mBlockingResponseReceived || mSocketError != LLSocket::IO::OK || (mMessagePipe == NULL))
 		{
 			// Response has been received, or we've hit an error state.  Stop waiting.
 			mBlockingRequest = false;

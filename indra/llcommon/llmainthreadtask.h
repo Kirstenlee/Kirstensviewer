@@ -15,9 +15,8 @@
 
 #include "lleventtimer.h"
 #include "llthread.h"
-#include "llmake.h"
 #include <future>
-#include <type_traits>              // std::result_of
+#include <type_traits>              // std::invoke_result_t
 
 /**
  * LLMainThreadTask provides a way to perform some task specifically on the
@@ -61,9 +60,8 @@ public:
         {
             // It's essential to construct LLEventTimer subclass instances on
             // the heap because, on completion, LLEventTimer deletes them.
-            // Once we enable C++17, we can use Class Template Argument
-            // Deduction. Until then, use llmake_heap().
-            auto* task = llmake_heap<Task>(std::forward<CALLABLE>(callable));
+            // CALLABLE is named because deduction would fail for an lvalue.
+            auto* task = new Task<CALLABLE>(std::forward<CALLABLE>(callable));
             auto future = task->mTask.get_future();
             // Now simply block on the future.
             return future.get();
@@ -87,11 +85,7 @@ private:
             // tell LLEventTimer we're done (one shot)
             return true;
         }
-        // Given arbitrary CALLABLE, which might be a lambda, how are we
-        // supposed to obtain its signature for std::packaged_task? It seems
-        // redundant to have to add an argument list to engage result_of, then
-        // add the argument list again to complete the signature. At least we
-        // only support a nullary CALLABLE.
+        // only nullary CALLABLEs are supported
         std::packaged_task<std::invoke_result_t<CALLABLE>()> mTask;
     };
 };

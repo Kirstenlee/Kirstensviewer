@@ -13,18 +13,11 @@
 #if ! defined(LL_ALWAYS_RETURN_H)
 #define LL_ALWAYS_RETURN_H
 
-#include <type_traits>              // std::enable_if, std::is_convertible
+#include <type_traits>              // std::invoke_result_t, std::is_convertible_v
+#include <utility>                  // std::forward
 
 namespace LL
 {
-
-#if __cpp_lib_is_invocable >= 201703L // C++17
-    template <typename CALLABLE, typename... ARGS>
-    using invoke_result = std::invoke_result<CALLABLE, ARGS...>;
-#else  // C++14
-    template <typename CALLABLE, typename... ARGS>
-    using invoke_result = std::result_of<CALLABLE(ARGS...)>;
-#endif // C++14
 
     /**
      * AlwaysReturn<T>()(some_function, some_args...) calls
@@ -45,34 +38,19 @@ namespace LL
         /// pass explicit default value if other than default-constructed type
         AlwaysReturn(const DESIRED& dft=DESIRED()): mDefault(dft) {}
 
-        // callable returns a type not convertible to DESIRED, return default
-        template <typename CALLABLE, typename... ARGS,
-                  typename std::enable_if<
-                      ! std::is_convertible<
-                          typename invoke_result<CALLABLE, ARGS...>::type,
-                          DESIRED
-                      >::value,
-                      bool
-                  >::type=true>
+        template <typename CALLABLE, typename... ARGS>
         DESIRED operator()(CALLABLE&& callable, ARGS&&... args)
         {
-            // discard whatever callable(args) returns
-            std::forward<CALLABLE>(callable)(std::forward<ARGS>(args)...);
-            return mDefault;
-        }
-
-        // callable returns a type convertible to DESIRED
-        template <typename CALLABLE, typename... ARGS,
-                  typename std::enable_if<
-                      std::is_convertible<
-                          typename invoke_result<CALLABLE, ARGS...>::type,
-                          DESIRED
-                      >::value,
-                      bool
-                  >::type=true>
-        DESIRED operator()(CALLABLE&& callable, ARGS&&... args)
-        {
-            return { std::forward<CALLABLE>(callable)(std::forward<ARGS>(args)...) };
+            if constexpr (std::is_convertible_v<std::invoke_result_t<CALLABLE, ARGS...>, DESIRED>)
+            {
+                return { std::forward<CALLABLE>(callable)(std::forward<ARGS>(args)...) };
+            }
+            else
+            {
+                // discard whatever callable(args) returns
+                std::forward<CALLABLE>(callable)(std::forward<ARGS>(args)...);
+                return mDefault;
+            }
         }
 
     private:

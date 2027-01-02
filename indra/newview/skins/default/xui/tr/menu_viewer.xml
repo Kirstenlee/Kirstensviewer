@@ -206,7 +206,6 @@
 			<menu_item_check label="FRInfo Testi" name="Test FRInfo" />
 			<menu_item_check label="Esnek Nesneler" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="İş Parçacığı Okuma Eklentisini Kullan" name="Use Plugin Read Thread" />
 		<menu_item_call label="Grup Ön Belleğini Temizle" name="ClearGroupCache" />
 		<menu_item_check label="Fare Düzleştirme" name="Mouse Smoothing" />
 		<menu_item_call label="Bırakma Anahtarları" name="Release Keys" />
@@ -339,7 +338,7 @@
 			<menu_item_check label="Döngü Oynatma" name="Loop Playback" />
 			<menu_item_call label="Kaydı Başlat" name="Start Record" />
 			<menu_item_call label="Kaydı Durdur" name="Stop Record" />
-		<menu_item_call name="Start event recording" label="Olay kaydını başlat" /><menu_item_call name="Stop event recording" label="Olay kaydını durdur" /><menu_item_call name="Playback event recording" label="Olay kaydını oynat" /></menu>
+		<menu_item_call name="Start event recording" label="Olay kaydını başlat" /><menu_item_call name="Stop event recording" label="Olay kaydını durdur" /></menu>
 		<menu label="Dünya" name="DevelopWorld">
 			<menu_item_check label="Sim Güneşi Geçersiz Kıl" name="Sim Sun Override" />
 			<menu_item_check label="Sabit Hava Durumu" name="Fixed Weather" />

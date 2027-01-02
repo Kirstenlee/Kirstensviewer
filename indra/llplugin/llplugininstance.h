@@ -29,9 +29,6 @@
 #define LL_LLPLUGININSTANCE_H
 
 #include "llstring.h"
-#include "llapr.h"
-
-#include "apr_dso.h"
 
 /**
  * @brief LLPluginInstanceMessageListener receives messages sent from the plugin loader shell to the plugin.
@@ -55,7 +52,7 @@ public:
 	virtual ~LLPluginInstance();
 	
 	// Load a plugin dll/dylib/so
-	// Returns 0 if successful, APR error code or error code returned from the plugin's init function on failure.
+	// Returns 0 if successful, Windows error code or error code returned from the plugin's init function on failure.
 	int load(const std::string& plugin_dir, std::string &plugin_file);
 	
 	// Sends a message to the plugin.
@@ -84,8 +81,6 @@ private:
 	static void staticReceiveMessage(const char *message_string, void **user_data);
 	void receiveMessage(const char *message_string);
 
-	apr_dso_handle_t *mDSOHandle;
-	
 	void *mPluginUserData;
 	sendMessageFunction mPluginSendMessageFunction;
 	

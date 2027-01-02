@@ -305,32 +305,6 @@ void LLSharedMutex::unlockExclusive()
     }
 }
 
-LLCondition::LLCondition() :
-	LLMutex()
-{
-}
-
-
-LLCondition::~LLCondition()
-{
-}
-
-
-void LLCondition::wait()
-{
-	std::unique_lock< std::mutex > lock(mMutex);
-	mCond.wait(lock);
-}
-
-void LLCondition::signal()
-{
-	mCond.notify_one();
-}
-
-void LLCondition::broadcast()
-{
-	mCond.notify_all();
-}
 
 
 //---------------------------------------------------------------------

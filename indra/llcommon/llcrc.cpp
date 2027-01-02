@@ -199,22 +199,6 @@ void LLCRC::update(const std::string& filename)
 }
 
 
-#ifdef _DEBUG
-bool LLCRC::testHarness()
-{
-	const S32 TEST_BUFFER_SIZE = 16;
-	const char TEST_BUFFER[TEST_BUFFER_SIZE] = "hello &#$)$&Nd0";	/* Flawfinder: ignore */
-	LLCRC c1, c2;
-	c1.update((U8*)TEST_BUFFER, TEST_BUFFER_SIZE - 1);
-	char* rh = (char*)TEST_BUFFER;
-	while(*rh != '\0')
-	{
-		c2.update(*rh);
-		++rh;
-	}
-	return(c1.getCRC() == c2.getCRC());
-}
-#endif
 
 
 

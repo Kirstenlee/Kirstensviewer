@@ -31,7 +31,7 @@
 #include "lldatapacker.h"
 #include "lldir.h"
 #include "llvieweroctree.h"
-#include "llapr.h"
+#include "llfile.h"
 #include "llgltfmaterial.h"
 
 #include <unordered_map>
@@ -102,7 +102,7 @@ protected:
     ~LLVOCacheEntry();
 public:
     LLVOCacheEntry(U32 local_id, U32 crc, LLDataPackerBinaryBuffer &dp);
-    LLVOCacheEntry(LLAPRFile* apr_file);
+    LLVOCacheEntry(LLFile* file);
     LLVOCacheEntry();
 
     void updateEntry(U32 crc, LLDataPackerBinaryBuffer &dp);
@@ -317,7 +317,6 @@ private:
     U32                  mNumEntries;
     std::string          mHeaderFileName ;
     std::string          mObjectCacheDirName;
-    LLVolatileAPRPool*   mLocalAPRFilePoolp ;
     header_entry_queue_t mHeaderEntryQueue;
     handle_entry_map_t   mHandleEntryMap;
 };

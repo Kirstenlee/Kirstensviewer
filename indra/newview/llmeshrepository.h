@@ -29,7 +29,10 @@
 
 #include <unordered_map>
 #include <unordered_set>
+#include <atomic>
+#include <condition_variable>
 #include "llassettype.h"
+#include "llcond.h"
 #include "llmodel.h"
 #include "lluuid.h"
 #include "llviewertexture.h"
@@ -49,7 +52,6 @@
 
 class LLVOVolume;
 class LLMutex;
-class LLCondition;
 class LLMeshRepository;
 
 typedef enum e_mesh_processing_result_enum
@@ -154,11 +156,12 @@ public:
 		bool isValidTriangle(U16 idx1, U16 idx2, U16 idx3) ;
 	};
 
-	LLCondition* mSignal;
+	// waits on mMutex, for a request or mQuitting
+	std::condition_variable_any mSignal;
 	LLMutex* mMutex;
 	
 	bool mInited;
-	bool mQuitting;
+	std::atomic<bool> mQuitting;
 	bool mDone;
 	
 	LLPhysicsDecomp();
@@ -539,7 +542,8 @@ public:
     LLMutex*    mLoadedMutex;
     LLMutex*    mPendingMutex;
     LLMutex*    mSkinMapMutex;
-    LLCondition* mSignal;
+    // set by the main thread to run one pass
+    LLBoolCond mSignal;
 
     //map of known mesh headers
     typedef std::unordered_map<LLUUID, LLMeshHeader> mesh_header_map; // pair is header_size and data

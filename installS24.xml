@@ -150,13 +150,6 @@
 
 	<package>
 		<type>vcpkg</type>
-		<name>apr-util</name>
-		<triplet>x64-windows-static-extreme</triplet>
-		<args>--overlay-triplets=triplets</args>
-	</package>
-
-	<package>
-		<type>vcpkg</type>
 		<name>expat</name>
 		<triplet>x64-windows-static-extreme</triplet>
 		<args>--overlay-triplets=triplets</args>

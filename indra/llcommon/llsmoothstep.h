@@ -27,19 +27,21 @@
 #ifndef LL_LLSMOOTHSTEP_H
 #define LL_LLSMOOTHSTEP_H
 
-template <class LLDATATYPE>
-inline LLDATATYPE llsmoothstep(const LLDATATYPE& edge0, const LLDATATYPE& edge1, const LLDATATYPE& value)
+// Hermite ease from 0 at edge0 to 1 at edge1, flat outside them
+template <typename T>
+constexpr T llsmoothstep(const T& edge0, const T& edge1, const T& value)
 {
     if (value < edge0)
-		return (LLDATATYPE)0;
+    {
+        return T(0);
+    }
+    if (value >= edge1)
+    {
+        return T(1);
+    }
 
-	if (value >= edge1)
-		return (LLDATATYPE)1;
-
-	// Scale/bias into [0..1] range
-	LLDATATYPE scaled_value = (value - edge0) / (edge1 - edge0);
-
-	return scaled_value * scaled_value * (3 - 2 * scaled_value);
+    const T t = (value - edge0) / (edge1 - edge0);
+    return t * t * (T(3) - T(2) * t);
 }
 
 #endif // LL_LLSMOOTHSTEP_H

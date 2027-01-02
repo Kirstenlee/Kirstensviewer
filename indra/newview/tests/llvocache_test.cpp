@@ -90,7 +90,6 @@ namespace tut
         vocacheTestFactory()
             : test_group<vocacheTest>("LLVOCache")
         {
-            ll_init_apr();
 
             const bool READ_ONLY = false;
             const U32 INDRA_OBJECT_CACHE_VERSION = 15; // see LLAppViewer::getObjectCacheVersion()
@@ -103,7 +102,6 @@ namespace tut
         ~vocacheTestFactory()
         {
             LLVOCache::deleteSingleton();
-            ll_cleanup_apr();
         }
 
     };

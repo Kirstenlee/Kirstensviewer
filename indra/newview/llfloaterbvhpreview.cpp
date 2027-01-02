@@ -33,7 +33,7 @@
 #include "lldir.h"
 #include "llnotificationsutil.h"
 #include "llfilesystem.h"
-#include "llapr.h"
+#include "llfile.h"
 #include "llstring.h"
 
 #include "llagent.h"
@@ -232,10 +232,11 @@ bool LLFloaterBvhPreview::postBuild()
         // now load bvh file
         S32 file_size;
 
-        LLAPRFile infile ;
-        infile.open(mFilenameAndPath, LL_APR_RB, NULL, &file_size);
+        LLFile infile;
+        const bool opened = infile.open(mFilenameAndPath, LLFile::in | LLFile::binary);
+        file_size = opened ? infile.size32() : 0;
 
-        if (!infile.getFileHandle())
+        if (!opened)
         {
             LL_WARNS() << "Can't open BVH file:" << mFilename << LL_ENDL;
         }

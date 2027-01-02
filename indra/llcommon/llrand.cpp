@@ -29,6 +29,8 @@
 #include "llrand.h"
 #include "lluuid.h"
 
+#include <boost/random/lagged_fibonacci.hpp>
+
 /**
  * Through analysis, we have decided that we want to take values which
  * are close enough to 1.0 to map back to 0.0.  We came to this
@@ -60,7 +62,7 @@
 
 // gRandomGenerator is a stateful static object, which is therefore not
 // inherently thread-safe.
-static thread_local LLRandLagFib2281 gRandomGenerator(LLUUID::getRandomSeed());
+static thread_local boost::lagged_fibonacci2281 gRandomGenerator(LLUUID::getRandomSeed());
 
 // no default implementation, only specific F64 and F32 specializations
 template <typename REAL>
@@ -69,10 +71,8 @@ inline REAL ll_internal_random();
 template <>
 inline F64 ll_internal_random<F64>()
 {
-	// *HACK: Through experimentation, we have found that dual core
-	// CPUs (or at least multi-threaded processes) seem to
-	// occasionally give an obviously incorrect random number -- like
-	// 5^15 or something. Sooooo, clamp it as described above.
+	// S24 WONTFIX (by design) : out-of-range results were once seen on multi-core machines; the generator is now
+	// thread_local, but the guard costs only a comparison and keeps the result in [0, 1).
 	F64 rv{ gRandomGenerator() };
 	if(!((rv >= 0.0) && (rv < 1.0))) return fmod(rv, 1.0);
 	return rv;
@@ -81,35 +81,22 @@ inline F64 ll_internal_random<F64>()
 template <>
 inline F32 ll_internal_random<F32>()
 {
-	// *HACK: clamp the result as described above.
-	// Per Monty, it's important to clamp using the correct fmodf() rather
-	// than expanding to F64 for fmod() and then truncating back to F32. Prior
-	// to this change, we were getting sporadic ll_frand() == 1.0 results.
+	// S24 WONTFIX (by design) : narrowing to F32 can round up to 1.0, so keep the result in [0, 1) with fmodf();
+	// going through F64 and fmod() would round after the clamp.
     F32 rv{ narrow<F64>(gRandomGenerator()) };
 	if(!((rv >= 0.0f) && (rv < 1.0f))) return fmodf(rv, 1.0f);
 	return rv;
 }
 
-/*------------------------------ F64 aliases -------------------------------*/
-inline F64 ll_internal_random_double()
+/*------------------------------ unit range --------------------------------*/
+F64 ll_drand()
 {
     return ll_internal_random<F64>();
 }
 
-F64 ll_drand()
-{
-	return ll_internal_random_double();
-}
-
-/*------------------------------ F32 aliases -------------------------------*/
-inline F32 ll_internal_random_float()
-{
-    return ll_internal_random<F32>();
-}
-
 F32 ll_frand()
 {
-	return ll_internal_random_float();
+    return ll_internal_random<F32>();
 }
 
 /*-------------------------- clamped random range --------------------------*/
@@ -121,7 +108,7 @@ S32 ll_rand()
 S32 ll_rand(S32 val)
 {
 	// The clamping rules are described above.
-	S32 rv = (S32)(ll_internal_random_double() * val);
+	S32 rv = (S32)(ll_drand() * val);
 	if(rv == val) return 0;
 	return rv;
 }

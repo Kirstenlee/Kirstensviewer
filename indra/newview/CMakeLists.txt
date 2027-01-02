@@ -1920,6 +1920,18 @@ if(WINDOWS)
   )
 
 	# KV S24: PowerShell-only manifest copy (Python removed!)
+	# S24 FIX : without these the step only reran when the script changed, leaving stale files behind.
+	# Keep in step with the files Copy-ViewerManifest.ps1 copies.
+	set(COPY_INPUT_DEPENDENCIES
+		${CMAKE_CURRENT_SOURCE_DIR}/app_settings/settings.xml
+		${CMAKE_CURRENT_SOURCE_DIR}/app_settings/settings_files.xml
+		${CMAKE_CURRENT_SOURCE_DIR}/app_settings/settings_per_account.xml
+		${CMAKE_CURRENT_SOURCE_DIR}/app_settings/cmd_line.xml
+		${CMAKE_CURRENT_SOURCE_DIR}/app_settings/logcontrol.xml
+		${CMAKE_CURRENT_SOURCE_DIR}/app_settings/keywords_lsl_default.xml
+		${CMAKE_CURRENT_SOURCE_DIR}/../../scripts/messages/message_template.msg
+		${CMAKE_CURRENT_SOURCE_DIR}/../../etc/message.xml
+		)
 	add_custom_command(
 	  OUTPUT  ${CMAKE_CFG_INTDIR}/copy_touched.bat
 	  COMMAND ${PWSH_EXECUTABLE} -ExecutionPolicy Bypass -NoProfile

@@ -39,7 +39,7 @@
 #include "lleventcoro.h"
 #include "llcorehttputil.h"
 #include "lleventfilter.h"
-#include "llatomic.h"
+#include <atomic>
 
 namespace LLEventPolling
 {
@@ -63,7 +63,7 @@ namespace Details
         void                            handleMessage(const std::string& msg_name, const LLSD& body);
         void                            handleMessage(const LLSD &content);
 
-        LLAtomicBool                    mDone;
+        std::atomic<bool>                    mDone;
         std::string                     mSenderIp;
         int                             mCounter;
         LLCoreHttpUtil::HttpCoroutineAdapter::wptr_t mAdapter;
@@ -172,8 +172,7 @@ namespace Details
         
         LL::WorkQueue::ptr_t main_queue = nullptr;
 
-        // HACK -- grab the mainloop workqueue to move execution of the handler to a place that's safe in the main thread
-        // to a place that's safe in the main thread
+        // S24 WONTFIX (by design) : take the mainloop workqueue so the handler runs where it is safe, on the main thread.
 #if 1
         main_queue = LL::WorkQueue::getInstance("mainloop");
 #endif

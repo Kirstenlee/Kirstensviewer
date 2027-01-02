@@ -28,6 +28,7 @@
 #define LL_LLTEXTUREFETCH_H
 
 #include <vector>
+#include <atomic>
 #include <map>
 
 #include "lldir.h"
@@ -244,7 +245,7 @@ protected:
     // Threads:  T*
     void addToHTTPQueue(const LLUUID& id);
 
-    // XXX possible delete
+    // S24 NOTE : in use: workers call this when an HTTP request ends.
     // Threads:  T*
     void removeFromHTTPQueue(const LLUUID& id, S32Bytes received_size);
 
@@ -340,11 +341,10 @@ private:
     LLTextureInfo mTextureInfo;
     LLTextureInfo mTextureInfoMainThread;
 
-    // XXX possible delete
+    // S24 NOTE : in use: feeds the texture network data statistic.
     U32Bits mHTTPTextureBits;                                               // Mfnq
 
-    // XXX possible delete
-    //debug use
+    // S24 NOTE : in use: total request count shown by the texture console and fetch dumps.
     U32 mTotalHTTPRequests;
 
     // Out-of-band cross-thread command queue.  This command queue
@@ -381,7 +381,7 @@ private:
     // Originally implemented as a traditional semaphore (heading towards
     // zero), it now is an outstanding request count that is allowed to
     // exceed the high water level (but not go below zero).
-    LLAtomicS32                         mHttpSemaphore;                 // Ttf
+    std::atomic<S32>                         mHttpSemaphore;                 // Ttf
 
     typedef std::set<LLUUID> wait_http_res_queue_t;
     wait_http_res_queue_t               mHttpWaitResource;              // Mfnq

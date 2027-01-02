@@ -26,6 +26,9 @@
 
 #include "linden_common.h"
 
+// set by the message system on each trusted request
+const std::string CONTEXT_REMOTE_HOST("remote-host");
+
 #include "lltrustedmessageservice.h"
 #include "llhost.h"
 #include "llmessageconfig.h"

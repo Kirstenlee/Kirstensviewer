@@ -27,7 +27,7 @@
 #ifndef LL_LLIMAGEDIMENSIONSINFO_H
 #define LL_LLIMAGEDIMENSIONSINFO_H
 
-#include "llapr.h"
+#include "llfile.h"
 
 //-----------------------------------------------------------------------------
 // LLImageDimensionsInfo
@@ -122,7 +122,7 @@ protected:
 		return bt;
 	}
 
-	// S24 we are after a U16 but APR read deals with S32's so DO NOT use U16's in the bitshift as this cause's Major fail KL
+	// S24 we are after a U16 but the file read deals with S32's so DO NOT use U16's in the bitshift as this cause's Major fail KL
 	U16 read_short()
 	{
 		char p[2];
@@ -146,7 +146,7 @@ protected:
 	bool checkFileLength(S32 min_len);
 
 protected:
-	LLAPRFile mInfile ;
+	LLFile mInfile;
 	std::string mSrcFilename;
 
 	std::string mLastError;

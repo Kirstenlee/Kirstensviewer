@@ -1182,9 +1182,7 @@ std::string LLLogChat::getGroupChatSuffix()
     return GROUP_CHAT_SUFFIX;
 }
 
-//*TODO mark object's names in a special way so that they will be distinguishable form avatar name
-//which are more strict by its nature (only firstname and secondname)
-//Example, an object's name can be written like "Object <actual_object's_name>"
+// S24 WONTFIX (no benefit) : marking object names would change the log format for a cosmetic distinction.
 void LLChatLogFormatter::format(const LLSD& im, std::ostream& ostr) const
 {
     if (!im.isMap())
@@ -1200,9 +1198,7 @@ void LLChatLogFormatter::format(const LLSD& im, std::ostream& ostr) const
         ostr << '[' << timestamp << ']' << TWO_SPACES;
     }
 
-    //*TODO mark object's names in a special way so that they will be distinguishable from avatar name
-    //which are more strict by its nature (only firstname and secondname)
-    //Example, an object's name can be written like "Object <actual_object's_name>"
+    // S24 WONTFIX (no benefit) : marking object names would change the log format for a cosmetic distinction.
     if (im[LL_IM_FROM].isDefined())
     {
         std::string from = im[LL_IM_FROM].asString();
@@ -1281,7 +1277,7 @@ bool LLChatLogParser::parse(std::string& raw, LLSD& im, const LLSD& parse_params
     bool has_stuff = matches[IDX_STUFF].matched;
     if (!has_stuff)
     {
-        return false;  //*TODO should return false or not?
+        return false;  // S24 WONTFIX (by design) : on false the caller keeps the whole line as plain text.
     }
 
     //matching a name and a text
@@ -1368,37 +1364,24 @@ void LLDeleteHistoryThread::run()
 }
 
 LLActionThread::LLActionThread(const std::string& name)
-    : LLThread(name),
-    mMutex(),
-    mRunCondition(),
-    mFinished(false)
+    : LLThread(name)
 {
 }
 
 LLActionThread::~LLActionThread()
 {
+    // stop the thread while mFinished still exists
+    shutdown();
 }
 
 void LLActionThread::waitFinished()
 {
-    mMutex.lock();
-    if (!mFinished)
-    {
-        mMutex.unlock();
-        mRunCondition.wait();
-    }
-    else
-    {
-        mMutex.unlock();
-    }
+    mFinished.wait();
 }
 
 void LLActionThread::setFinished()
 {
-    mMutex.lock();
-    mFinished = true;
-    mMutex.unlock();
-    mRunCondition.signal();
+    mFinished.set_all();
 }
 
 LLLoadHistoryThread::LLLoadHistoryThread(const std::string& file_name, std::list<LLSD>* messages, const LLSD& load_params)

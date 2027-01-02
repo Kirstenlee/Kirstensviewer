@@ -31,7 +31,7 @@
 #include "linden_common.h"
 
 #include <boost/intrusive_ptr.hpp>
-#include "llatomic.h"
+#include <atomic>
 
 namespace LLCoreInt
 {
@@ -62,7 +62,7 @@ protected:
 	virtual void destroySelf();
 
 private:
-	mutable LLAtomicS32			mRefCount;
+	mutable std::atomic<S32>			mRefCount;
 
 }; // end class RefCounted
 

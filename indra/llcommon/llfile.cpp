@@ -33,6 +33,7 @@
 
 #include "linden_common.h"
 #include "llfile.h"
+#include "llapp.h"
 #include "llstring.h"
 #include "llerror.h"
 #include "stringize.h"
@@ -135,19 +136,37 @@ inline bool is_slash(wchar_t const c)
     return c == L'\\' || c == L'/';
 }
 
-static std::wstring utf8path_to_wstring(const std::string& utf8path)
+//static
+std::wstring LLFile::utf8path_to_wstring(const std::string& utf8path, bool strict)
 {
-    if (utf8path.size() >= MAX_PATH)
+    if (strict && !utf8path.empty() &&
+        !MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, utf8path.data(), (int)utf8path.size(), nullptr, 0))
     {
-        // By prepending "\\?\" to a path, Windows widechar file APIs will not fail on long path names
-        std::wstring utf16path = L"\\\\?\\" + ll_convert<std::wstring>(utf8path);
-        // We need to make sure that the path does not contain forward slashes as above
-        // prefix does bypass the path normalization that replaces slashes with backslashes
-        // before passing the path to kernel mode APIs
-        std::replace(utf16path.begin(), utf16path.end(), L'/', L'\\');
-        return utf16path;
+        return std::wstring();
     }
-    return ll_convert<std::wstring>(utf8path);
+    std::wstring path = ll_convert<std::wstring>(utf8path);
+    // 248 is the directory limit, the smallest one
+    if (path.size() < 248)
+    {
+        return path;
+    }
+    // "\\?\" turns off Windows' own path clean-up, so make the path full and backslashed first
+    std::wstring full(32768, L'\0');
+    DWORD len = GetFullPathNameW(path.c_str(), (DWORD)full.size(), full.data(), nullptr);
+    if (!len || len >= full.size())
+    {
+        return path;
+    }
+    full.resize(len);
+    if (full.starts_with(L"\\\\?\\") || full.starts_with(L"\\\\.\\"))
+    {
+        return full;
+    }
+    if (full.starts_with(L"\\\\"))
+    {
+        return L"\\\\?\\UNC\\" + full.substr(2);
+    }
+    return L"\\\\?\\" + full;
 }
 
 static unsigned short get_fileattr(const std::wstring& utf16path, bool dontFollowSymLink = false)
@@ -274,6 +293,11 @@ namespace
 
     inline DWORD decode_access_mode(std::ios_base::openmode omode)
     {
+        if (omode & LLFile::app)
+        {
+            // append-only access: each write lands at the end, even with another writer
+            return (FILE_GENERIC_WRITE & ~FILE_WRITE_DATA) | ((omode & LLFile::in) ? GENERIC_READ : 0);
+        }
         switch (omode & (LLFile::in | LLFile::out))
         {
             case LLFile::in:
@@ -282,10 +306,6 @@ namespace
                 return GENERIC_WRITE;
             case static_cast<std::ios_base::openmode>(LLFile::in | LLFile::out):
                 return GENERIC_READ | GENERIC_WRITE;
-        }
-        if (omode & LLFile::app)
-        {
-            return GENERIC_WRITE;
         }
         return 0;
     }
@@ -304,7 +324,7 @@ namespace
             }
             return CREATE_ALWAYS; // open and truncate if it exists, otherwise create it
         }
-        if (!(omode & LLFile::out))
+        if (!(omode & LLFile::out) || (omode & LLFile::nocreate))
         {
             return OPEN_EXISTING; // open if it exists, otherwise fail
         }
@@ -322,7 +342,8 @@ namespace
         {
             return FILE_SHARE_READ; // allow read access
         }
-        return FILE_SHARE_READ | FILE_SHARE_WRITE; // allow read and write access to others
+        // others may read, write, and delete or rename the file while it is open
+        return FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
     }
 
     inline DWORD decode_attributes(std::ios_base::openmode omode, int perm)
@@ -378,7 +399,14 @@ namespace
 
 int LLFile::open(const std::filesystem::path& file_path, std::ios_base::openmode omode, std::error_code& ec, int perm)
 {
+    const auto utf8 = file_path.u8string();
+    return openNative(utf8path_to_wstring(std::string(utf8.begin(), utf8.end())), omode, ec, perm);
+}
+
+int LLFile::openNative(const std::wstring& path, std::ios_base::openmode omode, std::error_code& ec, int perm)
+{
     close(ec);
+    mEOF = false;
     if (are_open_mode_flags_invalid(omode))
     {
         return set_ec_to_parameter_error(ec);
@@ -389,7 +417,7 @@ int LLFile::open(const std::filesystem::path& file_path, std::ios_base::openmode
           create = decode_open_create_flags(omode),
           attributes = decode_attributes(omode, perm);
 
-    mHandle = (void*)CreateFileW(file_path.native().c_str(), access, share, nullptr, create, attributes, nullptr);
+    mHandle = (void*)CreateFileW(path.c_str(), access, share, nullptr, create, attributes, nullptr);
     // The dwShareMode = share parameter takes care of locking the file for other processes if indicated,
     // no need to do anything else for file locking here
 
@@ -403,7 +431,6 @@ int LLFile::open(const std::filesystem::path& file_path, std::ios_base::openmode
         close();
         return -1;
     }
-    mOpen = omode;
     return clear_error(ec);
 }
 
@@ -441,6 +468,7 @@ int LLFile::seek(S64 offset, std::ios_base::seekdir dir, std::error_code& ec)
     DWORD seekdir = seek_mode_from_dir(dir);
     LARGE_INTEGER value;
     value.QuadPart = offset;
+    mEOF = false;
     if (SetFilePointerEx((HANDLE)mHandle, value, (PLARGE_INTEGER)&newOffset, seekdir))
     {
         return clear_error(ec);
@@ -470,6 +498,7 @@ S64 LLFile::read(void* buffer, S64 nbytes, std::error_code& ec)
         if (nbytes <= totalBytes || // requested amount read
             bytesRead < bytesToRead) // ReadFile encountered eof
         {
+            mEOF = !totalBytes;
             clear_error(ec);
             return totalBytes;
         }
@@ -488,12 +517,6 @@ S64 LLFile::write(const void* buffer, S64 nbytes, std::error_code& ec)
     else if (!buffer || nbytes < 0)
     {
         return set_ec_to_parameter_error(ec);
-    }
-
-    // If this was opened in append mode, we emulate it on Windows
-    if (mOpen & LLFile::app && seek(0, LLFile::end, ec) != 0)
-    {
-        return -1;
     }
 
     S64 totalBytes = 0;
@@ -533,6 +556,102 @@ int LLFile::close()
 {
     std::error_code ec;
     return close(ec);
+}
+
+bool LLFile::open(const std::string& filename, std::ios_base::openmode omode)
+{
+    std::error_code ec;
+    return open(filename, omode, ec) == 0;
+}
+
+S32 LLFile::read(void* buffer, S32 nbytes)
+{
+    std::error_code ec;
+    S64 got = read(buffer, (S64)nbytes, ec);
+    if (got < 0)
+    {
+        LL_WARNS("LLFile") << "Read failed: " << ec.message() << LL_ENDL;
+        return 0;
+    }
+    return (S32)got;
+}
+
+S32 LLFile::write(const void* buffer, S32 nbytes)
+{
+    std::error_code ec;
+    S64 put = write(buffer, (S64)nbytes, ec);
+    if (put < 0)
+    {
+        LL_WARNS("LLFile") << "Write failed: " << ec.message() << LL_ENDL;
+        return 0;
+    }
+    return (S32)put;
+}
+
+S32 LLFile::seekTo(S32 offset, std::ios_base::seekdir dir)
+{
+    std::error_code ec;
+    S64 position = (seek((S64)offset, dir, ec) == 0) ? tell(ec) : -1;
+    return (position > S32_MAX) ? -1 : (S32)position;
+}
+
+S32 LLFile::size32()
+{
+    std::error_code ec;
+    S64 bytes = size(ec);
+    return (bytes > S32_MAX) ? 0 : (S32)bytes;
+}
+
+//static
+S32 LLFile::readEx(const std::string& filename, void* buffer, S32 offset, S32 nbytes)
+{
+    LLFile file;
+    std::error_code ec;
+    if (file.open(filename, in | binary, ec) != 0)
+    {
+        LL_WARNS("LLFile") << "Couldn't open '" << filename << "' to read: " << ec.message() << LL_ENDL;
+        return 0;
+    }
+    if (offset > 0 && file.seekTo(offset) < 0)
+    {
+        return 0;
+    }
+    return file.read(buffer, nbytes);
+}
+
+//static
+S32 LLFile::writeEx(const std::string& filename, const void* buffer, S32 offset, S32 nbytes)
+{
+    LLFile file;
+    std::error_code ec;
+    if (file.open(filename, (offset < 0) ? (out | app | binary) : (out | binary), ec) != 0)
+    {
+        LL_WARNS("LLFile") << "Couldn't open '" << filename << "' to write: " << ec.message() << LL_ENDL;
+        return 0;
+    }
+    if (offset > 0 && file.seekTo(offset) < 0)
+    {
+        return 0;
+    }
+    S64 put = file.write(buffer, (S64)nbytes, ec);
+    if (put < 0)
+    {
+        if (ec.value() == ERROR_DISK_FULL)
+        {
+            LLApp::notifyOutOfDiskSpace();
+        }
+        LL_WARNS("LLFile") << "Couldn't write '" << filename << "': " << ec.message() << LL_ENDL;
+        return 0;
+    }
+    return (S32)put;
+}
+
+//static
+S32 LLFile::size(const std::string& filename)
+{
+    LLFile file;
+    std::error_code ec;
+    return (file.open(filename, in | binary, ec) == 0) ? file.size32() : 0;
 }
 
 //----------------------------------------------------------------------------------------

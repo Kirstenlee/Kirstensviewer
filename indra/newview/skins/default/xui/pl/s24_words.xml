@@ -2734,8 +2734,6 @@
   <word en="Maximum network bandwidth in kbps. 20000-40000 suits a fast connection." to="Maksymalna przepustowość sieci w kbps. Dla szybkiego łącza odpowiednie jest 20000-40000." />
   <word en="ACK Collection Time (sec)" to="Czas zbierania ACK (s)" />
   <word en="Time to collect ACK messages before sending (affects network efficiency)" to="Czas zbierania komunikatów ACK przed wysłaniem (wpływa na wydajność sieci)" />
-  <word en="Use Separate Thread for Plugin Reading" to="Osobny wątek odczytu wtyczek" />
-  <word en="Offload plugin I/O to dedicated thread" to="Przenosi obsługę wejścia/wyjścia wtyczek do osobnego wątku" />
   <word en="Plugin CPU Usage Limit" to="Limit użycia CPU przez wtyczki" />
   <word en="Maximum CPU usage by plugins as fraction (0=disabled, 0.90=90%)" to="Maksymalne użycie CPU przez wtyczki jako ułamek (0=wyłączone, 0.90=90%)" />
   <word en="Max UI Plugin Instances" to="Maks. instancji wtyczek UI" />

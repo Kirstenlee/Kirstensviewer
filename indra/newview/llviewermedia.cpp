@@ -733,11 +733,6 @@ void LLViewerMedia::updateMedia(void* dummy_arg)
 	LL_RECORD_BLOCK_TIME(FTM_MEDIA_UPDATE);
 
 	llassert(!gCubeSnapshot);
-    static LLCachedControl<bool> use_read_thread(gSavedSettings, "PluginUseReadThread", true);
-
-	// Enable/disable the plugin read thread
-    LLPluginProcessParent::setUseReadThread(use_read_thread());
-
 	// SL-16418 We can't call LLViewerMediaImpl->update() if we are in the state of shutting down.
 	if (LLApp::isExiting())
 	{

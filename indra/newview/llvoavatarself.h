@@ -337,7 +337,7 @@ private:
 public:
     static void     dumpTotalLocalTextureByteCount();
     void            dumpLocalTextures() const;
-    void            dumpWearableInfo(LLAPRFile& outfile);
+    void            dumpWearableInfo(LLFILE* file);
 
     //--------------------------------------------------------------------
     // Avatar Rez Metrics

@@ -206,7 +206,6 @@
 			<menu_item_check label="測試 FRInfo" name="Test FRInfo" />
 			<menu_item_check label="彈性物件" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="使用外掛讀取執行緒" name="Use Plugin Read Thread" />
 		<menu_item_call label="清除群組快取資料" name="ClearGroupCache" />
 		<menu_item_check label="滑鼠平滑移動" name="Mouse Smoothing" />
 		<menu_item_call label="釋出按鍵" name="Release Keys" />
@@ -339,7 +338,7 @@
 			<menu_item_check label="循環播放" name="Loop Playback" />
 			<menu_item_call label="開始錄製" name="Start Record" />
 			<menu_item_call label="停止錄製" name="Stop Record" />
-		<menu_item_call name="Start event recording" label="開始事件錄製" /><menu_item_call name="Stop event recording" label="停止事件錄製" /><menu_item_call name="Playback event recording" label="重播事件錄製" /></menu>
+		<menu_item_call name="Start event recording" label="開始事件錄製" /><menu_item_call name="Stop event recording" label="停止事件錄製" /></menu>
 		<menu label="世界" name="DevelopWorld">
 			<menu_item_check label="模擬器太陽設定覆蓋" name="Sim Sun Override" />
 			<menu_item_check label="固定天氣" name="Fixed Weather" />

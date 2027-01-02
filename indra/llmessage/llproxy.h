@@ -184,7 +184,7 @@ enum LLSocks5AuthType
  * mProxyMutex are in a labeled section below. Those methods should
  * not be called while the mutex is already locked.
  *
- * There is also a LLAtomic type flag (mHTTPProxyEnabled) that is used
+ * There is also an atomic flag (mHTTPProxyEnabled) that is used
  * to track whether the HTTP proxy is currently enabled. This allows
  * for faster unlocked checks to see if the proxy is enabled.  This
  * allows us to cut down on the performance hit when the proxy is
@@ -216,7 +216,7 @@ enum LLSocks5AuthType
  * To ensure thread safety, all LLProxy members that relate to the HTTP
  * proxy require the LLProxyMutex to be locked before accessing.
  * 
- * *TODO$: This should be moved into the LLCore::Http space.
+ * S24 WONTFIX (no benefit) : moving this into the LLCore::Http space would not change behaviour.
  * 
  */
 class LLProxy: public LLSingleton<LLProxy>
@@ -249,8 +249,8 @@ private:
 	~LLProxy();
 
 public:
-	// Delete LLProxy singleton. Allows the apr_socket used in the SOCKS 5 control channel to be
-	// destroyed before the call to apr_terminate. Call from main thread only.
+	// Delete LLProxy singleton. Closes the SOCKS 5 control channel before Winsock is shut down.
+	// Call from main thread only.
 	static void cleanupClass();
 
 	// Apply the current proxy settings to a curl request. Doesn't do anything if mHTTPProxyEnabled is false.
@@ -303,7 +303,7 @@ private:
 private:
 	// Is the HTTP proxy enabled? Safe to read in any thread, but do not write directly.
 	// Instead use enableHTTPProxy() and disableHTTPProxy() instead.
-	mutable LLAtomicBool mHTTPProxyEnabled;
+	mutable std::atomic<bool> mHTTPProxyEnabled;
 
 	// Mutex to protect shared members in non-main thread calls to applyProxySettings().
 	mutable LLMutex mProxyMutex;

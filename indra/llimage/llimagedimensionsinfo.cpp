@@ -40,13 +40,12 @@ bool LLImageDimensionsInfo::load(const std::string& src_filename,U32 codec)
 	mSrcFilename = src_filename;
 
 	S32 file_size = 0;
-    apr_status_t s = mInfile.open(src_filename, LL_APR_RB, NULL, &file_size);
-
-	if (s != APR_SUCCESS)
+	if (!mInfile.open(src_filename, LLFile::in | LLFile::binary))
 	{
 		setLastError("Unable to open file for reading", src_filename);
 		return false;
 	}
+	file_size = mInfile.size32();
 
 	if (file_size == 0)
 	{
@@ -96,7 +95,7 @@ bool LLImageDimensionsInfo::getImageDimensionsBmp()
 	}
 
 	// Read image dimensions.
-	mInfile.seek(APR_CUR, 16);
+	mInfile.seekTo(16, LLFile::cur);
 	mWidth = read_reverse_s32();
 	mHeight = read_reverse_s32();
 
@@ -115,7 +114,7 @@ bool LLImageDimensionsInfo::getImageDimensionsTga()
 	}
 
     // S24 see header 
-	mInfile.seek(APR_CUR,TGA_FILE_HEADER_SIZE);
+	mInfile.seekTo(TGA_FILE_HEADER_SIZE, LLFile::cur);
 	mWidth = read_short();
 	mHeight = read_short();	
 
@@ -147,7 +146,7 @@ bool LLImageDimensionsInfo::getImageDimensionsPng()
 	}
 
 	// Read image dimensions.
-	mInfile.seek(APR_CUR, 8 /* chunk length + chunk type */);
+	mInfile.seekTo(8 /* chunk length + chunk type */, LLFile::cur);
 	mWidth = read_s32();
 	mHeight = read_s32();
 
@@ -223,6 +222,6 @@ bool LLImageDimensionsInfo::checkFileLength(S32 min_len)
 	char* buf = new char[min_len];
 	int nread = mInfile.read(buf, min_len);
 	delete[] buf;
-	mInfile.seek(APR_SET, 0);
+	mInfile.seekTo(0);
 	return nread == min_len;
 }

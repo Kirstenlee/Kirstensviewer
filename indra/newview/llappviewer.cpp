@@ -69,7 +69,6 @@
 #include "llmarketplacenotifications.h"
 #include "llmd5.h"
 #include "llmeshrepository.h"
-#include "llpumpio.h"
 #include "llmimetypes.h"
 #include "llslurl.h"
 #include "llstartup.h"
@@ -157,7 +156,6 @@
 #include "llnotifications.h"
 #include "llnotificationsutil.h"
 
-#include "llleap.h"
 #include "stringize.h"
 #include "llcoros.h"
 #include "llexception.h"
@@ -179,7 +177,6 @@ using namespace boost::placeholders;
 #include "llwin32headers.h"
 #include <tlhelp32.h>
 
-#include "llapr.h"
 #include <boost/lexical_cast.hpp>
 
 #include "llviewerinput.h"
@@ -353,7 +350,6 @@ LLSD gDebugInfo;
 
 U32	gFrameCount = 0;
 U32 gForegroundFrameCount = 0; // number of frames that app window was in foreground
-LLPumpIO* gServicePump = NULL;
 
 U64MicrosecondsImplicit gFrameTime = 0;
 F32SecondsImplicit gFrameTimeSeconds = 0.f;
@@ -757,8 +753,7 @@ LLPurgeDiskCacheThread* LLAppViewer::sPurgeDiskCacheThread = NULL;
 // [LL] Set up data dirs, then process crash markers: nothing may write to the logs before that.
 // Also reverts DXVK after a failed start, which must happen before the first D3D11/DXGI call.
 LLAppViewer::LLAppViewer()
-	: mMarkerFile(),
-	mLogoutMarkerFile(),
+	: mLogoutMarkerFile(),
 	mReportedCrash(false),
 	mNumSessions(0),
 	mGeneralThreadPool(nullptr),
@@ -1218,10 +1213,9 @@ bool LLAppViewer::init()
 	// S24 WONTFIX (already done) : init() sends no request; startLLProxy() runs in STATE_FIRST, before the login screen.
 
 	// Create IO Pump to use for HTTP Requests.
-	gServicePump = new LLPumpIO(gAPRPoolp);
 
 	LLVoiceChannel::initClass();
-	LLVoiceClient::initParamSingleton(gServicePump);
+	LLVoiceClient::initParamSingleton();
 	LLVoiceChannel::setCurrentVoiceChannelChangedCallback(boost::bind(&LLFloaterIMContainer::onCurrentChannelChanged, _1), true);
 
 	joystick = LLViewerJoystick::getInstance();
@@ -1592,8 +1586,6 @@ bool LLAppViewer::doFrame()
 			LLVoiceClient::getInstance()->terminate();
 		}
 
-		delete gServicePump;
-		gServicePump = NULL;
 
 		LL_INFOS() << "Exiting main_loop" << LL_ENDL;
 	}
@@ -1662,8 +1654,6 @@ bool LLAppViewer::cleanup()
 
 	// workaround for DEV-35406 crash on shutdown
 	LLEventPumps::instance().reset(true);
-
-	LLLeap::instance_snapshot().deleteAll();
 
 	if (KVRAMCache::instanceExists())
 	{
@@ -1847,9 +1837,6 @@ bool LLAppViewer::cleanup()
 	LLLocationHistory::getInstance()->save();
 
 	LLAvatarIconIDCache::getInstance()->save();
-
-	// Stop the plugin read thread if it's running.
-	LLPluginProcessParent::setUseReadThread(false);
 
 	// Let threads finish
 	LLTimer idleTimer;
@@ -2966,7 +2953,7 @@ void errorCallback(LLError::ELevel level, const std::string& error_string)
 #endif
 
 		std::string error_marker_file = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, ERROR_MARKER_FILE_NAME);
-		if (!LLAPRFile::isExist(error_marker_file, NULL, LL_APR_RB))
+		if (!LLFile::isfile(error_marker_file))
 		{
 			// If marker doesn't exist, create a marker with llerror code for next launch
 			// otherwise don't override existing file
@@ -3072,9 +3059,8 @@ void LLAppViewer::initLoggingAndGetLastDuration()
 		std::string duration_log_msg(duration_log_stream.str());
 
 		// Create a new start marker file for comparison with log file time for the next run
-		LLAPRFile start_marker_file;
-		start_marker_file.open(start_marker_file_name, LL_APR_WB);
-		if (start_marker_file.getFileHandle())
+		LLFile start_marker_file;
+		if (start_marker_file.open(start_marker_file_name, LLFile::out | LLFile::trunc | LLFile::binary))
 		{
 			recordMarkerVersion(start_marker_file);
 			start_marker_file.close();
@@ -4485,7 +4471,7 @@ void LLAppViewer::writeSystemInfo()
 // +-------------------------------------------------------------------------+
 
 // [LL] Write the viewer version into a marker file.
-void LLAppViewer::recordMarkerVersion(LLAPRFile& marker_file)
+void LLAppViewer::recordMarkerVersion(LLFile& marker_file)
 {
 	std::string marker_version(LLVersionInfo::instance().getChannelAndVersion());
 	if (marker_version.length() > MAX_MARKER_LENGTH)
@@ -4511,7 +4497,7 @@ bool LLAppViewer::markerIsSameVersion(const std::string& marker_name) const
 void LLAppViewer::recordSessionToMarker()
 {
 	// [S24] a second instance does not own the marker
-	if (mSecondInstance || !mMarkerFile.getFileHandle())
+	if (mSecondInstance || !mMarkerHandle)
 	{
 		return;
 	}
@@ -4526,8 +4512,50 @@ void LLAppViewer::recordSessionToMarker()
 			<< LL_ENDL;
 	}
 
-	mMarkerFile.seek(APR_SET, (S32)marker_version.length());
-	mMarkerFile.write(uuid_str.data(), (S32)uuid_str.length());
+	writeExecMarker((U32)marker_version.length(), uuid_str);
+}
+
+// ---------------------------------------------------------------------------
+// [S24] Exec marker ownership
+// ---------------------------------------------------------------------------
+
+// Take the exec marker for this run and record our version in it. Nobody else may write the file while
+// we hold it, so a second instance (an older build too) can neither empty it nor claim it. It is emptied
+// only once it is ours.
+U32 LLAppViewer::claimExecMarker()
+{
+	HANDLE file = CreateFileW(ll_convert_string_to_wide(mMarkerFileName).c_str(), GENERIC_READ | GENERIC_WRITE,
+		FILE_SHARE_READ | FILE_SHARE_DELETE, nullptr, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (file == INVALID_HANDLE_VALUE)
+	{
+		return GetLastError();
+	}
+
+	OVERLAPPED range = {};
+	if (!LockFileEx(file, LOCKFILE_EXCLUSIVE_LOCK | LOCKFILE_FAIL_IMMEDIATELY, 0, MAXDWORD, MAXDWORD, &range))
+	{
+		const DWORD error = GetLastError();
+		CloseHandle(file);
+		return error;
+	}
+
+	mMarkerHandle = file;
+	SetEndOfFile(file); // the file pointer is still at the start
+	writeExecMarker(0, LLVersionInfo::instance().getChannelAndVersion());
+	return 0;
+}
+
+bool LLAppViewer::writeExecMarker(U32 offset, const std::string& text)
+{
+	DWORD written = 0;
+	if (SetFilePointer(mMarkerHandle, offset, nullptr, FILE_BEGIN) == INVALID_SET_FILE_POINTER
+		|| !WriteFile(mMarkerHandle, text.data(), (DWORD)text.size(), &written, nullptr)
+		|| written != text.size())
+	{
+		LL_WARNS("MarkerFile") << "Cannot write exec marker '" << mMarkerFileName << "', error " << GetLastError() << LL_ENDL;
+		return false;
+	}
+	return true;
 }
 
 // [LL] Session id stored in a marker.
@@ -4572,9 +4600,8 @@ bool LLAppViewer::getMarkerData(const std::string& marker_name, std::string& dat
 	char marker_data[MAX_MARKER_LENGTH];
 	S32  marker_version_length;
 
-	LLAPRFile marker_file;
-	marker_file.open(marker_name, LL_APR_RB);
-	if (marker_file.getFileHandle())
+	LLFile marker_file;
+	if (marker_file.open(marker_name, LLFile::in | LLFile::binary))
 	{
 		marker_version_length = marker_file.read(marker_data, sizeof(marker_data));
 		marker_file.close();
@@ -4618,7 +4645,7 @@ void LLAppViewer::processMarkerFiles()
 	bool marker_is_same_version = true;
 	// first, look for the marker created at startup and deleted on a clean exit
 	mMarkerFileName = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, MARKER_FILE_NAME);
-	if (LLAPRFile::isExist(mMarkerFileName, NULL, LL_APR_RB))
+	if (LLFile::isfile(mMarkerFileName))
 	{
 		// File exists...
 		marker_found = true;
@@ -4629,27 +4656,8 @@ void LLAppViewer::processMarkerFiles()
 			gLastAgentSessionId = getMarkerSessionId(mMarkerFileName);
 		}
 
-		// now test to see if this file is locked by a running process (try to open for write)
-		// [S24] global pool: held all session, it would keep the volatile pool from clearing
-		mMarkerFile.open(mMarkerFileName, LL_APR_WB, true);
-		apr_file_t* fMarker = mMarkerFile.getFileHandle();
-		if (!fMarker)
-		{
-			mSecondInstance = true; // lock means that instance is running.
-		}
-		else
-		{
-			// We were able to open it, now try to lock it ourselves...
-			if (apr_file_lock(fMarker, APR_FLOCK_NONBLOCK | APR_FLOCK_EXCLUSIVE) != APR_SUCCESS)
-			{
-				mSecondInstance = true; // lost a race? be conservative
-			}
-			else
-			{
-				// No other instances; we've locked this file now, so record our version; delete on quit.
-				recordMarkerVersion(mMarkerFile);
-			}
-		}
+		// a running instance holds the marker, so claiming it fails
+		mSecondInstance = claimExecMarker() != 0;
 		initLoggingAndGetLastDuration();
 
 		if (mSecondInstance)
@@ -4671,26 +4679,15 @@ void LLAppViewer::processMarkerFiles()
 	else // marker did not exist... last exec (if any) did not freeze
 	{
 		initLoggingAndGetLastDuration();
-		// Create the marker file for this execution & lock it; it will be deleted on a clean exit
-		apr_status_t s;
-		s = mMarkerFile.open(mMarkerFileName, LL_APR_WB, true);
-
-		if (s == APR_SUCCESS && mMarkerFile.getFileHandle())
+		// Create and hold the marker for this execution; it will be deleted on a clean exit
+		const U32 error = claimExecMarker();
+		if (error == ERROR_SHARING_VIOLATION || error == ERROR_LOCK_VIOLATION)
 		{
-			LL_DEBUGS("MarkerFile") << "Exec marker file '" << mMarkerFileName << "' created." << LL_ENDL;
-			if (APR_SUCCESS == apr_file_lock(mMarkerFile.getFileHandle(), APR_FLOCK_NONBLOCK | APR_FLOCK_EXCLUSIVE))
-			{
-				recordMarkerVersion(mMarkerFile);
-				LL_DEBUGS("MarkerFile") << "Exec marker file locked." << LL_ENDL;
-			}
-			else
-			{
-				LL_WARNS("MarkerFile") << "Exec marker file cannot be locked." << LL_ENDL;
-			}
+			mSecondInstance = true; // another instance started at the same moment and got there first
 		}
-		else
+		else if (error)
 		{
-			LL_WARNS("MarkerFile") << "Failed to create exec marker file '" << mMarkerFileName << "'." << LL_ENDL;
+			LL_WARNS("MarkerFile") << "Failed to create exec marker file '" << mMarkerFileName << "', error " << error << LL_ENDL;
 		}
 	}
 
@@ -4700,7 +4697,7 @@ void LLAppViewer::processMarkerFiles()
 	// (the logout marker is created when logout begins)
 	std::string logout_marker_file = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, LOGOUT_MARKER_FILE_NAME);
 	// [S24] a second instance leaves the logout and error markers to the first
-	if (!mSecondInstance && LLAPRFile::isExist(logout_marker_file, NULL, LL_APR_RB))
+	if (!mSecondInstance && LLFile::isfile(logout_marker_file))
 	{
 		marker_found = true;
 		if (markerIsSameVersion(logout_marker_file))
@@ -4713,11 +4710,11 @@ void LLAppViewer::processMarkerFiles()
 		{
 			LL_INFOS("MarkerFile") << "Logout crash marker '" << logout_marker_file << "' found, but versions did not match" << LL_ENDL;
 		}
-		LLAPRFile::remove(logout_marker_file);
+		LLFile::remove(logout_marker_file);
 	}
 	// and last refine based on whether or not a marker created during a non-llerr crash is found
 	std::string error_marker_file = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, ERROR_MARKER_FILE_NAME);
-	if (!mSecondInstance && LLAPRFile::isExist(error_marker_file, NULL, LL_APR_RB))
+	if (!mSecondInstance && LLFile::isfile(error_marker_file))
 	{
 		marker_found = true;
 		S32 marker_code = getMarkerErrorCode(error_marker_file);
@@ -4744,7 +4741,7 @@ void LLAppViewer::processMarkerFiles()
 		{
 			LL_INFOS("MarkerFile") << "Error marker '" << error_marker_file << "' marker found, but versions did not match" << LL_ENDL;
 		}
-		LLAPRFile::remove(error_marker_file);
+		LLFile::remove(error_marker_file);
 	}
 
 	// [S24] the one line that says how the last run was classified
@@ -4760,10 +4757,11 @@ void LLAppViewer::removeMarkerFiles()
 {
 	if (!mSecondInstance)
 	{
-		if (mMarkerFile.getFileHandle())
+		if (mMarkerHandle)
 		{
-			mMarkerFile.close();
-			LLAPRFile::remove(mMarkerFileName);
+			CloseHandle(mMarkerHandle);
+			mMarkerHandle = nullptr;
+			LLFile::remove(mMarkerFileName);
 			LL_DEBUGS("MarkerFile") << "removed exec marker '" << mMarkerFileName << "'" << LL_ENDL;
 		}
 		else
@@ -4771,10 +4769,10 @@ void LLAppViewer::removeMarkerFiles()
 			LL_WARNS("MarkerFile") << "marker '" << mMarkerFileName << "' not open" << LL_ENDL;
 		}
 
-		if (mLogoutMarkerFile.getFileHandle())
+		if (mLogoutMarkerFile)
 		{
 			mLogoutMarkerFile.close();
-			LLAPRFile::remove(mLogoutMarkerFileName);
+			LLFile::remove(mLogoutMarkerFileName);
 			LL_DEBUGS("MarkerFile") << "removed logout marker '" << mLogoutMarkerFileName << "'" << LL_ENDL;
 		}
 		else
@@ -6153,10 +6151,9 @@ void LLAppViewer::sendLogoutRequest()
 			mLogoutMarkerFileName = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, LOGOUT_MARKER_FILE_NAME);
 			try
 			{
-				if (!mLogoutMarkerFile.getFileHandle())
+				if (!mLogoutMarkerFile)
 				{
-					mLogoutMarkerFile.open(mLogoutMarkerFileName, LL_APR_WB);
-					if (mLogoutMarkerFile.getFileHandle())
+					if (mLogoutMarkerFile.open(mLogoutMarkerFileName, LLFile::out | LLFile::trunc | LLFile::binary))
 					{
 						recordMarkerVersion(mLogoutMarkerFile);
 					}
@@ -6255,9 +6252,8 @@ void LLAppViewer::createErrorMarker(eLastExecEvent error_code) const
 	{
 		std::string error_marker = gDirUtilp->getExpandedFilename(LL_PATH_LOGS, ERROR_MARKER_FILE_NAME);
 
-		LLAPRFile file;
-		file.open(error_marker, LL_APR_WB);
-		if (file.getFileHandle())
+		LLFile file;
+		if (file.open(error_marker, LLFile::out | LLFile::trunc | LLFile::binary))
 		{
 			recordMarkerVersion(file);
 			std::string data = "\n" + std::to_string((S32)error_code);
@@ -6354,8 +6350,6 @@ void LLAppViewer::idleNetwork()
 			CheckMessagesMaxTime = CHECK_MESSAGES_DEFAULT_MAX_TIME;
 		}
 
-		gServicePump->pump();
-		gServicePump->callback();
 
 		// Process acks for reliable delivery
 		static LLCachedControl<F32> ack_collection_time(gSavedSettings, "AckCollectTime", 0.1f);

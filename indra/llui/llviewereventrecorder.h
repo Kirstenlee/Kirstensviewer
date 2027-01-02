@@ -65,7 +65,6 @@ public:
   void setEventLoggingOn();
   void setEventLoggingOff();
 
-  void playbackRecording();
 
   bool displayViewerEventRecorderMenuItems();
 

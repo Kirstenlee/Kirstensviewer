@@ -32,7 +32,6 @@
 #include "llfasttimer.h"
 #include "DXRender.h"
 
-#include "llapr.h"
 #include "llbox.h"
 #include "lldrawable.h"
 #include "dxdrawpoolavatar.h"

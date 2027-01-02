@@ -57,11 +57,6 @@ public:
 	void update(const U8* buffer, size_t buffer_size);
 	void update(const std::string& filename);
 
-#ifdef _DEBUG
-	// This function runs tests to make sure the crc is
-	// working. Returns TRUE if it is.
-    static bool testHarness();
-#endif
 };
 
 

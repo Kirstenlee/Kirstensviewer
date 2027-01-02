@@ -76,7 +76,6 @@
 
 
 // for base64 decoding
-#include "apr_base64.h"
 
 #include "boost/json.hpp"
 
@@ -281,7 +280,7 @@ void LLWebRTCVoiceClient::cleanupSingleton()
 
 //---------------------------------------------------
 
-void LLWebRTCVoiceClient::init(LLPumpIO* pump)
+void LLWebRTCVoiceClient::init()
 {
     // constructor will set up LLVoiceClient::getInstance()
     initWebRTC();
@@ -683,13 +682,8 @@ void LLWebRTCVoiceClient::voiceConnectionCoro()
         LLMuteList::getInstance()->addObserver(this);
         while (!sShuttingDown)
         {
-            // TODO: Doing some measurement and calculation here,
-            // we could reduce the timeout to take into account the
-            // time spent on the previous loop to have the loop
-            // cycle at exactly 100ms, instead of 100ms + loop
-            // execution time.
-            // Could help with voice updates making for smoother
-            // voice when we're busy.
+            // S24 WONTFIX (no benefit) : the loop period is UPDATE_THROTTLE_SECONDS (100ms) plus its own short run time; voice updates
+            // do not need an exact 100ms cycle.
             llcoro::suspendUntilTimeout(UPDATE_THROTTLE_SECONDS);
             if (sShuttingDown) return; // 'this' migh already be invalid
             if (generation != mCoroGeneration) return; // [S24] terminated and restarted
@@ -820,7 +814,8 @@ void LLWebRTCVoiceClient::updateNeighboringRegions()
 
     // base off of speaker position as it'll move more slowly than camera position.
     // Once we have hysteresis, we may be able to track off of speaker and camera position at 50m
-    // TODO: Add hysteresis so we don't flip-flop connections to neighbors
+    // TODO S24 : add hysteresis: keep a neighbour already joined until it is some metres beyond 2 * MAX_AUDIO_DIST, so walking
+    // that line does not repeatedly drop and rebuild its connection.
     LLVector3d speaker_pos = LLWebRTCVoiceClient::getInstance()->getSpeakerPosition();
     for (auto &neighbor_pos : neighbors)
     {
@@ -1834,8 +1829,8 @@ void LLWebRTCVoiceClient::setVoiceEnabled(bool enabled)
     {
         LL_INFOS("Voice") << "( " << (enabled ? "enabled" : "disabled") << " )"
                            << ", coro: " << (mIsCoroutineActive ? "active" : "inactive") << LL_ENDL;
-        // TODO: Refactor this so we don't call into LLVoiceChannel, but simply
-        // use the status observer
+        // S24 WONTFIX (no benefit) : the current channel is activated or deactivated directly here; routing it through the status
+        // observer would only restructure working code.
         mVoiceEnabled = enabled;
         LLVoiceClientStatusObserver::EStatusType status;
 
@@ -1913,7 +1908,7 @@ bool LLWebRTCVoiceClient::getIsSpeaking(const LLUUID& id)
     return result;
 }
 
-// TODO: Need to pull muted status from the webrtc server
+// S24 WONTFIX (already done) : OnDataReceivedImpl() reads the server's "m" flag into mIsModeratorMuted, returned here.
 bool LLWebRTCVoiceClient::getIsModeratorMuted(const LLUUID& id)
 {
     bool result = false;
@@ -2055,7 +2050,7 @@ void LLWebRTCVoiceClient::predUpdateOwnVolume(const LLWebRTCVoiceClient::session
     if (participant)
     {
         participant->mLevel = audio_level;
-        // TODO: Add VAD for our own voice.
+        // S24 WONTFIX (no benefit) : the input level against SPEAKING_AUDIO_LEVEL is enough for our own speaking state.
         participant->mIsSpeaking = audio_level > SPEAKING_AUDIO_LEVEL;
     }
 }
@@ -2159,7 +2154,7 @@ LLWebRTCVoiceClient::sessionState::ptr_t LLWebRTCVoiceClient::sessionState::matc
 {
     sessionStatePtr_t result;
 
-    // *TODO: My kingdom for a lambda!
+    // S24 NOTE : sSessions is keyed by channel ID, so a direct find is all that is needed.
     std::map<std::string, ptr_t>::iterator it = sSessions.find(channel_id);
     if (it != sSessions.end())
     {
@@ -3156,7 +3151,7 @@ static llwebrtc::LLWebRTCPeerConnectionInterface::InitOptions getConnectionOptio
     llwebrtc::LLWebRTCPeerConnectionInterface::InitOptions options;
     llwebrtc::LLWebRTCPeerConnectionInterface::InitOptions::IceServers servers;
 
-    // TODO: Pull these from login
+    // S24 WONTFIX (server side) : the login reply names no ICE servers, so the STUN hosts are built from the grid name.
     std::string grid = LLGridManager::getInstance()->getGridLoginID();
     std::transform(grid.begin(), grid.end(), grid.begin(), [](unsigned char c){ return std::tolower(c); });
     int num_servers = 2;

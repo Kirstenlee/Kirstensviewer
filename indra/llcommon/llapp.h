@@ -29,7 +29,6 @@
 
 #include <map>
 #include "llcond.h"
-#include "llrun.h"
 #include "llsd.h"
 #include <atomic>
 #include <chrono>
@@ -258,17 +257,6 @@ public:
 	void writeMiniDump();
 
 
-	/**
-	  * @brief Get a reference to the application runner
-	  *
-	  * Please use the runner with caution. Since the Runner usage
-	  * pattern is not yet clear, this method just gives access to it
-	  * to add and remove runnables.
-	  * @return Returns the application runner. Do not save the
-	  * pointer past the caller's stack frame.
-	  */
-	LLRunner& getRunner() { return mRunner; }
-
 
 public:
 	typedef std::map<std::string, std::string> string_map;
@@ -302,9 +290,6 @@ private:
 	// their own purposes
 	typedef int(*signal_handler_func)(int signum);
 	static LLAppErrorHandler sErrorHandler;
-
-	// This is the application level runnable scheduler.
-	LLRunner mRunner;
 
 	/** @name Runtime option implementation */
 	//@{

@@ -32,20 +32,16 @@
 #include "lltrace.h"
 #include "lltracethreadrecorder.h"
 #include "llcleanup.h"
-
-//static
-bool LLCommon::sAprInitialized = false;
+#include "llwin32headers.h"
 
 static LLTrace::ThreadRecorder* sMasterThreadRecorder = NULL;
 
 //static
 void LLCommon::initClass()
 {
-	if (!sAprInitialized)
-	{
-		ll_init_apr();
-        sAprInitialized = true;
-	}
+	// S24 : Winsock has to be up before any host name lookup.
+	WSADATA winsock;
+	WSAStartup(MAKEWORD(2, 2), &winsock);
 	LLTimer::initClass();
 	assert_main_thread();		// Make sure we record the main thread
 	if (!sMasterThreadRecorder)
@@ -62,9 +58,5 @@ void LLCommon::cleanupClass()
 	sMasterThreadRecorder = NULL;
 	LLTrace::set_master_thread_recorder(NULL);
 	SUBSYSTEM_CLEANUP_DBG(LLTimer);
-	if (sAprInitialized)
-	{
-		ll_cleanup_apr();
-        sAprInitialized = false;
-	}
+	WSACleanup();
 }

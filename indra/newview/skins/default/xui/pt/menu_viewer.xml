@@ -207,7 +207,6 @@
 			<menu_item_check label="Neblina" name="Fog" />
 			<menu_item_check label="Objetos flexíveis" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="Usar plugin de leitura de threads" name="Use Plugin Read Thread" />
 		<menu_item_call label="Limpar cache de grupo" name="ClearGroupCache" />
 		<menu_item_check label="Smoothing de mouse" name="Mouse Smoothing" />
 		<menu_item_call label="Liberar teclas" name="Release Keys" />
@@ -382,7 +381,6 @@
 		<menu_item_call name="Appearance To XML" label="Aparência ao XML" />
 		<menu_item_check name="Raycast" label="Raycast" />
 		<menu_item_call name="Dump Focus Holder" label="Apagar Detentor de Foco" />
-		<menu_item_call name="Playback event recording" label="Reproduzir gravação de evento" />
 		<menu_item_call name="Selected Texture Info Basis" label="Base de Informações da Textura Selecionada" />
 		<menu_item_check name="Object-Object Occlusion" label="Oclusão Objeto-Objeto" />
 		<menu_item_check name="Output Debug Minidump" label="Produzir Depuração de Tela Azul" />
@@ -417,7 +415,7 @@
 		<menu_item_call name="Compress Images" label="Comprimir Imagens" />
 		<menu_item_check name="Tangent Basis" label="Base da Tangente" />
 		<menu_item_check name="Show Point At" label="Mostrar Apontar Para" />
-	<menu name="GLTF"><menu_item_call name="Save As..." label="Salvar como..." /><menu_item_call name="Edit..." label="Editar..." /><menu_item_call name="Open..." label="Abrir..." /><menu_item_call name="Upload..." label="Enviar..." /></menu><menu name="Video" label="Vídeo" /><menu name="DevelopTerrain" label="Terreno"><menu_item_call name="Rebuild Terrain" label="Reconstruir terreno" /><menu_item_call name="Create Local Paintmap" label="Criar paintmap local" /><menu_item_call name="Delete Local Paintmap" label="Excluir paintmap local" /></menu><menu name="Cache" label="Cache"><menu_item_call name="Purge Disk Cache" label="Limpar cache em disco" /></menu><menu name="Recorder" label="Gravador"><menu_item_call name="Start event recording" label="Iniciar gravação de eventos" /><menu_item_call name="Stop event recording" label="Parar gravação de eventos" /><menu_item_call name="Playback event recording" label="Reproduzir gravação de eventos" /><menu_item_call name="Start Playback" label="Iniciar reprodução" /><menu_item_call name="Stop Playback" label="Parar reprodução" /><menu_item_check name="Loop Playback" label="Repetir reprodução" /><menu_item_call name="Start Record" label="Iniciar gravação" /><menu_item_call name="Stop Record" label="Parar gravação" /></menu><menu_item_call name="Compress File Test" label="Teste de compressão de arquivo" /></menu>
+	<menu name="GLTF"><menu_item_call name="Save As..." label="Salvar como..." /><menu_item_call name="Edit..." label="Editar..." /><menu_item_call name="Open..." label="Abrir..." /><menu_item_call name="Upload..." label="Enviar..." /></menu><menu name="Video" label="Vídeo" /><menu name="DevelopTerrain" label="Terreno"><menu_item_call name="Rebuild Terrain" label="Reconstruir terreno" /><menu_item_call name="Create Local Paintmap" label="Criar paintmap local" /><menu_item_call name="Delete Local Paintmap" label="Excluir paintmap local" /></menu><menu name="Cache" label="Cache"><menu_item_call name="Purge Disk Cache" label="Limpar cache em disco" /></menu><menu name="Recorder" label="Gravador"><menu_item_call name="Start event recording" label="Iniciar gravação de eventos" /><menu_item_call name="Stop event recording" label="Parar gravação de eventos" /><menu_item_call name="Start Playback" label="Iniciar reprodução" /><menu_item_call name="Stop Playback" label="Parar reprodução" /><menu_item_check name="Loop Playback" label="Repetir reprodução" /><menu_item_call name="Start Record" label="Iniciar gravação" /><menu_item_call name="Stop Record" label="Parar gravação" /></menu><menu_item_call name="Compress File Test" label="Teste de compressão de arquivo" /></menu>
 	<menu label="Admin" name="Admin">
 		<menu label="Objeto" name="AdminObject">
 			<menu_item_call label="Pegar uma cópia" name="Admin Take Copy" />

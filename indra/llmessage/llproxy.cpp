@@ -31,7 +31,6 @@
 #include <string>
 #include <curl/curl.h>
 #include "httpcommon.h"
-#include "llapr.h"
 #include "llhost.h"
 
 // Static class variable instances
@@ -43,7 +42,7 @@ std::atomic_bool LLProxy::sUDPProxyEnabled{ false };
 LLProxy* LLProxy::sProxyInstance = NULL;
 
 // Some helpful TCP static functions.
-static apr_status_t tcp_blocking_handshake(LLSocket::ptr_t handle, char * dataout, apr_size_t outlen, char * datain, apr_size_t maxinlen); // Do a TCP data handshake
+static bool tcp_blocking_handshake(LLSocket::ptr_t handle, char * dataout, S32 outlen, char * datain, S32 maxinlen); // Do a TCP data handshake
 static LLSocket::ptr_t tcp_open_channel(LLHost host); // Open a TCP channel to a given host
 static void tcp_close_channel(LLSocket::ptr_t* handle_ptr); // Close an open TCP channel
 
@@ -61,12 +60,9 @@ LLProxy::LLProxy():
 
 LLProxy::~LLProxy()
 {
-    if (ll_apr_is_initialized())
-    {
-        // locks mutex
-        stopSOCKSProxy();
-        disableHTTPProxy();
-    }
+    // locks mutex
+    stopSOCKSProxy();
+    disableHTTPProxy();
     // The primary safety of sProxyInstance is the fact that by the
     // point SUBSYSTEM_CLEANUP(LLProxy) gets called, nothing should
     // be capable of using proxy
@@ -88,7 +84,7 @@ void LLProxy::initSingleton()
  */
 S32 LLProxy::proxyHandshake(LLHost proxy)
 {
-    S32 result;
+    bool result;
 
     /* SOCKS 5 Auth request */
     socks_auth_request_t  socks_auth_request;
@@ -103,9 +99,9 @@ S32 LLProxy::proxyHandshake(LLHost proxy)
                                     sizeof(socks_auth_request),
                                     static_cast<char*>(static_cast<void*>(&socks_auth_response)),
                                     sizeof(socks_auth_response));
-    if (result != APR_SUCCESS)
+    if (!result)
     {
-        LL_WARNS("Proxy") << "SOCKS authentication request failed, error on TCP control channel : " << result << LL_ENDL;
+        LL_WARNS("Proxy") << "SOCKS authentication request failed, error on TCP control channel" << LL_ENDL;
         stopSOCKSProxy();
         return SOCKS_CONNECT_ERROR;
     }
@@ -140,9 +136,9 @@ S32 LLProxy::proxyHandshake(LLHost proxy)
                                         sizeof(password_reply));
         delete[] password_auth;
 
-        if (result != APR_SUCCESS)
+        if (!result)
         {
-            LL_WARNS("Proxy") << "SOCKS authentication failed, error on TCP control channel : " << result << LL_ENDL;
+            LL_WARNS("Proxy") << "SOCKS authentication failed, error on TCP control channel" << LL_ENDL;
             stopSOCKSProxy();
             return SOCKS_CONNECT_ERROR;
         }
@@ -174,9 +170,9 @@ S32 LLProxy::proxyHandshake(LLHost proxy)
                                     sizeof(connect_request),
                                     static_cast<char*>(static_cast<void*>(&connect_reply)),
                                     sizeof(connect_reply));
-    if (result != APR_SUCCESS)
+    if (!result)
     {
-        LL_WARNS("Proxy") << "SOCKS connect request failed, error on TCP control channel : " << result << LL_ENDL;
+        LL_WARNS("Proxy") << "SOCKS connect request failed, error on TCP control channel" << LL_ENDL;
         stopSOCKSProxy();
         return SOCKS_CONNECT_ERROR;
     }
@@ -407,9 +403,9 @@ LLSocks5AuthType LLProxy::getSelectedAuthMethod() const
 }
 
 /**
- * @brief Stop the LLProxy and make certain that any APR pools and classes are deleted before terminating APR.
+ * @brief Stop the LLProxy and close the control channel before Winsock is shut down.
  *
- * Deletes the LLProxy singleton, destroying the APR pool used by the control channel as well as .
+ * Deletes the LLProxy singleton, closing the socket of the control channel.
  */
 //static
 void LLProxy::cleanupClass()
@@ -463,64 +459,33 @@ void LLProxy::applyProxySettings(CURL* handle)
 }
 
 /**
- * @brief Send one TCP packet and receive one in return.
+ * @brief Send a request on the control channel and read the reply, waiting up to 100ms for it.
  *
- * This operation is done synchronously with a 1000ms timeout. Therefore, it should not be used when a blocking
- * operation would impact the operation of the viewer.
- *
- * @param handle_ptr    Pointer to a connected LLSocket of type STREAM_TCP.
+ * @param handle        A connected LLSocket.
  * @param dataout       Data to send.
  * @param outlen        Length of dataout.
- * @param datain        Buffer for received data. Undefined if return value is not APR_SUCCESS.
+ * @param datain        Buffer for received data. Undefined if the return value is false.
  * @param maxinlen      Maximum possible length of received data.  Short reads are allowed.
- * @return              Indicates APR status code of exchange. APR_SUCCESS if exchange was successful, -1 if invalid data length was received.
+ * @return              False if the exchange failed.
  */
-static apr_status_t tcp_blocking_handshake(LLSocket::ptr_t handle, char * dataout, apr_size_t outlen, char * datain, apr_size_t maxinlen)
+static bool tcp_blocking_handshake(LLSocket::ptr_t handle, char * dataout, S32 outlen, char * datain, S32 maxinlen)
 {
-    apr_socket_t* apr_socket = handle->getSocket();
-    apr_status_t rv = APR_SUCCESS;
-
-    apr_size_t expected_len = outlen;
-
-    handle->setBlocking(100000); // 100ms, 100000us. Should be sufficient for localhost, nearby network
-
-    rv = apr_socket_send(apr_socket, dataout, &outlen);
-    if (APR_SUCCESS != rv)
+    S32 sent = outlen;
+    if (handle->send(dataout, sent) != LLSocket::IO::OK || sent != outlen)
     {
-        char buf[MAX_STRING];
-        LL_WARNS("Proxy") << "Error sending data to proxy control channel, status: " << rv << " " << apr_strerror(rv, buf, MAX_STRING) << LL_ENDL;
-        ll_apr_warn_status(rv);
-    }
-    else if (expected_len != outlen)
-    {
-        LL_WARNS("Proxy") << "Incorrect data length sent. Expected: " << expected_len <<
-                " Sent: " << outlen << LL_ENDL;
-        rv = -1;
+        LL_WARNS("Proxy") << "Error sending data to proxy control channel. Expected: " << outlen << " Sent: " << sent << LL_ENDL;
+        return false;
     }
 
-    ms_sleep(1);
-
-    if (APR_SUCCESS == rv)
+    // 100ms should be sufficient for localhost, nearby network
+    S32 received = maxinlen;
+    if (!handle->waitForInput(100) || handle->recv(datain, received) != LLSocket::IO::OK)
     {
-        expected_len = maxinlen;
-        rv = apr_socket_recv(apr_socket, datain, &maxinlen);
-        if (rv != APR_SUCCESS)
-        {
-            char buf[MAX_STRING];
-            LL_WARNS("Proxy") << "Error receiving data from proxy control channel, status: " << rv << " " << apr_strerror(rv, buf, MAX_STRING) << LL_ENDL;
-            ll_apr_warn_status(rv);
-        }
-        else if (expected_len < maxinlen)
-        {
-            LL_WARNS("Proxy") << "Incorrect data length received. Expected: " << expected_len <<
-                    " Received: " << maxinlen << LL_ENDL;
-            rv = -1;
-        }
+        LL_WARNS("Proxy") << "Error receiving data from proxy control channel, error " << handle->getError() << LL_ENDL;
+        return false;
     }
 
-    handle->setNonBlocking();
-
-    return rv;
+    return true;
 }
 
 /**
@@ -533,9 +498,8 @@ static apr_status_t tcp_blocking_handshake(LLSocket::ptr_t handle, char * dataou
  */
 static LLSocket::ptr_t tcp_open_channel(LLHost host)
 {
-    LLSocket::ptr_t socket = LLSocket::create(NULL, LLSocket::STREAM_TCP);
-    bool connected = socket->blockingConnect(host);
-    if (!connected)
+    LLSocket::ptr_t socket = LLSocket::create();
+    if (socket && !socket->blockingConnect(host))
     {
         tcp_close_channel(&socket);
     }

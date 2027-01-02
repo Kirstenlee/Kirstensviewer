@@ -219,7 +219,6 @@
 			<menu_item_check label="Mgła" name="Fog" />
 			<menu_item_check label="Obiekty elastyczne" name="Flexible Objects" />
 		</menu>		  
-		<menu_item_check label="Osobny wątek do odbierania poleceń z zewnętrznych wtyczek" name="Use Plugin Read Thread" />
 		<menu_item_call label="Wyczyść bufor danych grup" name="ClearGroupCache" />
 		<menu_item_check label="Wygładzanie ruchu myszki" name="Mouse Smoothing" />
 		<menu_item_call label="Cofnij dodatkom zezwolenia kontroli przycisków" name="Release Keys" />
@@ -349,7 +348,6 @@
 		<menu label="Nagrywanie" name="Recorder">
 			<menu_item_call label="Rozpocznij nagrywanie zdarzeń" name="Start event recording" />
 			<menu_item_call label="Zatrzymaj nagrywanie zdarzeń" name="Stop event recording" />
-			<menu_item_call label="Odtwarzanie nagranych zdarzeń" name="Playback event recording" />
 			<menu_item_call label="Rozpocznij odtwarzanie" name="Start Playback" />
 			<menu_item_call label="Zatrzymaj odtwarzanie" name="Stop Playback" />
 			<menu_item_check label="Odtwarzanie w pętli" name="Loop Playback" />

@@ -32,7 +32,7 @@
 #include "llerror.h"
 #include "llrand.h"
 #include "llmath.h"
-#include "llapr.h"
+#include "llfile.h"
 
 S32 check_for_invalid_wav_formats(const std::string& in_fname, std::string& error_msg)
 {
@@ -50,17 +50,17 @@ S32 check_for_invalid_wav_formats(const std::string& in_fname, std::string& erro
 	error_msg.clear();
 
 	//********************************
-	LLAPRFile infile ;
-    infile.open(in_fname,LL_APR_RB);
+	LLFile infile;
+    infile.open(in_fname, LLFile::in | LLFile::binary);
 	//********************************
-	if (!infile.getFileHandle())
+	if (!infile)
 	{
 		error_msg = "CannotUploadSoundFile";
 		return(LLVORBISENC_SOURCE_OPEN_ERR);
 	}
 
 	infile.read(wav_header, 44);
-	physical_file_size = infile.seek(APR_END,0);
+	physical_file_size = infile.seekTo(0, LLFile::end);
 
 	if (strncmp((char *)&(wav_header[0]),"RIFF",4))
 	{
@@ -80,7 +80,7 @@ S32 check_for_invalid_wav_formats(const std::string& in_fname, std::string& erro
 	
 	while ((file_pos + 8)< physical_file_size)
 	{
-		infile.seek(APR_SET,file_pos);
+		infile.seekTo(file_pos);
 		infile.read(wav_header, 44);
 
 		chunk_length = ((U32) wav_header[7] << 24) 
@@ -199,18 +199,18 @@ S32 encode_vorbis_file(const std::string& in_fname, const std::string& out_fname
 
 	S32 data_left = 0;
 
-	LLAPRFile infile ;
-	infile.open(in_fname,LL_APR_RB);
-	if (!infile.getFileHandle())
+	LLFile infile;
+	infile.open(in_fname, LLFile::in | LLFile::binary);
+	if (!infile)
 	{
 		LL_WARNS() << "Couldn't open temporary ogg file for writing: " << in_fname
 			<< LL_ENDL;
 		return(LLVORBISENC_SOURCE_OPEN_ERR);
 	}
 
-	LLAPRFile outfile ;
-	outfile.open(out_fname,LL_APR_WPB);
-	if (!outfile.getFileHandle())
+	LLFile outfile;
+	outfile.open(out_fname, LLFile::in | LLFile::out | LLFile::trunc | LLFile::binary);
+	if (!outfile)
 	{
 		LL_WARNS() << "Couldn't open upload sound file for reading: " << in_fname
 			<< LL_ENDL;
@@ -221,9 +221,9 @@ S32 encode_vorbis_file(const std::string& in_fname, const std::string& out_fname
 	 U32 chunk_length = 0;
 	 U32 file_pos = 12;  // start at the first chunk (usually fmt but not always)
 	 
-	 while (infile.eof() != APR_EOF)
+	 while (!infile.eof())
 	 {
-		 infile.seek(APR_SET,file_pos);
+		 infile.seekTo(file_pos);
 		 infile.read(wav_header, 44);
 		 
 		 chunk_length = ((U32) wav_header[7] << 24) 
@@ -242,7 +242,7 @@ S32 encode_vorbis_file(const std::string& in_fname, const std::string& out_fname
 		 }
 	 	 else if (!(strncmp((char *)&(wav_header[0]),"data",4)))
 		 {
-			 infile.seek(APR_SET,file_pos+8);
+			 infile.seekTo(file_pos+8);
 			 // leave the file pointer at the beginning of the data chunk data
 			 data_left = chunk_length;			
 			 break;

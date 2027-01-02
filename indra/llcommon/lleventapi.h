@@ -35,11 +35,6 @@
 #include "llinstancetracker.h"
 #include <string>
 
-namespace LL
-{
-    class LazyEventAPIParams;
-}
-
 /**
  * LLEventAPI not only provides operation dispatch functionality, inherited
  * from LLDispatchListener -- it also gives us event API introspection.
@@ -151,10 +146,6 @@ public:
         LLSD mResp, mReq;
         LLSD::String mKey;
     };
-
-protected:
-    // constructor used only by subclasses registered by LazyEventAPI
-    LLEventAPI(const LL::LazyEventAPIParams&);
 
 private:
     std::string mDesc;

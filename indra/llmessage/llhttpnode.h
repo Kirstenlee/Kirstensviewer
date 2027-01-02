@@ -42,7 +42,6 @@ extern const std::string CONTEXT_VERB;
 extern const std::string CONTEXT_WILDCARD;
 
 
-class LLChainIOFactory;
 
 /**
  * These classes represent the HTTP framework: The URL tree, and the LLSD
@@ -52,7 +51,7 @@ class LLChainIOFactory;
  * get() or post(), and create a global instance of LLHTTPRegistration<>.
  * This can all be done in a .cpp file, with no publically declared parts.
  * 
- * To implement a server see lliohttpserver.h
+ * S24 FIX : the server implementation was removed, nothing created one.
  * @see LLHTTPWireServer
  */
 
@@ -281,7 +280,6 @@ public:
 	//@}
 	
 	
-	virtual const LLChainIOFactory* getProtocolHandler() const;
 		/**< Return a factory object for handling wire protocols.
 		 *   The base class returns NULL, as it doesn't know about
 		 *   wire protocols at all.  This is okay for most nodes

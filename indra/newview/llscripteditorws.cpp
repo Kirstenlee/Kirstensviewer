@@ -426,21 +426,14 @@ bool LLScriptEditorWSServer::launchVSCode(const LLUUID& object_id,
 
     std::string uri = buildVSCodeURI(object_id, script_id);
 
+    // S24 FIX : the launch through cmd.exe mangled the quoting and VS Code never started.
+    // 'code' is a batch file; LLProcess runs it and quotes the '&' in the URI.
     LLProcess::Params params;
-#if LL_WINDOWS
-    // On Windows, VS Code's 'code' is a batch file (.cmd) which APR cannot
-    // launch directly. Invoke it through cmd.exe instead.
-    // The URI may contain '&' which cmd.exe treats as a command separator,
-    // so the entire argument list is passed as a single quoted string.
-    params.executable = "cmd.exe";
-    params.args.add("/c");
-    params.args.add("code --open-url \"" + uri + "\"");
-#else
-    params.executable = "code";
+    params.executable = "code.cmd";
     params.args.add("--open-url");
     params.args.add(uri);
-#endif
     params.autokill = false;
+    params.hide_console = true;
 
     LLProcessPtr process = LLProcess::create(params);
     if (!process)
@@ -532,7 +525,7 @@ void LLScriptEditorWSServer::onConnectionClosed(const LLWebsocketMgr::WSConnecti
 
         LL_DEBUGS("ScriptEditorWS") << "Removed connection from active connections. Total: "
                                    << mActiveConnections.size() << LL_ENDL;
-        // TODO: When connections reach 0, stop the server after a timeout.
+        // S24 WONTFIX (by design) : the server stays up so an external editor can reconnect; the menu toggle stops it.
     }
 }
 

@@ -69,7 +69,7 @@ private:
 	// LLQueuedThread - instead this is the API by which we submit work to the
 	// "ImageDecode" ThreadPool.
 	std::unique_ptr<LL::ThreadPool> mThreadPool;
-    LLAtomicU32 mDecodeCount;
+    std::atomic<U32> mDecodeCount;
     // S24 MEMORY SAFETY: Maximum allowed pending decode count (0 = unlimited)
     // Set dynamically in decodeImage() based on available system RAM. Written
     // from the main thread (LLViewerTexture's low-RAM handler), read from the

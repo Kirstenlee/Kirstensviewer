@@ -25,6 +25,7 @@
  */
 
 #include "linden_common.h"
+#include "llfile.h"
 
 #include "llimageworker.h"
 #include "llimage.h"
@@ -2307,11 +2308,10 @@ bool LLImageFormatted::load(const std::string &filename, int load_size)
 {
     resetLastError();
 
-    S32 file_size = 0;
-    LLAPRFile infile ;
-    infile.open(filename, LL_APR_RB, NULL, &file_size);
-    apr_file_t* apr_file = infile.getFileHandle();
-    if (!apr_file)
+    LLFile infile;
+    const bool opened = infile.open(filename, LLFile::in | LLFile::binary);
+    S32 file_size = opened ? infile.size32() : 0;
+    if (!opened)
     {
         setLastError("Unable to open file for reading", filename);
         return false;
@@ -2334,9 +2334,7 @@ bool LLImageFormatted::load(const std::string &filename, int load_size)
     U8 *data = allocateData(load_size);
     if (data)
     {
-        apr_size_t bytes_read = load_size;
-        apr_status_t s = apr_file_read(apr_file, data, &bytes_read); // modifies bytes_read
-        if (s != APR_SUCCESS || (S32) bytes_read != load_size)
+        if (infile.read(data, load_size) != load_size)
         {
             deleteData();
             setLastError("Unable to read file",filename);
@@ -2360,9 +2358,8 @@ bool LLImageFormatted::save(const std::string &filename)
 {
     resetLastError();
 
-    LLAPRFile outfile ;
-    outfile.open(filename, LL_APR_WB);
-    if (!outfile.getFileHandle())
+    LLFile outfile;
+    if (!outfile.open(filename, LLFile::out | LLFile::trunc | LLFile::binary))
     {
         setLastError("Unable to open file for writing", filename);
         return false;

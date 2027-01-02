@@ -28,9 +28,6 @@
 
 class LLVOAvatar;
 
-#include "lliopipe.h"
-#include "llpumpio.h"
-#include "llchainio.h"
 #include "lliosocket.h"
 #include "v3math.h"
 #include "llframetimer.h"
@@ -147,7 +144,7 @@ public:
     LLVoiceModuleInterface() {}
     virtual ~LLVoiceModuleInterface() {}
 
-    virtual void init(LLPumpIO *pump)=0;    // Call this once at application startup (creates connector)
+    virtual void init()=0;    // Call this once at application startup (creates connector)
     virtual void terminate()=0; // Call this to clean up during shutdown
 
     virtual void updateSettings()=0; // call after loading settings and whenever they change
@@ -345,7 +342,7 @@ public:
 
 class LLVoiceClient: public LLParamSingleton<LLVoiceClient>
 {
-    LLSINGLETON(LLVoiceClient, LLPumpIO *pump);
+    LLSINGLETON(LLVoiceClient);
     LOG_CLASS(LLVoiceClient);
     ~LLVoiceClient();
 
@@ -503,7 +500,7 @@ public:
 
   private:
 
-    void init(LLPumpIO *pump);
+    void init();
 
 protected:
 
@@ -514,7 +511,6 @@ protected:
     LLSD                    mSpatialCredentials;  // used to store spatial credentials for vivox
                                                   // so they're available when the region voice
                                                   // server is retrieved.
-    LLPumpIO *m_servicePump;
 
     boost::signals2::connection  mSimulatorFeaturesReceivedSlot;
     boost::signals2::connection  mRegionChangedCallbackSlot;

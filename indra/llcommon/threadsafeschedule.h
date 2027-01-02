@@ -16,7 +16,6 @@
 #include "chrono.h"
 #include "llexception.h"
 #include "llthreadsafequeue.h"
-#include "tuple.h"
 #include <chrono>
 #include <tuple>  
 
@@ -98,7 +97,7 @@ namespace LL
         // we could minimize redundancy by breaking out a common base class...
         void push(const DataTuple& tuple)
         {
-            push(tuple_cons(Clock::now(), tuple));
+            push(std::tuple_cat(std::make_tuple(Clock::now()), tuple));
         }
 
         /// individually pass each component of the TimeTuple
@@ -124,7 +123,7 @@ namespace LL
         /// DataTuple with implicit now
         bool tryPush(const DataTuple& tuple)
         {
-            return tryPush(tuple_cons(Clock::now(), tuple));
+            return tryPush(std::tuple_cat(std::make_tuple(Clock::now()), tuple));
         }
 
         /// individually pass components
@@ -148,7 +147,7 @@ namespace LL
         bool tryPushFor(const std::chrono::duration<Rep, Period>& timeout,
                         const DataTuple& tuple)
         {
-            return tryPushFor(timeout, tuple_cons(Clock::now(), tuple));
+            return tryPushFor(timeout, std::tuple_cat(std::make_tuple(Clock::now()), tuple));
         }
 
         /// individually pass components
@@ -156,7 +155,7 @@ namespace LL
         bool tryPushFor(const std::chrono::duration<Rep, Period>& timeout,
                         const TimePoint& time, Args&&... args)
         {
-            return tryPushFor(TimeTuple(time, std::forward<Args>(args)...));
+            return tryPushFor(timeout, TimeTuple(time, std::forward<Args>(args)...));
         }
 
         /// individually pass components with implicit now
@@ -164,7 +163,7 @@ namespace LL
         bool tryPushFor(const std::chrono::duration<Rep, Period>& timeout,
                         Args&&... args)
         {
-            return tryPushFor(Clock::now(), std::forward<Args>(args)...);
+            return tryPushFor(timeout, Clock::now(), std::forward<Args>(args)...);
         }
 
         /*------------------------- tryPushUntil() -------------------------*/
@@ -176,7 +175,7 @@ namespace LL
         bool tryPushUntil(const std::chrono::time_point<Clock, Duration>& until,
                           const DataTuple& tuple)
         {
-            return tryPushUntil(until, tuple_cons(Clock::now(), tuple));
+            return tryPushUntil(until, std::tuple_cat(std::make_tuple(Clock::now()), tuple));
         }
 
         /// individually pass components
@@ -209,7 +208,7 @@ namespace LL
         // haven't yet jumped through those hoops.
         DataTuple pop()
         {
-            return tuple_cdr(popWithTime());
+            return withoutTime(popWithTime());
         }
 
         /// pop TimeTuple by value
@@ -257,7 +256,7 @@ namespace LL
             TimeTuple tt;
             if (! super::tryPop(tt))
                 return false;
-            tuple = tuple_cdr(std::move(tt));
+            tuple = withoutTime(std::move(tt));
             return true;
         }
 
@@ -332,7 +331,7 @@ namespace LL
             TimeTuple tt;
             if (! tryPopUntil(until, tt))
                 return false;
-            tuple = tuple_cdr(std::move(tt));
+            tuple = withoutTime(std::move(tt));
             return true;
         }
 
@@ -360,6 +359,14 @@ namespace LL
         using super::done;
 
     private:
+        // the caller's data, without the leading timestamp
+        static DataTuple withoutTime(TimeTuple&& tuple)
+        {
+            return std::apply([](auto&&, auto&&... data)
+                              { return DataTuple(std::forward<decltype(data)>(data)...); },
+                              std::move(tuple));
+        }
+
         // this method is called by base class pop_() every time we're
         // considering whether to deliver the current head element
         bool canPop(const TimeTuple& head) const override

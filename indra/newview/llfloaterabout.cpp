@@ -489,7 +489,6 @@ namespace
     const LicenceRow kLicences[] =
     {
         { "3Dconnexion SDK",     "\xC2\xA9 1992\xE2\x80\x93" "2009 3Dconnexion", "Vendor SDK" },
-        { "APR",                 "\xC2\xA9 2011 The Apache Software Foundation", "Apache-2.0" },
         { "Collada DOM",         "\xC2\xA9 2006 Sony Computer Entertainment Inc.", "SCEA Shared Source" },
         { "cURL",                "\xC2\xA9 1996\xE2\x80\x93" "2010 Daniel Stenberg", "curl" },
         { "expat",               "\xC2\xA9 1998\xE2\x80\x93" "2000 Thai Open Source Software Center Ltd.", "MIT" },

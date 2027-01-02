@@ -2683,16 +2683,15 @@ bool LLVOAvatarSelf::needsRenderBeam()
     return is_touching_or_grabbing || (getAttachmentState() & AGENT_STATE_EDITING && LLSelectMgr::getInstance()->shouldShowSelection());
 }
 
-void LLVOAvatarSelf::dumpWearableInfo(LLAPRFile& outfile)
+void LLVOAvatarSelf::dumpWearableInfo(LLFILE* file)
 {
-    apr_file_t* file = outfile.getFileHandle();
     if (!file)
     {
         return;
     }
 
 
-    apr_file_printf( file, "\n<wearable_info>\n" );
+    fprintf( file, "\n<wearable_info>\n" );
 
     LLWearableData *wd = getWearableData();
     LLWearableType *wr_inst = LLWearableType::getInstance();
@@ -2702,7 +2701,7 @@ void LLVOAvatarSelf::dumpWearableInfo(LLAPRFile& outfile)
         for (U32 j=0; j< wd->getWearableCount((LLWearableType::EType)type); j++)
         {
             LLViewerWearable *wearable = gAgentWearables.getViewerWearable((LLWearableType::EType)type,j);
-            apr_file_printf( file, "\n\t    <wearable type=\"%s\" name=\"%s\"/>\n",
+            fprintf( file, "\n\t    <wearable type=\"%s\" name=\"%s\"/>\n",
                              type_name.c_str(), wearable->getName().c_str() );
             LLWearable::visual_param_vec_t v_params;
             wearable->getVisualParams(v_params);
@@ -2714,5 +2713,5 @@ void LLVOAvatarSelf::dumpWearableInfo(LLAPRFile& outfile)
             }
         }
     }
-    apr_file_printf( file, "\n</wearable_info>\n" );
+    fprintf( file, "\n</wearable_info>\n" );
 }

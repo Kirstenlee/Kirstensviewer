@@ -30,7 +30,6 @@
 #include "stdtypes.h"
 #include <type_traits>
 #include <algorithm>
-#include <immintrin.h>   // AVX2 is a required part of this header
 
 // -----------------------------------------------------------------------------
 // Fundamental constants (unchanged semantics)
@@ -134,18 +133,13 @@ constexpr U32 MAX_STRING          = STD_STRING_BUF_SIZE;
 constexpr U32 MAXADDRSTR          = 17;
 
 // -----------------------------------------------------------------------------
-// Core scalar helpers (functionally identical to original)
+// Core scalar helpers
 // -----------------------------------------------------------------------------
-
-// S24 Highly optimized, branchless, always-inline, constexpr, noexcept min/max
-// Compatible with all usages in the LL codebase (Unreal/Crytek style)
-// Uses C++17 fold expressions for zero-overhead variadic support
 
 // Scalar 2-arg version
 template <typename T>
 [[nodiscard]] constexpr inline T llmax(const T& a, const T& b) noexcept
 {
-    // Branchless: returns the greater of a and b
     return (a < b) ? b : a;
 }
 
@@ -163,7 +157,6 @@ template <typename T0, typename T1, typename... Ts>
 template <typename T>
 [[nodiscard]] constexpr inline T llmin(const T& a, const T& b) noexcept
 {
-    // Branchless: returns the lesser of a and b
     return (a < b) ? a : b;
 }
 
@@ -203,66 +196,6 @@ constexpr void llswap(T& lhs, T& rhs) noexcept(std::is_nothrow_swappable_v<T>)
 {
     using std::swap;
     swap(lhs, rhs);
-}
-
-// -----------------------------------------------------------------------------
-// S24 Core AVX2 bulk helpers
-// These are part of the core API: if you call the array overloads, you get AVX.
-// Note: Scalar overloads above remain exactly as before.
-// -----------------------------------------------------------------------------
-
-// Max over float array (AVX2)
-inline float llmax(const float* data, std::size_t n) noexcept
-{
-    if (n == 0) return 0.0f; // policy: same as "no elements" default
-
-    float maxv = data[0];
-    std::size_t i = 1;
-
-    __m256 vmax = _mm256_set1_ps(maxv);
-
-    for (; i + 7 < n; i += 8)
-    {
-        __m256 v = _mm256_loadu_ps(&data[i]);
-        vmax = _mm256_max_ps(vmax, v);
-    }
-
-    alignas(32) float tmp[8];
-    _mm256_store_ps(tmp, vmax);
-    for (int k = 0; k < 8; ++k)
-        if (tmp[k] > maxv) maxv = tmp[k];
-
-    for (; i < n; ++i)
-        if (data[i] > maxv) maxv = data[i];
-
-    return maxv;
-}
-
-// Min over float array (AVX2)
-inline float llmin(const float* data, std::size_t n) noexcept
-{
-    if (n == 0) return 0.0f;
-
-    float minv = data[0];
-    std::size_t i = 1;
-
-    __m256 vmin = _mm256_set1_ps(minv);
-
-    for (; i + 7 < n; i += 8)
-    {
-        __m256 v = _mm256_loadu_ps(&data[i]);
-        vmin = _mm256_min_ps(vmin, v);
-    }
-
-    alignas(32) float tmp[8];
-    _mm256_store_ps(tmp, vmin);
-    for (int k = 0; k < 8; ++k)
-        if (tmp[k] < minv) minv = tmp[k];
-
-    for (; i < n; ++i)
-        if (data[i] < minv) minv = data[i];
-
-    return minv;
 }
 
 #endif // LL_LLDEFS_H

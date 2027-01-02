@@ -214,7 +214,6 @@
 			<menu_item_check label="Tester FRInfo" name="Test FRInfo" />
 			<menu_item_check label="Objets flexibles" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="Utiliser le thread de lecture de plug-in" name="Use Plugin Read Thread" />
 		<menu_item_call label="Effacer le cache du groupe" name="ClearGroupCache" />
 		<menu_item_check label="Effet de lissage de la souris" name="Mouse Smoothing" />
 		<menu_item_call label="Libérer les touches" name="Release Keys" />
@@ -347,7 +346,7 @@
 			<menu_item_check label="Lecture en boucle" name="Loop Playback" />
 			<menu_item_call label="Commencer l'enregistrement" name="Start Record" />
 			<menu_item_call label="Arrêter l'enregistrement" name="Stop Record" />
-		<menu_item_call name="Start event recording" label="Démarrer l'enregistrement des événements" /><menu_item_call name="Stop event recording" label="Arrêter l'enregistrement des événements" /><menu_item_call name="Playback event recording" label="Rejouer l'enregistrement des événements" /></menu>
+		<menu_item_call name="Start event recording" label="Démarrer l'enregistrement des événements" /><menu_item_call name="Stop event recording" label="Arrêter l'enregistrement des événements" /></menu>
 		<menu label="Monde" name="DevelopWorld">
 			<menu_item_check label="Ignorer les paramètres du soleil de la sim" name="Sim Sun Override" />
 			<menu_item_check label="Météo fixe" name="Fixed Weather" />
@@ -421,7 +420,6 @@
 		<menu_item_call label="Quitter le statut Admin" name="Leave Admin Options" />
 		<menu_item_check label="Afficher le menu Admin" name="View Admin Options" />
 		<menu_item_check name="Show Avatar Render Info" label="Afficher les informations de rendu de l'avatar" />
-		<menu_item_call name="Playback event recording" label="Enregistrement des événements en lecture" />
 		<menu_item_call name="FB Connect Test" label="Test de connexion FB" />
 		<menu_item_call name="Stop event recording" label="Arrêt de l'enregistrement des événements" />
 		<menu_item_call name="Start event recording" label="Démarrer l'enregistrement de l'événement" />

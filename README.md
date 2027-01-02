@@ -1,7 +1,7 @@
 
 # Kirstens Viewer S24.9: a third-party Second Life viewer for Windows with native DirectX 11
 
-**Kirstens Viewer S24.9, codename Eldr, Beta Build 5374, is an independent, open-source Second Life viewer for Windows, developed by Kirstenlee Cinquetti, with a native DirectX 11 renderer, a redesigned interface in 12 additional languages and optional RLVa support. It is not affiliated with or endorsed by Linden Lab.**
+**Kirstens Viewer S24.9, codename Eldr, Beta Build 5373, is an independent, open-source Second Life viewer for Windows, developed by Kirstenlee Cinquetti, with a native DirectX 11 renderer, a redesigned interface in 12 additional languages and optional RLVa support. It is not affiliated with or endorsed by Linden Lab.**
 
 > 🧪 **S24.9 Beta is the current release** (version 27.1). It is feature rich, but as a Beta rough edges may remain. Bugs? Use **Help, Report Bug** in the viewer.
 
@@ -9,7 +9,7 @@
 
 <p align="center">
      <img src="https://img.shields.io/badge/beta-S24.9-blueviolet.svg" alt="S24.9 Beta">
-     <img src="https://img.shields.io/badge/build-5374-green.svg" alt="Build 5374">
+     <img src="https://img.shields.io/badge/build-5373-green.svg" alt="Build 5373">
      <img src="https://img.shields.io/badge/platform-Windows-blue.svg" alt="Platform">
      <img src="https://img.shields.io/badge/standard-C%2B%2B23-orange.svg" alt="C++23">
      <img src="https://img.shields.io/badge/renderer-DirectX%2011-9cf.svg" alt="DirectX 11">
@@ -23,7 +23,7 @@ Kirstens Viewer is a maintained fork of the official Second Life Viewer. It prio
 
 ---
 
-## 🆕 New in S24.9 Beta: Build 5001 to 5374
+## 🆕 New in S24.9 Beta: Build 5001 to 5373
 
 #### 🎬 Film and machinima (new)
 
@@ -220,7 +220,7 @@ false in Debug Settings.
 | 3322  | LYSI     | S24.6   |
 | 3500  | MAGN     | S24.7   |
 | 5001  | HRADR    | S24.8  |
-| **5374** | **ELDR** | **S24.9 Beta (current release)** |
+| **5373** | **ELDR** | **S24.9 Beta (current release)** |
 
 **Forked from Second Life Viewer 26.5, with fixes up to 26.5.2 and Linden's December 2026 develop**
 

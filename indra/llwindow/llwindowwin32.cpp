@@ -27,6 +27,7 @@
  */
 
 #include "linden_common.h"
+#include <atomic>
 #define WIN32_LEAN_AND_MEAN  // Prevents extra headers, including old Winsock
 #include "llwin32headers.h"
 #include <winbase.h>
@@ -934,11 +935,10 @@ struct LLWindowWin32::LLWindowWin32Thread : public LL::ThreadPool
 	HWND mWindowHandleThrd = NULL;
 	HDC mhDCThrd = 0;
 
-	// *HACK: Attempt to prevent startup crashes by deferring memory accounting
-	// until after some graphics setup. See SL-20177. -Cosmic,2023-09-18
+	// S24 WONTFIX (by design) : VRAM accounting waits for graphics set-up, a guard against start-up crashes (SL-20177).
 	bool mGLReady = false;
 	bool mGotGLBuffer = false;
-    LLAtomicBool mDeleteOnExit = false;
+    std::atomic<bool> mDeleteOnExit = false;
 
 	// Live VRAM budget notification state.
 	IDXGIAdapter3* mDXGIAdapter = nullptr;
@@ -1456,17 +1456,6 @@ LLWindowWin32::LLWindowWin32(LLWindowCallbacks* callbacks,
 				mCallbacks->translateString("MBError"), OSMB_OK);
 		}
 	}
-
-	// TODO: add this after resolving _WIN32_WINNT issue
-	//  if (!fullscreen)
-	//  {
-	//      TRACKMOUSEEVENT track_mouse_event;
-	//      track_mouse_event.cbSize = sizeof( TRACKMOUSEEVENT );
-	//      track_mouse_event.dwFlags = TME_LEAVE;
-	//      track_mouse_event.hwndTrack = mWindowHandle;
-	//      track_mouse_event.dwHoverTime = HOVER_DEFAULT;
-	//      TrackMouseEvent( &track_mouse_event );
-	//  }
 
 	// SL-12971 dual GPU display
     DISPLAY_DEVICE display_device;
@@ -2097,8 +2086,7 @@ bool LLWindowWin32::switchContext(bool fullscreen, const LLCoordScreen& size, bo
 	// ok to post quit messages now
 	mPostQuit = true;
 
-	// *HACK: Attempt to prevent startup crashes by deferring memory accounting
-	// until after some graphics setup. See SL-20177. -Cosmic,2023-09-18
+	// S24 WONTFIX (by design) : tells the window thread graphics set-up is done, so VRAM accounting can start (SL-20177).
 	mWindowThread->post([=] ()
 		{
 			mWindowThread->glReady();
@@ -2289,8 +2277,7 @@ void LLWindowWin32::moveWindow(const LLCoordScreen& position, const LLCoordScree
 
 void LLWindowWin32::setTitle(const std::string title)
 {
-	// TODO: Do we need to use the wide string version of this call
-	// to support non-ascii usernames (and region names?)
+	// S24 NOTE : non-ASCII names are fine; this is a UNICODE build and the title is converted to UTF-16.
 	mWindowThread->post([=]()
 		{
             SetWindowText(mWindowHandle, ll_convert<std::wstring>(title).c_str());
@@ -2765,7 +2752,7 @@ LRESULT CALLBACK LLWindowWin32::mainWindowProc(HWND h_wnd, UINT u_msg, WPARAM w_
 		}
 
 		case WM_QUERYOPEN:
-			// TODO: use this to return a nice icon
+			// S24 NOTE : nothing to do; the window class icon (wc.hIcon) is what Windows shows.
 			break;
 
 		case WM_SYSCOMMAND:
@@ -3170,8 +3157,7 @@ LRESULT CALLBACK LLWindowWin32::mainWindowProc(HWND h_wnd, UINT u_msg, WPARAM w_
 		}
 		break;
 		case WM_XBUTTONDBLCLK:
-			// TODO: not supported yet.
-			// Fall through to WM_XBUTTONDOWN for now.
+			// S24 NOTE : side buttons have no double-click event; the second click (sent as DBLCLK) counts as another press.
 		case WM_XBUTTONDOWN:
 		{
 			window_imp->postMouseButtonEvent([=]()
@@ -3245,21 +3231,7 @@ LRESULT CALLBACK LLWindowWin32::mainWindowProc(HWND h_wnd, UINT u_msg, WPARAM w_
 			}
 			return 0;
 		}
-		/*
-		// TODO: add this after resolving _WIN32_WINNT issue
-		case WM_MOUSELEAVE:
-		{
-		window_imp->mCallbacks->handleMouseLeave(window_imp);
-
-		//              TRACKMOUSEEVENT track_mouse_event;
-		//              track_mouse_event.cbSize = sizeof( TRACKMOUSEEVENT );
-		//              track_mouse_event.dwFlags = TME_LEAVE;
-		//              track_mouse_event.hwndTrack = h_wnd;
-		//              track_mouse_event.dwHoverTime = HOVER_DEFAULT;
-		//              TrackMouseEvent( &track_mouse_event );
-		return 0;
-		}
-		*/
+		// S24 FIX : no WM_MOUSELEAVE case; LLViewerWindow::updateMouseDelta() polls the cursor to see it leave the window.
 		case WM_MOUSEHWHEEL:
 		{
 			static short h_delta = 0;
@@ -4150,7 +4122,7 @@ void LLSplashScreenWin32::updateImpl(const std::string& mesg)
 	w_mesg[output_str_len] = 0;
 
 	SendDlgItemMessage(mWindow,
-		666,        // HACK: text id
+		666,        // S24 WONTFIX (no benefit) : 666 is the status text control in viewerRes.rc.
 		WM_SETTEXT,
 		FALSE,
 		(LPARAM)w_mesg);

@@ -133,11 +133,10 @@ LLVoiceModuleInterface *getVoiceModule(const std::string &voice_server_type)
 
 ///////////////////////////////////////////////////////////////////////////////////////////////
 
-LLVoiceClient::LLVoiceClient(LLPumpIO *pump)
+LLVoiceClient::LLVoiceClient()
     :
     mSpatialVoiceModule(NULL),
     mNonSpatialVoiceModule(NULL),
-    m_servicePump(NULL),
     mVoiceEffectEnabled(LLCachedControl<bool>(gSavedSettings, "VoiceMorphingEnabled", true)),
     mVoiceEffectDefault(LLCachedControl<std::string>(gSavedPerAccountSettings, "VoiceEffectDefault", "00000000-0000-0000-0000-000000000000")),
     mVoiceEffectSupportNotified(false),
@@ -151,7 +150,7 @@ LLVoiceClient::LLVoiceClient(LLPumpIO *pump)
     mMuteMic(false),
     mDisableMic(false)
 {
-    init(pump);
+    init();
 }
 
 //---------------------------------------------------
@@ -161,11 +160,10 @@ LLVoiceClient::~LLVoiceClient()
 {
 }
 
-void LLVoiceClient::init(LLPumpIO *pump)
+void LLVoiceClient::init()
 {
     // Initialize all of the voice modules
-    m_servicePump = pump;
-    LLWebRTCVoiceClient::getInstance()->init(pump);
+    LLWebRTCVoiceClient::getInstance()->init();
 }
 
 void LLVoiceClient::userAuthorized(const std::string& user_id, const LLUUID &agentID)
@@ -294,7 +292,6 @@ void LLVoiceClient::terminate()
         LLWebRTCVoiceClient::getInstance()->terminate();
     }
     mSpatialVoiceModule = NULL;
-    m_servicePump = NULL;
 
     // Shutdown speaker volume storage before LLSingletonBase::deleteAll() does it
     if (LLSpeakerVolumeStorage::instanceExists())

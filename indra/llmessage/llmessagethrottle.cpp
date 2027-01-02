@@ -26,8 +26,6 @@
 
 #include "linden_common.h"
 
-#include "llhash.h"
-
 #include "llmessagethrottle.h"
 #include "llframetimer.h"
 
@@ -104,7 +102,7 @@ bool LLMessageThrottle::addViewerAlert(const LLUUID& to, const std::string& mesg
     full_mesg << to << mesg;
 
     // Create an entry for this message.
-    size_t hash = llhash(full_mesg.str().c_str());
+    size_t hash = std::hash<std::string>{}(full_mesg.str());
     LLMessageThrottleEntry entry(hash, LLFrameTimer::getTotalTime());
 
     // Check if this message is already in the list.
@@ -132,7 +130,7 @@ bool LLMessageThrottle::addAgentAlert(const LLUUID& agent, const LLUUID& task, c
     full_mesg << agent << task << mesg;
 
     // Create an entry for this message.
-    size_t hash = llhash(full_mesg.str().c_str());
+    size_t hash = std::hash<std::string>{}(full_mesg.str());
     LLMessageThrottleEntry entry(hash, LLFrameTimer::getTotalTime());
 
     // Check if this message is already in the list.

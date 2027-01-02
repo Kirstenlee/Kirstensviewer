@@ -34,52 +34,15 @@
 #include "lldefs.h"
 #include <cmath>
 
-/**
- * Originally llmath.h contained two complete implementations of
- * is_approx_equal_fraction(), with signatures as below, bodies identical save
- * where they specifically mentioned F32/F64. Unifying these into a template
- * makes sense -- but to preserve the compiler's overload-selection behavior,
- * we still wrap the template implementation with the specific overloaded
- * signatures.
- */
+// true when x and y differ by less than one, and by less than 2 in units of 2^-frac_bits
 template <typename FTYPE>
 inline bool is_approx_equal_fraction_impl(FTYPE x, FTYPE y, U32 frac_bits)
 {
-    bool ret = true;
-
-    // Absolute difference between x and y
-    FTYPE diff = (FTYPE)fabs(x - y);
-
-    // Integer and fractional tolerance
-    S32 diffInt = (S32)diff;
-
-    // S24 Use a larger intermediate type based on FTYPE to avoid overflow
-    using IntermediateType = typename std::conditional<std::is_same<FTYPE, F64>::value, int64_t, int32_t>::type;
-    IntermediateType intermediate = static_cast<IntermediateType>((diff - (FTYPE)diffInt) * ((IntermediateType)1 << frac_bits));
-
-    // Clamp the intermediate result within S32 bounds
-    const IntermediateType max_s32 = INT32_MAX;
-    const IntermediateType min_s32 = INT32_MIN;
-
-    if (intermediate > max_s32)
-    {
-        intermediate = max_s32;
-    }
-    else if (intermediate < min_s32)
-    {
-        intermediate = min_s32;
-    }
-
-    S32 diffFracTolerance = static_cast<S32>(intermediate);
-
-    // Evaluate conditions
-    if (diffInt != 0 || diffFracTolerance > 1)
-    {
-        ret = false;
-    }
-
-    return ret;
+    const FTYPE diff = std::fabs(x - y);
+    return diff < 1 && std::ldexp(diff, static_cast<int>(frac_bits)) < 2;
 }
+
+// separate overloads, not one template, so mixed argument types still convert
 
 /// F32 flavor
 inline bool is_approx_equal_fraction(F32 x, F32 y, U32 frac_bits)

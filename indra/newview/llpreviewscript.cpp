@@ -1173,13 +1173,14 @@ void LLScriptEdCore::openInExternalEditor()
 {
     delete mLiveFile; // deletes file
 
-    // Generate a suitable filename
+    // S24 FIX : the name is chosen by whoever made the script and ends up on the editor's command line,
+    // where a batch file editor would run parts of it. Keep only characters no command shell acts on.
     std::string script_name = mScriptName;
-    std::string forbidden_chars = "<>:\"\\/|?*";
-    for (std::string::iterator c = forbidden_chars.begin(); c != forbidden_chars.end(); c++)
+    std::erase_if(script_name, [](unsigned char c)
     {
-        script_name.erase(std::remove(script_name.begin(), script_name.end(), *c), script_name.end());
-    }
+        // bytes of non-English letters are all 0x80 or above and are kept
+        return c < 0x80 && !isalnum(c) && c != ' ' && c != '-' && c != '_' && c != '.';
+    });
     std::string filename = mContainer->getTmpFileName(script_name);
 
     // Save the script to a temporary file.

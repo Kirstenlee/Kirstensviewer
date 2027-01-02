@@ -31,13 +31,12 @@
 #include "llpluginmessagepipe.h"
 #include "llbufferstream.h"
 
-#include "llapr.h"
 
 static const char MESSAGE_DELIMITER = '\0';
 
 LLPluginMessagePipeOwner::LLPluginMessagePipeOwner() :
 	mMessagePipe(NULL),
-	mSocketError(APR_SUCCESS)
+	mSocketError(LLSocket::IO::OK)
 {
 }
 
@@ -48,11 +47,10 @@ LLPluginMessagePipeOwner::~LLPluginMessagePipeOwner()
 }
 
 // virtual 
-apr_status_t LLPluginMessagePipeOwner::socketError(apr_status_t error)
-{ 
+void LLPluginMessagePipeOwner::socketError(LLSocket::IO error)
+{
 	mSocketError = error;
-	return error; 
-};
+}
 
 //virtual 
 void LLPluginMessagePipeOwner::setMessagePipe(LLPluginMessagePipe *read_pipe)
@@ -134,27 +132,6 @@ void LLPluginMessagePipe::clearOwner(void)
 	mOwner = NULL;
 }
 
-void LLPluginMessagePipe::setSocketTimeout(apr_interval_time_t timeout_usec)
-{
-	// We never want to sleep forever, so force negative timeouts to become non-blocking.
-
-	// according to this page: http://dev.ariel-networks.com/apr/apr-tutorial/html/apr-tutorial-13.html
-	// blocking/non-blocking with apr sockets is somewhat non-portable.
-	
-	if(timeout_usec <= 0)
-	{
-		// Make the socket non-blocking
-		apr_socket_opt_set(mSocket->getSocket(), APR_SO_NONBLOCK, 1);
-		apr_socket_timeout_set(mSocket->getSocket(), 0);
-	}
-	else
-	{
-		// Make the socket blocking-with-timeout
-		apr_socket_opt_set(mSocket->getSocket(), APR_SO_NONBLOCK, 1);
-		apr_socket_timeout_set(mSocket->getSocket(), timeout_usec);
-	}
-}
-
 bool LLPluginMessagePipe::pump(F64 timeout)
 {
 	if (LLApp::instance()->isExiting())
@@ -182,32 +159,21 @@ bool LLPluginMessagePipe::pumpOutput()
 	
 	if(mSocket)
 	{
-		apr_status_t status;
-		apr_size_t in_size, out_size;
-		
 		LLMutexLock lock(&mOutputMutex);
 
 		const char * output_data = &(mOutput.data()[mOutputStartIndex]);
 		if(*output_data != '\0')
 		{
 			// write any outgoing messages
-			in_size = (apr_size_t) (mOutput.size() - mOutputStartIndex);
-			out_size = in_size;
-			
-			setSocketTimeout(0);
-			
-//          LL_INFOS("Plugin") << "before apr_socket_send, size = " << size << LL_ENDL;
+			const S32 in_size = (S32)(mOutput.size() - mOutputStartIndex);
+			S32 out_size = in_size;
 
-            status = apr_socket_send(mSocket->getSocket(),
-                                     output_data,
-                                     &out_size);
+			const LLSocket::IO status = mSocket->send(output_data, out_size);
 
-//          LL_INFOS("Plugin") << "after apr_socket_send, size = " << size << LL_ENDL;
-
-			if((status == APR_SUCCESS) || APR_STATUS_IS_EAGAIN(status))
+			if(status == LLSocket::IO::OK || status == LLSocket::IO::WOULD_BLOCK)
 			{
-				// Success or Socket buffer is full... 
-				
+				// Success or Socket buffer is full...
+
 				// If we've pumped the entire string, clear it
 				if (out_size == in_size)
 				{
@@ -217,26 +183,14 @@ bool LLPluginMessagePipe::pumpOutput()
 				else
 				{
 					llassert(in_size > out_size);
-					
+
 					// Remove the written part from the buffer and try again later.
 					mOutputStartIndex += out_size;
 				}
 			}
-			else if(APR_STATUS_IS_EOF(status))
+			else
 			{
-				// This is what we normally expect when a plugin exits.
-				if(mOwner)
-				{
-					mOwner->socketError(status);
-				}
-				result = false;
-			}
-			else 
-			{
-				// some other error
 				// Treat this as fatal.
-				ll_apr_warn_status(status);
-				
 				if(mOwner)
 				{
 					mOwner->socketError(status);
@@ -245,7 +199,7 @@ bool LLPluginMessagePipe::pumpOutput()
 			}
 		}
 	}
-	
+
 	return result;
 }
 
@@ -255,130 +209,62 @@ bool LLPluginMessagePipe::pumpInput(F64 timeout)
 
 	if(mSocket)
 	{
-		apr_status_t status;
-		apr_size_t size;
-
-
-		if(result)
+		if(timeout != 0.0f)
 		{
-			if(timeout != 0.0f)
+			if (LLApp::instance()->isExiting())
 			{
-				if (LLApp::instance()->isExiting())
-				{
-					LL_INFOS("PluginSocket") << "Skip sleep: viewer quitting" << LL_ENDL;
-					return false;
-				}
-
-				S32 sleep_ms = llclamp((S32)(timeout * 1000.0f), 1, 250);  // Cap at quarter second
-				ms_sleep(sleep_ms);
-				timeout = 0.0f;
+				LL_INFOS("PluginSocket") << "Skip sleep: viewer quitting" << LL_ENDL;
+				return false;
 			}
+
+			S32 sleep_ms = llclamp((S32)(timeout * 1000.0f), 1, 250);  // Cap at quarter second
+			ms_sleep(sleep_ms);
 		}
 
-		
 		// Check for incoming messages
-		if(result)
+		char input_buf[1024];
+		while(1)
 		{
-			char input_buf[1024];
-			apr_size_t request_size;
-			
-			if(timeout == 0.0f)
+			S32 size = sizeof(input_buf);
+			const LLSocket::IO status = mSocket->recv(input_buf, size);
+
+			if(size > 0)
 			{
-				// If we have no timeout, start out with a full read.
-				request_size = sizeof(input_buf);
+				LLMutexLock lock(&mInputMutex);
+				mInput.append(input_buf, size);
+			}
+
+			if(status == LLSocket::IO::OK)
+			{
+				LL_DEBUGS("PluginSocket") << "success, read " << size << LL_ENDL;
+
+				if(size != (S32)sizeof(input_buf))
+				{
+					// This was a short read, so we're done.
+					break;
+				}
+			}
+			else if(status == LLSocket::IO::WOULD_BLOCK)
+			{
+				// S24 not logged: hit on most pumps
+				break;
 			}
 			else
 			{
-				// Start out by reading one byte, so that any data received will wake us up.
-				request_size = 1;
+				// CLOSED is what we normally expect when a plugin exits. Anything else is fatal too.
+				if(mOwner)
+				{
+					mOwner->socketError(status);
+				}
+				result = false;
+				break;
 			}
-			
-			// and use the timeout so we'll sleep if no data is available.
-			setSocketTimeout((apr_interval_time_t)(timeout * 1000000));
-
-			while(1)		
-			{
-				size = request_size;
-
-//              LL_INFOS("Plugin") << "before apr_socket_recv, size = " << size << LL_ENDL;
-
-				status = apr_socket_recv(
-						mSocket->getSocket(), 
-						input_buf, 
-						&size);
-
-//              LL_INFOS("Plugin") << "after apr_socket_recv, size = " << size << LL_ENDL;
-
-				if(size > 0)
-				{
-					LLMutexLock lock(&mInputMutex);
-					mInput.append(input_buf, size);
-				}
-
-				if(status == APR_SUCCESS)
-				{
-					LL_DEBUGS("PluginSocket") << "success, read " << size << LL_ENDL;
-
-					if(size != request_size)
-					{
-						// This was a short read, so we're done.
-						break;
-					}
-				}
-				else if(APR_STATUS_IS_TIMEUP(status))
-				{
-					LL_DEBUGS("PluginSocket") << "TIMEUP, read " << size << LL_ENDL;
-
-					// Timeout was hit.  Since the initial read is 1 byte, this should never be a partial read.
-					break;
-				}
-				else if(APR_STATUS_IS_EAGAIN(status))
-				{    // S24 this is hit hard and returns 0 for a massive console spam - not useful!
-					//LL_DEBUGS("PluginSocket") << "EAGAIN, read " << size << LL_ENDL;
-
-					// Non-blocking read returned immediately.
-					break;
-				}
-				else if(APR_STATUS_IS_EOF(status))
-				{
-					// This is what we normally expect when a plugin exits.
-                    //LL_INFOS("PluginSocket") << "Got EOF from plugin socket. " << LL_ENDL;
-
-					if(mOwner)
-					{
-						mOwner->socketError(status);
-					}
-					result = false;
-					break;
-				}
-				else
-				{
-					// some other error
-					// Treat this as fatal.
-					ll_apr_warn_status(status);
-
-					if(mOwner)
-					{
-						mOwner->socketError(status);
-					}
-					result = false;
-					break;
-				}
-
-				if(timeout != 0.0f)
-				{
-					// Second and subsequent reads should not use the timeout
-					setSocketTimeout(0);
-					// and should try to fill the input buffer
-					request_size = sizeof(input_buf);
-				}
-			}
-			
-			processInput();
 		}
+
+		processInput();
 	}
-	
-	return result;	
+
+	return result;
 }
 
 void LLPluginMessagePipe::processInput(void)
@@ -404,8 +290,7 @@ void LLPluginMessagePipe::processInput(void)
 		{
 			// S24 : no owner to deliver this message to - drop it and keep
 			// consuming the buffer anyway, otherwise this delimiter is
-			// found again next iteration and the loop spins forever while
-			// still holding mInputMutex (the socket-read thread needs it too).
+			// found again next iteration and the loop spins forever.
 			LL_WARNS("Plugin") << "!mOwner" << LL_ENDL;
 			mInput.erase(0, delim + 1);
 		}

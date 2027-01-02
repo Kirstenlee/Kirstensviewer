@@ -28,7 +28,6 @@ set(llmessage_SOURCE_FILES
     llbuffer.cpp
     llbufferstream.cpp
     llcachename.cpp
-    llchainio.cpp
     llcircuit.cpp
     llclassifiedflags.cpp
     llcoproceduremanager.cpp
@@ -42,10 +41,7 @@ set(llmessage_SOURCE_FILES
     llhttpnode.cpp
     llhttpsdhandler.cpp
     llinstantmessage.cpp
-    lliobuffer.cpp
-    lliopipe.cpp
     lliosocket.cpp
-    llioutil.cpp
     llmessagebuilder.cpp
     llmessageconfig.cpp
     llmessagereader.cpp
@@ -59,12 +55,10 @@ set(llmessage_SOURCE_FILES
     llpacketring.cpp
     llpartdata.cpp
     llproxy.cpp
-    llpumpio.cpp
     llsdappservices.cpp
     llsdhttpserver.cpp
     llsdmessagebuilder.cpp
     llsdmessagereader.cpp
-    llservice.cpp
     llstoredmessage.cpp
     lltemplatemessagebuilder.cpp
     lltemplatemessagedispatcher.cpp
@@ -105,7 +99,6 @@ set(llmessage_HEADER_FILES
     llbuffer.h
     llbufferstream.h
     llcachename.h
-    llchainio.h
     llcipher.h
     llcircuit.h
     llclassifiedflags.h
@@ -125,10 +118,7 @@ set(llmessage_HEADER_FILES
     llhttpnodeadapter.h
     llhttpsdhandler.h
     llinstantmessage.h
-    lliobuffer.h
-    lliopipe.h
     lliosocket.h
-    llioutil.h
     llloginflags.h
     llmessagebuilder.h
     llmessageconfig.h
@@ -143,7 +133,6 @@ set(llmessage_HEADER_FILES
     llpacketbuffer.h
     llpacketring.h
     llpartdata.h
-    llpumpio.h
     llproxy.h
     llqueryflags.h
     llregionflags.h
@@ -152,7 +141,6 @@ set(llmessage_HEADER_FILES
     llsdhttpserver.h
     llsdmessagebuilder.h
     llsdmessagereader.h
-    llservice.h
     llstoredmessage.h
     llteleportflags.h
     lltemplatemessagebuilder.h

@@ -196,6 +196,8 @@ S32 start_net(S32& socket_out, int& nPort)
         LL_WARNS("AppInit") << "socket() failed, err " << err << LL_ENDL;
         return 2;
     }
+    // child processes must not hold the port open
+    SetHandleInformation((HANDLE)(uintptr_t)(unsigned int)hSocket, HANDLE_FLAG_INHERIT, 0);
 
     // Name the socket (assign the local port number to receive on)
     stLclAddr.sin_family      = AF_INET;

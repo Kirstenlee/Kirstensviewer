@@ -208,7 +208,6 @@
 			<menu_item_check label="FRInfo testen" name="Test FRInfo" />
 			<menu_item_check label="Flexible Objekte" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="Plugin Read Thread verwenden" name="Use Plugin Read Thread" />
 		<menu_item_call label="Gruppen-Cache löschen" name="ClearGroupCache" />
 		<menu_item_check label="Weiche Mausbewegung" name="Mouse Smoothing" />
 		<menu_item_call label="Tasten freigeben" name="Release Keys" />
@@ -341,7 +340,7 @@
 			<menu_item_check label="Wiedergabeschleife" name="Loop Playback" />
 			<menu_item_call label="Aufnahme starten" name="Start Record" />
 			<menu_item_call label="Aufnahme stoppen" name="Stop Record" />
-		<menu_item_call name="Start event recording" label="Ereignisaufzeichnung starten" /><menu_item_call name="Stop event recording" label="Ereignisaufzeichnung stoppen" /><menu_item_call name="Playback event recording" label="Ereignisaufzeichnung wiedergeben" /></menu>
+		<menu_item_call name="Start event recording" label="Ereignisaufzeichnung starten" /><menu_item_call name="Stop event recording" label="Ereignisaufzeichnung stoppen" /></menu>
 		<menu label="Welt" name="DevelopWorld">
 			<menu_item_check label="Sonnen-Override für Sim" name="Sim Sun Override" />
 			<menu_item_check label="Festgelegtes Wetter" name="Fixed Weather" />
@@ -411,7 +410,6 @@
 		<menu_item_call name="All Animations 10 Slower" label="Alle Animationen 10% langsamer" />
 		<menu_item_check name="Show Avatar Render Info" label="Avatar-Renderinfo anzeigen" />
 		<menu_item_call name="All Animations 10 Faster" label="Alle Animationen 10 % schneller" />
-		<menu_item_call name="Playback event recording" label="Eventaufzeichnung wiedergeben" />
 		<menu_item_call name="FB Connect Test" label="FB-Verbindungsprüfung" />
 		<menu_item_call name="Stop event recording" label="Eventaufzeichnung anhalten" />
 		<menu_item_call name="Reset All Animation Speed" label="Alle Animationsgeschwindigkeiten zurücksetzen" />

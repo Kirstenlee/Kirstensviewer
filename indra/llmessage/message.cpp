@@ -40,10 +40,6 @@
 #include <iterator>
 #include <sstream>
 
-#include "llapr.h"
-#include "apr_portable.h"
-#include "apr_network_io.h"
-#include "apr_poll.h"
 
 // linden library headers
 #include "llapp.h"
@@ -57,7 +53,6 @@
 #include "llmessagebuilder.h"
 #include "llmessageconfig.h"
 #include "lltemplatemessagedispatcher.h"
-#include "llpumpio.h"
 #include "lltemplatemessagebuilder.h"
 #include "lltemplatemessagereader.h"
 #include "lltrustedmessageservice.h"
@@ -151,13 +146,6 @@ static const S32 TRUST_TIME_WINDOW = 3;
 // this since it must get set externally. 2004.08.25 Phoenix.
 static std::string g_shared_secret;
 std::string get_shared_secret();
-
-class LLMessagePollInfo
-{
-public:
-    apr_socket_t *mAPRSocketp;
-    apr_pollfd_t mPollFD;
-};
 
 class LLMessageHandlerBridge : public LLHTTPNode
 {
@@ -341,26 +329,6 @@ LLMessageSystem::LLMessageSystem(const std::string& filename, U32 port,
 
 //  LL_DEBUGS("Messaging") <<  << "*** port: " << mPort << LL_ENDL;
 
-    //
-    // Create the data structure that we can poll on
-    //
-    if (!gAPRPoolp)
-    {
-        LL_ERRS("Messaging") << "No APR pool before message system initialization!" << LL_ENDL;
-        ll_init_apr();
-    }
-    apr_socket_t *aprSocketp = NULL;
-    apr_os_sock_put(&aprSocketp, (apr_os_sock_t*)&mSocket, gAPRPoolp);
-
-    mPollInfop = new LLMessagePollInfo;
-    mPollInfop->mAPRSocketp = aprSocketp;
-    mPollInfop->mPollFD.p = gAPRPoolp;
-    mPollInfop->mPollFD.desc_type = APR_POLL_SOCKET;
-    mPollInfop->mPollFD.reqevents = APR_POLLIN;
-    mPollInfop->mPollFD.rtnevents = 0;
-    mPollInfop->mPollFD.desc.s = aprSocketp;
-    mPollInfop->mPollFD.client_data = NULL;
-
     F64Seconds mt_sec = getMessageTimeSeconds();
     mResendDumpTime = mt_sec;
     mMessageCountTime = mt_sec;
@@ -461,9 +429,6 @@ LLMessageSystem::~LLMessageSystem()
     delete mLLSDMessageBuilder;
     mLLSDMessageBuilder = nullptr;
 
-    delete mPollInfop;
-    mPollInfop = nullptr;
-
     sIncomingCompressedSize = 0;
     sCurrentRecvPacketID = 0;
 }
@@ -478,25 +443,6 @@ void LLMessageSystem::clearReceiveState()
     mLastMessageFromTrustedMessageService = false;
 }
 
-
-bool LLMessageSystem::poll(F32 seconds)
-{
-    S32 num_socks;
-    apr_status_t status;
-    status = apr_poll(&(mPollInfop->mPollFD), 1, &num_socks,(U64)(seconds*1000000.f));
-    if (status != APR_TIMEUP)
-    {
-        ll_apr_warn_status(status);
-    }
-    if (num_socks)
-    {
-        return true;
-    }
-    else
-    {
-        return false;
-    }
-}
 
 bool LLMessageSystem::isTrustedSender(const LLHost& host) const
 {

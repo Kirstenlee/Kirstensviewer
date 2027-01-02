@@ -32,7 +32,6 @@
 
 // These are defined in lliosocket.h/lliosocket.cpp  
 extern const std::string CONTEXT_REMOTE_HOST;
-extern const std::string CONTEXT_REMOTE_PORT;
 
 class LLSD;
 

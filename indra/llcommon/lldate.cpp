@@ -29,8 +29,8 @@
 #include "linden_common.h"
 #include "lldate.h"
 
-#include "apr_time.h"
-
+#include <chrono>
+#include <cmath>
 #include <time.h>
 #include <locale.h>
 #include <string>
@@ -41,9 +41,54 @@
 #include "llstring.h"
 #include "llfasttimer.h"
 
-static const F64 LL_APR_USEC_PER_SEC = 1000000.0;
-	// should be APR_USEC_PER_SEC, but that relies on INT64_C which
-	// isn't defined in glib under our build set up for some reason
+namespace
+{
+    constexpr F64 DATE_USEC_PER_SEC = 1000000.0;
+
+    // UTC calendar fields of a time given in seconds since 1970; false if no calendar year can hold it
+    struct CivilTime { S32 year, month, day, hour, min, sec, usec; };
+
+    bool toCivil(F64 seconds, CivilTime& civil)
+    {
+        using namespace std::chrono;
+        if (!(std::abs(seconds) < 9.0e11)) // about 28000 years either side; also rejects NaN
+        {
+            return false;
+        }
+        const sys_time<microseconds> time{ microseconds(static_cast<S64>(seconds * DATE_USEC_PER_SEC)) };
+        const sys_days date = floor<days>(time);
+        const year_month_day ymd{ date };
+        const hh_mm_ss<microseconds> clock{ time - date };
+        civil.year = static_cast<int>(ymd.year());
+        civil.month = static_cast<S32>(static_cast<unsigned>(ymd.month()));
+        civil.day = static_cast<S32>(static_cast<unsigned>(ymd.day()));
+        civil.hour = static_cast<S32>(clock.hours().count());
+        civil.min = static_cast<S32>(clock.minutes().count());
+        civil.sec = static_cast<S32>(clock.seconds().count());
+        civil.usec = static_cast<S32>(clock.subseconds().count());
+        return true;
+    }
+
+    // Seconds since 1970 of a UTC date. Days, hours, minutes and seconds past their range carry over;
+    // a month outside 1-12 or a result before 1970 is refused.
+    bool fromCivil(S32 year, S32 month, S32 day, S32 hour, S32 min, S32 sec, F64& seconds)
+    {
+        using namespace std::chrono;
+        if (month < 1 || month > 12 || year < -32767 || year > 32767)
+        {
+            return false;
+        }
+        const sys_days first{ std::chrono::year(year) / std::chrono::month(month) / 1 };
+        const S64 date = S64(first.time_since_epoch().count()) + day - 1;
+        const S64 total = date * 86400 + S64(hour) * 3600 + S64(min) * 60 + sec;
+        if (total < 0)
+        {
+            return false;
+        }
+        seconds = static_cast<F64>(total);
+        return true;
+    }
+}
 
 
 LLDate::LLDate(F64SecondsImplicit seconds_since_epoch) :
@@ -118,10 +163,8 @@ std::string LLDate::toHTTPDateString (tm * gmt, std::string fmt)
 
 void LLDate::toStream(std::ostream& s) const
 {
-	apr_time_t time = (apr_time_t)(mSecondsSinceEpoch * LL_APR_USEC_PER_SEC);
-	
-	apr_time_exp_t exp_time;
-	if (apr_time_exp_gmt(&exp_time, time) != APR_SUCCESS)
+	CivilTime civil;
+	if (!toCivil(mSecondsSinceEpoch, civil))
 	{
 		s << "1970-01-01T00:00:00Z";
 		return;
@@ -129,16 +172,16 @@ void LLDate::toStream(std::ostream& s) const
 	
 	s << std::dec << std::setfill('0');
 	s << std::right;
-	s		 << std::setw(4) << (exp_time.tm_year + 1900)
-	  << '-' << std::setw(2) << (exp_time.tm_mon + 1)
-	  << '-' << std::setw(2) << (exp_time.tm_mday)
-	  << 'T' << std::setw(2) << (exp_time.tm_hour)
-	  << ':' << std::setw(2) << (exp_time.tm_min)
-	  << ':' << std::setw(2) << (exp_time.tm_sec);
-	if (exp_time.tm_usec > 0)
+	s		 << std::setw(4) << civil.year
+	  << '-' << std::setw(2) << civil.month
+	  << '-' << std::setw(2) << civil.day
+	  << 'T' << std::setw(2) << civil.hour
+	  << ':' << std::setw(2) << civil.min
+	  << ':' << std::setw(2) << civil.sec;
+	if (civil.usec > 0)
 	{
 		s << '.' << std::setw(2)
-		  << (int)(exp_time.tm_usec / (LL_APR_USEC_PER_SEC / 100));
+		  << (int)(civil.usec / (DATE_USEC_PER_SEC / 100));
 	}
 	s << 'Z'
 	  << std::setfill(' ');
@@ -146,31 +189,29 @@ void LLDate::toStream(std::ostream& s) const
 
 bool LLDate::split(S32 *year, S32 *month, S32 *day, S32 *hour, S32 *min, S32 *sec) const
 {
-	apr_time_t time = (apr_time_t)(mSecondsSinceEpoch * LL_APR_USEC_PER_SEC);
-	
-	apr_time_exp_t exp_time;
-	if (apr_time_exp_gmt(&exp_time, time) != APR_SUCCESS)
+	CivilTime civil;
+	if (!toCivil(mSecondsSinceEpoch, civil))
 	{
 		return false;
 	}
 
 	if (year)
-		*year = exp_time.tm_year + 1900;
+		*year = civil.year;
 
 	if (month)
-		*month = exp_time.tm_mon + 1;
+		*month = civil.month;
 
 	if (day)
-		*day = exp_time.tm_mday;
+		*day = civil.day;
 
 	if (hour)
-		*hour = exp_time.tm_hour;
+		*hour = civil.hour;
 
 	if (min)
-		*min = exp_time.tm_min;
+		*min = civil.min;
 
 	if (sec)
-		*sec = exp_time.tm_sec;
+		*sec = civil.sec;
 
 	return true;
 }
@@ -183,51 +224,34 @@ bool LLDate::fromString(const std::string& iso8601_date)
 
 bool LLDate::fromStream(std::istream& s)
 {
-	struct apr_time_exp_t exp_time;
-	apr_int32_t tm_part;
+	S32 year = 0, month = 0, day = 0, hour = 0, min = 0, sec = 0;
 	int c;
 	
-	s >> tm_part;
-	exp_time.tm_year = tm_part - 1900;
+	s >> year;
 	c = s.get(); // skip the hypen
 	if (c != '-') { return false; }
-	s >> tm_part;
-	exp_time.tm_mon = tm_part - 1;
+	s >> month;
 	c = s.get(); // skip the hypen
 	if (c != '-') { return false; }
-	s >> tm_part;
-	exp_time.tm_mday = tm_part;
+	s >> day;
 	
 	c = s.get(); // skip the T
 	if (c != 'T') { return false; }
 	
-	s >> tm_part;
-	exp_time.tm_hour = tm_part;
+	s >> hour;
 	c = s.get(); // skip the :
 	if (c != ':') { return false; }
-	s >> tm_part;
-	exp_time.tm_min = tm_part;
+	s >> min;
 	c = s.get(); // skip the :
 	if (c != ':') { return false; }
-	s >> tm_part;
-	exp_time.tm_sec = tm_part;
+	s >> sec;
 
-	// zero out the unused fields
-	exp_time.tm_usec = 0;
-	exp_time.tm_wday = 0;
-	exp_time.tm_yday = 0;
-	exp_time.tm_isdst = 0;
-	exp_time.tm_gmtoff = 0;
-
-	// generate a time_t from that
-	apr_time_t time;
-	if (apr_time_exp_gmt_get(&time, &exp_time) != APR_SUCCESS)
+	F64 seconds_since_epoch = 0.0;
+	if (!fromCivil(year, month, day, hour, min, sec, seconds_since_epoch))
 	{
 		return false;
 	}
 	
-    F64 seconds_since_epoch = time / LL_APR_USEC_PER_SEC;
-
 	// check for fractional
 	c = s.peek();
 	if(c == '.')
@@ -264,30 +288,13 @@ bool LLDate::fromStream(std::istream& s)
 
 bool LLDate::fromYMDHMS(S32 year, S32 month, S32 day, S32 hour, S32 min, S32 sec)
 {
-	struct apr_time_exp_t exp_time;
-	
-	exp_time.tm_year = year - 1900;
-	exp_time.tm_mon = month - 1;
-	exp_time.tm_mday = day;
-	exp_time.tm_hour = hour;
-	exp_time.tm_min = min;
-	exp_time.tm_sec = sec;
-
-	// zero out the unused fields
-	exp_time.tm_usec = 0;
-	exp_time.tm_wday = 0;
-	exp_time.tm_yday = 0;
-	exp_time.tm_isdst = 0;
-	exp_time.tm_gmtoff = 0;
-
-	// generate a time_t from that
-	apr_time_t time;
-	if (apr_time_exp_gmt_get(&time, &exp_time) != APR_SUCCESS)
+	F64 seconds = 0.0;
+	if (!fromCivil(year, month, day, hour, min, sec, seconds))
 	{
 		return false;
 	}
 	
-	mSecondsSinceEpoch = time / LL_APR_USEC_PER_SEC;
+	mSecondsSinceEpoch = seconds;
 
 	return true;
 }

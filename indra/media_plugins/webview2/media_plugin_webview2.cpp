@@ -35,6 +35,7 @@
  */
 
 #include "linden_common.h"
+#include "llwin32headers.h"
 #include "indra_constants.h"
 
 #include "llsdutil.h"

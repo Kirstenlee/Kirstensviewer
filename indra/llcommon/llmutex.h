@@ -33,7 +33,6 @@
 #include "mutex.h"
 #include <shared_mutex>
 #include <unordered_map>
-#include <condition_variable>
 
 //============================================================================
 
@@ -134,21 +133,6 @@ inline void LLSharedMutex::unlock<false>()
 {
     unlockExclusive();
 }
-
-// Actually a condition/mutex pair (since each condition needs to be associated with a mutex).
-class LL_COMMON_API LLCondition : public LLMutex
-{
-public:
-	LLCondition();
-	~LLCondition();
-	
-	void wait();		// blocks
-	void signal();
-	void broadcast();
-	
-protected:
-	std::condition_variable mCond;
-};
 
 //============================================================================
 

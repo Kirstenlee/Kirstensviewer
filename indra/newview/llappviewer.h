@@ -44,7 +44,7 @@
 #define LL_LLAPPVIEWER_H
 
 #include "llapp.h"
-#include "llapr.h"
+#include "llfile.h"
 #include "llcontrol.h"
 #include "llsys.h"			// for LLOSInfo
 #include "lltimer.h"
@@ -55,7 +55,6 @@
 
 class LLCommandLineParser;
 class LLFrameTimer;
-class LLPumpIO;
 class LLTextureCache;
 class LLImageDecodeThread;
 class LLTextureFetch;
@@ -295,7 +294,9 @@ private:
 	void writeSystemInfo(); // Write system info to "debug_info.log"
 
 	void processMarkerFiles(); 
-	static void recordMarkerVersion(LLAPRFile& marker_file);
+	static void recordMarkerVersion(LLFile& marker_file);
+	U32 claimExecMarker(); // 0 on success, else the Windows error
+	bool writeExecMarker(U32 offset, const std::string& text);
 	bool markerIsSameVersion(const std::string& marker_name) const;
     LLUUID getMarkerSessionId(const std::string& marker_name) const;
     S32 getMarkerErrorCode(const std::string& marker_name) const;
@@ -317,10 +318,10 @@ private:
 	bool mSecondInstance; // Is this a second instance of the app?
 
 	std::string mMarkerFileName;
-	LLAPRFile mMarkerFile; // A file created to indicate the app is running.
+	void* mMarkerHandle{ nullptr }; // Exec marker, held from startup to a clean exit: the app is running.
 
 	std::string mLogoutMarkerFileName;
-	LLAPRFile mLogoutMarkerFile; // A file created to indicate the app is running.
+	LLFile mLogoutMarkerFile; // A file created to indicate the app is running.
 
 	bool mReportedCrash;
 
@@ -387,7 +388,6 @@ extern const char* gPlatform;
 extern U32 gFrameCount;
 extern U32 gForegroundFrameCount;
 
-extern LLPumpIO* gServicePump;
 
 extern U64MicrosecondsImplicit	gStartTime;
 extern U64MicrosecondsImplicit   gFrameTime;					// The timestamp of the most-recently-processed frame

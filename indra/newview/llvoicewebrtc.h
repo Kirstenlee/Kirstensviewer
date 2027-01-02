@@ -28,9 +28,6 @@
 
 class LLWebRTCProtocolParser;
 
-#include "lliopipe.h"
-#include "llpumpio.h"
-#include "llchainio.h"
 #include "lliosocket.h"
 #include "v3math.h"
 #include "llframetimer.h"
@@ -76,7 +73,7 @@ public:
     /// @name LLVoiceModuleInterface virtual implementations
     ///  @see LLVoiceModuleInterface
     //@{
-    void init(LLPumpIO *pump) override;    // Call this once at application startup (creates connector)
+    void init() override;    // Call this once at application startup (creates connector)
     void terminate() override;    // Call this to clean up during shutdown
 
     static bool isShuttingDown() { return sShuttingDown; }

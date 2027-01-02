@@ -31,7 +31,6 @@
 #include <cstdlib>
 
 #include "llcommon.h"
-#include "llapr.h"
 #include "llerrorcontrol.h"
 #include "llframetimer.h"
 #include "lllivefile.h"
@@ -74,10 +73,6 @@ LLApp::LLApp()
 	{
 		mOptions.append(sd);
 	}
-
-	// Make sure we clean up APR when we exit
-	// Don't need to do this if we're cleaning up APR in the destructor
-	//atexit(ll_cleanup_apr);
 
 	// Set the application to this instance.
 	sApplication = this;
@@ -253,7 +248,6 @@ void LLApp::stepFrame()
 	LLFrameTimer::updateFrameTime();
 	LLFrameTimer::updateFrameCount();
 	LLEventTimer::updateClass();
-	mRunner.run();
 }
 
 void LLApp::setupErrorHandling(bool second_instance)

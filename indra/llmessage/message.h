@@ -206,7 +206,6 @@ class LLQuaternion;
 class LLSD;
 class LLUUID;
 class LLMessageSystem;
-class LLPumpIO;
 
 // message system exceptional condition handlers.
 enum EMessageException
@@ -224,7 +223,6 @@ class LLMsgData;
 class LLMsgBlkData;
 class LLMessageTemplate;
 
-class LLMessagePollInfo;
 class LLMessageBuilder;
 class LLTemplateMessageBuilder;
 class LLSDMessageBuilder;
@@ -491,7 +489,6 @@ public:
     // may also be called by the login process.
     bool addCircuitCode(U32 code, const LLUUID& session_id);
 
-    bool    poll(F32 seconds); // Number of seconds that we want to block waiting for data, returns if data was received
     // bool    checkMessages(LockMessageChecker&, S64 frame_count = 0 );
     void    processAcks(LockMessageChecker&, F32 collect_time = 0.f);
 
@@ -998,7 +995,6 @@ private:
         bool mInvalid;
     };
 
-    LLMessagePollInfo                       *mPollInfop;
 
     U8  mEncodedRecvBuffer[MAX_BUFFER_SIZE];
     static thread_local U8 sTrueReceiveBuffer[MAX_BUFFER_SIZE];

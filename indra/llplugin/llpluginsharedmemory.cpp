@@ -30,26 +30,11 @@
 
 #include "llpluginsharedmemory.h"
 
-// For Windows, use:
-#define USE_WIN32_SHARED_MEMORY 1
-
-
-#define APR_SHARED_MEMORY_PREFIX_STRING "C:\\LLPlugin_"
-	// Apparnently using the "Global\\" prefix here only works from administrative accounts under Vista.
-	// Other options I've seen referenced are "Local\\" and "Session\\".
-#define WIN32_SHARED_MEMORY_PREFIX_STRING "Local\\LL_"
-
-
-#if USE_APR_SHARED_MEMORY 
-	#include "llapr.h"
-	#include "apr_shm.h"
-#elif USE_SHM_OPEN_SHARED_MEMORY
-	#include <sys/fcntl.h>
-	#include <sys/mman.h>
-	#include <errno.h>
-#elif USE_WIN32_SHARED_MEMORY
 #include "llwin32headers.h"
-#endif // USE_APR_SHARED_MEMORY
+
+// Apparnently using the "Global\\" prefix here only works from administrative accounts under Vista.
+// Other options I've seen referenced are "Local\\" and "Session\\".
+#define WIN32_SHARED_MEMORY_PREFIX_STRING "Local\\LL_"
 
 
 int LLPluginSharedMemory::sSegmentNumber = 0;
@@ -79,13 +64,7 @@ public:
 	LLPluginSharedMemoryPlatformImpl();
 	~LLPluginSharedMemoryPlatformImpl();
 	
-#if USE_APR_SHARED_MEMORY
-	apr_shm_t* mAprSharedMemory;	
-#elif USE_SHM_OPEN_SHARED_MEMORY
-	int mSharedMemoryFD;
-#elif USE_WIN32_SHARED_MEMORY
 	HANDLE mMapFile;
-#endif
 
 };
 
@@ -116,8 +95,6 @@ LLPluginSharedMemory::~LLPluginSharedMemory()
 	delete mImpl;
 }
 
-// S24 FIX : removed the APR and shm_open implementations; only the Win32 one was compiled.
-#if USE_WIN32_SHARED_MEMORY
 // MARK: Win32 CreateFileMapping-based implementation
 
 // Reference: http://msdn.microsoft.com/en-us/library/aa366551(VS.85).aspx
@@ -238,7 +215,3 @@ bool LLPluginSharedMemory::detach(void)
 	close();
 	return true;
 }
-
-
-
-#endif

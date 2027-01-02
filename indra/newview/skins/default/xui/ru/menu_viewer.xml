@@ -205,7 +205,6 @@
 			<menu_item_check label="Проверить данные FR" name="Test FRInfo" />
 			<menu_item_check label="Гибкие объекты" name="Flexible Objects" />
 		</menu>
-		<menu_item_check label="Использовать поток для чтения подключаемых модулей" name="Use Plugin Read Thread" />
 		<menu_item_call label="Очистить кэш группы" name="ClearGroupCache" />
 		<menu_item_check label="Сглаживание мышью" name="Mouse Smoothing" />
 		<menu_item_call label="Освободить клавиши" name="Release Keys" />
@@ -338,7 +337,7 @@
 			<menu_item_check label="Зациклить воспроизведение" name="Loop Playback" />
 			<menu_item_call label="Начать запись" name="Start Record" />
 			<menu_item_call label="Остановить запись" name="Stop Record" />
-		<menu_item_call name="Start event recording" label="Начать запись событий" /><menu_item_call name="Stop event recording" label="Остановить запись событий" /><menu_item_call name="Playback event recording" label="Воспроизвести запись событий" /></menu>
+		<menu_item_call name="Start event recording" label="Начать запись событий" /><menu_item_call name="Stop event recording" label="Остановить запись событий" /></menu>
 		<menu label="Мир" name="DevelopWorld">
 			<menu_item_check label="Перекрытие солнца в симуляторе" name="Sim Sun Override" />
 			<menu_item_check label="Неизменная погода" name="Fixed Weather" />

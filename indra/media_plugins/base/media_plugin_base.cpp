@@ -32,7 +32,7 @@
 #include "media_plugin_base.h"
 
 
-// TODO: Make sure that the only symbol exported from this library is LLPluginInitEntryPoint
+// S24 WONTFIX (already done) : only LLPluginInitEntryPoint is marked for export (LLSYMEXPORT below).
 ////////////////////////////////////////////////////////////////////////////////
 /// Media plugin constructor.
 ///
@@ -178,7 +178,8 @@ extern "C"
 }
 
 /**
- * Plugin initialization and entry point. Establishes communication channel for messages between plugin and plugin loader shell.  TODO:DOC - Please check!
+ * Plugin initialisation and entry point. Establishes communication channel for messages between plugin and plugin loader shell.
+ * S24 NOTE : the parameters below are passed straight to init_media_plugin(), whose result is returned.
  * 
  * @param[in] host_send_func Function for sending messages from plugin to plugin loader shell
  * @param[in] host_user_data Message data for messages from plugin to plugin loader shell
@@ -193,10 +194,3 @@ LLPluginInitEntryPoint(LLPluginInstance::sendMessageFunction host_send_func, voi
 {
 	return init_media_plugin(host_send_func, host_user_data, plugin_send_func, plugin_user_data);
 }
-
-#ifdef WIN32
-int WINAPI DllEntryPoint( HINSTANCE hInstance, unsigned long reason, void* params )
-{
-	return 1;
-}
-#endif

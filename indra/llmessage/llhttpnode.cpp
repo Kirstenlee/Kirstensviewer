@@ -430,11 +430,6 @@ void LLHTTPNode::describe(Description& desc) const
 }
 
 
-const LLChainIOFactory* LLHTTPNode::getProtocolHandler() const
-{
-	return NULL;
-}
-
 
 
 namespace

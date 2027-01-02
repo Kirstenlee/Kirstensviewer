@@ -27,10 +27,6 @@
 #include "llviewerprecompiledheaders.h"
 #include <chrono>
 
-#include "llapr.h"
-#include "apr_portable.h"
-#include "apr_pools.h"
-#include "apr_dso.h"
 #include "llhttpconstants.h"
 #include "llmeshrepository.h"
 
@@ -169,8 +165,8 @@
 //   LLMeshRepository::mMeshMutex
 //   LLMeshRepoThread::mMutex
 //   LLMeshRepoThread::mHeaderMutex
-//   LLMeshRepoThread::mSignal (LLCondition)
-//   LLPhysicsDecomp::mSignal (LLCondition)
+//   LLMeshRepoThread::mSignal (LLBoolCond)
+//   LLPhysicsDecomp::mSignal (std::condition_variable_any, with mMutex)
 //   LLPhysicsDecomp::mMutex
 //   LLMeshUploadThread::mMutex
 //
@@ -912,7 +908,6 @@ LLMeshRepoThread::LLMeshRepoThread()
     mLoadedMutex = new LLMutex();
     mPendingMutex = new LLMutex();
     mSkinMapMutex = new LLMutex();
-    mSignal = new LLCondition();
     mHttpRequest = new LLCore::HttpRequest;
     mHttpOptions = std::make_shared<LLCore::HttpOptions>();
     mHttpOptions->setTransferTimeout(SMALL_MESH_XFER_TIMEOUT);
@@ -972,8 +967,6 @@ LLMeshRepoThread::~LLMeshRepoThread()
     mPendingMutex = nullptr;
     delete mSkinMapMutex;
     mSkinMapMutex = nullptr;
-    delete mSignal;
-    mSignal = nullptr;
     delete[] mDiskCacheBuffer;
     mDiskCacheBuffer = nullptr;
 }
@@ -991,7 +984,9 @@ void LLMeshRepoThread::run()
         // S24 WONTFIX (no benefit) : the thread blocks on a condition that the main thread signals once per frame, so idle
         // cost is only a few empty-queue checks. This scheme is adequate.
 
-        mSignal->wait();
+        mSignal.wait_equal(true);
+        // cleared before the pass, so anything queued during it asks for another
+        mSignal.set_one(false);
 
         if (LLApp::isExiting())
         {
@@ -1252,11 +1247,6 @@ void LLMeshRepoThread::run()
         // llassert_always(mHttpRequestSet.size() <= sRequestHighWater);
     }
 
-    if (mSignal->isLocked())
-    { //make sure to let go of the mutex associated with the given signal before shutting down
-        mSignal->unlock();
-    }
-
     res = LLConvexDecomposition::quitThread();
     if (res != LLCD_OK && LLConvexDecomposition::isFunctional())
     {
@@ -1266,7 +1256,7 @@ void LLMeshRepoThread::run()
 void LLMeshRepoThread::cleanup()
 {
     mShuttingDown = true;
-    mSignal->broadcast();
+    mSignal.set_all(true);
     mMeshThreadPool->close();
 }
 
@@ -3080,7 +3070,7 @@ void LLMeshUploadThread::generateHulls()
         // on isDiscarded() prevents that.
         while (! mPhysicsComplete && ! isDiscarded())
         {
-            apr_sleep(100);
+            ms_sleep(1);
         }
     }
 }
@@ -4225,7 +4215,7 @@ void LLMeshRepository::init()
 
     while (!mDecompThread->mInited)
     { //wait for physics decomp thread to init
-        apr_sleep(100);
+        ms_sleep(1);
     }
 
     mThread = new LLMeshRepoThread();
@@ -4236,7 +4226,6 @@ void LLMeshRepository::shutdown()
 {
     LL_INFOS(LOG_MESH) << "Shutting down mesh repository." << LL_ENDL;
     llassert(mThread != NULL);
-    llassert(mThread->mSignal != NULL);
 
     for (U32 i = 0; i < mUploads.size(); ++i)
     {
@@ -4248,7 +4237,7 @@ void LLMeshRepository::shutdown()
 
     while (!mThread->isStopped())
     {
-        apr_sleep(10);
+        ms_sleep(1);
     }
     delete mThread;
     mThread = NULL;
@@ -4258,7 +4247,7 @@ void LLMeshRepository::shutdown()
         LL_INFOS(LOG_MESH) << "Waiting for pending mesh upload " << (i + 1) << "/" << mUploads.size() << LL_ENDL;
         while (!mUploads[i]->isStopped())
         {
-            apr_sleep(10);
+            ms_sleep(1);
         }
         delete mUploads[i];
     }
@@ -4711,7 +4700,7 @@ void LLMeshRepository::notifyLoadedMeshes()
         mThread->notifyLoadedMeshes();
     }
 
-    mThread->mSignal->signal();
+    mThread->mSignal.set_one(true);
 }
 
 void LLMeshRepository::notifySkinInfoReceived(LLMeshSkinInfo* info)
@@ -5390,7 +5379,6 @@ LLPhysicsDecomp::LLPhysicsDecomp()
     mQuitting = false;
     mDone = false;
 
-    mSignal = new LLCondition();
     mMutex = new LLMutex();
 }
 
@@ -5398,24 +5386,22 @@ LLPhysicsDecomp::~LLPhysicsDecomp()
 {
     shutdown();
 
-    delete mSignal;
-    mSignal = NULL;
     delete mMutex;
     mMutex = NULL;
 }
 
 void LLPhysicsDecomp::shutdown()
 {
-    if (mSignal)
     {
+        // set under the lock, so run() cannot miss it between its check and its wait
+        LLMutexLock lock(mMutex);
         mQuitting = true;
-        // There is only one wait(), but just in case 'broadcast'
-        mSignal->broadcast();
+    }
+    mSignal.notify_all();
 
-        while (!isStopped())
-        {
-            apr_sleep(10);
-        }
+    while (!isStopped())
+    {
+        ms_sleep(1);
     }
 }
 
@@ -5423,7 +5409,7 @@ void LLPhysicsDecomp::submitRequest(LLPhysicsDecomp::Request* request)
 {
     LLMutexLock lock(mMutex);
     mRequestQ.push(request);
-    mSignal->signal();
+    mSignal.notify_one();
 }
 
 //static
@@ -5742,39 +5728,35 @@ void LLPhysicsDecomp::run()
 
     while (!mQuitting)
     {
-        mSignal->wait();
-        while (!mQuitting && !mRequestQ.empty())
         {
+            std::unique_lock<LLMutex> lock(*mMutex);
+            mSignal.wait(lock, [this] { return mQuitting || !mRequestQ.empty(); });
+            if (mQuitting)
             {
-                LLMutexLock lock(mMutex);
-                mCurRequest = mRequestQ.front();
-                mRequestQ.pop();
+                break;
             }
+            mCurRequest = mRequestQ.front();
+            mRequestQ.pop();
+        }
 
-            S32& id = *(mCurRequest->mDecompID);
-            if (id == -1)
-            {
-                decomp->genDecomposition(id);
-            }
-            decomp->bindDecomposition(id);
+        S32& id = *(mCurRequest->mDecompID);
+        if (id == -1)
+        {
+            decomp->genDecomposition(id);
+        }
+        decomp->bindDecomposition(id);
 
-            if (mCurRequest->mStage == "single_hull")
-            {
-                doDecompositionSingleHull();
-            }
-            else
-            {
-                doDecomposition();
-            }
+        if (mCurRequest->mStage == "single_hull")
+        {
+            doDecompositionSingleHull();
+        }
+        else
+        {
+            doDecomposition();
         }
     }
 
     decomp->quitThread();
-
-    if (mSignal->isLocked())
-    { //let go of mSignal's associated mutex
-        mSignal->unlock();
-    }
 
     mDone = true;
 }

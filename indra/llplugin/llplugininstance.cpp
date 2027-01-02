@@ -30,11 +30,17 @@
 
 #include "llplugininstance.h"
 
-#include "llapr.h"
+#include "llwin32headers.h"
 
-#if LL_WINDOWS
-#include "direct.h"	// needed for _chdir()
-#endif
+#include <direct.h> // _wchdir()
+#include <filesystem>
+
+// a UTF-8 path as Windows wants it. Converted here: SLPlugin's wchar_t differs from llcommon's helpers.
+static std::filesystem::path native_path(const std::string& utf8)
+{
+	std::filesystem::path path(std::u8string(utf8.begin(), utf8.end()));
+	return path.make_preferred();
+}
 
 /** Virtual destructor. */
 LLPluginInstanceMessageListener::~LLPluginInstanceMessageListener()
@@ -52,7 +58,6 @@ const char *LLPluginInstance::PLUGIN_INIT_FUNCTION_NAME = "LLPluginInitEntryPoin
  * @param[in] owner S24 NOTE : listener that receives the messages the plugin sends (LLPluginProcessChild).
  */
 LLPluginInstance::LLPluginInstance(LLPluginInstanceMessageListener *owner) :
-	mDSOHandle(NULL),
 	mPluginUserData(NULL),
 	mPluginSendMessageFunction(NULL)
 {
@@ -64,18 +69,13 @@ LLPluginInstance::LLPluginInstance(LLPluginInstanceMessageListener *owner) :
  */
 LLPluginInstance::~LLPluginInstance()
 {
-	if(mDSOHandle != NULL)
-	{
-		apr_dso_unload(mDSOHandle);
-		mDSOHandle = NULL;
-	}
 }
 
 /** 
  * Dynamically loads the plugin and runs the plugin's init function.
  *
- * @param[in] plugin_file S24 NOTE : path of the plugin DLL given to apr_dso_load(); plugin_dir is made current first.
- * @return 0 if successful, APR error code or error code from the plugin's init function on failure.
+ * @param[in] plugin_file S24 NOTE : path of the plugin DLL loaded into this process; plugin_dir is made current first.
+ * @return 0 if successful, or the error code from the plugin's init function on failure.
  */
 int LLPluginInstance::load(const std::string& plugin_dir, std::string &plugin_file)
 {
@@ -83,7 +83,6 @@ int LLPluginInstance::load(const std::string& plugin_dir, std::string &plugin_fi
 	
 	if ( plugin_dir.length() )
 	{
-#if LL_WINDOWS
 		// VWR-21275:
 		// *SOME* Windows systems fail to load the Qt plugins if the current working
 		// directory is not the same as the directory with the Qt DLLs in.
@@ -91,45 +90,48 @@ int LLPluginInstance::load(const std::string& plugin_dir, std::string &plugin_fi
 		// plugin shell process and not the viewer.
 		// Changing back to the previous directory is not necessary since the plugin shell
 		// quits once the plugin exits.
-		_chdir( plugin_dir.c_str() );	
-#endif
-	};
-
-	int result = apr_dso_load(&mDSOHandle,
-					  plugin_file.c_str(),
-					  gAPRPoolp);
-	if(result != APR_SUCCESS)
-	{
-		char buf[1024];
-		apr_dso_error(mDSOHandle, buf, sizeof(buf));
-
-		LL_WARNS("Plugin") << "apr_dso_load of " << plugin_file << " failed with error " << result << " , additional info string: " << buf << LL_ENDL;
-		
+		_wchdir(native_path(plugin_dir).c_str());
 	}
-	
-	if(result == APR_SUCCESS)
-	{
-		result = apr_dso_sym((apr_dso_handle_sym_t*)&init_function,
-						 mDSOHandle,
-						 PLUGIN_INIT_FUNCTION_NAME);
 
-		if(result != APR_SUCCESS)
+	const std::filesystem::path path = native_path(plugin_file);
+
+	// no system error boxes; the failure is logged instead
+	DWORD previous_mode = 0;
+	SetThreadErrorMode(SEM_FAILCRITICALERRORS, &previous_mode);
+	// the usual search order first, then with the plugin's own folder searched for the DLLs it needs
+	HMODULE module = LoadLibraryExW(path.c_str(), nullptr, 0);
+	if (!module)
+	{
+		module = LoadLibraryExW(path.c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH);
+	}
+	int result = module ? 0 : (int)GetLastError();
+	SetThreadErrorMode(previous_mode, nullptr);
+
+	if (result)
+	{
+		LL_WARNS("Plugin") << "Loading " << plugin_file << " failed with error " << result << LL_ENDL;
+	}
+	else
+	{
+		init_function = reinterpret_cast<pluginInitFunction>(GetProcAddress(module, PLUGIN_INIT_FUNCTION_NAME));
+		if (!init_function)
 		{
-			LL_WARNS("Plugin") << "apr_dso_sym failed with error " << result << LL_ENDL;
+			result = (int)GetLastError();
+			LL_WARNS("Plugin") << plugin_file << " has no " << PLUGIN_INIT_FUNCTION_NAME << ", error " << result << LL_ENDL;
 		}
 	}
 	
-	if(result == APR_SUCCESS)
+	if(result == 0)
 	{
 		result = init_function(staticReceiveMessage, (void*)this, &mPluginSendMessageFunction, &mPluginUserData);
 
-		if(result != APR_SUCCESS)
+		if(result != 0)
 		{
 			LL_WARNS("Plugin") << "call to init function failed with error " << result << LL_ENDL;
 		}
 	}
 	
-	return (int)result;
+	return result;
 }
 
 /** 

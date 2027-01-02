@@ -30,6 +30,7 @@
 #include <atomic>
 
 #include "lldir.h"
+#include "llfile.h"
 #include "llstl.h"
 #include "llstring.h"
 #include "lluuid.h"
@@ -178,7 +179,6 @@ protected:
     void addCompleted(Responder* responder, bool success);
 
 protected:
-    //void setFileAPRPool(apr_pool_t* pool) { mFileAPRPool = pool ; }
 
 private:
     void setDirNames(ELLPath location);
@@ -187,7 +187,7 @@ private:
     void purgeAllTextures(bool purge_directories);
     void purgeTexturesLazy(F32 time_limit_sec);
     void purgeTextures(bool validate);
-    LLAPRFile* openHeaderEntriesFile(bool readonly, S32 offset);
+    LLFile* openHeaderEntriesFile(bool readonly, S32 offset);
     void closeHeaderEntriesFile();
     void closeHeaderReadFile();
     void readEntriesHeader();
@@ -232,18 +232,10 @@ private:
     LLMutex mHeaderIDMapMutex; // To avoid deadlocks, never lock mFastCacheMutex after mHeaderIDMapMutex.
     LLMutex mListMutex;
     LLMutex mFastCacheMutex;
-    LLAPRFile* mHeaderAPRFile;
+    LLFile* mHeaderEntriesFile;
     // S24 : long-lived read-only handle on the header entries file, used only by readEntryFromHeaderImmediately()
-    // (under mHeaderMutex). It has its own pool so the header pool can still be cleared between operations, and it
-    // is closed before the file is deleted, replaced or rewritten.
-    LLAPRFile* mHeaderReadFile = NULL;
-    LLVolatileAPRPool* mHeaderReadPoolp = NULL;
-    LLVolatileAPRPool* mFastCachePoolp;
-
-    // mLocalAPRFilePoolp is not thread safe and is meant only for workers
-    // howhever mHeaderEntriesFileName is accessed not from workers' threads
-    // so it needs own pool (not thread safe by itself, relies onto header's mutex)
-    LLVolatileAPRPool*   mHeaderAPRFilePoolp;
+    // (under mHeaderMutex). It is closed before the file is deleted, replaced or rewritten.
+    LLFile* mHeaderReadFile = NULL;
 
     typedef std::map<handle_t, LLTextureCacheWorker*> handle_map_t;
     handle_map_t mReaders;
@@ -267,7 +259,7 @@ private:
     typedef std::map<LLUUID, S32> id_map_t;
     id_map_t mHeaderIDMap;
 
-    LLAPRFile*   mFastCachep;
+    LLFile*   mFastCachep;
     LLFrameTimer mFastCacheTimer;
     U8*          mFastCachePadBuffer;
 
@@ -276,11 +268,11 @@ private:
     typedef std::map<LLUUID,S32> size_map_t;
     size_map_t mTexturesSizeMap;
     S64 mTexturesSizeTotal;
-    LLAtomicBool mDoPurge;
+    std::atomic<bool> mDoPurge;
     // S24: guards the decay-triggered purge dispatched to DXPool in update() -
     // prevents a second dispatch from queuing while a prior one is still
     // running the (now background-thread) disk I/O in purgeTexturesLazy().
-    LLAtomicBool mDecayPurgeInFlight;
+    std::atomic<bool> mDecayPurgeInFlight;
 
     typedef std::map<S32, Entry> idx_entry_map_t;
     idx_entry_map_t mUpdatedEntryMap;

@@ -24,9 +24,6 @@
  */
 
 #include "linden_common.h"
-#include "llapr.h"
-
-#include "apr_portable.h"
 
 #include "llapp.h"
 #include "llthread.h"
@@ -136,7 +133,7 @@ LL_COMMON_API bool assert_main_thread()
 }
 
 //
-// Handed to the APR thread creation function
+// The body of the new thread
 //
 void LLThread::threadRun()
 {
@@ -207,16 +204,14 @@ void LLThread::sehHandle()
     }
 }
 
-LLThread::LLThread(const std::string& name, apr_pool_t* poolp) :
+LLThread::LLThread(const std::string& name) :
 	mPaused(false),
 	mName(name),
 	mThreadp(NULL),
 	mStatus(STOPPED),
 	mRecorder(NULL)
 {
-	mRunCondition = new LLCondition();
 	mDataLock = new LLMutex();
-	mLocalAPRFilePoolp = NULL;
 }
 
 
@@ -227,12 +222,6 @@ LLThread::~LLThread()
 	if (isCrashed())
 	{
 		LL_WARNS("THREAD") << "Destroying crashed thread named '" << mName << "'" << LL_ENDL;
-	}
-
-	if (mLocalAPRFilePoolp)
-	{
-		delete mLocalAPRFilePoolp;
-		mLocalAPRFilePoolp = NULL;
 	}
 }
 
@@ -268,15 +257,6 @@ void LLThread::shutdown()
             // Warning: This can be called from the main thread
             ms_sleep(10);
             counter++;
-
-            // Re-broadcast every second (100 iterations) to handle
-            // potential spurious wakeups or missed signals
-            if ((counter % 100) == 0)
-            {
-                mDataLock->lock();
-                mRunCondition->broadcast();
-                mDataLock->unlock();
-            }
         }
     }
 
@@ -309,9 +289,6 @@ void LLThread::shutdown()
         mRecorder = nullptr;
         mStatus = STOPPED;
 
-        delete mRunCondition;
-        mRunCondition = nullptr;
-
         delete mDataLock;
         mDataLock = nullptr;
 
@@ -323,9 +300,6 @@ void LLThread::shutdown()
     // Thread stopped gracefully - clean up resources
     delete mThreadp;
     mThreadp = nullptr;
-
-    delete mRunCondition;
-    mRunCondition = nullptr;
 
     delete mDataLock;
     mDataLock = nullptr;
@@ -386,18 +360,10 @@ bool LLThread::runCondition(void)
 // Stop thread execution if requested until unpaused.
 void LLThread::checkPause()
 {
-	mDataLock->lock();
-
-	// This is in a while loop because the pthread API allows for spurious wakeups.
-	while (shouldSleep())
-	{
-		mDataLock->unlock();
-		mRunCondition->wait(); // unlocks mRunCondition
-		mDataLock->lock();
-		// mRunCondition is locked when the thread wakes up
-	}
-
-	mDataLock->unlock();
+    // wait() releases mDataLock only once it is listening, so a wake() cannot fall between
+    // the shouldSleep() test and the wait
+    std::unique_lock<LLMutex> lock(*mDataLock);
+    mRunCondition.wait(lock, [this] { return !shouldSleep(); });
 }
 
 //============================================================================
@@ -409,8 +375,7 @@ void LLThread::setQuitting()
 	{
 		mStatus = QUITTING;
 	}
-	// It's only safe to remove mRunCondition if all locked threads were notified
-	mRunCondition->broadcast();
+	mRunCondition.notify_all();
 	mDataLock->unlock();
 }
 
@@ -431,17 +396,9 @@ void LLThread::wake()
 	mDataLock->lock();
 	if (!shouldSleep())
 	{
-		mRunCondition->signal();
+		mRunCondition.notify_one();
 	}
 	mDataLock->unlock();
-}
-
-void LLThread::wakeLocked()
-{
-	if (!shouldSleep())
-	{
-		mRunCondition->signal();
-	}
 }
 
 void LLThread::lockData()

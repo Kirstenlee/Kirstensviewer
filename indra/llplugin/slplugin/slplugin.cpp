@@ -84,13 +84,27 @@ Notes:
 ================================================================================
 */
 
+/*
+================================================================================
+ [S24] Changes from the Linden Lab slplugin.cpp, made to reduce antivirus
+ heuristic false positives. Keep these when merging from upstream.
+
+  - No SetUnhandledExceptionFilter and no crash signal handlers: nothing
+    intercepts or hides a crash, the host notices the missing heartbeat.
+  - No repeated re-checking of the exception filter (went with the above).
+  - Version resource (slplugin.rc) names the company, product and component.
+  - Start and shutdown are recorded in slplugin_startup.log.
+  - A missing or non-numeric port ends the process instead of carrying on.
+  - Windows only: the macOS and Linux paths are removed.
+================================================================================
+*/
+
 // slplugin.cpp — ultra-safe version
 // Linden Includes
 #include "linden_common.h"
 #include "llpluginprocesschild.h"
 #include "llpluginmessage.h"
 #include "llerrorcontrol.h"
-#include "llapr.h"
 #include "llstring.h"
 
 #include <iostream>
@@ -105,7 +119,9 @@ using namespace std;
 // Windows GUI entry point. No window created—plugin runs headless.
 int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
-    ll_init_apr();
+    // S24 : Winsock for the link back to the viewer and for the plugin
+    WSADATA winsock;
+    WSAStartup(MAKEWORD(2, 2), &winsock);
 
     // [subsystem:logging]
     LLError::initForApplication(".", ".");
@@ -164,6 +180,6 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
     LL_INFOS("slplugin") << "SLPlugin shutting down cleanly." << LL_ENDL;
     log << "SLPlugin shutdown complete." << std::endl;
 
-    ll_cleanup_apr();
+    WSACleanup();
     return 0;
 }

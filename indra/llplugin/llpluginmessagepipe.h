@@ -46,7 +46,7 @@ public:
 	// called with incoming messages
 	virtual void receiveMessageRaw(const std::string &message) = 0;
 	// called when the socket has an error
-	virtual apr_status_t socketError(apr_status_t error);
+	virtual void socketError(LLSocket::IO error);
 
 	// called from LLPluginMessagePipe to manage the connection with LLPluginMessagePipeOwner -- do not use!
 	virtual void setMessagePipe(LLPluginMessagePipe *message_pipe);
@@ -60,7 +60,7 @@ protected:
 	void killMessagePipe(void);
 	
 	LLPluginMessagePipe *mMessagePipe;
-	apr_status_t mSocketError;
+	LLSocket::IO mSocketError;
 };
 
 class LLPluginMessagePipe
@@ -79,9 +79,6 @@ public:
 		
 protected:	
 	void processInput(void);
-
-	// used internally by pump()
-	void setSocketTimeout(apr_interval_time_t timeout_usec);
 	
 	LLMutex mInputMutex;
 	std::string mInput;

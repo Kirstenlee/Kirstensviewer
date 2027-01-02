@@ -7108,28 +7108,6 @@
       <key>Value</key>
       <string />
     </map>
-<key>LeapCommand</key>
-  <map>
-      <key>Comment</key>
-      <string>Zero or more command lines to run LLSD Event API Plugin programs.</string>
-      <key>Persist</key>
-      <integer>0</integer>
-      <key>Type</key>
-      <string>LLSD</string>
-      <key>Value</key>
-      <array />
-    </map>
-<key>LeapPlaybackEventsCommand</key>
-  <map>
-      <key>Comment</key>
-      <string>Command line to use leap to launch playback of event recordings</string>
-      <key>Persist</key>
-      <integer>0</integer>
-      <key>Type</key>
-      <string>LLSD</string>
-      <key>Value</key>
-      <array />
-    </map>
   <key>LeaveMouselook</key>
   <map>
     <key>Comment</key>
@@ -10770,17 +10748,6 @@
     <string>U32</string>
     <key>Value</key>
     <integer>8</integer>
-  </map>
-  <key>PluginUseReadThread</key>
-  <map>
-    <key>Comment</key>
-    <string>Use a separate thread to read incoming messages from plugins</string>
-    <key>Persist</key>
-    <integer>1</integer>
-    <key>Type</key>
-    <string>Boolean</string>
-    <key>Value</key>
-    <integer>1</integer>
   </map>
   <key>PoolSizeAIS</key>
   <map>

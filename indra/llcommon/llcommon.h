@@ -26,7 +26,7 @@
 #ifndef LL_COMMON_H
 #define LL_COMMON_H
 
-// *TODO: remove these?
+// S24 WONTFIX (no benefit) : llcommon.cpp needs LLTimer and other includers may rely on these.
 #include "lltimer.h"
 #include "llfile.h"
 
@@ -35,8 +35,6 @@ class LL_COMMON_API LLCommon
 public:
 	static void initClass();
 	static void cleanupClass();
-private:
-    static bool sAprInitialized;
 };
 
 #endif

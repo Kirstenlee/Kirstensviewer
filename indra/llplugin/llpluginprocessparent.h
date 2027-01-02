@@ -31,14 +31,12 @@
 
 #include <queue>
 
-#include "llapr.h"
 #include "llprocess.h"
 #include "llpluginmessage.h"
 #include "llpluginmessagepipe.h"
 #include "llpluginsharedmemory.h"
 
 #include "lliosocket.h"
-#include "llthread.h"
 #include "llsd.h"
 #include "llevents.h"
 
@@ -98,7 +96,6 @@ public:
 
 	// Inherited from LLPluginMessagePipeOwner
 	/*virtual*/ void receiveMessageRaw(const std::string &message);
-	/*virtual*/ void receiveMessageEarly(const LLPluginMessage &message);
 	/*virtual*/ void setMessagePipe(LLPluginMessagePipe *message_pipe) ;
 	
 	// This adds a memory segment shared with the client, generating a name for the segment.  The name generated is guaranteed to be unique on the host.
@@ -125,11 +122,6 @@ public:
 
 	F64 getCPUUsage() { return mCPUUsage; };
 	
-	static void poll(F64 timeout);
-	static bool canPollThreadRun() { return (sPollSet || sPollsetNeedsRebuild || sUseReadThread); };
-	static void setUseReadThread(bool use_read_thread);
-	static bool getUseReadThread() { return sUseReadThread; };
-
     static void shutdown();
 private:
     typedef std::map<void *, ptr_t> mapInstances_t;
@@ -155,7 +147,6 @@ private:
 	EState mState;
 	void setState(EState state);
 
-    bool wantsPolling() const;
     void removeFromProcessing();
 
 	bool pluginLockedUp();
@@ -189,29 +180,18 @@ private:
 	bool mDisableTimeout;
 	bool mDebug;
 	bool mBlocked;
-	bool mPolledInput;
 
 	LLProcessPtr mDebugger;
 	
 	F32 mPluginLaunchTimeout;		// Somewhat longer timeout for initial launch.
 	F32 mPluginLockupTimeout;		// If we don't receive a heartbeat in this many seconds, we declare the plugin locked up.
 
-	static bool sUseReadThread;
-	apr_pollfd_t mPollFD;
-	static apr_pollset_t *sPollSet;
-	static bool sPollsetNeedsRebuild;
     static LLCoros::Mutex *sInstancesMutex;
     static mapInstances_t sInstances;
-	static void dirtyPollSet();
-	static void updatePollset();
-	void servicePoll();
-	static LLThread *sReadThread;
-
     LLTempBoundListener mPolling;
     bool pollTick();
 
-	LLMutex mIncomingQueueMutex;
-	std::queue<LLPluginMessage> mIncomingQueue;
+	std::queue<LLPluginMessage> mIncomingQueue; // received by the pipe, handled in idle()
 };
 
 #endif // LL_LLPLUGINPROCESSPARENT_H
